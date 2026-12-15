@@ -24,7 +24,24 @@
   var KX = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@8da2429/sbc/';
   var KX2 = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@d5e6ad1/sbc/';
   var KX3 = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@9f35226/sbc/';
+  var KX4 = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@ed2e861/sbc/';
+  var KX5 = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@618d92b/sbc/';
   var EXTRA = [
+    { id: 'varane', name: 'Raphaël Varane', tag: 'New', cat: 'madfut', added: '2026-12-15',
+      card: KX5 + 'varane/card.webp',
+      images: [KX5 + 'varane/card.webp'].concat([1,2,3,4,5,6,7,8].map(function (n) { return KX5 + 'varane/g' + n + '.jpg'; })),
+      groupNames: ['France', 'RC Lens', 'Real Madrid', 'Manchester United', 'La Liga', 'Bundesliga', '', ''],
+      credit: 'u/biko_nellic on r/MADFUT' },
+    { id: 'zola', name: 'Gianfranco Zola', tag: 'New', cat: 'madfut', added: '2026-12-15',
+      card: KX4 + 'zola/card.webp',
+      images: [KX4 + 'zola/card.webp'].concat([1,2,3,4,5,6,7].map(function (n) { return KX4 + 'zola/g' + n + '.jpg'; })),
+      groupNames: ['Italy', 'Napoli', 'Parma', 'Chelsea', 'Serie A', 'Premier League', ''],
+      credit: 'u/biko_nellic on r/MADFUT' },
+    { id: 'blaszczykowski', name: 'Jakub Błaszczykowski', tag: 'New', cat: 'madfut', added: '2026-12-15',
+      card: KX4 + 'kuba/card.webp',
+      images: [KX4 + 'kuba/card.webp'].concat([1,2,3,4,5].map(function (n) { return KX4 + 'kuba/g' + n + '.jpg'; })),
+      groupNames: ['Poland', 'Borussia Dortmund', 'Bundesliga', 'Brazil', ''],
+      credit: 'u/biko_nellic on r/MADFUT' },
     { id: 'malen-world-potm', name: 'Malen World POTM', rating: 94, tag: 'New', cat: 'madfut', added: '2026-12-15',
       card: KX3 + 'malen/card.webp', cards: 146,
       images: [KX3 + 'malen/card.webp'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(function (n) { return KX3 + 'malen/g' + n + '.jpg'; })),
