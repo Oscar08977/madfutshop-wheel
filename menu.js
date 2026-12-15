@@ -331,9 +331,10 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
   }, true);
 
   /* ---------- currency ---------- */
-  var sheetFor = null;
+  var sheetFor = null, quiet = false;
   function wireSheet(cs) {
     document.addEventListener('click', function (e) {
+      if (quiet) return;
       var p = e.target.closest('.mfm-cur');
       if (p) { e.preventDefault(); e.stopPropagation(); if (cs.classList.contains('on') && sheetFor === p) hideSheet(); else showSheet(p); return; }
       if (cs.classList.contains('on') && !e.target.closest('#mfm-cs')) hideSheet();
@@ -351,7 +352,7 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
   function loadAll(cb) {
     if (ALL && ALL.length > 20) return cb();
     var ob = document.querySelector('.InApp_currency_converter_header_new .InApp_currency_converter_btn'); if (!ob) return cb();
-    H.classList.add('mfm-cur-silent'); ob.click();
+    H.classList.add('mfm-cur-silent'); quiet = true; ob.click(); quiet = false;
     var n = 0; (function grab() {
       var bs = document.querySelectorAll('.InApp_currency_converter_modal_btn');
       if (bs.length > 20) {
@@ -360,7 +361,7 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
           return [c ? c.textContent.replace(/[()\s]/g, '') : '', f ? ((String(f.className).match(/fflag-([A-Z]{2})/) || [])[1] || '') : '', l ? l.textContent.trim() : ''];
         }).filter(function (x) { return x[0]; });
         try { localStorage.setItem('mfm_curs', JSON.stringify(ALL)); } catch (e) {}
-        var m = document.querySelector('.InApp_currency_converter_modal_close'); if (m) m.click();
+        var m = document.querySelector('.InApp_currency_converter_modal_close'); quiet = true; if (m) m.click(); quiet = false;
         setTimeout(function () { H.classList.remove('mfm-cur-silent'); }, 200); cb();
       } else if (n++ < 30) setTimeout(grab, 100); else { H.classList.remove('mfm-cur-silent'); cb(); }
     })();
