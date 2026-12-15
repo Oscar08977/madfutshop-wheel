@@ -14,8 +14,8 @@
   } catch (e) { if (PREVIEW_ONLY) return; }
 
   var IMG = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@60f23e9/sbc/';
-  var PER_CARD = 0.35, CUR = '€';
-  var BUNDLE_ID = null; /* Ecwid product id of "SBC Card Bundle" */
+  var PER_CARD = 0.30, CUR = '£';
+  var BUNDLE_ID = 883341821; /* Ecwid product id of "SBC Card Bundle" */
   var BUNDLE_OPT = 'SBC';
   var API = 'https://countapi.mileshilliard.com/api/v1/';
   /* extra info for SBCs already on the page */
