@@ -1,4 +1,4 @@
-/* MadFutShop checkout upgrade v1 (light premium) - PREVIEW
+/* MadFutShop checkout upgrade v1 (light premium) - LIVE
    Cart + checkout restyle, clearer fields, progress bar, trust strip,
    sticky total bar on phones, express pay first, one-tap add-on.
    Load with: <script src="https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@<commit>/checkout.js" defer></script>
@@ -8,7 +8,7 @@
 
   /* PREVIEW GATE: while true, only people who opened the site with ?mfcpreview=1 see the new checkout.
      (?mfcpreview=0 turns it off again.) Set to false to show it to everyone. */
-  var PREVIEW_ONLY = true;
+  var PREVIEW_ONLY = false;
   try {
     var q = location.search.match(/[?&]mfcpreview=([01])/);
     if (q) { if (q[1] === '1') localStorage.setItem('mfc_preview', '1'); else localStorage.removeItem('mfc_preview'); }
