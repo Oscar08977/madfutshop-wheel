@@ -507,6 +507,59 @@
       T.map(function (t) { return t + ' .ins-tile__text,' + t + ' .ins-tile__text *'; }).join(',') + '{color:#ffd76a!important;letter-spacing:.04em}';
     (document.head || document.documentElement).appendChild(st);
   })();
+
+  /* ---------- homepage categories: dark style, gold-purple frames, hover + entrance animations (CSS only + one class on <html>) ---------- */
+  (function () {
+    var ID = 'tile-category-collection-4gi64W', T = '#' + ID;
+    if (!document.getElementById('mfcat-css')) {
+      var cols = ['#ffd76a', '#ff5fa2', '#ff9a3c', '#a77bff', '#5ee7a0', '#ffc94d', '#35d6f0', '#5ab8ff'];
+      var st = document.createElement('style'); st.id = 'mfcat-css';
+      st.textContent =
+        T + '{background:radial-gradient(55% 45% at 12% 8%,rgba(138,92,255,.28),transparent 70%),radial-gradient(50% 45% at 95% 85%,rgba(255,138,60,.16),transparent 70%),#0b0820!important;position:relative;overflow:hidden}' +
+        T + '::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);pointer-events:none}' +
+        T + ' .ins-tile__title{position:relative;font-family:"Clash Display",sans-serif!important;font-weight:700!important;letter-spacing:-.02em;color:#fff!important}' +
+        T + ' .ins-tile__title span{font-size:0!important;line-height:0!important}' +
+        T + ' .ins-tile__title::before{content:"Shop by ";color:#fff}' +
+        T + ' .ins-tile__title::after{content:"category";background:linear-gradient(100deg,#ffd76a,#ff8a3c);-webkit-background-clip:text;background-clip:text;color:transparent}' +
+        T + ' .ins-tile__category-item{--c:#ffd76a}' +
+        cols.map(function (c, i) { return T + ' .ins-tile__category-item:nth-child(' + (i + 1) + '){--c:' + c + ';--i:' + i + '}'; }).join('') +
+        T + ' .ins-tile__category-link{display:block;position:relative;padding:10px 10px 16px;border-radius:26px;border:1.5px solid transparent;background:linear-gradient(170deg,#1d174a,#110d2c) padding-box,linear-gradient(140deg,rgba(255,215,106,.75),rgba(138,92,255,.55) 55%,rgba(255,255,255,.06)) border-box;box-shadow:0 18px 40px -22px rgba(0,0,0,.85);text-decoration:none!important;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;-webkit-tap-highlight-color:transparent}' +
+        T + ' .ins-tile__category-link::before{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;background:linear-gradient(140deg,var(--c),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.0;transition:opacity .35s;pointer-events:none}' +
+        T + ' .ins-tile__category-image{position:relative;border-radius:19px;overflow:hidden;isolation:isolate}' +
+        T + ' .ins-tile__category-image img{transform:scale(1.085);transition:transform .6s cubic-bezier(.2,.8,.2,1)}' +
+        T + ' .ins-tile__category-image::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);pointer-events:none;z-index:2;opacity:0}' +
+        T + ' .ins-tile__category-content{padding-top:12px!important}' +
+        T + ' .ins-tile__category-name{font-family:"Clash Display",sans-serif!important;color:#fff!important;font-size:15.5px!important;font-weight:600!important;line-height:1.25!important;margin:0!important}' +
+        T + ' .ins-tile__category-name::after{content:"Shop now →";display:block;margin-top:5px;font-size:12.5px;font-weight:600;color:var(--c);letter-spacing:.02em;transition:letter-spacing .3s}' +
+        '@media (hover:hover){' + T + ' .ins-tile__category-link:hover{transform:translateY(-8px);box-shadow:0 24px 50px -20px rgba(0,0,0,.9),0 0 46px -10px var(--c)}' + T + ' .ins-tile__category-link:hover::before{opacity:1}' + T + ' .ins-tile__category-link:hover .ins-tile__category-image img{transform:scale(1.15)}' + T + ' .ins-tile__category-link:hover .ins-tile__category-image::after{animation:mfcatShine .9s ease forwards}' + T + ' .ins-tile__category-link:hover .ins-tile__category-name::after{letter-spacing:.08em}}' +
+        T + ' .ins-tile__category-link:active{transform:scale(.97)}' +
+        /* entrance: cards rise in one by one; idle: soft glow breathing on the edge */
+        'html.mfcat-on ' + T + ' .ins-tile__category-item{opacity:0;transform:translateY(28px) scale(.95);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * 90ms)}' +
+        'html.mfcat-on.mfcat-in ' + T + ' .ins-tile__category-item{opacity:1;transform:none}' +
+        'html.mfcat-on ' + T + ' .ins-tile__title{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}html.mfcat-on.mfcat-in ' + T + ' .ins-tile__title{opacity:1;transform:none}' +
+        'html.mfcat-in ' + T + ' .ins-tile__category-link::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 26px -6px var(--c);opacity:0;animation:mfcatGlow 5s ease-in-out infinite;animation-delay:calc(var(--i) * .6s);pointer-events:none}' +
+        '@keyframes mfcatShine{0%{left:-70%;opacity:1}100%{left:130%;opacity:1}}@keyframes mfcatGlow{0%,100%{opacity:0}50%{opacity:.55}}' +
+        '@media (max-width:640px){' + T + ' .ins-tile__category-collection{grid-template-columns:1fr 1fr!important;gap:12px 10px!important}' + T + ' .ins-tile__category-item{width:auto!important;max-width:none!important;margin:0!important}' + T + ' .ins-tile__category-link{padding:6px 6px 11px;border-radius:18px}' + T + ' .ins-tile__category-image{border-radius:13px}' + T + ' .ins-tile__category-content{padding-top:8px!important}' + T + ' .ins-tile__category-name{font-size:13px!important}' + T + ' .ins-tile__category-name::after{font-size:11px;margin-top:3px}}' +
+        '@media (prefers-reduced-motion:reduce){html.mfcat-on ' + T + ' .ins-tile__category-item,html.mfcat-on ' + T + ' .ins-tile__title{opacity:1!important;transform:none!important}' + T + ' *,' + T + ' *::after{animation:none!important;transition:none!important}}';
+      (document.head || document.documentElement).appendChild(st);
+    }
+    /* entrance trigger: watch the section; if it never appears within 8s, show everything */
+    var tries = 0;
+    (function watch() {
+      var t = document.getElementById(ID);
+      if (!t) { if (++tries < 16) setTimeout(watch, 500); return; }
+      var H = document.documentElement;
+      if (!('IntersectionObserver' in window)) return;
+      H.classList.add('mfcat-on');
+      var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { H.classList.add('mfcat-in'); io.disconnect(); } }, { threshold: 0.12 });
+      io.observe(t);
+      var n = 0, iv = setInterval(function () {
+        if (H.classList.contains('mfcat-in')) return clearInterval(iv);
+        var c = document.getElementById(ID), r = c && c.getBoundingClientRect();
+        if (!c || ++n > 30 || (r.top < innerHeight && r.bottom > 0)) { H.classList.add('mfcat-in'); clearInterval(iv); }
+      }, 700);
+    })();
+  })();
   /* ---------- homepage: "Latest SBC Solutions" row (replaces the Mini-Games tiles) ---------- */
   var HOME_EXTRA = [{ id: 'zabiri', name: 'Zabiri', cat: 'standard', card: 'https://d2gt4h1eeousrn.cloudfront.net/71178600/image-gallery-gjfVY5/qgYG1Um-2000x2000.png', images: [0, 1, 2, 3, 4, 5] }];
   function homeOn() { return location.pathname === '/' || location.pathname === ''; }
