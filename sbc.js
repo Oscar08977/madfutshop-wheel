@@ -522,17 +522,15 @@
       '#mfsh .ar{position:absolute;top:50%;width:42px;height:42px;margin-top:-28px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(15,11,36,.85);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;backdrop-filter:blur(6px);transition:opacity .2s}' +
       '#mfsh .ar.l{left:-14px}#mfsh .ar.r{right:-14px}#mfsh .ar[disabled]{opacity:0;pointer-events:none}' +
       '@media (max-width:640px){#mfsh{padding:30px 0 26px}#mfsh .w{padding:0 14px}#mfsh h2{font-size:25px}#mfsh .sb{font-size:13px}#mfsh .all{height:34px;padding:0 12px;font-size:12.5px}#mfsh .rw{gap:10px;padding:4px 14px 10px;margin:0 -14px;scroll-padding:0 14px}#mfsh .c{flex-basis:150px;padding:12px 10px 10px;border-radius:18px}#mfsh .im{width:92px;height:102px;margin-bottom:8px}#mfsh .nm{font-size:14px;min-height:34px}#mfsh .mt{font-size:11.5px;margin:3px 0 10px}#mfsh .pr{height:36px;font-size:12.5px;border-radius:11px}#mfsh .ar{display:none}}' +
-      '@media (prefers-reduced-motion:reduce){#mfsh .c{transition:none}}';
+      '@media (prefers-reduced-motion:reduce){#mfsh .c{transition:none}}' +
+      'body:has(#mfsh) #' + HOME_HIDE.join(',body:has(#mfsh) #') + '{display:none!important}';
     document.head.appendChild(st);
   }
-  function homeTiles() {
-    return [].slice.call(document.querySelectorAll('.ins-tile')).filter(function (t) { return /mini-?games?/i.test(t.innerText || ''); });
-  }
+  var HOME_HIDE = ['tile-customer-review-ehiac2', 'tile-call-to-action-XVepaR'];
   function homeRow() {
-    if (!homeOn()) { var o = document.getElementById('mfsh'); if (o) o.remove(); return; }
-    var tiles = homeTiles();
-    tiles.forEach(function (t) { t.style.display = 'none'; });
-    if (document.getElementById('mfsh') || !tiles.length) return;
+    if (!homeOn() || document.getElementById('mfsh')) return true;
+    var anchor = document.getElementById(HOME_HIDE[0]);
+    if (!anchor || !anchor.parentNode) return false;
     homeCss();
     var L = EXTRA.concat(HOME_EXTRA).map(norm);
     var sec = el('section'); sec.id = 'mfsh';
@@ -545,14 +543,21 @@
     });
     h += '</div><button class="ar r" aria-label="Scroll right">›</button></div></div>';
     sec.innerHTML = h;
-    tiles[0].parentNode.insertBefore(sec, tiles[0]);
+    anchor.parentNode.insertBefore(sec, anchor);
     var rw = sec.querySelector('.rw'), bl = sec.querySelector('.ar.l'), br = sec.querySelector('.ar.r');
     function upd() { bl.disabled = rw.scrollLeft < 8; br.disabled = rw.scrollLeft + rw.clientWidth > rw.scrollWidth - 8; }
     bl.onclick = function () { rw.scrollBy({ left: -rw.clientWidth * .8, behavior: 'smooth' }); };
     br.onclick = function () { rw.scrollBy({ left: rw.clientWidth * .8, behavior: 'smooth' }); };
     rw.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); setTimeout(upd, 50);
+    return true;
   }
-  setInterval(homeRow, 800); homeRow();
+  /* runs once after the page has fully loaded; retries at most 8 times if the section isn't there yet */
+  function homeStart() {
+    if (!homeOn()) return; var n = 0;
+    (function t() { if (homeRow() || ++n > 8) return; setTimeout(t, 1000); })();
+  }
+  window.__mfsbcHome = homeStart;
+  if (document.readyState === 'complete') setTimeout(homeStart, 800); else addEventListener('load', function () { setTimeout(homeStart, 800); });
 
   function boot() { tries = 0; go(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
@@ -585,5 +590,5 @@
     setTimeout(drop, 3500);
   })();
   var lastPath = location.pathname;
-  setInterval(function () { if (location.pathname !== lastPath) { lastPath = location.pathname; boot(); } else if (onPage() && document.getElementById('mfs-sbc') && !document.getElementById('mfsx')) boot(); }, 700);
+  setInterval(function () { if (location.pathname !== lastPath) { lastPath = location.pathname; boot(); var mh = document.getElementById('mfsh'); if (mh && !homeOn()) mh.remove(); if (homeOn()) setTimeout(homeStart, 800); } else if (onPage() && document.getElementById('mfs-sbc') && !document.getElementById('mfsx')) boot(); }, 700);
 })();
