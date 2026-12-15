@@ -177,7 +177,9 @@ html.mfm-on .mfm-badge { box-shadow: 0 0 0 2px #0f0b24, 0 0 10px rgba(255,184,0,
 #mfm-safe-b { bottom: 0; height: env(safe-area-inset-bottom, 0px); background: linear-gradient(0deg, rgba(15,11,36,.85), rgba(15,11,36,.3)); -webkit-mask-image: linear-gradient(0deg, #000 60%, transparent); mask-image: linear-gradient(0deg, #000 60%, transparent); }
 /* currency sheet: readable, scrollable, glowing flags */
 #mfm-cs { display: flex; flex-direction: column; width: 300px; padding: 8px 6px 6px; }
-#mfm-cs .srch { padding: 2px 6px 8px; }
+#mfm-cs .srch { padding: 2px 6px 8px; flex-shrink: 0; }
+#mfm-cs .h { flex-shrink: 0; }
+#mfm-cs { overflow: hidden; }
 #mfm-cs .srch input { width: 100%; height: 40px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.07); color: #fff; padding: 0 12px; font: inherit; font-size: 16px; outline: none; -webkit-appearance: none; }
 #mfm-cs .srch input::placeholder { color: #a9a3cf; }
 #mfm-cs .srch input:focus { border-color: rgba(139,92,246,.7); box-shadow: 0 0 0 3px rgba(139,92,246,.2); }
@@ -187,6 +189,7 @@ html.mfm-on .mfm-badge { box-shadow: 0 0 0 2px #0f0b24, 0 0 10px rgba(255,184,0,
 #mfm-cs button .nm { color: #e4e0ff !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #mfm-cs .fflag, .mfm-cur .fflag { box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 0 10px rgba(255,255,255,.28); }
 #mfm-cs button.sel .fflag { box-shadow: 0 0 0 1px rgba(255,255,255,.3), 0 0 14px rgba(167,139,250,.9); }
+#mfm-cs .fflag:not([class*="fflag-"]) { display: inline-block; width: 22px; height: 15px; border-radius: 3px; background: rgba(255,255,255,.14); }
 #mfm-cs .empty { padding: 14px 10px; color: #a9a3cf; font-size: 13px; text-align: center; }
 /* the app's own full list, if it ever opens: readable */
 html.mfm-on .InApp_currency_converter_modal .InApp_currency_converter_modal_btn { background: rgba(255,255,255,.06) !important; background-color: rgba(255,255,255,.06) !important; border: 1px solid rgba(255,255,255,.1) !important; }
