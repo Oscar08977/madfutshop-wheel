@@ -234,21 +234,21 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
         '<div class="mfm-cats">' + CATS.map(function (c) { return '<a class="mfm-cat" href="' + c[1] + '"><img alt="" loading="lazy" src="' + IMG + c[2] + '"><span>' + c[0] + '</span></a>'; }).join('') + '</div>' +
         '<div class="mfm-h">Free stuff</div>' +
         '<div class="mfm-list">' +
-          prow('/MadFutCodes', 'codes-gift.png', 'rgba(34,211,238,.7)', 'Daily Codes', 'Free MadFut pack codes', st2('Updated daily', 'mfm-codes-st')) +
-          prow('#', 'wheel.png', 'rgba(255,184,0,.7)', 'Spin the Wheel', 'Free prize on orders of £25+', '<span class="mfm-tag">FREE</span>', ' data-act="wheel"') +
-          prow('/mfminigames', 'games.png', 'rgba(109,93,252,.75)', 'Daily Mini-Games', 'New games every day', st2('Daily')) +
-          prow('/sbcsolutions', 'sbc.png', 'rgba(232,38,214,.7)', 'SBC Solutions', 'Cheap solutions for every SBC', st2('Updated daily')) +
-          prow('/evolutions', 'evo.png', 'rgba(34,197,94,.7)', 'MadFut Evolutions', 'Every new Evolution covered', st2('Updated weekly')) +
+          prow('/MadFutCodes', 'codes-gift.png', 'rgba(34,211,238,.7)', 'Daily Codes', '') +
+          prow('#', 'wheel.png', 'rgba(255,184,0,.7)', 'Spin the Wheel', '', '<span class="mfm-tag">FREE</span>', ' data-act="wheel"') +
+          prow('/mfminigames', 'games.png', 'rgba(109,93,252,.75)', 'Daily Mini-Games', '') +
+          prow('/sbcsolutions', 'sbc.png', 'rgba(232,38,214,.7)', 'SBC Solutions', '') +
+          prow('/evolutions', 'evo.png', 'rgba(34,197,94,.7)', 'MadFut Evolutions', '') +
         '</div>' +
         '<div class="mfm-h">Help</div>' +
         '<div class="mfm-list">' +
           row('/HowThisWorks', I.info, 'linear-gradient(135deg,#60a5fa,#2563eb)', 'How it works', '') +
           row('/DeliveryReturns', I.truck, 'linear-gradient(135deg,#2dd4bf,#0d9488)', 'Delivery & returns', '') +
           row('/LoyaltySystem', I.star, 'linear-gradient(135deg,#ffcc4d,#ff9f1a)', 'Loyalty system', '') +
-          row('mailto:contact@madfutshop.com', I.mail, 'linear-gradient(135deg,#f472b6,#db2777)', 'Contact us', 'contact@madfutshop.com') +
+          row('mailto:contact@madfutshop.com', I.mail, 'linear-gradient(135deg,#f472b6,#db2777)', 'Contact us', '') +
         '</div>' +
         '<div class="mfm-h">Account</div>' +
-        '<div class="mfm-list">' + row('/products/account', I.user, 'linear-gradient(135deg,#a78bfa,#7c3aed)', 'My account', 'Your orders and details') + '</div>' +
+        '<div class="mfm-list">' + row('/products/account', I.user, 'linear-gradient(135deg,#a78bfa,#7c3aed)', 'My account', '') + '</div>' +
         '<button type="button" class="mfm-help" data-act="chat">' + I.chat + 'Need help? Chat with us</button>' +
       '</div>' +
       '<div class="mfm-foot"><div class="mfm-soc">' +
@@ -285,7 +285,6 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
     wireSheet(cs);
     var tc = document.querySelector('meta[name="theme-color"]'); if (!tc) { tc = document.createElement('meta'); tc.name = 'theme-color'; document.head.appendChild(tc); } tc.content = '#0f0b24';
     if (!document.getElementById('mfm-safe-t')) document.body.insertAdjacentHTML('beforeend', '<div id="mfm-safe-t"></div><div id="mfm-safe-b"></div>');
-    codesDate();
     headerPill(); badge();
   }
 
