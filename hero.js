@@ -164,7 +164,8 @@
     if (!document.getElementById('mfh-ql-css')) {
       var st = document.createElement('style'); st.id = 'mfh-ql-css';
       st.textContent =
-        '#mfh-ql{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:980px;margin:0 auto;padding:30px 20px 10px;background:#000;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax);font-family:"Clash Display",Poppins,system-ui,sans-serif;transition:opacity .35s,transform .35s}' +
+        '#mfh-ql .in{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}' +
+        '#mfh-ql{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:30px 20px 10px;background:#000;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax);font-family:"Clash Display",Poppins,system-ui,sans-serif;transition:opacity .35s,transform .35s}' +
         'html.mfm-open #mfh-ql,html.mfq-hide #mfh-ql,body:has(.ins-tile--open-menu) #mfh-ql{opacity:0;transform:translateY(12px);pointer-events:none}' +
         '#mfh-ql a{--c:#fff;position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(160deg,#1d1742,#100c27);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 0 24px -8px var(--c),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;transition:transform .25s,box-shadow .25s;opacity:0;animation:mfqlIn .6s cubic-bezier(.2,.8,.2,1) forwards}' +
         '#mfh-ql a:nth-child(2){animation-delay:.1s}#mfh-ql a:nth-child(3){animation-delay:.2s}' +
@@ -179,7 +180,13 @@
         '@keyframes mfqlIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}' +
         '@keyframes mfqlShine{0%,60%{left:-60%}90%,100%{left:140%}}' +
         '@keyframes mfqlFl{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}' +
-        '@media (max-width:640px){#mfh-ql{gap:8px;padding:20px 12px 2px}#mfh-ql a{flex-direction:column;text-align:center;gap:6px;padding:12px 6px 11px;border-radius:16px}#mfh-ql .ic{flex:0 0 auto;width:40px;height:40px}#mfh-ql b{font-size:13.5px}#mfh-ql small{display:none}#mfh-ql .tg{top:6px;right:6px;font-size:8.5px;padding:3px 5px}}' +
+        '@media (max-width:640px){#mfh-ql{padding:18px 12px 6px}' +
+        '#mfh-ql .in{gap:0;border-radius:22px;background:linear-gradient(180deg,#1b1544,#0e0b26);border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 32px -14px rgba(124,58,237,.55);overflow:hidden}' +
+        '#mfh-ql a{flex-direction:column;text-align:center;gap:7px;padding:15px 4px 13px;border:0;border-radius:0;background:none;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--c) 75%,transparent)}' +
+        '#mfh-ql a+a{border-left:1px solid rgba(255,255,255,.08)}' +
+        '#mfh-ql a:hover{transform:none;box-shadow:inset 0 -2px 0 var(--c)}' +
+        '#mfh-ql a::before{background:radial-gradient(60% 55% at 50% 32%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%)}' +
+        '#mfh-ql .ic{flex:0 0 auto;width:38px;height:38px}#mfh-ql b{font-size:12.5px;font-weight:600;white-space:nowrap}#mfh-ql small{display:none}}' +
         '@media (prefers-reduced-motion:reduce){#mfh-ql a,#mfh-ql a::after,#mfh-ql .ic img{animation:none!important;opacity:1}}';
       document.head.appendChild(st);
     }
@@ -188,10 +195,10 @@
       return '<a href="' + href + '"' + (act ? ' data-act="' + act + '"' : '') + ' style="--c:' + c + ';--d:' + d + '">' + (tag ? '<span class="tg">' + tag + '</span>' : '') +
         '<span class="ic"><img alt="" src="' + QPIC + img + '"></span><span><b>' + title + '</b><small>' + sub + '</small></span></a>';
     }
-    q.innerHTML =
+    q.innerHTML = '<div class="in">' +
       card('/MadFutCodes', 'codes-gift.png', '#22d3ee', '0s', 'Daily Codes', 'Fresh free codes every day') +
       card('/sbcsolutions', 'sbc.png', '#e826d6', '-1.6s', 'SBC Solutions', 'Every group solved') +
-      card('#', 'wheel.png', '#ffb800', '-3.2s', 'Spin the Wheel', 'Win prizes every day', '', 'wheel');
+      card('#', 'wheel.png', '#ffb800', '-3.2s', 'Spin the Wheel', 'Win prizes every day', '', 'wheel') + '</div>';
     q.addEventListener('click', function (e) {
       var a = e.target.closest('a[data-act="wheel"]'); if (!a) return;
       e.preventDefault(); var w = document.getElementById('mfs-btn'); if (w) w.click();
