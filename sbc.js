@@ -583,7 +583,7 @@
       '#mfwy .top{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}' +
       '#mfwy .ey{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,215,106,.35);background:rgba(255,215,106,.08);color:var(--o1);font-weight:600;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}' +
       '#mfwy .ey i{width:7px;height:7px;border-radius:50%;background:var(--o1);box-shadow:0 0 10px var(--o1);animation:mfwyPulse 2s ease-in-out infinite}' +
-      '#mfwy h2{margin:18px 0 0;font-size:clamp(34px,4.6vw,58px);font-weight:700;line-height:1.02;letter-spacing:-.02em;color:#fff}' +
+      '#mfwy h2{margin:0;font-size:clamp(34px,4.6vw,58px);font-weight:700;line-height:1.02;letter-spacing:-.02em;color:#fff}' +
       '#mfwy h2 em{font-style:normal;background:linear-gradient(100deg,var(--o1),var(--o2));-webkit-background-clip:text;background-clip:text;color:transparent}' +
       '#mfwy .lead{margin:20px 0 0;max-width:540px;font-size:17px;line-height:1.6;color:rgba(255,255,255,.72)}' +
       '#mfwy .lead b{color:#fff;font-weight:600}' +
@@ -627,8 +627,7 @@
   function whyBuild() {
     var sec = el('section'); sec.id = 'mfwy';
     sec.innerHTML = '<div class="w"><div class="top"><div data-r>' +
-      '<span class="ey"><i></i>The MadFut 27 store</span>' +
-      '<h2>Why we’re the <em>#1 MadFut shop</em> in the community</h2>' +
+            '<h2>Why we’re the <em>#1 MadFut shop</em> in the community</h2>' +
       '<p class="lead">For years, MADFUT players worldwide have trusted us for <b>premium cards, packs and exclusive content.</b> With MADFUT 27 here, we’re taking it to another level.</p>' +
       '<div class="st"><div><b><span>43,500+</span></b><small>Orders delivered</small></div><div><b><span>Same-day</span></b><small>Delivery</small></div><div><b><span>3</span> socials</b><small>TikTok · IG · YT</small></div></div>' +
       '</div><div class="lg" data-r><div class="fr"><img src="' + WHY_IMG + '" alt="MadFut Shop" loading="lazy"></div><div class="bd"><i>★★★★★</i> Trusted by thousands</div></div></div>' +

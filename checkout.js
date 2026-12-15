@@ -106,9 +106,14 @@ html.mfc-on .ec-cart .mfc-err { display: block !important;font-size: 12px !impor
 /* checkboxes */
 html.mfc-on .ec-cart .ec-cart__agreement { margin: 16px 0 6px !important; }
 html.mfc-on .ec-cart .form-control--checkbox { display: flex !important; align-items: flex-start; gap: 10px; margin-bottom: 12px !important; }
-html.mfc-on .ec-cart .form-control__checkbox-view { width: 24px !important; height: 24px !important; border-radius: 8px !important; border: 1.5px solid #cfcae0 !important; background: #fff !important; }
-html.mfc-on .ec-cart .form-control__checkbox:checked + .form-control__checkbox-view { background: var(--mfc-ink) !important; border-color: var(--mfc-ink) !important; color: #fff !important; }
-html.mfc-on .ec-cart .form-control__checkbox-view svg { width: 14px !important; height: 12px !important; }
+html.mfc-on .ec-cart .form-control__checkbox-view { position: relative !important; flex: 0 0 22px; width: 22px !important; height: 22px !important; margin-top: -1px; display: flex !important; align-items: center; justify-content: center; border-radius: 7px !important; border: 2px solid #d6d1e6 !important; background: #fff !important; box-shadow: none !important; transition: background .18s, border-color .18s, box-shadow .18s; }
+html.mfc-on .ec-cart .form-control__checkbox-view::before, html.mfc-on .ec-cart .form-control__checkbox-view::after { display: none !important; }
+html.mfc-on .ec-cart .form-control--checkbox:hover .form-control__checkbox-view { border-color: #ff8a3c !important; }
+html.mfc-on .ec-cart .form-control__checkbox:focus-visible + .form-control__checkbox-view { box-shadow: 0 0 0 3px rgba(255,138,60,.3) !important; }
+html.mfc-on .ec-cart .form-control__checkbox:checked + .form-control__checkbox-view, html.mfc-on .ec-cart .form-control__checkbox:checked ~ .form-control__checkbox-view { background: linear-gradient(135deg,#ffb547,#ff6b3a) !important; border-color: #ff7a3c !important; box-shadow: 0 3px 10px -3px rgba(255,107,58,.6) !important; }
+html.mfc-on .ec-cart .form-control__checkbox-view svg { position: relative !important; z-index: 1; width: 12px !important; height: 10px !important; opacity: 0 !important; transform: scale(.6); transition: opacity .15s, transform .18s; }
+html.mfc-on .ec-cart .form-control__checkbox-view svg path { stroke: #fff !important; stroke-width: 2.6px !important; }
+html.mfc-on .ec-cart .form-control__checkbox:checked + .form-control__checkbox-view svg, html.mfc-on .ec-cart .form-control__checkbox:checked ~ .form-control__checkbox-view svg { opacity: 1 !important; transform: none; }
 html.mfc-on .ec-cart .form-control--checkbox .form-control__inline-label, html.mfc-on .ec-cart .form-control--checkbox .form-control__inline-label * { font-size: 13px !important; line-height: 1.45 !important; color: var(--mfc-mut) !important; }
 html.mfc-on .ec-cart .form-control--checkbox .form-control__inline-label a { color: var(--mfc-ink) !important; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: #cfcae0; }
 html.mfc-on .ec-cart .form-control--checkbox .form-control__inline-label > label:first-child { color: var(--mfc-ink) !important; }
