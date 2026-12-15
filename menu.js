@@ -226,7 +226,7 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
     };
     var st2 = function (txt, id) { return '<span class="mfm-st"' + (id ? ' id="' + id + '"' : '') + '><i></i>' + txt + '</span>'; };
     var html = '<div id="mfm-bg"></div><nav id="mfm" aria-label="Main menu" aria-hidden="true">' +
-      '<div class="mfm-top">' + (logoSrc ? '<img class="mfm-logo" alt="" src="' + logoSrc + '">' : '') + '<div class="mfm-brand"><b>MadFut Shop</b><small>MadFut 27 coins, packs & cards</small></div><button type="button" class="mfm-close" aria-label="Close menu">' + I.x + '</button></div>' +
+      '<div class="mfm-top">' + (logoSrc ? '<img class="mfm-logo" alt="" src="' + logoSrc + '">' : '') + '<div class="mfm-brand"><b>MadFut 27 Store</b></div><button type="button" class="mfm-close" aria-label="Close menu">' + I.x + '</button></div>' +
       '<div class="mfm-scroll">' +
         '<form class="mfm-search" role="search"><span>' + I.search + '</span><input type="search" enterkeyhint="search" placeholder="Search coins, packs, players…" aria-label="Search the shop"></form>' +
         '<div><a class="mfm-cta" href="/products">' + I.bag + 'Shop now</a><div class="mfm-trust"><span>' + I.check + '43,500+ orders</span><span>' + I.check + 'Same-day delivery</span></div></div>' +
