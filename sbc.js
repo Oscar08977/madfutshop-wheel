@@ -491,6 +491,69 @@
   function onPage() { var on = /\/sbcsolutions\/?$/i.test(location.pathname); document.documentElement.classList.toggle('mfsx-pg', on); return on; }
   var tries = 0;
   function go() { if (!onPage()) return; if (document.getElementById('mfs-sbc') && document.querySelector('#mfs-sbc script')) { build(); return; } if (tries++ < 200) setTimeout(go, 100); }
+
+  /* ---------- homepage: "Latest SBC Solutions" row (replaces the Mini-Games tiles) ---------- */
+  var HOME_EXTRA = [{ id: 'zabiri', name: 'Zabiri', cat: 'standard', card: 'https://d2gt4h1eeousrn.cloudfront.net/71178600/image-gallery-gjfVY5/qgYG1Um-2000x2000.png', images: [0, 1, 2, 3, 4, 5] }];
+  function homeOn() { return location.pathname === '/' || location.pathname === ''; }
+  function homeCss() {
+    if (document.getElementById('mfsh-css')) return;
+    var st = document.createElement('style'); st.id = 'mfsh-css';
+    st.textContent =
+      '#mfsh{position:relative;z-index:1;color:#fff;font-family:"Clash Display",sans-serif;background:radial-gradient(90% 120% at 15% 0%,rgba(124,58,237,.28),transparent 60%),radial-gradient(70% 100% at 100% 100%,rgba(255,94,58,.16),transparent 60%),#0b0820;padding:46px 0 40px;transition:opacity .3s,transform .3s}' +
+      'html.mfm-open #mfsh,html.mfq-hide #mfsh{opacity:0;pointer-events:none}' +
+      '#mfsh .w{max-width:1120px;margin:0 auto;padding:0 20px}' +
+      '#mfsh .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}' +
+      '#mfsh h2{margin:0;font-size:34px;font-weight:700;line-height:1.05;letter-spacing:-.01em;color:#fff}' +
+      '#mfsh .sb{margin:8px 0 0;font-size:15px;color:rgba(255,255,255,.62)}' +
+      '#mfsh .all{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;text-decoration:none;font-weight:600;font-size:14px;transition:background .2s}' +
+      '#mfsh .all:hover{background:rgba(255,255,255,.12)}' +
+      '#mfsh .rwp{position:relative}' +
+      '#mfsh .rw{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:6px 20px 14px;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}' +
+      '#mfsh .rw::-webkit-scrollbar{display:none}' +
+      '#mfsh .c{position:relative;flex:0 0 200px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 14px 14px;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(170deg,#1f1850,#120e30);border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 30px -18px rgba(0,0,0,.8);transition:transform .25s,box-shadow .25s,border-color .25s}' +
+      '#mfsh .c:hover{transform:translateY(-4px);border-color:rgba(255,181,71,.5);box-shadow:0 0 34px -8px rgba(255,140,60,.55)}' +
+      '#mfsh .c::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(70% 45% at 50% 28%,rgba(255,181,71,.22),transparent 70%);pointer-events:none}' +
+      '#mfsh .im{position:relative;width:118px;height:132px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}' +
+      '#mfsh .im img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.55))}' +
+      '#mfsh .nw{position:absolute;top:10px;left:10px;font:700 10px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 7px;border-radius:999px;color:#1a1300;background:linear-gradient(135deg,#ffd76a,#ff9a3c)}' +
+      '#mfsh .nm{position:relative;font-size:16.5px;font-weight:600;line-height:1.15;min-height:38px;display:flex;align-items:center}' +
+      '#mfsh .mt{position:relative;font-size:12.5px;color:rgba(255,255,255,.58);margin:4px 0 12px}' +
+      '#mfsh .pr{position:relative;margin-top:auto;width:100%;height:40px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:13px;font-weight:600;font-size:14px;color:#1a1300;background:linear-gradient(135deg,#ffd76a,#ff9a3c);box-shadow:0 6px 18px -6px rgba(255,154,60,.7)}' +
+      '#mfsh .ar{position:absolute;top:50%;width:42px;height:42px;margin-top:-28px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(15,11,36,.85);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;backdrop-filter:blur(6px);transition:opacity .2s}' +
+      '#mfsh .ar.l{left:-14px}#mfsh .ar.r{right:-14px}#mfsh .ar[disabled]{opacity:0;pointer-events:none}' +
+      '@media (max-width:640px){#mfsh{padding:30px 0 26px}#mfsh .w{padding:0 14px}#mfsh h2{font-size:25px}#mfsh .sb{font-size:13px}#mfsh .all{height:34px;padding:0 12px;font-size:12.5px}#mfsh .rw{gap:10px;padding:4px 14px 10px;margin:0 -14px;scroll-padding:0 14px}#mfsh .c{flex-basis:150px;padding:12px 10px 10px;border-radius:18px}#mfsh .im{width:92px;height:102px;margin-bottom:8px}#mfsh .nm{font-size:14px;min-height:34px}#mfsh .mt{font-size:11.5px;margin:3px 0 10px}#mfsh .pr{height:36px;font-size:12.5px;border-radius:11px}#mfsh .ar{display:none}}' +
+      '@media (prefers-reduced-motion:reduce){#mfsh .c{transition:none}}';
+    document.head.appendChild(st);
+  }
+  function homeTiles() {
+    return [].slice.call(document.querySelectorAll('.ins-tile')).filter(function (t) { return /mini-?games?/i.test(t.innerText || ''); });
+  }
+  function homeRow() {
+    if (!homeOn()) { var o = document.getElementById('mfsh'); if (o) o.remove(); return; }
+    var tiles = homeTiles();
+    tiles.forEach(function (t) { t.style.display = 'none'; });
+    if (document.getElementById('mfsh') || !tiles.length) return;
+    homeCss();
+    var L = EXTRA.concat(HOME_EXTRA).map(norm);
+    var sec = el('section'); sec.id = 'mfsh';
+    var h = '<div class="w"><div class="hd"><div><h2>🔥 Latest SBC Solutions</h2><p class="sb">Every group solved. Grab all the cards in one go.</p></div><a class="all" href="/sbcsolutions">See all →</a></div><div class="rwp"><button class="ar l" aria-label="Scroll left" disabled>‹</button><div class="rw">';
+    L.forEach(function (x) {
+      h += '<a class="c" href="/sbcsolutions#sbc=' + esc(x.id) + '">' + (x.isNew ? '<span class="nw">NEW</span>' : '') +
+        '<div class="im"><img src="' + esc(x.card) + '" alt="' + esc(x.name) + '" loading="lazy"></div>' +
+        '<div class="nm">' + esc(x.name) + '</div><div class="mt">' + x.groups + (x.groups === 1 ? ' group' : ' groups') + ' · ' + x.cards + ' cards</div>' +
+        '<div class="pr">⚡ Claim for ' + money(x.price) + '</div></a>';
+    });
+    h += '</div><button class="ar r" aria-label="Scroll right">›</button></div></div>';
+    sec.innerHTML = h;
+    tiles[0].parentNode.insertBefore(sec, tiles[0]);
+    var rw = sec.querySelector('.rw'), bl = sec.querySelector('.ar.l'), br = sec.querySelector('.ar.r');
+    function upd() { bl.disabled = rw.scrollLeft < 8; br.disabled = rw.scrollLeft + rw.clientWidth > rw.scrollWidth - 8; }
+    bl.onclick = function () { rw.scrollBy({ left: -rw.clientWidth * .8, behavior: 'smooth' }); };
+    br.onclick = function () { rw.scrollBy({ left: rw.clientWidth * .8, behavior: 'smooth' }); };
+    rw.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); setTimeout(upd, 50);
+  }
+  setInterval(homeRow, 800); homeRow();
+
   function boot() { tries = 0; go(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   /* an SBC badge now and then drifts down the screen edges with a glowing slipstream */
