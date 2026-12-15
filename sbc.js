@@ -6,7 +6,7 @@
    Preview on: madfutshop.com/sbcsolutions?sbcpreview=1   off: ?sbcpreview=0 */
 (function () {
   if (window.__mfsbc) return; window.__mfsbc = 1;
-  var PREVIEW_ONLY = true;
+  var PREVIEW_ONLY = false;
   try {
     var qp = location.search.match(/[?&]sbcpreview=([01])/);
     if (qp) localStorage.setItem('mfsbc_preview', qp[1]);
