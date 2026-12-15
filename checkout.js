@@ -523,8 +523,8 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
       steps: [ORDER_STEP, 'Message our official account, <b>@madfutstore27</b>.', 'Send your order number and our staff will deliver it.'],
       cta: 'Message @madfutstore27', href: 'https://ig.me/m/madfutstore27' },
     whatsapp: { t: 'WhatsApp pickup', c1: '#25D366', c2: '#9bf0b8',
-      steps: [ORDER_STEP, 'Join our official <b>WhatsApp community</b>.', 'Send your order number and our staff will deliver it.'],
-      cta: 'Join WhatsApp community', href: 'https://chat.whatsapp.com/GdM1cWgg2TCC6RvaNj99X1' },
+      steps: [ORDER_STEP, 'Message us on WhatsApp at <b>+353 89 947 9063</b>.', 'Send your order number and our staff will deliver it.'],
+      cta: 'WhatsApp +353 89 947 9063', href: 'https://wa.me/353899479063' },
     sms: { t: 'SMS pickup', c1: '#0a84ff', c2: '#5ac8fa',
       steps: [ORDER_STEP, 'Text your order number to <b>+353 89 947 9063</b>.', 'Our staff will reply and deliver your order.'],
       cta: 'Text +353 89 947 9063', href: 'sms:+353899479063' }
