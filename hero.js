@@ -154,6 +154,49 @@
     var mq = document.createElement('div'); mq.id = 'mfh-mq'; mq.setAttribute('aria-label', '100% Safe and Secure. Same-Day Delivery.');
     mq.innerHTML = '<div class="tr">' + half + half + '</div>';
     t.classList.add('mfh-mq-on'); t.appendChild(mq);
+    quick(t);
+  }
+
+  /* three glowing shortcuts under the strip: Daily Codes, SBC Solutions, Spin the Wheel */
+  var QPIC = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@7ff3632/menu/';
+  function quick(t) {
+    if (document.getElementById('mfh-ql')) return;
+    if (!document.getElementById('mfh-ql-css')) {
+      var st = document.createElement('style'); st.id = 'mfh-ql-css';
+      st.textContent =
+        '#mfh-ql{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:980px;margin:0 auto;padding:30px 20px 6px;font-family:"Clash Display",Poppins,system-ui,sans-serif;transition:opacity .35s,transform .35s}' +
+        'html.mfq-hide #mfh-ql,body:has(.ins-tile--open-menu) #mfh-ql{opacity:0;transform:translateY(12px);pointer-events:none}' +
+        '#mfh-ql a{--c:#fff;position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(160deg,#1d1742,#100c27);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 0 24px -8px var(--c),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;transition:transform .25s,box-shadow .25s;opacity:0;animation:mfqlIn .6s cubic-bezier(.2,.8,.2,1) forwards}' +
+        '#mfh-ql a:nth-child(2){animation-delay:.1s}#mfh-ql a:nth-child(3){animation-delay:.2s}' +
+        '#mfh-ql a:hover{transform:translateY(-3px);box-shadow:0 0 34px -6px var(--c),inset 0 1px 0 rgba(255,255,255,.1)}' +
+        '#mfh-ql a::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 0% 50%,color-mix(in srgb,var(--c) 28%,transparent),transparent 60%);pointer-events:none}' +
+        '#mfh-ql a::after{content:"";position:absolute;top:-30%;left:-60%;width:40%;height:160%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:mfqlShine 5s ease-in-out infinite;animation-delay:var(--d,0s);pointer-events:none}' +
+        '#mfh-ql .ic{position:relative;flex:0 0 52px;height:52px;display:flex;align-items:center;justify-content:center}' +
+        '#mfh-ql .ic img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 10px var(--c));animation:mfqlFl 3.4s ease-in-out infinite;animation-delay:var(--d,0s)}' +
+        '#mfh-ql b{position:relative;display:block;font-size:17px;font-weight:600;line-height:1.15;letter-spacing:.01em}' +
+        '#mfh-ql small{position:relative;display:block;font-size:12.5px;color:rgba(255,255,255,.62);margin-top:3px}' +
+        '#mfh-ql .tg{position:absolute;top:9px;right:10px;font:700 10px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 7px;border-radius:999px;color:#1a1300;background:linear-gradient(135deg,#ffe27a,#ffb800);box-shadow:0 0 12px rgba(255,190,0,.6)}' +
+        '@keyframes mfqlIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}' +
+        '@keyframes mfqlShine{0%,60%{left:-60%}90%,100%{left:140%}}' +
+        '@keyframes mfqlFl{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}' +
+        '@media (max-width:640px){#mfh-ql{gap:8px;padding:20px 12px 2px}#mfh-ql a{flex-direction:column;text-align:center;gap:6px;padding:12px 6px 11px;border-radius:16px}#mfh-ql .ic{flex:0 0 auto;width:40px;height:40px}#mfh-ql b{font-size:13.5px}#mfh-ql small{display:none}#mfh-ql .tg{top:6px;right:6px;font-size:8.5px;padding:3px 5px}}' +
+        '@media (prefers-reduced-motion:reduce){#mfh-ql a,#mfh-ql a::after,#mfh-ql .ic img{animation:none!important;opacity:1}}';
+      document.head.appendChild(st);
+    }
+    var q = document.createElement('div'); q.id = 'mfh-ql';
+    function card(href, img, c, d, title, sub, tag, act) {
+      return '<a href="' + href + '"' + (act ? ' data-act="' + act + '"' : '') + ' style="--c:' + c + ';--d:' + d + '">' + (tag ? '<span class="tg">' + tag + '</span>' : '') +
+        '<span class="ic"><img alt="" src="' + QPIC + img + '"></span><span><b>' + title + '</b><small>' + sub + '</small></span></a>';
+    }
+    q.innerHTML =
+      card('/MadFutCodes', 'codes-gift.png', '#22d3ee', '0s', 'Daily Codes', 'Fresh free codes every day') +
+      card('/sbcsolutions', 'sbc.png', '#e826d6', '-1.6s', 'SBC Solutions', 'Every group solved') +
+      card('#', 'wheel.png', '#ffb800', '-3.2s', 'Spin the Wheel', 'Win prizes, free spin', 'FREE', 'wheel');
+    q.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-act="wheel"]'); if (!a) return;
+      e.preventDefault(); var w = document.getElementById('mfs-btn'); if (w) w.click();
+    });
+    t.parentNode.insertBefore(q, t.nextSibling);
   }
 
   function build(tile) {
@@ -203,10 +246,11 @@
     if (pend) return; pend = true;
     setTimeout(function () {
       pend = false;
-      if (!(location.pathname === '/' || location.pathname === '' || window.MFH_FORCE)) return;
+      if (!(location.pathname === '/' || location.pathname === '' || window.MFH_FORCE)) { var oq = document.getElementById('mfh-ql'); if (oq) oq.remove(); return; }
       var tile = document.querySelector('.ins-tile--cover');
       if (tile && !tile.querySelector('#mfh')) build(tile);
       else if (tile && tile.nextElementSibling && !tile.nextElementSibling.querySelector('#mfh-mq')) marquee(tile);
+      else if (tile && tile.nextElementSibling && tile.nextElementSibling.querySelector('#mfh-mq') && !document.getElementById('mfh-ql')) quick(tile.nextElementSibling);
     }, 120);
   });
   function go() { boot(); mo.observe(document.body, { childList: true, subtree: true }); }
