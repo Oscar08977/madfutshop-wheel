@@ -14,18 +14,19 @@
   } catch (e) { if (PREVIEW_ONLY) return; }
 
   var IMG = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@60f23e9/sbc/';
-  var PER_CARD = 0.30, CUR = '£';
+  var PER_CARD = 0.15, CUR = '£';
   var BUNDLE_ID = 883341821; /* Ecwid product id of "SBC Card Bundle" */
   var BUNDLE_OPT = 'SBC';
   var API = 'https://countapi.mileshilliard.com/api/v1/';
   /* extra info for SBCs already on the page */
-  var META = { zabiri: { cat: 'standard' } };
+  var META = { zabiri: { cat: 'standard', groupNames: ['Morocco', 'Málaga CF', 'Real Sociedad', 'Levante', 'La Liga'] } };
   /* SBCs hosted with this script (newest first). These show above the ones in the page's own list. */
   var KX = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@e7e06be/sbc/';
   var EXTRA = [
     { id: 'kane-world-potm', name: 'Kane World POTM', rating: 97, tag: 'New', cat: 'madfut', added: '2026-12-15',
       card: KX + 'kane/card.webp',
       images: [KX + 'kane/player.jpg'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13].map(function (n) { return KX + 'kane/g' + n + '.jpg'; })),
+      groupNames: ['England', 'Croatia', 'Czechia', 'FC Augsburg', '', 'RB Leipzig', 'Arsenal', 'Borussia Dortmund', '', '', '', '', ''],
       note: 'Hybrid groups: no icons, except Charlton, who you need.',
       credit: 'u/michelhallal10 on r/MADFUT' }
   ];
@@ -309,7 +310,7 @@
     cur = x; idx = x.images.length > 1 ? 1 : 0;
     if (V) V.remove();
     V = el('div'); V.id = 'mfsv';
-    var labels = x.images.map(function (_, i) { return i === 0 ? 'Player' : 'Group ' + i; });
+    var gn = x.groupNames || [], labels = x.images.map(function (_, i) { return i === 0 ? 'Player' : '#' + i + (gn[i - 1] ? ' – ' + gn[i - 1] : ''); });
     V.innerHTML = '<div class="sh" role="dialog" aria-label="' + esc(x.name) + ' solution"><div class="hd"><img src="' + esc(x.card) + '" alt=""><div class="tt"><b>' + esc(x.name) + (x.rating ? ' · ' + esc(x.rating) : '') + '</b><small>' + x.groups + ' groups · ' + x.cards + ' cards</small></div><button type="button" class="x" aria-label="Close">×</button></div>' +
       (x.note ? '<div class="nt">💡 ' + esc(x.note) + '</div>' : '') +
       '<div class="gt">' + labels.map(function (l, i) { return '<button type="button" data-i="' + i + '">' + l + '</button>'; }).join('') + '</div>' +
