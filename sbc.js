@@ -145,8 +145,17 @@
     '#mfsv .gt::-webkit-scrollbar{display:none}',
     '#mfsv .gt button{flex:0 0 auto;height:32px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:600 12.5px "Clash Display",sans-serif;cursor:pointer}',
     '#mfsv .gt button.on{background:#fff;color:#120d2c}',
-    '#mfsv .im{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 12px;touch-action:pan-y}',
-    '#mfsv .im img{max-width:100%;max-height:56vh;max-height:56dvh;border-radius:14px;object-fit:contain;background:#000}',
+    '#mfsv .im{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 12px 10px;touch-action:pan-y;overflow:hidden}',
+    '#mfsv .im:before{content:"";position:absolute;left:50%;top:50%;width:70%;height:80%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(138,92,255,.45),rgba(53,240,208,.12) 60%,transparent);filter:blur(30px);pointer-events:none}',
+    '#mfsv .ph{position:relative;height:min(58vh,560px);height:min(58dvh,560px);aspect-ratio:624/1114;border-radius:22px;overflow:hidden;background:#05140c;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 0 28px -4px rgba(138,92,255,.75),0 0 60px -10px rgba(53,240,208,.45),0 24px 50px -12px rgba(0,0,0,.85);animation:mfsvIn .35s cubic-bezier(.2,.8,.2,1)}',
+    '#mfsv .ph img{position:absolute;width:173%;height:121.2%;left:-36.5%;top:-10.55%;max-width:none}',
+    '#mfsv .ph.raw{aspect-ratio:auto;height:auto;max-height:58vh;max-height:58dvh;max-width:100%;background:none}',
+    '#mfsv .ph.raw img{position:static;width:auto;height:auto;max-width:100%;max-height:58vh;max-height:58dvh;display:block}',
+    '#mfsv .ph:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);transform:translateX(-130%);animation:mfsxSh 4.5s ease-in-out infinite;pointer-events:none}',
+    '#mfsv .pl{position:relative;height:min(50vh,440px);height:min(50dvh,440px);display:block;filter:drop-shadow(0 0 22px rgba(255,90,90,.55)) drop-shadow(0 0 50px rgba(138,92,255,.45)) drop-shadow(0 18px 30px rgba(0,0,0,.6));animation:mfsvIn .35s cubic-bezier(.2,.8,.2,1),mfsvFl 4s ease-in-out .4s infinite}',
+    '@keyframes mfsvIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}',
+    '@keyframes mfsvFl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}',
+    '@media(max-width:560px){#mfsv .ph{height:min(54vh,520px);height:min(54dvh,520px)}#mfsv .pl{height:min(42vh,360px)}#mfsv .nv{width:34px;height:34px}#mfsv .nv.p{left:6px}#mfsv .nv.n{right:6px}}',
     '#mfsv .nv{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer}',
     '#mfsv .nv.p{left:18px}#mfsv .nv.n{right:18px}',
     '#mfsv .ft{padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px}',
@@ -292,7 +301,7 @@
     var labels = x.images.map(function (_, i) { return i === 0 ? 'Player' : 'Group ' + i; });
     V.innerHTML = '<div class="sh" role="dialog" aria-label="' + esc(x.name) + ' solution"><div class="hd"><img src="' + esc(x.card) + '" alt=""><div class="tt"><b>' + esc(x.name) + (x.rating ? ' · ' + esc(x.rating) : '') + '</b><small>' + x.groups + ' groups · ' + x.cards + ' cards</small></div><button type="button" class="x" aria-label="Close">×</button></div>' +
       '<div class="gt">' + labels.map(function (l, i) { return '<button type="button" data-i="' + i + '">' + l + '</button>'; }).join('') + '</div>' +
-      '<div class="im"><button type="button" class="nv p" aria-label="Previous">‹</button><img alt=""><button type="button" class="nv n" aria-label="Next">›</button></div>' +
+      '<div class="im"><button type="button" class="nv p" aria-label="Previous">‹</button><div class="st"></div><button type="button" class="nv n" aria-label="Next">›</button></div>' +
       '<div class="ft"><div class="fr"><button type="button" class="ok"></button><div class="fr" style="gap:8px"><span class="vq"></span><div class="vb"><button type="button" class="up">👍 <span></span></button><button type="button" class="dn">👎</button></div></div></div>' +
       '<button type="button" class="by">⚡ Skip it — get all ' + x.cards + ' cards for ' + money(x.price) + '</button><div class="bn">Cards of your choice, delivered same day · ' + money(PER_CARD) + ' per card</div></div></div>';
     document.body.appendChild(V); document.documentElement.classList.add('mfsv-lock');
@@ -314,7 +323,14 @@
   }
   function show(i) {
     var n = cur.images.length; idx = (i + n) % n;
-    V.querySelector('.im img').src = cur.images[idx];
+    var st = V.querySelector('.im .st'), src = cur.images[idx]; st.innerHTML = '';
+    if (idx === 0 && cur.card) { var pl = el('img', 'pl'); pl.src = cur.card; pl.alt = cur.name; st.appendChild(pl); }
+    else {
+      var ph = el('div', 'ph'), im2 = el('img'); im2.alt = cur.name + ' group ' + idx; ph.appendChild(im2); st.appendChild(ph);
+      im2.onload = function () { var r = im2.naturalWidth / im2.naturalHeight; if (Math.abs(r - 0.8) > 0.02) ph.classList.add('raw'); };
+      im2.src = src;
+    }
+    st.style.position = 'relative'; st.style.zIndex = '1';
     [].forEach.call(V.querySelectorAll('.gt button'), function (b) { var on = +b.dataset.i === idx; b.classList.toggle('on', on); if (on && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
     var nx = cur.images[(idx + 1) % n]; (new Image()).src = nx;
   }
