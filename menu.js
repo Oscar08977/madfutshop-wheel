@@ -249,7 +249,6 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
         '</div>' +
         '<div class="mfm-h">Account</div>' +
         '<div class="mfm-list">' + row('/products/account', I.user, 'linear-gradient(135deg,#a78bfa,#7c3aed)', 'My account', '') + '</div>' +
-        '<button type="button" class="mfm-help" data-act="chat">' + I.chat + 'Need help? Chat with us</button>' +
       '</div>' +
       '<div class="mfm-foot"><div class="mfm-soc">' +
         '<a class="mfm-ig" href="https://instagram.com/madfutstore27" target="_blank" rel="noopener" aria-label="Instagram">' + BRAND.ig + '</a>' +
