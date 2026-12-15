@@ -29,12 +29,12 @@
 #mfh * { box-sizing: border-box; }
 #mfh canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 #mfh .bk { position: absolute; border-radius: 50%; filter: blur(28px); opacity: .45; z-index: 0; animation: mfhDrift 14s ease-in-out infinite alternate; }
-#mfh .row { position: relative; z-index: 3; width: min(1320px, 94%); display: flex; align-items: center; justify-content: center; padding: 34px 0 10px; }
+#mfh .row { position: relative; z-index: 3; width: min(1320px, 94%); display: flex; align-items: center; justify-content: center; padding: 0; }
 #mfh .midw { position: relative; flex: 0 0 min(470px, 38%); display: flex; flex-direction: column; align-items: center; }
-#mfh .pill { position: relative; z-index: 5; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 8px 16px 8px 14px; border-radius: 999px; background: rgba(20,14,48,.72); border: 1px solid rgba(255,204,77,.35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 0 22px -4px rgba(255,184,0,.45), inset 0 1px 0 rgba(255,255,255,.08); color: #fff; white-space: nowrap; opacity: 0; transform: translateY(-34px); transition: opacity .6s ease .15s, transform .8s cubic-bezier(.34,1.45,.64,1) .15s; }
-#mfh.go .pill { opacity: 1; transform: none; }
-#mfh .pill b { font-size: clamp(13px, 1.15vw, 16px); font-weight: 800; letter-spacing: .01em; }
-#mfh .pill .mfh-stars { font-size: clamp(12px, 1.05vw, 15px); letter-spacing: 2px; color: #ffcc4d; text-shadow: 0 0 10px rgba(255,184,0,.8); display: inline; }
+#mfh .ord { position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: 12px; z-index: 5; display: flex; align-items: center; justify-content: center; gap: 10px; color: #fff; white-space: nowrap; text-shadow: 0 2px 12px rgba(0,0,0,.55); opacity: 0; transform: translateY(-26px); transition: opacity .6s ease .15s, transform .8s cubic-bezier(.34,1.45,.64,1) .15s; }
+#mfh.go .ord { opacity: 1; transform: none; }
+#mfh .ord b { font-size: clamp(14px, 1.25vw, 18px); font-weight: 800; letter-spacing: .01em; }
+#mfh .ord .mfh-stars { display: inline; font-size: clamp(13px, 1.15vw, 17px); letter-spacing: 3px; color: #fff; }
 #mfh .bx { position: relative; width: 100%; padding: 5px; border-radius: 28px; background: linear-gradient(135deg, #f2b23a 0%, #e0573a 45%, #d21f3c 100%); box-shadow: 0 18px 50px -18px rgba(0,0,0,.8), 0 0 46px -10px rgba(210,32,58,.6); }
 #mfh .in { background: radial-gradient(120% 100% at 50% 0%, #ffffff 40%, #f1f1f4 100%); border-radius: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 22px 14px 16px; text-align: center; }
 #mfh .mid { z-index: 3; transform: scale(.94); opacity: 0; transition: opacity .6s ease, transform .7s cubic-bezier(.34,1.4,.64,1); }
@@ -50,8 +50,11 @@
 #mfh .cap { margin-top: 12px; font-size: clamp(14px, 1.35vw, 20px); font-weight: 800; color: #111; display: flex; align-items: center; gap: 12px; }
 #mfh .cap i { font-style: normal; font-size: .7em; }
 /* falling MF items behind the box */
-#mfh .fall { position: absolute; top: -90px; z-index: 2; pointer-events: none; will-change: transform; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); opacity: .9; }
-@keyframes mfhFall { from { transform: translate3d(0, 0, 0) rotate(var(--r0)); } to { transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--r1)); } }
+#mfh .fall { position: absolute; top: -110px; z-index: 2; pointer-events: none; will-change: transform; display: flex; flex-direction: column; align-items: center; }
+#mfh .fall .tr { width: 46%; height: var(--tl); margin-bottom: -6px; border-radius: 999px; background: linear-gradient(180deg, transparent, var(--tc)); filter: blur(3px); opacity: .75; }
+#mfh .fall img { display: block; width: auto; filter: drop-shadow(0 0 8px var(--tc)) drop-shadow(0 4px 8px rgba(0,0,0,.45)); animation: mfhSpin var(--sd) linear infinite; }
+@keyframes mfhSpin { from { transform: rotate(var(--r0)); } to { transform: rotate(var(--r1)); } }
+@keyframes mfhFall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--dx), var(--dy), 0); } }
 @keyframes mfhFloat { 50% { transform: translateY(-6px); } }
 @keyframes mfhSwayL { 0%,100% { transform: translateX(-68%) rotate(-9deg); } 50% { transform: translateX(-71%) rotate(-11deg) translateY(-4px); } }
 @keyframes mfhSwayR { 0%,100% { transform: translateX(68%) rotate(9deg); } 50% { transform: translateX(71%) rotate(11deg) translateY(-4px); } }
@@ -73,14 +76,14 @@
 /* phone */
 @media (max-width: 700px) {
   .ins-tile--cover.mfh-on { min-height: var(--mfh-h, 480px) !important; height: var(--mfh-h, 480px) !important; }
-  #mfh .row { width: 92%; padding: 30px 0 30px; }
+  #mfh .row { width: 92%; padding: 44px 0 26px; }
   #mfh .midw { flex: 0 0 86%; }
   #mfh .stage { height: 200px; }
   #mfh-mq .it { font-size: 12.5px; padding: 0 18px; letter-spacing: .12em; }
   #mfh-mq .tr { animation-duration: 20s; }
   .mfh-mq-on { height: 48px !important; }
 }
-@media (prefers-reduced-motion: reduce) { #mfh *, #mfh { animation: none !important; transition: none !important; } #mfh .pill, #mfh .mid { opacity: 1 !important; transform: none !important; } #mfh .stage .pk { opacity: 1; transform: translateX(-68%) rotate(-9deg); } #mfh .stage .gd { opacity: 1; transform: translateX(68%) rotate(9deg); } #mfh .fall { display: none; } #mfh-mq .tr { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { #mfh *, #mfh { animation: none !important; transition: none !important; } #mfh .ord, #mfh .mid { opacity: 1 !important; transform: none !important; } #mfh .stage .pk { opacity: 1; transform: translateX(-68%) rotate(-9deg); } #mfh .stage .gd { opacity: 1; transform: translateX(68%) rotate(9deg); } #mfh .fall { display: none; } #mfh-mq .tr { animation: none !important; } }
 `;
 
   function snow(cv, host) {
@@ -102,34 +105,42 @@
   }
 
 
-  /* occasional MF card / pack / coin falling behind the box */
-  var COIN = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffcc4d"/><stop offset="1" stop-color="#c77d00"/></radialGradient></defs><circle cx="32" cy="32" r="29" fill="#8a5200"/><circle cx="32" cy="32" r="26" fill="url(#g)"/><circle cx="32" cy="32" r="19" fill="none" stroke="#a86400" stroke-width="2.5" opacity=".7"/><text x="32" y="40" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="20" fill="#8a5200">MF</text></svg>');
+  /* MadFut cards, packs, coins and LTM points falling behind the box, each with a glowing trail */
+  var FIMG = window.MFH_IMG ? IMG.replace(/hero\/$/, 'fall/') : 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@9ccb750/fall/';
+  var FALL = [
+    ['coins', 'c', 'rgba(255,196,0,.8)'], ['ltm', 'c', 'rgba(255,140,0,.8)'], ['coins', 'c', 'rgba(255,196,0,.8)'], ['ltm', 'c', 'rgba(255,140,0,.8)'],
+    ['p91', 'k', 'rgba(255,60,140,.75)'], ['p92', 'k', 'rgba(110,240,170,.75)'], ['p94', 'k', 'rgba(110,240,170,.75)'],
+    ['x1', 'k', 'rgba(255,214,0,.75)'], ['x6', 'k', 'rgba(255,214,0,.75)'], ['x7', 'k', 'rgba(255,214,0,.75)'],
+    ['bronze', 'k', 'rgba(230,140,80,.7)'], ['silver', 'k', 'rgba(220,230,255,.75)'], ['goldc', 'k', 'rgba(255,204,77,.8)'],
+    ['flash', 'k', 'rgba(80,200,255,.8)'], ['tots', 'k', 'rgba(60,220,200,.75)'], ['icon', 'k', 'rgba(255,235,210,.75)']
+  ];
   function faller(host) {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var items = [IMG + 'mf.webp', IMG + 'gold.webp', IMG + 'pack.webp', COIN, COIN];
-    var live = 0, visible = true;
+    var live = 0, visible = true, MAX = 5;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(host);
+    FALL.forEach(function (f) { var i = new Image(); i.src = FIMG + f[0] + '.webp'; });
     function drop() {
       if (!host.isConnected) return;
-      if (visible && !document.hidden && live < 2) {
+      if (visible && !document.hidden && live < MAX) {
         var W = host.clientWidth, H = host.clientHeight, phone = W < 700;
-        var src = items[Math.floor(Math.random() * items.length)], coin = src === COIN;
-        var h = coin ? (phone ? 26 : 34) : (phone ? 44 : 64) + Math.random() * (phone ? 10 : 18);
-        var im = document.createElement('img'); im.className = 'fall'; im.alt = ''; im.src = src;
-        im.style.height = h + 'px'; im.style.width = 'auto';
-        // keep them mostly at the sides so they pass behind/around the box
-        var side = Math.random() < 0.5 ? Math.random() * 0.32 : 0.68 + Math.random() * 0.3;
-        im.style.left = Math.round(side * W) + 'px';
-        var dur = 9 + Math.random() * 5, r0 = (Math.random() * 60 - 30) | 0, r1 = r0 + ((Math.random() < .5 ? -1 : 1) * (90 + Math.random() * 160) | 0);
-        im.style.setProperty('--r0', r0 + 'deg'); im.style.setProperty('--r1', r1 + 'deg');
-        im.style.setProperty('--dx', ((Math.random() * 80 - 40) | 0) + 'px'); im.style.setProperty('--dy', (H + 180) + 'px');
-        im.style.animation = 'mfhFall ' + dur.toFixed(1) + 's linear forwards';
-        host.appendChild(im); live++;
-        setTimeout(function () { im.remove(); live--; }, dur * 1000 + 200);
+        var f = FALL[Math.floor(Math.random() * FALL.length)], coin = f[1] === 'c';
+        var h = coin ? (phone ? 18 : 22) + Math.random() * 6 : (phone ? 26 : 34) + Math.random() * (phone ? 8 : 12);
+        var wrap = document.createElement('span'); wrap.className = 'fall';
+        wrap.innerHTML = '<span class="tr"></span><img alt="" src="' + FIMG + f[0] + '.webp">';
+        var im = wrap.querySelector('img'); im.style.height = Math.round(h) + 'px';
+        var side = Math.random() < 0.5 ? 0.02 + Math.random() * 0.3 : 0.68 + Math.random() * 0.3;
+        wrap.style.left = Math.round(side * W) + 'px';
+        var dur = 6.5 + Math.random() * 4.5, r0 = (Math.random() * 50 - 25) | 0, r1 = r0 + ((Math.random() < .5 ? -1 : 1) * (120 + Math.random() * 200) | 0);
+        wrap.style.setProperty('--tc', f[2]); wrap.style.setProperty('--tl', Math.round(h * (coin ? 2.4 : 1.9)) + 'px');
+        im.style.setProperty('--r0', r0 + 'deg'); im.style.setProperty('--r1', r1 + 'deg'); im.style.setProperty('--sd', (dur * (0.8 + Math.random() * .6)).toFixed(1) + 's');
+        wrap.style.setProperty('--dx', ((Math.random() * 60 - 30) | 0) + 'px'); wrap.style.setProperty('--dy', (H + 220) + 'px');
+        wrap.style.animation = 'mfhFall ' + dur.toFixed(1) + 's linear forwards';
+        host.appendChild(wrap); live++;
+        setTimeout(function () { wrap.remove(); live--; }, dur * 1000 + 200);
       }
-      setTimeout(drop, 3500 + Math.random() * 4500);
+      setTimeout(drop, 1100 + Math.random() * 1300);
     }
-    setTimeout(drop, 2200);
+    setTimeout(drop, 1500);
   }
 
   /* the strip under the hero becomes a sliding promise bar */
@@ -156,7 +167,7 @@
       '<span class="bk" style="width:120px;height:120px;left:28%;top:8%;background:#1f9d55;opacity:.18;animation-delay:-3s"></span>' +
       '<canvas aria-hidden="true"></canvas>' +
       '<div class="row"><div class="midw">' +
-        '<div class="pill"><b>Over 43,500 Orders</b>' + STARS + '</div>' +
+        '<div class="ord"><b>Over 43,500 Orders</b>' + STARS + '</div>' +
         '<div class="bx mid"><div class="in">' +
           '<div class="stage"><img class="pk" alt="" src="' + IMG + 'pack.webp"><img class="gd" alt="" src="' + IMG + 'gold.webp"><img class="mf" alt="MadFutShop card" src="' + IMG + 'mf.webp"></div>' +
           '<div class="cap"><i>▼</i>Christmas Is Here!<i>▼</i></div></div></div>' +
