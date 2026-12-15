@@ -518,7 +518,7 @@
       '#mfsh .nw{position:absolute;top:10px;left:10px;font:700 10px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 7px;border-radius:999px;color:#1a1300;background:linear-gradient(135deg,#ffd76a,#ff9a3c)}' +
       '#mfsh .nm{position:relative;font-size:16.5px;font-weight:600;line-height:1.15;min-height:38px;display:flex;align-items:center}' +
       '#mfsh .mt{position:relative;font-size:12.5px;color:rgba(255,255,255,.58);margin:4px 0 12px}' +
-      '#mfsh .pr{position:relative;margin-top:auto;width:100%;height:40px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:13px;font-weight:600;font-size:14px;color:#1a1300;background:linear-gradient(135deg,#ffd76a,#ff9a3c);box-shadow:0 6px 18px -6px rgba(255,154,60,.7)}' +
+      '#mfsh .pr{position:relative;margin-top:auto;width:100%;height:40px;display:flex;align-items:center;justify-content:center;text-align:center;gap:0;border-radius:13px;font-weight:600;font-size:14px;color:#1a1300;background:linear-gradient(135deg,#ffd76a,#ff9a3c);box-shadow:0 6px 18px -6px rgba(255,154,60,.7)}' +
       '#mfsh .ar{position:absolute;top:50%;width:42px;height:42px;margin-top:-28px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(15,11,36,.85);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;backdrop-filter:blur(6px);transition:opacity .2s}' +
       '#mfsh .ar.l{left:-14px}#mfsh .ar.r{right:-14px}#mfsh .ar[disabled]{opacity:0;pointer-events:none}' +
       '@media (max-width:640px){#mfsh{padding:30px 0 26px}#mfsh .w{padding:0 14px}#mfsh h2{font-size:25px}#mfsh .sb{font-size:13px}#mfsh .all{height:34px;padding:0 12px;font-size:12.5px}#mfsh .rw{gap:10px;padding:4px 14px 10px;margin:0 -14px;scroll-padding:0 14px}#mfsh .c{flex-basis:150px;padding:12px 10px 10px;border-radius:18px}#mfsh .im{width:92px;height:102px;margin-bottom:8px}#mfsh .nm{font-size:14px;min-height:34px}#mfsh .mt{font-size:11.5px;margin:3px 0 10px}#mfsh .pr{height:36px;font-size:12.5px;border-radius:11px}#mfsh .ar{display:none}}' +
@@ -549,7 +549,7 @@
       h += '<a class="c" href="/sbcsolutions#sbc=' + esc(x.id) + '">' + (x.isNew ? '<span class="nw">NEW</span>' : '') +
         '<div class="im"><img src="' + esc(x.card) + '" alt="' + esc(x.name) + '" loading="lazy"></div>' +
         '<div class="nm">' + esc(x.name) + '</div><div class="mt">' + x.groups + (x.groups === 1 ? ' group' : ' groups') + ' · ' + x.cards + ' cards</div>' +
-        '<div class="pr">⚡ Claim for ' + money(x.price) + '</div></a>';
+        '<div class="pr">Claim for ' + money(x.price) + '</div></a>';
     });
     h += '</div><button class="ar r" aria-label="Scroll right">›</button></div></div>';
     sec.innerHTML = h;
