@@ -426,9 +426,12 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
     b.textContent = count > 99 ? '99+' : String(count); b.classList.toggle('on', count > 0);
   }
   function hookCart(n) {
+    /* SBC card bundles are added as one item per card (e.g. qty 146): count each bundle as 1 */
+    var SBC_IDS = { 883341349: 1, 883338380: 1, 883338381: 1, 883338382: 1, 883341351: 1, 883341904: 1, 883341352: 1, 883341821: 1 };
+    function cartCount(c) { return (c.items || []).reduce(function (s, i) { var p = i.product || {}; var b = SBC_IDS[p.id] || /^SBC/i.test(p.sku || '') || /SBC\b.*Card Bundle/i.test(p.name || ''); return s + (b ? 1 : (i.quantity || 1)); }, 0); }
     if (window.Ecwid && Ecwid.OnCartChanged && Ecwid.Cart) {
-      try { Ecwid.Cart.get(function (c) { count = (c.items || []).reduce(function (s, i) { return s + (i.quantity || 1); }, 0); badge(); }); } catch (e) {}
-      Ecwid.OnCartChanged.add(function (c) { count = (c.items || []).reduce(function (s, i) { return s + (i.quantity || 1); }, 0); badge(); });
+      try { Ecwid.Cart.get(function (c) { count = cartCount(c); badge(); }); } catch (e) {}
+      Ecwid.OnCartChanged.add(function (c) { count = cartCount(c); badge(); });
       if (Ecwid.OnPageLoaded) Ecwid.OnPageLoaded.add(function () { setTimeout(function () { headerPill(); badge(); }, 300); });
     } else if (n < 80) setTimeout(function () { hookCart(n + 1); }, 250);
   }

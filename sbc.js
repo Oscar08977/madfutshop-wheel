@@ -492,6 +492,21 @@
   var tries = 0;
   function go() { if (!onPage()) return; if (document.getElementById('mfs-sbc') && document.querySelector('#mfs-sbc script')) { build(); return; } if (tries++ < 200) setTimeout(go, 100); }
 
+
+  /* ---------- site-wide polish (CSS only, never moves Ecwid's sections) ---------- */
+  (function () {
+    if (document.getElementById('mfpol-css')) return;
+    var st = document.createElement('style'); st.id = 'mfpol-css';
+    var hideP = [883341349, 883338380, 883338381, 883338382, 883341351, 883341904, 883341352, 883341821].map(function (i) { return '.grid-product--id-' + i; }).join(',');
+    var T = ['kBZfsj', 'ZM5vyk', 'ygazAm', 'Zz5kFb', 'iqkbC9', 'xqXRCM'].map(function (k) { return '#tile-customer-review-' + k; });
+    st.textContent =
+      hideP + '{display:none!important}' +
+      '#tile-location-jduRQw a[aria-label="Facebook Messenger"]{display:none!important}' +
+      '#tile-customer-review-Pw3gwM{display:none!important}' +
+      T.join(',') + '{background:#0b0820!important;background-image:linear-gradient(90deg,transparent,rgba(138,92,255,.18),transparent)!important;border-top:1px solid rgba(255,255,255,.06)!important;border-bottom:1px solid rgba(255,255,255,.06)!important}' +
+      T.map(function (t) { return t + ' .ins-tile__text,' + t + ' .ins-tile__text *'; }).join(',') + '{color:#ffd76a!important;letter-spacing:.04em}';
+    (document.head || document.documentElement).appendChild(st);
+  })();
   /* ---------- homepage: "Latest SBC Solutions" row (replaces the Mini-Games tiles) ---------- */
   var HOME_EXTRA = [{ id: 'zabiri', name: 'Zabiri', cat: 'standard', card: 'https://d2gt4h1eeousrn.cloudfront.net/71178600/image-gallery-gjfVY5/qgYG1Um-2000x2000.png', images: [0, 1, 2, 3, 4, 5] }];
   function homeOn() { return location.pathname === '/' || location.pathname === ''; }
