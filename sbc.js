@@ -66,7 +66,7 @@
   }
 
   var CSS = [
-    '#mfsx{--bg:#0f0b24;--gl:rgba(255,255,255,.06);--ln:rgba(255,255,255,.12);--mut:rgba(255,255,255,.62);color:#fff;font-family:"Clash Display",sans-serif;position:relative;margin:-56px -20px -64px;padding:56px 20px 70px;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}',
+    '#mfsx{--bg:#0f0b24;--gl:rgba(255,255,255,.06);--ln:rgba(255,255,255,.12);--mut:rgba(255,255,255,.62);color:#fff;font-family:"Clash Display",sans-serif;position:relative;margin:-56px -20px -64px;padding:96px 20px 70px;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}',
     '#mfsx *{box-sizing:border-box}',
     '#mfsx .h{font-size:clamp(28px,4.4vw,46px);font-weight:600;letter-spacing:-.02em;margin:0 0 6px;line-height:1.05}',
     '#mfsx .sub{color:var(--mut);font-size:15px;margin:0 0 26px}',
@@ -127,7 +127,7 @@
     '#mfsx .by small{font-weight:500;opacity:.75}',
     '#mfsx .em{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 10px;border:1px dashed var(--ln);border-radius:20px}',
     '@media(max-width:900px){#mfsx .tl{grid-template-columns:repeat(2,1fr);gap:12px}#mfsx .ti{min-height:200px}}',
-    '@media(max-width:560px){#mfsx{margin:-56px -20px -64px;padding:40px 14px 56px}#mfsx .tl{gap:10px}#mfsx .ti{min-height:170px;padding:10px 10px 10px;border-radius:18px}#mfsx .t{border-radius:20px}#mfsx .tn{font-size:16px}#mfsx .bd{min-height:90px}#mfsx .ct{font-size:11.5px;padding:5px 10px}#mfsx .gr{grid-template-columns:1fr}#mfsx .bar{top:4px;padding:10px}}',
+    '@media(max-width:560px){#mfsx{margin:-56px -20px -64px;padding:72px 14px 56px}#mfsx .tl{gap:10px}#mfsx .ti{min-height:170px;padding:10px 10px 10px;border-radius:18px}#mfsx .t{border-radius:20px}#mfsx .tn{font-size:16px}#mfsx .bd{min-height:90px}#mfsx .ct{font-size:11.5px;padding:5px 10px}#mfsx .gr{grid-template-columns:1fr}#mfsx .bar{top:4px;padding:10px}}',
     /* viewer */
     '#mfsv{position:fixed;inset:0;z-index:2147483000;background:rgba(8,6,20,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s;font-family:"Clash Display",sans-serif;color:#fff}',
     '#mfsv.on{opacity:1}',
@@ -172,7 +172,7 @@
     LIST = readList(root).map(norm);
     if (!LIST.length) return;
     if (!document.getElementById('mfsx-css')) { var s = el('style'); s.id = 'mfsx-css'; s.textContent = CSS; document.head.appendChild(s); }
-    [].forEach.call(root.children, function (c) { if (/mfs-(h|sub|tabs|panel-wrap)$/.test(c.className) || c.className === 'mfs-h' || c.className === 'mfs-sub' || c.className === 'mfs-tabs' || c.className === 'mfs-panel-wrap') c.style.display = 'none'; });
+    [].forEach.call(root.children, function (c) { if (/^mfs-(hero|h|sub|tabs|panel-wrap)$/.test(c.className)) c.style.display = 'none'; });
 
     var w = el('div'); w.id = 'mfsx';
     w.appendChild(el('h2', 'h', 'Choose Your SBC.'));
