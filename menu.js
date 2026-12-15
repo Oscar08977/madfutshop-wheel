@@ -106,6 +106,8 @@ html.mfm-open #mfm-bg { opacity: 1; pointer-events: auto; }
 .mfm-ig { --b: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); --g: rgba(214,36,159,.6); }
 .mfm-wa { --b: #25D366; --g: rgba(37,211,102,.6); }
 .mfm-dc { --b: #5865F2; --g: rgba(88,101,242,.6); }
+.mfm-em { --b: linear-gradient(135deg,#f472b6,#db2777); --g: rgba(219,39,119,.6); }
+#mfm .mfm-soc .mfm-em svg { width: 22px; height: 22px; }
 /* currency pill (header + menu) */
 .mfm-cur { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid rgba(20,16,43,.14); background: #fff; color: #14102b; font: inherit; font-size: 13.5px; font-weight: 700; letter-spacing: .02em; cursor: pointer; transition: border-color .2s, box-shadow .2s; white-space: nowrap; }
 .mfm-cur:hover { border-color: rgba(20,16,43,.3); box-shadow: 0 4px 14px -6px rgba(20,16,43,.3); }
@@ -245,7 +247,6 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
           row('/HowThisWorks', I.info, 'linear-gradient(135deg,#60a5fa,#2563eb)', 'How it works', '') +
           row('/DeliveryReturns', I.truck, 'linear-gradient(135deg,#2dd4bf,#0d9488)', 'Delivery & returns', '') +
           row('/LoyaltySystem', I.star, 'linear-gradient(135deg,#ffcc4d,#ff9f1a)', 'Loyalty system', '') +
-          row('mailto:contact@madfutshop.com', I.mail, 'linear-gradient(135deg,#f472b6,#db2777)', 'Contact us', '') +
         '</div>' +
         '<div class="mfm-h">Account</div>' +
         '<div class="mfm-list">' + row('/products/account', I.user, 'linear-gradient(135deg,#a78bfa,#7c3aed)', 'My account', '') + '</div>' +
@@ -254,6 +255,7 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
         '<a class="mfm-ig" href="https://instagram.com/madfutstore27" target="_blank" rel="noopener" aria-label="Instagram">' + BRAND.ig + '</a>' +
         '<a class="mfm-wa" href="https://wa.me/353899479063" target="_blank" rel="noopener" aria-label="WhatsApp">' + BRAND.wa + '</a>' +
         '<a class="mfm-dc" href="https://discord.gg/Gkxj2jzgsv" target="_blank" rel="noopener" aria-label="Discord">' + BRAND.dc + '</a>' +
+        '<a class="mfm-em" href="mailto:contact@madfutshop.com" aria-label="Email us">' + I.mail + '</a>' +
       '</div>' + pillHTML('in-menu') + '</div>' +
       '</nav>' +
       '<div id="mfm-cs" role="listbox" aria-label="Choose currency"></div>';
