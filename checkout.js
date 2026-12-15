@@ -475,13 +475,14 @@ html.mfc-on .ec-cart .ec-radiogroup__item--checked { background: #fbfaff !import
       if (Ecwid.OnCartChanged && Ecwid.OnCartChanged.add) Ecwid.OnCartChanged.add(function (c) { setCart(c); queue(); });
     } else if (n < 60) setTimeout(function () { hook(n + 1); }, 250);
   }
-  // backup: if Ecwid's "page loaded" event fired before we were listening, start once the page has settled
-  function settle() {
+  // backup start: once Ecwid's app has mounted (page fully built), it's safe to change things
+  function settle(n) {
     if (ready) return;
-    if (document.readyState === 'complete' && $('.ec-cart .ec-cart__step, .ec-cart .ec-cart__products')) {
-      setTimeout(function () { if (!ready) { ready = true; refreshCartIds(); queue(); } }, 1500);
-    } else setTimeout(settle, 500);
+    var host = document.getElementById('ecwid-products');
+    if (host && host.__vue_app__) {
+      setTimeout(function () { if (!ready) { ready = true; refreshCartIds(); queue(); } }, 400);
+    } else if ((n || 0) < 120) setTimeout(function () { settle((n || 0) + 1); }, 300);
   }
-  function start() { hook(0); if (document.readyState === 'complete') settle(); else window.addEventListener('load', settle); if (mo) mo.observe(document.body, { childList: true, subtree: true, characterData: true }); window.addEventListener('popstate', queue); }
+  function start() { hook(0); settle(0); window.addEventListener('popstate', function () { if (!ready) settle(0); }); if (mo) mo.observe(document.body, { childList: true, subtree: true, characterData: true }); window.addEventListener('popstate', queue); }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
