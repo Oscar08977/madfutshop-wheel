@@ -155,7 +155,8 @@ html.mfc-on .ec-cart .ec-radiogroup fieldset, html.mfc-on .ec-cart .ec-radiogrou
 html.mfc-on .ec-cart .ec-radiogroup fieldset > legend { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; }
 html.mfc-on .ec-cart .ec-radiogroup .form-control__radio-view { width: 22px !important; height: 22px !important; border-radius: 50% !important; border: 2px solid #cfcae0 !important; background: #fff !important; box-shadow: none !important; display: flex !important; align-items: center !important; justify-content: center !important; }
 html.mfc-on .ec-cart .ec-radiogroup .form-control__radio-view::before, html.mfc-on .ec-cart .ec-radiogroup .form-control__radio-view::after { display: none !important; content: none !important; }
-html.mfc-on .ec-cart .ec-radiogroup .form-control__radio-view-inner { width: 8px !important; height: 8px !important; border-radius: 50% !important; background: transparent !important; transform: none !important; opacity: 1 !important; }
+html.mfc-on .ec-cart .ec-radiogroup .form-control__radio-view { position: relative !important; }
+html.mfc-on .ec-cart .ec-radiogroup .form-control__radio-view-inner { position: absolute !important; top: 50% !important; left: 50% !important; margin: 0 !important; width: 8px !important; height: 8px !important; border-radius: 50% !important; background: transparent !important; transform: translate(-50%, -50%) !important; opacity: 1 !important; }
 html.mfc-on .ec-cart .ec-radiogroup .form-control__radio:checked + .form-control__radio-view { border-color: var(--mfc-ink) !important; background: var(--mfc-ink) !important; }
 html.mfc-on .ec-cart .ec-radiogroup .form-control__radio:checked + .form-control__radio-view .form-control__radio-view-inner { background: #fff !important; }
 
@@ -392,6 +393,13 @@ html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__title { font-size: 13px 
       if (Ecwid.OnCartChanged && Ecwid.OnCartChanged.add) Ecwid.OnCartChanged.add(function (c) { inCartIds = ((c && c.items) || []).map(function (i) { return i.product && i.product.id; }); queue(); });
     } else if (n < 60) setTimeout(function () { hook(n + 1); }, 250);
   }
-  function start() { hook(0); if (mo) mo.observe(document.body, { childList: true, subtree: true, characterData: true }); window.addEventListener('popstate', queue); }
+  // backup: if Ecwid's "page loaded" event fired before we were listening, start once the page has settled
+  function settle() {
+    if (ready) return;
+    if (document.readyState === 'complete' && $('.ec-cart .ec-cart__step, .ec-cart .ec-cart__products')) {
+      setTimeout(function () { if (!ready) { ready = true; refreshCartIds(); queue(); } }, 1500);
+    } else setTimeout(settle, 500);
+  }
+  function start() { hook(0); if (document.readyState === 'complete') settle(); else window.addEventListener('load', settle); if (mo) mo.observe(document.body, { childList: true, subtree: true, characterData: true }); window.addEventListener('popstate', queue); }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
