@@ -523,13 +523,13 @@
       '#mfsh .ar.l{left:-14px}#mfsh .ar.r{right:-14px}#mfsh .ar[disabled]{opacity:0;pointer-events:none}' +
       '@media (max-width:640px){#mfsh{padding:30px 0 26px}#mfsh .w{padding:0 14px}#mfsh h2{font-size:25px}#mfsh .sb{font-size:13px}#mfsh .all{height:34px;padding:0 12px;font-size:12.5px}#mfsh .rw{gap:10px;padding:4px 14px 10px;margin:0 -14px;scroll-padding:0 14px}#mfsh .c{flex-basis:150px;padding:12px 10px 10px;border-radius:18px}#mfsh .im{width:92px;height:102px;margin-bottom:8px}#mfsh .nm{font-size:14px;min-height:34px}#mfsh .mt{font-size:11.5px;margin:3px 0 10px}#mfsh .pr{height:36px;font-size:12.5px;border-radius:11px}#mfsh .ar{display:none}}' +
       '@media (prefers-reduced-motion:reduce){#mfsh .c{transition:none}}' +
-      'body:has(#mfsh) #' + HOME_HIDE.join(',body:has(#mfsh) #') + '{display:none!important}';
+      '#' + HOME_HIDE[0] + ':has(~#' + HOME_HIDE[1] + ' #mfsh){display:none!important}#' + HOME_HIDE[1] + '>:not(#mfsh):not(style){display:none!important}#' + HOME_HIDE[1] + ':has(#mfsh){padding:0!important;margin:0!important;background:none!important}';
     document.head.appendChild(st);
   }
   var HOME_HIDE = ['tile-customer-review-ehiac2', 'tile-call-to-action-XVepaR'];
   function homeRow() {
     if (!homeOn() || document.getElementById('mfsh')) return true;
-    var anchor = document.getElementById(HOME_HIDE[0]);
+    var anchor = document.getElementById(HOME_HIDE[1]);
     if (!anchor || !anchor.parentNode) return false;
     homeCss();
     var L = EXTRA.concat(HOME_EXTRA).map(norm);
@@ -543,7 +543,7 @@
     });
     h += '</div><button class="ar r" aria-label="Scroll right">›</button></div></div>';
     sec.innerHTML = h;
-    anchor.parentNode.insertBefore(sec, anchor);
+    anchor.appendChild(sec);
     var rw = sec.querySelector('.rw'), bl = sec.querySelector('.ar.l'), br = sec.querySelector('.ar.r');
     function upd() { bl.disabled = rw.scrollLeft < 8; br.disabled = rw.scrollLeft + rw.clientWidth > rw.scrollWidth - 8; }
     bl.onclick = function () { rw.scrollBy({ left: -rw.clientWidth * .8, behavior: 'smooth' }); };
