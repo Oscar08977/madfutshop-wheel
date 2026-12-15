@@ -370,8 +370,10 @@ html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__title { font-size: 13px 
 
   /* ---------------- main loop ---------------- */
   var queued = false;
+  var ready = false; // never touch the page until Ecwid has finished building it
   function run() {
     queued = false;
+    if (!ready) return;
     var on = isCheckout(), cart = $('.ec-cart');
     H.classList.toggle('mfc-on', on && !!cart);
     if (!on || !cart) { H.classList.remove('mfc-cart'); if (bar) bar.classList.remove('on'); return; }
@@ -386,10 +388,10 @@ html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__title { font-size: 13px 
 
   function hook(n) {
     if (window.Ecwid && Ecwid.OnPageLoaded && Ecwid.OnPageLoaded.add) {
-      Ecwid.OnPageLoaded.add(function (p) { pageType = (p && p.type) || ''; expanded = false; refreshCartIds(); queue(); });
+      Ecwid.OnPageLoaded.add(function (p) { pageType = (p && p.type) || ''; expanded = false; refreshCartIds(); setTimeout(function () { ready = true; queue(); }, 120); });
       if (Ecwid.OnCartChanged && Ecwid.OnCartChanged.add) Ecwid.OnCartChanged.add(function (c) { inCartIds = ((c && c.items) || []).map(function (i) { return i.product && i.product.id; }); queue(); });
     } else if (n < 60) setTimeout(function () { hook(n + 1); }, 250);
   }
-  function start() { hook(0); run(); if (mo) mo.observe(document.body, { childList: true, subtree: true, characterData: true }); window.addEventListener('popstate', queue); }
+  function start() { hook(0); if (mo) mo.observe(document.body, { childList: true, subtree: true, characterData: true }); window.addEventListener('popstate', queue); }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
