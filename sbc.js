@@ -456,7 +456,7 @@
         var f = document.createElement('span'); f.className = 'f';
         f.innerHTML = '<i></i><img alt="" src="' + FALL_IMG + '">';
         var im = f.lastChild; im.style.width = im.style.height = sz + 'px';
-        var x = Math.random() < 0.5 ? 0.02 + Math.random() * (phone ? 0.08 : 0.12) : (phone ? 0.86 : 0.84) + Math.random() * (phone ? 0.06 : 0.1);
+        var x = 0.06 + Math.random() * 0.88;
         f.style.left = Math.round(x * W - sz / 2) + 'px'; f.style.top = Math.round(Math.max(0, -host.getBoundingClientRect().top) - sz * 3.4) + 'px';
         var dur = (phone ? 7 : 9) + Math.random() * 3, r0 = (Math.random() * 40 - 20) | 0;
         f.style.setProperty('--tl', Math.round(sz * 2.2) + 'px');
