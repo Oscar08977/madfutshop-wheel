@@ -240,7 +240,7 @@
     /* laptop / iPad landscape: image left, info right */
     '@media(min-width:1000px){#mfsv{align-items:center}#mfsv .sh{width:min(1040px,94vw);height:min(88vh,820px);border-radius:24px;border-bottom:1px solid rgba(255,255,255,.12)}#mfsv .hd{padding:16px 16px 10px 20px}#mfsv .hd img{width:46px;height:60px}#mfsv .hd b{font-size:21px}#mfsv .gt{padding:0 20px 12px}#mfsv .gt button{height:34px;font-size:13px;padding:0 14px}#mfsv .bd{flex-direction:row;gap:22px;padding:0 20px 20px}#mfsv .im{order:0;flex:1 1 55%;padding:6px 40px;border-radius:20px;background:rgba(0,0,0,.18)}#mfsv .nv{width:40px;height:40px;font-size:20px}#mfsv .nv.p{left:10px}#mfsv .nv.n{right:10px}#mfsv .sd{display:flex;flex-direction:column;flex:0 0 340px;min-height:0;overflow-y:auto;gap:12px}#mfsv .rq{order:0;flex-wrap:wrap;overflow:visible;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}#mfsv .rq b{display:block;width:100%;font-size:14px;font-weight:600;margin-bottom:4px}#mfsv .rq span{font-size:12px;padding:5px 10px}#mfsv .nt{order:0;margin:0;font-size:12.5px;padding:10px 12px}#mfsv .ft{order:0;margin-top:auto;padding:0;gap:10px}#mfsv .by{height:52px;font-size:15px}#mfsv .bn{font-size:12px}}',
     'html.mfsv-lock,html.mfsv-lock body{overflow:hidden!important}',
-    'html.mfsx-pg,html.mfsx-pg body,html.mfsx-pg #ec-instantsite{background:#0f0b24!important;background-color:#0f0b24!important}'
+    'html.mfsx-pg,html.mfsx-pg body,html.mfsx-pg #ec-instantsite{background:#0f0b24!important;background-color:#0f0b24!important}@media (max-width:1024px){html.mfsx-pg #mfq{right:0!important;left:auto!important;top:auto!important;bottom:16px!important}html.mfsx-pg #mfq .mfq-launch{width:36px;height:56px;border-radius:14px 0 0 14px;padding:2px 0 2px 2px;animation:none}html.mfsx-pg #mfq .mfq-launch-in{border-radius:12px 0 0 12px}html.mfsx-pg #mfq .mfq-launch svg{width:20px;height:20px}html.mfsx-pg #mfq .mfq-launch:hover{transform:translateX(-3px)}html.mfsx-pg #mfq .mfq-badge{display:none}html.mfsx-pg #mfq .mfq-panel{position:fixed;right:16px;bottom:16px}html.mfsx-pg #mfs-btn{left:0!important;right:auto!important;top:auto!important;bottom:16px!important;width:36px!important;height:56px!important;border-radius:0 14px 14px 0!important;border-left:0!important;font-size:19px!important;animation:none!important}html.mfsx-pg #mfs-btn:hover{transform:translateX(3px)!important}html.mfsx-pg #mfs-btn .dot{display:none!important}}@media (max-width:520px){html.mfsx-pg #mfq .mfq-panel{right:0;bottom:auto}}#mfsx-fall{position:fixed;inset:0;pointer-events:none;z-index:2147482000;overflow:hidden}#mfsx-fall .f{position:absolute;top:-130px;display:flex;flex-direction:column;align-items:center;will-change:transform}#mfsx-fall .f i{width:42%;height:var(--tl);margin-bottom:-8px;border-radius:999px;background:linear-gradient(180deg,transparent,rgba(214,60,255,.85));filter:blur(3px);opacity:.8}#mfsx-fall .f img{display:block;filter:drop-shadow(0 0 10px rgba(214,60,255,.9)) drop-shadow(0 4px 8px rgba(0,0,0,.45));animation:mfsxSpin var(--sd) linear infinite}@keyframes mfsxDrop{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),var(--dy),0)}}@keyframes mfsxSpin{from{transform:rotate(var(--r0))}to{transform:rotate(var(--r1))}}@media (prefers-reduced-motion:reduce){#mfsx-fall{display:none}}'
   ].join('\n');
 
   var ICON_S = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
@@ -442,6 +442,34 @@
   function go() { if (!onPage()) return; if (document.getElementById('mfs-sbc') && document.querySelector('#mfs-sbc script')) { build(); return; } if (tries++ < 200) setTimeout(go, 100); }
   function boot() { tries = 0; go(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  /* an SBC badge now and then drifts down the screen edges with a glowing slipstream */
+  var FALL_IMG = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@84fbc19/sbc/fall-sbc.png';
+  (function () {
+    if (window.__mfsxFall) return; window.__mfsxFall = 1;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    new Image().src = FALL_IMG;
+    function drop() {
+      var html = document.documentElement, layer = document.getElementById('mfsx-fall');
+      if (onPage() && document.getElementById('mfsx') && !document.hidden && !html.classList.contains('mfsv-lock') && !html.classList.contains('mfq-is-open') && !(layer && layer.children.length)) {
+        if (!layer) { layer = document.createElement('div'); layer.id = 'mfsx-fall'; document.body.appendChild(layer); }
+        var W = innerWidth, H = innerHeight, phone = W < 700, sz = Math.round((phone ? 34 : 46) + Math.random() * 10);
+        var f = document.createElement('span'); f.className = 'f';
+        f.innerHTML = '<i></i><img alt="" src="' + FALL_IMG + '">';
+        var im = f.lastChild; im.style.width = im.style.height = sz + 'px';
+        var x = Math.random() < 0.5 ? 0.02 + Math.random() * (phone ? 0.08 : 0.12) : (phone ? 0.86 : 0.84) + Math.random() * (phone ? 0.06 : 0.1);
+        f.style.left = Math.round(x * W - sz / 2) + 'px';
+        var dur = (phone ? 7 : 9) + Math.random() * 3, r0 = (Math.random() * 40 - 20) | 0;
+        f.style.setProperty('--tl', Math.round(sz * 2.2) + 'px');
+        im.style.setProperty('--r0', r0 + 'deg'); im.style.setProperty('--r1', (r0 + (Math.random() < .5 ? -1 : 1) * (90 + Math.random() * 120)) + 'deg'); im.style.setProperty('--sd', (dur * 1.1).toFixed(1) + 's');
+        f.style.setProperty('--dx', ((Math.random() * 40 - 20) | 0) + 'px'); f.style.setProperty('--dy', (H + 280) + 'px');
+        f.style.animation = 'mfsxDrop ' + dur.toFixed(1) + 's linear forwards';
+        layer.appendChild(f);
+        setTimeout(function () { f.remove(); }, dur * 1000 + 200);
+      }
+      setTimeout(drop, 9000 + Math.random() * 7000);
+    }
+    setTimeout(drop, 3500);
+  })();
   var lastPath = location.pathname;
   setInterval(function () { if (location.pathname !== lastPath) { lastPath = location.pathname; boot(); } else if (onPage() && document.getElementById('mfs-sbc') && !document.getElementById('mfsx')) boot(); }, 700);
 })();
