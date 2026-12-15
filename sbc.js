@@ -168,7 +168,8 @@
     '#mfsv .ok.on{background:rgba(61,220,132,.16);border-color:#3ddc84;color:#3ddc84}',
     '#mfsv .by{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border:0;border-radius:16px;cursor:pointer;font:600 15px "Clash Display",sans-serif;color:#1a1300;background:linear-gradient(135deg,#ffe27a,#ffb800);box-shadow:0 8px 22px -8px rgba(255,190,0,.8);position:relative;overflow:hidden}',
     '#mfsv .bn{font-size:12px;color:rgba(255,255,255,.55);text-align:center;margin-top:-2px}',
-    'html.mfsv-lock,html.mfsv-lock body{overflow:hidden!important}'
+    'html.mfsv-lock,html.mfsv-lock body{overflow:hidden!important}',
+    'html.mfsx-pg,html.mfsx-pg body,html.mfsx-pg #ec-instantsite{background:#0f0b24!important;background-color:#0f0b24!important}'
   ].join('\n');
 
   var ICON_S = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
@@ -352,7 +353,7 @@
   document.addEventListener('keydown', function (e) { if (!V) return; if (e.key === 'Escape') closeV(); if (e.key === 'ArrowRight') show(idx + 1); if (e.key === 'ArrowLeft') show(idx - 1); });
 
   /* ---------- boot (Ecwid is a single-page app) ---------- */
-  function onPage() { return /\/sbcsolutions\/?$/i.test(location.pathname); }
+  function onPage() { var on = /\/sbcsolutions\/?$/i.test(location.pathname); document.documentElement.classList.toggle('mfsx-pg', on); return on; }
   var tries = 0;
   function go() { if (!onPage()) return; if (document.getElementById('mfs-sbc') && document.querySelector('#mfs-sbc script')) { build(); return; } if (tries++ < 200) setTimeout(go, 100); }
   function boot() { tries = 0; go(); }
