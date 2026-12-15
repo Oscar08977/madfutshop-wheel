@@ -1,9 +1,9 @@
-/* MadFutShop menu + header upgrade v1 (PREVIEW)
+/* MadFutShop menu + header upgrade v2 (LIVE)
    Turn preview on:  madfutshop.com/?menupreview=1   off: ?menupreview=0
    When PREVIEW_ONLY is false every visitor gets it. */
 (function () {
   if (window.__mfmLoaded) return; window.__mfmLoaded = 1;
-  var PREVIEW_ONLY = true;
+  var PREVIEW_ONLY = false;
   try {
     var qp = location.search.match(/[?&]menupreview=([01])/);
     if (qp) localStorage.setItem('mfm_preview', qp[1]);
