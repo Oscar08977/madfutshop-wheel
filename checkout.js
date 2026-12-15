@@ -160,8 +160,12 @@ html.mfc-on .ec-cart .ec-cart-step--empty .ec-cart-step__body, html.mfc-on .ec-c
 html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__title { font-size: 13px !important; color: var(--mfc-mut) !important; }
 
 /* sticky total bar (phones, cart page) */
-.mfc-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147482000; display: none; align-items: center; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--mfc-line); box-shadow: 0 -10px 30px -20px rgba(26,16,51,.35); font-family: "Clash Display", system-ui, sans-serif; transform: translateY(110%); transition: transform .25s ease; }
+.mfc-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147482000; display: none; align-items: center; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--mfc-line); box-shadow: 0 -10px 30px -20px rgba(26,16,51,.35); font-family: "Clash Display", system-ui, sans-serif; transform: translateY(110%); transition: transform .38s cubic-bezier(.2,.8,.2,1); will-change: transform; }
 .mfc-sticky.on { transform: none; }
+html.mfq-help #mfq { bottom: calc(16px + env(safe-area-inset-bottom)) !important; transition: transform .38s cubic-bezier(.2,.8,.2,1) !important; will-change: transform; }
+html.mfq-help.mfc-bar-on #mfq { transform: translateY(-72px) !important; }
+html.mfq-help.mfq-is-open #mfq { transform: none !important; }
+
 .mfc-sticky .mfc-sl { flex: 1; min-width: 0; }
 .mfc-sticky small { display: block; font-size: 11px; font-weight: 600; color: var(--mfc-mut); text-transform: uppercase; letter-spacing: .06em; }
 .mfc-sticky b { display: block; font-size: 20px; font-weight: 700; color: var(--mfc-ink); line-height: 1.1; }
@@ -507,8 +511,9 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
   var visible = false;
   function paint() {
     if (!bar) return;
-    var show = H.classList.contains('mfc-cart') && !visible && window.scrollY > 120;
-    bar.classList.toggle('on', show);
+    var y = window.scrollY, was = bar.classList.contains('on');
+    var show = H.classList.contains('mfc-cart') && !visible && (was ? y > 60 : y > 160);
+    if (show !== was) { bar.classList.toggle('on', show); H.classList.toggle('mfc-bar-on', show); }
   }
   window.addEventListener('scroll', paint, { passive: true });
 

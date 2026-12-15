@@ -191,7 +191,7 @@
     q.innerHTML =
       card('/MadFutCodes', 'codes-gift.png', '#22d3ee', '0s', 'Daily Codes', 'Fresh free codes every day') +
       card('/sbcsolutions', 'sbc.png', '#e826d6', '-1.6s', 'SBC Solutions', 'Every group solved') +
-      card('#', 'wheel.png', '#ffb800', '-3.2s', 'Spin the Wheel', 'Win prizes, free spin', 'FREE', 'wheel');
+      card('#', 'wheel.png', '#ffb800', '-3.2s', 'Spin the Wheel', 'Win prizes every day', '', 'wheel');
     q.addEventListener('click', function (e) {
       var a = e.target.closest('a[data-act="wheel"]'); if (!a) return;
       e.preventDefault(); var w = document.getElementById('mfs-btn'); if (w) w.click();
