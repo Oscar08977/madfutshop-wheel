@@ -247,7 +247,9 @@ html.mfc-on .ec-cart .mfc-dm-discord { --b: #5865F2; --g: rgba(88,101,242,.55); 
 html.mfc-on .ec-cart .mfc-dm-instagram { --b: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); --g: rgba(214,36,159,.5); }
 html.mfc-on .ec-cart .mfc-dm-whatsapp { --b: #25D366; --g: rgba(37,211,102,.55); }
 html.mfc-on .ec-cart .mfc-dm-sms { --b: linear-gradient(180deg, #5ac8fa, #0a84ff); --g: rgba(10,132,255,.5); }
-html.mfc-on .ec-cart .mfc-rec { margin-left: auto; flex-shrink: 0; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #3b2a00; background: linear-gradient(135deg, var(--mfc-gold1), var(--mfc-gold2)); padding: 4px 8px; border-radius: 999px; box-shadow: 0 3px 10px -3px rgba(255,159,26,.7); white-space: nowrap; }
+html.mfc-on .ec-cart .mfc-dm-row-discord { position: relative !important; overflow: visible !important; margin-top: 8px !important; }
+html.mfc-on .ec-cart .mfc-dm-row-discord .ec-radiogroup__item-wrap, html.mfc-on .ec-cart .mfc-dm-row-discord .ec-radiogroup__body, html.mfc-on .ec-cart .mfc-dm-row-discord .ec-radiogroup__container, html.mfc-on .ec-cart .mfc-dm-row-discord .ec-radiogroup__title { position: static !important; overflow: visible !important; }
+html.mfc-on .ec-cart .mfc-rec { position: absolute !important; margin: 0 !important; top: -10px; right: 14px; z-index: 2; line-height: 1 !important; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #3b2a00; background: linear-gradient(135deg, var(--mfc-gold1), var(--mfc-gold2)); padding: 4px 8px; border-radius: 999px; box-shadow: 0 3px 10px -3px rgba(255,159,26,.7); white-space: nowrap; }
 html.mfc-on .ec-cart .mfc-dm-row-discord { border-color: rgba(88,101,242,.35) !important; }
 html.mfc-on .ec-cart .mfc-dm-row-discord.ec-radiogroup__item--checked { border-color: #5865F2 !important; box-shadow: 0 0 0 3px rgba(88,101,242,.12), 0 8px 22px -12px rgba(88,101,242,.6) !important; }
 html.mfc-on .ec-cart .mfc-dc-on > :not(.mfc-dc) { display: none !important; }
@@ -284,6 +286,7 @@ html.mfc-on .ec-cart .mfc-dc ol { margin: 0 0 16px !important; padding: 0 !impor
 html.mfc-on .ec-cart .mfc-dc li { margin: 0 !important; padding: 0 !important; }
 html.mfc-on .ec-cart .mfc-dc-cta span { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 html.mfc-on .ec-cart .mfc-dc-cta.mfc-dm-instagram { background: linear-gradient(90deg, #f58529, #dd2a7b 45%, #8134af 78%, #515bd4) !important; }
+html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-height: 1.4 !important; }
 @media (prefers-reduced-motion: reduce) { html.mfc-on .ec-cart .mfc-dc, html.mfc-on .ec-cart .mfc-dc::after, html.mfc-on .ec-cart .mfc-dc-in::before { animation: none !important; } }
 `;
   var st = document.createElement('style'); st.id = 'mfc-css'; st.textContent = css;
