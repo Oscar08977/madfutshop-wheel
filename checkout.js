@@ -1,10 +1,19 @@
-/* MadFutShop checkout upgrade v1 (light premium)
+/* MadFutShop checkout upgrade v1 (light premium) - PREVIEW
    Cart + checkout restyle, clearer fields, progress bar, trust strip,
    sticky total bar on phones, express pay first, one-tap add-on.
    Load with: <script src="https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@<commit>/checkout.js" defer></script>
    To switch off: delete that one line in Ecwid. */
 (function () {
   if (window.__mfcLoaded) return; window.__mfcLoaded = true;
+
+  /* PREVIEW GATE: while true, only people who opened the site with ?mfcpreview=1 see the new checkout.
+     (?mfcpreview=0 turns it off again.) Set to false to show it to everyone. */
+  var PREVIEW_ONLY = true;
+  try {
+    var q = location.search.match(/[?&]mfcpreview=([01])/);
+    if (q) { if (q[1] === '1') localStorage.setItem('mfc_preview', '1'); else localStorage.removeItem('mfc_preview'); }
+    if (PREVIEW_ONLY && localStorage.getItem('mfc_preview') !== '1') return;
+  } catch (e) { if (PREVIEW_ONLY) return; }
 
   var CFG = {
     addon: { id: 869011220, name: '50K Coins', price: 7.00, label: 'Add 50K Coins to your order', img: '' },
