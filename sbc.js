@@ -15,7 +15,8 @@
 
   var IMG = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@60f23e9/sbc/';
   var PER_CARD = 0.15, CUR = '£';
-  var BUNDLE_ID = 883341821; /* Ecwid product id of "SBC Card Bundle" */
+  var BUNDLE_ID = 883341821; /* generic "SBC Card Bundle" (fallback) */
+  var PIDS = { 'malen-world-potm': 883341349, 'konsa-world-potm': 883338380, 'kane-world-potm': 883338381, varane: 883338382, zola: 883341351, blaszczykowski: 883341904, zabiri: 883341352 };
   var BUNDLE_OPT = 'SBC';
   var API = 'https://countapi.mileshilliard.com/api/v1/';
   /* extra info for SBCs already on the page */
@@ -367,15 +368,16 @@
   /* ---------- bundle ---------- */
   function buy(x, btn) {
     if (!BUNDLE_ID || !window.Ecwid || !Ecwid.Cart) { var q = document.querySelector('#mfq .mfq-launch'); if (q) q.click(); return; }
+    var PID = PIDS[x.id] || BUNDLE_ID;
     var old = btn.innerHTML; btn.innerHTML = 'Adding…'; btn.disabled = true;
     var opts = {}; opts[BUNDLE_OPT] = x.name + (x.rating ? ' ' + x.rating : '') + ' SBC';
     function fin(ok) {
       btn.disabled = false; btn.innerHTML = ok ? '✓ Added — going to cart' : old;
-      if (ok) setTimeout(function () { closeV(); Ecwid.openPage('cart'); }, 500); else Ecwid.openPage('product', { id: BUNDLE_ID });
+      if (ok) setTimeout(function () { closeV(); Ecwid.openPage('cart'); }, 500); else Ecwid.openPage('product', { id: PID });
     }
     try {
-      Ecwid.Cart.addProduct({ id: BUNDLE_ID, quantity: x.cards, options: opts, callback: function (s, p, cart) {
-        var ok = cart && cart.items && cart.items.some(function (i) { return i.product && i.product.id === BUNDLE_ID; }); fin(!!ok);
+      Ecwid.Cart.addProduct({ id: PID, quantity: x.cards, options: opts, callback: function (s, p, cart) {
+        var ok = cart && cart.items && cart.items.some(function (i) { return i.product && i.product.id === PID; }); fin(!!ok);
       } });
     } catch (e) { fin(false); }
   }

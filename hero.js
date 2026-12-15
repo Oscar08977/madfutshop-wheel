@@ -193,12 +193,12 @@
     var q = document.createElement('div'); q.id = 'mfh-ql';
     function card(href, img, c, d, title, sub, tag, act) {
       return '<a href="' + href + '"' + (act ? ' data-act="' + act + '"' : '') + ' style="--c:' + c + ';--d:' + d + '">' + (tag ? '<span class="tg">' + tag + '</span>' : '') +
-        '<span class="ic"><img alt="" src="' + QPIC + img + '"></span><span><b>' + title + '</b><small>' + sub + '</small></span></a>';
+        '<span class="ic"><img alt="" src="' + (/^https?:/.test(img) ? img : QPIC + img) + '"></span><span><b>' + title + '</b><small>' + sub + '</small></span></a>';
     }
     q.innerHTML = '<div class="in">' +
       card('/MadFutCodes', 'codes-gift.png', '#22d3ee', '0s', 'Daily Codes', 'Fresh free codes every day') +
       card('/sbcsolutions', 'sbc.png', '#e826d6', '-1.6s', 'SBC Solutions', 'Every group solved') +
-      card('#', 'wheel.png', '#ffb800', '-3.2s', 'Spin the Wheel', 'Win prizes every day', '', 'wheel') + '</div>';
+      card('#', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@197e2ca/menu/mf27.png', '#ffb800', '-3.2s', 'Spin the Wheel', 'Win prizes every day', '', 'wheel') + '</div>';
     q.addEventListener('click', function (e) {
       var a = e.target.closest('a[data-act="wheel"]'); if (!a) return;
       e.preventDefault(); var w = document.getElementById('mfs-btn'); if (w) w.click();
