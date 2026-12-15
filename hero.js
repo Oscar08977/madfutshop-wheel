@@ -15,7 +15,7 @@
   var SHOP = '/products';
 
   var SHIELD = '<svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 6 L110 24 V64 C110 100 88 124 60 134 C32 124 10 100 10 64 V24 Z" fill="#111"/><path d="M60 24 L94 36 V64 C94 90 79 108 60 116 C41 108 26 90 26 64 V36 Z" fill="none" stroke="#fff" stroke-width="7"/><path d="M40 70 L55 85 L82 54" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var CLOCK = '<svg viewBox="0 0 140 140" aria-hidden="true"><path d="M114 70 A44 44 0 1 1 92 32" fill="none" stroke="#111" stroke-width="12" stroke-linecap="round"/><path d="M84 12 L118 28 L92 52 Z" fill="#111"/><text x="64" y="86" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="46" fill="#111">24</text><text x="112" y="70" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="17" fill="#111">hr</text></svg>';
+  var CLOCK = '<svg viewBox="0 0 156 140" aria-hidden="true"><path d="M114 70 A44 44 0 1 1 92 32" fill="none" stroke="#111" stroke-width="12" stroke-linecap="round"/><path d="M84 12 L118 28 L92 52 Z" fill="#111"/><text x="64" y="86" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="46" fill="#111">24</text><text x="138" y="66" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="20" fill="#111">hr</text></svg>';
   var STARS = '<span class="mfh-stars" aria-label="5 stars">★★★★★</span>';
 
   var css = `
