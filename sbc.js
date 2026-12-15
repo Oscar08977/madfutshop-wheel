@@ -202,6 +202,27 @@
     '#mfsv .by{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border:0;border-radius:14px;cursor:pointer;font:600 14.5px "Clash Display",sans-serif;color:#1a1300;background:linear-gradient(135deg,#ffe27a,#ffb800);box-shadow:0 8px 22px -8px rgba(255,190,0,.8);position:relative;overflow:hidden}',
     '#mfsv .bn{font-size:11px;line-height:1.35;color:rgba(255,255,255,.5);text-align:center}',
     '@media(max-width:380px){#mfsv .vq{display:none}}',
+    '#mfsv .gt i{font-style:normal;display:none}#mfsv .gt em{font-style:normal}',
+    '#mfsv .gb,#mfsv .pg{display:none}',
+    /* iPhone / small screens: one group at a time */
+    '@media(max-width:599px){'+
+      '#mfsv .hd{padding:10px 10px 6px 12px}#mfsv .hd img{width:30px;height:40px}#mfsv .hd b{font-size:15.5px}#mfsv .hd small{font-size:11px}#mfsv .x{width:32px;height:32px;font-size:18px}'+
+      '#mfsv .gb{display:flex;align-items:center;gap:8px;margin:0 10px 8px;padding:6px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}'+
+      '#mfsv .gp,#mfsv .gn{flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer}'+
+      '#mfsv .gl{flex:1;min-width:0}#mfsv .gl b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mfsv .gl small{display:block;font-size:11px;color:rgba(255,255,255,.55)}'+
+      '#mfsv .rt{flex:0 0 auto;height:34px;padding:0 10px;border-radius:10px;border:1px solid rgba(138,92,255,.5);background:rgba(138,92,255,.18);color:#e6dcff;font:600 11.5px "Clash Display",sans-serif;cursor:pointer;white-space:nowrap}'+
+      '#mfsv .rt span{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;margin-left:4px;border-radius:9px;background:#8a5cff;color:#fff;font-size:10px}'+
+      '#mfsv .rqo .rt{background:#8a5cff;color:#fff}'+
+      '#mfsv .gt{gap:5px;padding:0 10px 6px}#mfsv .gt button{width:28px;height:28px;padding:0;border-radius:50%;font-size:11px;display:inline-flex;align-items:center;justify-content:center}#mfsv .gt i{display:inline}#mfsv .gt em{display:none}'+
+      '#mfsv .pg{display:block;height:3px;margin:0 10px 8px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}#mfsv .pg span{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#8a5cff,#35f0d0);transition:width .3s}'+
+      '#mfsv .rq,#mfsv .nt{display:none!important}'+
+      '#mfsv .rqo .rq{display:flex!important;flex-wrap:wrap;overflow:visible;margin:0 10px 8px;padding:10px;border-radius:14px;background:rgba(138,92,255,.1);border:1px solid rgba(138,92,255,.3)}'+
+      '#mfsv .rqo .nt{display:block!important;margin:0 10px 8px}'+
+      '#mfsv .rqo .rq.none{display:none!important}'+
+      '#mfsv .nv{display:none}#mfsv .im{padding:2px 10px 6px}'+
+      '#mfsv .ft{padding:2px 10px 10px;gap:6px}#mfsv .vq{display:none}#mfsv .ok{height:32px;padding:0 11px;font-size:12px}#mfsv .vb button{height:32px;min-width:40px;font-size:12px}'+
+      '#mfsv .by{height:44px;font-size:14px;border-radius:13px}#mfsv .bn{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+    '}',
     '@media(min-width:600px) and (max-width:999px){#mfsv{align-items:center}#mfsv .sh{width:min(640px,94vw);height:min(92vh,980px);height:min(92dvh,980px);border-radius:24px;border-bottom:1px solid rgba(255,255,255,.12)}}',
     /* laptop / iPad landscape: image left, info right */
     '@media(min-width:1000px){#mfsv{align-items:center}#mfsv .sh{width:min(1040px,94vw);height:min(88vh,820px);border-radius:24px;border-bottom:1px solid rgba(255,255,255,.12)}#mfsv .hd{padding:16px 16px 10px 20px}#mfsv .hd img{width:46px;height:60px}#mfsv .hd b{font-size:21px}#mfsv .gt{padding:0 20px 12px}#mfsv .gt button{height:34px;font-size:13px;padding:0 14px}#mfsv .bd{flex-direction:row;gap:22px;padding:0 20px 20px}#mfsv .im{order:0;flex:1 1 55%;padding:6px 40px;border-radius:20px;background:rgba(0,0,0,.18)}#mfsv .nv{width:40px;height:40px;font-size:20px}#mfsv .nv.p{left:10px}#mfsv .nv.n{right:10px}#mfsv .sd{display:flex;flex-direction:column;flex:0 0 340px;min-height:0;overflow-y:auto;gap:12px}#mfsv .rq{order:0;flex-wrap:wrap;overflow:visible;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}#mfsv .rq b{display:block;width:100%;font-size:14px;font-weight:600;margin-bottom:4px}#mfsv .rq span{font-size:12px;padding:5px 10px}#mfsv .nt{order:0;margin:0;font-size:12.5px;padding:10px 12px}#mfsv .ft{order:0;margin-top:auto;padding:0;gap:10px}#mfsv .by{height:52px;font-size:15px}#mfsv .bn{font-size:12px}}',
@@ -338,7 +359,8 @@
     V = el('div'); V.id = 'mfsv';
     var gn = x.groupNames || [], labels = x.images.map(function (_, i) { return i === 0 ? 'Player' : '#' + i + (gn[i - 1] ? ' – ' + gn[i - 1] : ''); });
     V.innerHTML = '<div class="sh" role="dialog" aria-label="' + esc(x.name) + ' solution"><div class="hd"><img src="' + esc(x.card) + '" alt=""><div class="tt"><b>' + esc(x.name) + (x.rating ? ' · ' + esc(x.rating) : '') + '</b><small>' + x.groups + ' groups · ' + x.cards + ' cards</small></div><button type="button" class="x" aria-label="Close">×</button></div>' +
-      '<div class="gt">' + labels.map(function (l, i) { return '<button type="button" data-i="' + i + '">' + l + '</button>'; }).join('') + '</div>' +
+      '<div class="gb"><button type="button" class="gp" aria-label="Previous group">‹</button><div class="gl"><b></b><small></small></div><button type="button" class="rt"></button><button type="button" class="gn" aria-label="Next group">›</button></div>' +
+      '<div class="gt">' + labels.map(function (l, i) { return '<button type="button" data-i="' + i + '"><i>' + (i === 0 ? '★' : i) + '</i><em>' + l + '</em></button>'; }).join('') + '</div><div class="pg"><span></span></div>' +
       '<div class="bd"><div class="im"><button type="button" class="nv p" aria-label="Previous">‹</button><div class="st"></div><button type="button" class="nv n" aria-label="Next">›</button></div>' +
       '<div class="sd"><div class="rq"></div>' + (x.note ? '<div class="nt">💡 ' + esc(x.note) + '</div>' : '') +
       '<div class="ft"><div class="fr"><button type="button" class="ok"></button><div class="vt"><span class="vq"></span><div class="vb"><button type="button" class="up">👍 <span></span></button><button type="button" class="dn">👎</button></div></div></div>' +
@@ -350,6 +372,9 @@
     V.querySelector('.x').addEventListener('click', closeV);
     [].forEach.call(V.querySelectorAll('.gt button'), function (b) { b.addEventListener('click', function () { show(+b.dataset.i); }); });
     V.querySelector('.p').addEventListener('click', function () { show(idx - 1); });
+    V.querySelector('.gp').addEventListener('click', function () { show(idx - 1); });
+    V.querySelector('.gn').addEventListener('click', function () { show(idx + 1); });
+    V.querySelector('.rt').addEventListener('click', function () { V.querySelector('.sh').classList.toggle('rqo'); });
     V.querySelector('.n').addEventListener('click', function () { show(idx + 1); });
     var im = V.querySelector('.im'), sx = null;
     im.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
@@ -371,7 +396,13 @@
     }
     var rq = V.querySelector('.rq'), rl = idx > 0 && cur.reqs && cur.reqs[idx - 1];
     rq.innerHTML = rl ? '<b>' + esc('#' + idx + (cur.groupNames && cur.groupNames[idx - 1] ? ' – ' + cur.groupNames[idx - 1] : '') + ' requirements') + '</b>' + rl.map(function (r) { return '<span>' + esc(r) + '</span>'; }).join('') : '';
-    rq.style.display = rl ? '' : 'none';
+    rq.style.display = rl ? '' : 'none'; rq.classList.toggle('none', !rl);
+    var gnm = cur.groupNames && cur.groupNames[idx - 1];
+    V.querySelector('.gl b').textContent = idx === 0 ? cur.name : '#' + idx + (gnm ? ' ' + gnm : '');
+    V.querySelector('.gl small').textContent = idx === 0 ? 'The reward' : 'Group ' + idx + ' of ' + (n - 1);
+    var rt = V.querySelector('.rt'); rt.style.display = rl ? '' : 'none'; rt.innerHTML = rl ? 'Requirements <span>' + rl.length + '</span>' : '';
+    V.querySelector('.pg span').style.width = (idx / (n - 1) * 100) + '%';
+
     [].forEach.call(V.querySelectorAll('.gt button'), function (b) { var on = +b.dataset.i === idx; b.classList.toggle('on', on); if (on && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
     var nx = cur.images[(idx + 1) % n]; (new Image()).src = nx;
   }
