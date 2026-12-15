@@ -392,6 +392,7 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
     TIERS.forEach(function (t) { if (cartInfo.sub >= t.min) tier = t; });
     return tier.offers.filter(function (o) { return cartInfo.ids.indexOf(o.id) === -1; }).slice(0, 2);
   }
+  var ADDON_OPTS = { '--> Super Savers:': 'No Thanks!' };
   function addon(cart) {
     var prods = $('.ec-cart__products', cart), box = $('.mfc-upsell', cart);
     var offers = (stepIndex() === 1 && prods && cartInfo && cartInfo.sub > 0) ? pickOffers() : [];
@@ -407,8 +408,14 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
       row.querySelector('b').textContent = offers[i].name;
       row.querySelector('button').addEventListener('click', function () {
         var btn = this, id = offers[i].id; addonBusy = true; btn.disabled = true; btn.textContent = 'Adding…';
-        try { Ecwid.Cart.addProduct({ id: id, quantity: 1, callback: function (ok) { addonBusy = false; if (ok) { btn.textContent = 'Added ✓'; refreshCartIds(); } else { btn.disabled = false; btn.textContent = '+ Add'; } } }); }
-        catch (e) { location.href = '/products/p' + id; }
+        var fail = function () { addonBusy = false; btn.disabled = false; btn.textContent = '+ Add'; try { Ecwid.openPage('product', { id: id }); } catch (e) {} };
+        try {
+          // every add-on product has a required "Super Savers" choice; send "No Thanks!" so the add goes through
+          Ecwid.Cart.addProduct({ id: id, quantity: 1, options: ADDON_OPTS, callback: function (ok, p, c) {
+            var inCart = c && c.items && c.items.some(function (it) { return it.product && it.product.id === id; });
+            if (ok && inCart) { addonBusy = false; btn.textContent = 'Added ✓'; refreshCartIds(); } else fail();
+          } });
+        } catch (e) { fail(); }
       });
     });
   }
