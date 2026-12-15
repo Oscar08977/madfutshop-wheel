@@ -21,12 +21,29 @@
   /* extra info for SBCs already on the page */
   var META = { zabiri: { cat: 'standard', groupNames: ['Morocco', 'Málaga CF', 'Real Sociedad', 'Levante', 'La Liga'] } };
   /* SBCs hosted with this script (newest first). These show above the ones in the page's own list. */
-  var KX = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@e7e06be/sbc/';
+  var KX = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@8da2429/sbc/';
   var EXTRA = [
     { id: 'kane-world-potm', name: 'Kane World POTM', rating: 97, tag: 'New', cat: 'madfut', added: '2026-12-15',
-      card: KX + 'kane/card.webp',
-      images: [KX + 'kane/player.jpg'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13].map(function (n) { return KX + 'kane/g' + n + '.jpg'; })),
-      groupNames: ['England', 'Croatia', 'Czechia', 'FC Augsburg', '', 'RB Leipzig', 'Arsenal', 'Borussia Dortmund', '', '', '', '', ''],
+      card: KX + 'kane/card.webp', cards: 146,
+      images: [KX + 'kane/player.jpg'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(function (n) { return KX + 'kane/g' + n + '.jpg'; })),
+      groupNames: ['England', 'Croatia', 'Czech Republic', 'Augsburg', 'Viking', 'RB Leipzig', 'Arsenal', 'Borussia Dortmund',
+        '18-19 Champions League', 'EURO 2024', '2026 World Cup', "2026 Ballon d'Or", 'World POTM Nominee', "Kane's Hybrid"],
+      reqs: [
+        ['England: 11', 'Leagues: min 6', 'Card types: min 4', 'Team rating: min 83', 'Chemistry: 33', 'Players: 11'],
+        ['Croatia: 11', 'Leagues: min 6', 'Team rating: min 79', 'Chemistry: min 30', 'Players: 11'],
+        ['Czech Republic: 11', 'Leagues: min 6', 'Team rating: min 76', 'Chemistry: min 30', 'Players: 11'],
+        ['Augsburg: 11', 'Nations: min 9', 'Card types: min 3', 'Chemistry: min 30', 'Players: 11'],
+        ['Viking: 11', 'Nations: min 6', 'Card types: min 3', 'Chemistry: min 30', 'Players: 11'],
+        ['RB Leipzig: 11', 'Nations: min 8', 'Card types: min 4', 'Team rating: min 79', 'Chemistry: min 30', 'Players: 11'],
+        ['Arsenal: 11', 'Nations: min 7', 'Special cards: min 2', 'Team rating: min 83', 'Chemistry: min 30', 'Players: 11'],
+        ['Borussia Dortmund: 11', 'Nations: min 9', 'Card types: min 4', 'Chemistry: min 30', 'Players: 11'],
+        ['Liverpool: min 1', 'Borussia Dortmund: min 1', 'Lombardia FC: min 1', 'Barcelona: min 1', 'Nations: min 5', 'Special cards: min 1', 'Icons & Heroes: max 1', 'Chemistry: 33', 'Players: 11'],
+        ['Spain: min 1', 'Netherlands: min 1', 'Switzerland: min 1', 'Slovakia: min 1', 'Leagues: min 4', 'Icons & Heroes: max 1', 'Chemistry: min 31', 'Players: 11'],
+        ['Norway: min 1', 'Mexico: min 1', 'Argentina: min 1', 'France: min 1', 'Croatia: min 1', 'Leagues: min 4', 'Icons & Heroes: max 1', 'Chemistry: 33', 'Players: 11'],
+        ['C. Ronaldo: min 1', 'Messi: min 1', 'Rodri: min 1', 'Charlton: min 1', 'Card types: min 6', 'Leagues: min 4', 'Nations: min 4', 'Icons & Heroes: max 1'],
+        ['Kane: min 1', 'Olise: min 1', 'Lamine Yamal: min 1', 'World POTM Nominee: 3', 'Players: 3'],
+        ['England: min 1', 'Bayern München: min 1', 'Spurs: min 1', 'Special cards: min 2', 'Icons & Heroes: max 1', 'Leagues: min 5', 'Nations: min 5', 'Team rating: min 85', 'Chemistry: 33', 'Players: 11']
+      ],
       note: 'Hybrid groups: no icons, except Charlton, who you need.',
       credit: 'u/michelhallal10 on r/MADFUT' }
   ];
@@ -152,6 +169,9 @@
     '#mfsv .hd small{color:rgba(255,255,255,.6);font-size:12.5px}',
     '#mfsv .x{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font-size:20px;line-height:1;cursor:pointer}',
     '#mfsv .nt{margin:0 16px 10px;padding:9px 12px;border-radius:12px;background:rgba(255,211,77,.1);border:1px solid rgba(255,211,77,.3);color:#ffe9a6;font-size:12.5px;line-height:1.35}',
+    '#mfsv .rq{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 16px 10px}',
+    '#mfsv .rq b{width:100%;font-size:13px;font-weight:600;margin-bottom:2px}',
+    '#mfsv .rq span{font-size:11.5px;font-weight:500;padding:4px 9px;border-radius:999px;background:rgba(138,92,255,.16);border:1px solid rgba(138,92,255,.35);color:#e6dcff}',
     '#mfsv .gt{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}',
     '#mfsv .gt::-webkit-scrollbar{display:none}',
     '#mfsv .gt button{flex:0 0 auto;height:32px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:600 12.5px "Clash Display",sans-serif;cursor:pointer}',
@@ -314,7 +334,7 @@
     V.innerHTML = '<div class="sh" role="dialog" aria-label="' + esc(x.name) + ' solution"><div class="hd"><img src="' + esc(x.card) + '" alt=""><div class="tt"><b>' + esc(x.name) + (x.rating ? ' · ' + esc(x.rating) : '') + '</b><small>' + x.groups + ' groups · ' + x.cards + ' cards</small></div><button type="button" class="x" aria-label="Close">×</button></div>' +
       (x.note ? '<div class="nt">💡 ' + esc(x.note) + '</div>' : '') +
       '<div class="gt">' + labels.map(function (l, i) { return '<button type="button" data-i="' + i + '">' + l + '</button>'; }).join('') + '</div>' +
-      '<div class="im"><button type="button" class="nv p" aria-label="Previous">‹</button><div class="st"></div><button type="button" class="nv n" aria-label="Next">›</button></div>' +
+      '<div class="rq"></div><div class="im"><button type="button" class="nv p" aria-label="Previous">‹</button><div class="st"></div><button type="button" class="nv n" aria-label="Next">›</button></div>' +
       '<div class="ft"><div class="fr"><button type="button" class="ok"></button><div class="fr" style="gap:8px"><span class="vq"></span><div class="vb"><button type="button" class="up">👍 <span></span></button><button type="button" class="dn">👎</button></div></div></div>' +
       '<button type="button" class="by">⚡ Skip it — get all ' + x.cards + ' cards for ' + money(x.price) + '</button><div class="bn">Cards of your choice, delivered same day · ' + money(PER_CARD) + ' per card' + (x.credit ? '<br>Solution credit: ' + esc(x.credit) : '') + '</div></div></div>';
     document.body.appendChild(V); document.documentElement.classList.add('mfsv-lock');
@@ -344,6 +364,9 @@
       im2.src = src;
     }
     st.style.position = 'relative'; st.style.zIndex = '1';
+    var rq = V.querySelector('.rq'), rl = idx > 0 && cur.reqs && cur.reqs[idx - 1];
+    rq.innerHTML = rl ? '<b>' + esc('#' + idx + (cur.groupNames && cur.groupNames[idx - 1] ? ' – ' + cur.groupNames[idx - 1] : '') + ' requirements') + '</b>' + rl.map(function (r) { return '<span>' + esc(r) + '</span>'; }).join('') : '';
+    rq.style.display = rl ? '' : 'none';
     [].forEach.call(V.querySelectorAll('.gt button'), function (b) { var on = +b.dataset.i === idx; b.classList.toggle('on', on); if (on && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
     var nx = cur.images[(idx + 1) % n]; (new Image()).src = nx;
   }
