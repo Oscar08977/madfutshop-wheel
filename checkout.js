@@ -237,6 +237,45 @@ html.mfc-on .ec-cart .ec-radiogroup__text.mfc-empty { display: none !important; 
 html.mfc-on .ec-cart .ec-radiogroup__title { font-size: 15px !important; line-height: 1.3 !important; margin: 0 !important; display: flex !important; align-items: center !important; gap: 8px !important; }
 html.mfc-on .ec-cart .ec-radiogroup .form-control__radio-view { width: 20px !important; height: 20px !important; }
 html.mfc-on .ec-cart .ec-radiogroup__item--checked { background: #fbfaff !important; }
+
+/* delivery: brand icons, recommended badge, info cards */
+html.mfc-on .ec-cart .ec-cart-step .ec-radiogroup__item .ec-radiogroup__title::before { display: none !important; content: none !important; background: none !important; width: 0 !important; height: 0 !important; }
+html.mfc-on .ec-cart .mfc-dm-ico { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; color: #fff; background: var(--b); box-shadow: 0 4px 12px -3px var(--g); transition: box-shadow .25s, transform .25s; }
+html.mfc-on .ec-cart .mfc-dm-ico svg { width: 17px; height: 17px; display: block; }
+html.mfc-on .ec-cart .ec-radiogroup__item--checked .mfc-dm-ico { box-shadow: 0 0 0 3px #fff, 0 0 16px 2px var(--g); transform: scale(1.04); }
+html.mfc-on .ec-cart .mfc-dm-discord { --b: #5865F2; --g: rgba(88,101,242,.55); }
+html.mfc-on .ec-cart .mfc-dm-instagram { --b: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); --g: rgba(214,36,159,.5); }
+html.mfc-on .ec-cart .mfc-dm-whatsapp { --b: #25D366; --g: rgba(37,211,102,.55); }
+html.mfc-on .ec-cart .mfc-dm-sms { --b: linear-gradient(180deg, #5ac8fa, #0a84ff); --g: rgba(10,132,255,.5); }
+html.mfc-on .ec-cart .mfc-rec { margin-left: auto; flex-shrink: 0; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #3b2a00; background: linear-gradient(135deg, var(--mfc-gold1), var(--mfc-gold2)); padding: 4px 8px; border-radius: 999px; box-shadow: 0 3px 10px -3px rgba(255,159,26,.7); white-space: nowrap; }
+html.mfc-on .ec-cart .mfc-dm-row-discord { border-color: rgba(88,101,242,.35) !important; }
+html.mfc-on .ec-cart .mfc-dm-row-discord.ec-radiogroup__item--checked { border-color: #5865F2 !important; box-shadow: 0 0 0 3px rgba(88,101,242,.12), 0 8px 22px -12px rgba(88,101,242,.6) !important; }
+html.mfc-on .ec-cart .mfc-dc-on > :not(.mfc-dc) { display: none !important; }
+html.mfc-on .ec-cart .mfc-dc-on { margin-top: 14px !important; }
+html.mfc-on .ec-cart .mfc-dc { position: relative; border-radius: 18px; padding: 1.5px; background: conic-gradient(from var(--a, 0deg), var(--c1), var(--c2), var(--c1)); box-shadow: 0 14px 40px -18px var(--g); animation: mfcSpin 6s linear infinite; isolation: isolate; }
+html.mfc-on .ec-cart .mfc-dc::after { content: ""; position: absolute; inset: -6px; border-radius: 24px; background: radial-gradient(60% 60% at 50% 0%, var(--g), transparent 70%); opacity: .55; z-index: -1; filter: blur(14px); animation: mfcPulse 3.2s ease-in-out infinite; }
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes mfcSpin { to { --a: 360deg; } }
+@keyframes mfcPulse { 50% { opacity: .9; } }
+@keyframes mfcShine { 0% { transform: translateX(-120%) skewX(-20deg); } 55%,100% { transform: translateX(320%) skewX(-20deg); } }
+html.mfc-on .ec-cart .mfc-dc-in { position: relative; overflow: hidden; border-radius: 16.5px; background: radial-gradient(120% 80% at 100% 0%, rgba(255,255,255,.07), transparent 60%), linear-gradient(160deg, #1d1640 0%, #120d2a 100%); color: #fff; padding: 18px 18px 16px; }
+html.mfc-on .ec-cart .mfc-dc-in::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 35%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent); animation: mfcShine 5s ease-in-out infinite; pointer-events: none; }
+html.mfc-on .ec-cart .mfc-dc-h { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+html.mfc-on .ec-cart .mfc-dc-h .mfc-dm-ico { flex-basis: 42px; width: 42px; height: 42px; border-radius: 12px; box-shadow: 0 0 22px -2px var(--g); }
+html.mfc-on .ec-cart .mfc-dc-h .mfc-dm-ico svg { width: 23px; height: 23px; }
+html.mfc-on .ec-cart .mfc-dc-t { font-size: 18px; font-weight: 700; line-height: 1.15; letter-spacing: .01em; color: #fff; }
+html.mfc-on .ec-cart .mfc-dc-s { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+html.mfc-on .ec-cart .mfc-dc-p { font-size: 11px; font-weight: 600; color: #cfc8ff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); padding: 3px 8px; border-radius: 999px; }
+html.mfc-on .ec-cart .mfc-dc-p.gold { color: #3b2a00; background: linear-gradient(135deg, var(--mfc-gold1), var(--mfc-gold2)); border: 0; }
+html.mfc-on .ec-cart .mfc-dc ol { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+html.mfc-on .ec-cart .mfc-dc li { display: flex; gap: 11px; align-items: flex-start; font-size: 14px; line-height: 1.4; color: #e9e6ff; }
+html.mfc-on .ec-cart .mfc-dc li b { color: #fff; font-weight: 700; }
+html.mfc-on .ec-cart .mfc-dc li > span:first-child { flex: 0 0 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #3b2a00; background: linear-gradient(135deg, var(--mfc-gold1), var(--mfc-gold2)); margin-top: -1px; }
+html.mfc-on .ec-cart .mfc-dc-cta { display: flex !important; align-items: center; justify-content: center; gap: 9px; width: 100%; box-sizing: border-box; padding: 13px 16px; border-radius: 12px; background: var(--b); color: #fff !important; -webkit-text-fill-color: #fff; text-decoration: none !important; font-weight: 700; font-size: 15px; box-shadow: 0 8px 22px -8px var(--g); transition: transform .15s, box-shadow .15s; }
+html.mfc-on .ec-cart .mfc-dc-cta:hover { transform: translateY(-1px); box-shadow: 0 12px 26px -8px var(--g); }
+html.mfc-on .ec-cart .mfc-dc-cta svg { width: 18px; height: 18px; }
+html.mfc-on .ec-cart .mfc-dc-n { margin: 10px 0 0; text-align: center; font-size: 12px; color: #a59fd0; }
+@media (prefers-reduced-motion: reduce) { html.mfc-on .ec-cart .mfc-dc, html.mfc-on .ec-cart .mfc-dc::after, html.mfc-on .ec-cart .mfc-dc-in::before { animation: none !important; } }
 `;
   var st = document.createElement('style'); st.id = 'mfc-css'; st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
@@ -454,6 +493,67 @@ html.mfc-on .ec-cart .ec-radiogroup__item--checked { background: #fbfaff !import
   }
   window.addEventListener('scroll', paint, { passive: true });
 
+
+  /* ---------------- delivery methods ---------------- */
+  var ICO = {
+    discord: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.4C.6 9 -.3 13.5.2 18a19.7 19.7 0 0 0 6 3l1.3-2a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.6 19.6 0 0 0 6-3c.5-5.2-.9-9.7-3.5-13.6zM8.3 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm7.4 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>',
+    sms: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11.1c0 2.5 1.4 4.8 3.7 6.3L5 21l4-2.2c1 .3 2 .4 3 .4 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg>'
+  };
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var ORDER_STEP = 'Find your <b>order number</b> in your confirmation email (e.g. <b>#4HYRA</b>).';
+  var METHODS = {
+    discord: { t: 'Discord pickup', c1: '#5865F2', c2: '#9aa4ff', rec: true,
+      steps: [ORDER_STEP, 'Join our Discord server, <b>MadFUT Store 27</b>.', 'Go to <b>#tickets</b> and open a <b>Shop</b> ticket.', 'Send your order number and our staff will deliver it.'],
+      cta: 'Join our Discord', href: 'https://discord.gg/Gkxj2jzgsv' },
+    instagram: { t: 'Instagram pickup', c1: '#d6249f', c2: '#fd5949',
+      steps: [ORDER_STEP, 'Message our official account, <b>@madfutstore27</b>.', 'Send your order number and our staff will deliver it.'],
+      cta: 'Message @madfutstore27', href: 'https://ig.me/m/madfutstore27' },
+    whatsapp: { t: 'WhatsApp pickup', c1: '#25D366', c2: '#9bf0b8',
+      steps: [ORDER_STEP, 'Join our official <b>WhatsApp community</b>.', 'Send your order number and our staff will deliver it.'],
+      cta: 'Join WhatsApp community', href: 'https://chat.whatsapp.com/GdM1cWgg2TCC6RvaNj99X1' },
+    sms: { t: 'SMS pickup', c1: '#0a84ff', c2: '#5ac8fa',
+      steps: [ORDER_STEP, 'Text your order number to <b>+353 89 947 9063</b>.', 'Our staff will reply and deliver your order.'],
+      cta: 'Text +353 89 947 9063', href: 'sms:+353899479063' }
+  };
+  function methodOf(item) {
+    var t = (item.querySelector('.ec-radiogroup__title') || item).textContent.toLowerCase();
+    if (/discord/.test(t)) return 'discord'; if (/instagram/.test(t)) return 'instagram';
+    if (/whatsapp/.test(t)) return 'whatsapp'; if (/\bsms\b|text us/.test(t)) return 'sms'; return '';
+  }
+  function delivery(cart) {
+    var step = $('.ec-cart-step--current', cart);
+    var items = step ? $$('.ec-radiogroup__item', step) : [];
+    var any = false, picked = '';
+    items.forEach(function (it) {
+      var m = methodOf(it); if (!m || !it.querySelector('input[name="delivery-shipping-option"]')) return;
+      any = true;
+      var title = it.querySelector('.ec-radiogroup__title');
+      if (title && !title.querySelector('.mfc-dm-ico')) {
+        var ic = document.createElement('span'); ic.className = 'mfc-dm-ico mfc-dm-' + m; ic.innerHTML = ICO[m];
+        title.insertBefore(ic, title.firstChild);
+        if (METHODS[m].rec) { var r = document.createElement('span'); r.className = 'mfc-rec'; r.textContent = 'Recommended'; title.appendChild(r); }
+      }
+      it.classList.add('mfc-dm-row-' + m);
+      var inp = it.querySelector('input'); if (inp && inp.checked) picked = m;
+    });
+    var desc = step && $('.ec-cart-step__section--description', step);
+    if (!any || !desc) return;
+    var card = $('.mfc-dc', desc);
+    if (!picked) { desc.classList.remove('mfc-dc-on'); if (card) card.remove(); return; }
+    if (card && card.getAttribute('data-m') === picked) { desc.classList.add('mfc-dc-on'); return; }
+    if (card) card.remove();
+    var M = METHODS[picked];
+    card = document.createElement('div'); card.className = 'mfc-dc mfc-dm-' + picked; card.setAttribute('data-m', picked);
+    card.style.setProperty('--c1', M.c1); card.style.setProperty('--c2', M.c2);
+    card.innerHTML = '<div class="mfc-dc-in"><div class="mfc-dc-h"><span class="mfc-dm-ico mfc-dm-' + picked + '">' + ICO[picked] + '</span><div><div class="mfc-dc-t">' + M.t + '</div><div class="mfc-dc-s"><span class="mfc-dc-p">⚡ Less than 5 minutes</span>' + (M.rec ? '<span class="mfc-dc-p gold">★ Recommended</span>' : '') + '</div></div></div>' +
+      '<ol>' + M.steps.map(function (x, i) { return '<li><span>' + (i + 1) + '</span><span>' + x + '</span></li>'; }).join('') + '</ol>' +
+      '<a class="mfc-dc-cta mfc-dm-' + picked + '" href="' + M.href + '"' + (/^https/.test(M.href) ? ' target="_blank" rel="noopener"' : '') + '>' + ICO[picked] + '<span>' + M.cta + '</span>' + ARROW + '</a>' +
+      '<p class="mfc-dc-n">You can open this link now or after you pay.</p></div>';
+    desc.appendChild(card); desc.classList.add('mfc-dc-on');
+  }
+
   /* ---------------- main loop ---------------- */
   var queued = false;
   var ready = false; // never touch the page until Ecwid has finished building it
@@ -465,7 +565,7 @@ html.mfc-on .ec-cart .ec-radiogroup__item--checked { background: #fbfaff !import
     if (!on || !cart) { H.classList.remove('mfc-cart'); if (bar) bar.classList.remove('on'); return; }
     if (mo) mo.disconnect();
     try {
-      cleanText(cart); var foot = $('.ec-footer'); if (foot) cleanText(foot); progress(cart); trust(cart); fields(cart); tidy(cart); express(cart); expand(cart); addon(cart); sticky(cart);
+      cleanText(cart); var foot = $('.ec-footer'); if (foot) cleanText(foot); progress(cart); trust(cart); fields(cart); tidy(cart); express(cart); expand(cart); addon(cart); sticky(cart); delivery(cart);
     } catch (e) { if (window.console) console.warn('[mfc]', e); }
     if (mo) mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
