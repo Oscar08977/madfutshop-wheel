@@ -1,10 +1,10 @@
-/* MadFutShop homepage hero v1 (PREVIEW)
+/* MadFutShop homepage hero v3 (LIVE)
    Preview on: madfutshop.com/?heropreview=1   off: ?heropreview=0
    Replaces the flat Christmas cover picture with an animated version:
    cards slide out from behind the MF card, snow falls, background blends into the header. */
 (function () {
   if (window.__mfhLoaded) return; window.__mfhLoaded = 1;
-  var PREVIEW_ONLY = true;
+  var PREVIEW_ONLY = false;
   try {
     var qp = location.search.match(/[?&]heropreview=([01])/);
     if (qp) localStorage.setItem('mfh_preview', qp[1]);
