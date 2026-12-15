@@ -1,4 +1,4 @@
-/* MadFutShop homepage hero v3 (LIVE)
+/* MadFutShop homepage hero v4 (LIVE) + quick links
    Preview on: madfutshop.com/?heropreview=1   off: ?heropreview=0
    Replaces the flat Christmas cover picture with an animated version:
    cards slide out from behind the MF card, snow falls, background blends into the header. */
@@ -164,8 +164,8 @@
     if (!document.getElementById('mfh-ql-css')) {
       var st = document.createElement('style'); st.id = 'mfh-ql-css';
       st.textContent =
-        '#mfh-ql{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:980px;margin:0 auto;padding:30px 20px 6px;font-family:"Clash Display",Poppins,system-ui,sans-serif;transition:opacity .35s,transform .35s}' +
-        'html.mfq-hide #mfh-ql,body:has(.ins-tile--open-menu) #mfh-ql{opacity:0;transform:translateY(12px);pointer-events:none}' +
+        '#mfh-ql{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:980px;margin:0 auto;padding:30px 20px 10px;background:#000;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax);font-family:"Clash Display",Poppins,system-ui,sans-serif;transition:opacity .35s,transform .35s}' +
+        'html.mfm-open #mfh-ql,html.mfq-hide #mfh-ql,body:has(.ins-tile--open-menu) #mfh-ql{opacity:0;transform:translateY(12px);pointer-events:none}' +
         '#mfh-ql a{--c:#fff;position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(160deg,#1d1742,#100c27);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 0 24px -8px var(--c),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;transition:transform .25s,box-shadow .25s;opacity:0;animation:mfqlIn .6s cubic-bezier(.2,.8,.2,1) forwards}' +
         '#mfh-ql a:nth-child(2){animation-delay:.1s}#mfh-ql a:nth-child(3){animation-delay:.2s}' +
         '#mfh-ql a:hover{transform:translateY(-3px);box-shadow:0 0 34px -6px var(--c),inset 0 1px 0 rgba(255,255,255,.1)}' +
