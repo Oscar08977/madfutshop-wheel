@@ -23,7 +23,13 @@
   /* SBCs hosted with this script (newest first). These show above the ones in the page's own list. */
   var KX = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@8da2429/sbc/';
   var KX2 = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@d5e6ad1/sbc/';
+  var KX3 = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@9f35226/sbc/';
   var EXTRA = [
+    { id: 'malen-world-potm', name: 'Malen World POTM', rating: 94, tag: 'New', cat: 'madfut', added: '2026-12-15',
+      card: KX3 + 'malen/card.webp', cards: 146,
+      images: [KX3 + 'malen/card.webp'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(function (n) { return KX3 + 'malen/g' + n + '.jpg'; })),
+      groupNames: ['Netherlands', 'Manchester United', 'Sassuolo', 'Greece', 'Germany', 'Parma', 'Paris Saint-Germain', '', '', '', '', '', 'World POTM Nominee', "Malen's Hybrid"],
+      credit: 'u/tm4p29 on r/MADFUT' },
     { id: 'konsa-world-potm', name: 'Konsa World POTM', rating: 94, tag: 'New', cat: 'madfut', added: '2026-12-15',
       card: KX2 + 'konsa/card.webp', cards: 135,
       images: [KX2 + 'konsa/card.webp'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13].map(function (n) { return KX2 + 'konsa/g' + n + '.jpg'; })),
