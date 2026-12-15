@@ -108,7 +108,7 @@ html.mfm-open #mfm-bg { opacity: 1; pointer-events: auto; }
 /* currency pill (header + menu) */
 .mfm-cur { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid rgba(20,16,43,.14); background: #fff; color: #14102b; font: inherit; font-size: 13.5px; font-weight: 700; letter-spacing: .02em; cursor: pointer; transition: border-color .2s, box-shadow .2s; white-space: nowrap; }
 .mfm-cur:hover { border-color: rgba(20,16,43,.3); box-shadow: 0 4px 14px -6px rgba(20,16,43,.3); }
-.mfm-cur .fflag { width: 20px !important; height: 14px !important; border-radius: 3px; flex-shrink: 0; background-size: auto !important; }
+.mfm-cur .fflag { width: 20px !important; height: 14px !important; border-radius: 3px; flex: 0 0 20px !important; }
 .mfm-cur svg { opacity: .6; }
 #mfm .mfm-cur { background: rgba(255,255,255,.08); border-color: var(--mfm-line); color: var(--mfm-txt); height: 42px; }
 html.mfm-on .InApp_currency_converter_header_new { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; opacity: 0 !important; pointer-events: none !important; }
@@ -125,7 +125,8 @@ html.mfm-on .ins-header__icon--cart { position: relative !important; }
 #mfm-cs button:hover { background: rgba(255,255,255,.08); }
 #mfm-cs button.sel { background: rgba(139,92,246,.22); }
 #mfm-cs button b { width: 38px; font-weight: 700; }
-#mfm-cs button span { flex: 1; color: #cfc8ff; }
+#mfm-cs button .nm { flex: 1; color: #cfc8ff; }
+#mfm-cs button .fflag { flex: 0 0 22px !important; }
 #mfm-cs button > svg { color: #4ade80; }
 #mfm-cs .fflag { width: 22px !important; height: 15px !important; border-radius: 3px; flex-shrink: 0; }
 #mfm-cs .more { justify-content: center; margin-top: 4px; border-top: 1px solid rgba(255,255,255,.08); border-radius: 0 0 12px 12px; color: #ffcc4d; font-weight: 600; }
@@ -264,7 +265,7 @@ ${Array.from({ length: 12 }, function (_, i) { return 'html.mfm-open #mfm .mfm-s
   }
   function showSheet(p) {
     var cs = document.getElementById('mfm-cs'), now = curNow().code; sheetFor = p;
-    cs.innerHTML = '<div class="h">Show prices in</div>' + CURS.map(function (c) { return '<button type="button" role="option" data-c="' + c[0] + '"' + (c[0] === now ? ' class="sel" aria-selected="true"' : '') + '><span class="fflag fflag-' + c[1] + '"></span><b>' + c[0] + '</b><span>' + c[2] + '</span>' + (c[0] === now ? I.check : '') + '</button>'; }).join('') + '<button type="button" class="more" data-c="more">All currencies</button>';
+    cs.innerHTML = '<div class="h">Show prices in</div>' + CURS.map(function (c) { return '<button type="button" role="option" data-c="' + c[0] + '"' + (c[0] === now ? ' class="sel" aria-selected="true"' : '') + '><span class="fflag fflag-' + c[1] + '"></span><b>' + c[0] + '</b><span class="nm">' + c[2] + '</span>' + (c[0] === now ? I.check : '') + '</button>'; }).join('') + '<button type="button" class="more" data-c="more">All currencies</button>';
     var r = p.getBoundingClientRect(), w = Math.min(280, innerWidth - 24);
     var left = Math.min(Math.max(12, r.right - w), innerWidth - w - 12);
     cs.style.left = left + 'px';
