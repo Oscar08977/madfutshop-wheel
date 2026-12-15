@@ -523,17 +523,27 @@
       '#mfsh .ar.l{left:-14px}#mfsh .ar.r{right:-14px}#mfsh .ar[disabled]{opacity:0;pointer-events:none}' +
       '@media (max-width:640px){#mfsh{padding:30px 0 26px}#mfsh .w{padding:0 14px}#mfsh h2{font-size:25px}#mfsh .sb{font-size:13px}#mfsh .all{height:34px;padding:0 12px;font-size:12.5px}#mfsh .rw{gap:10px;padding:4px 14px 10px;margin:0 -14px;scroll-padding:0 14px}#mfsh .c{flex-basis:150px;padding:12px 10px 10px;border-radius:18px}#mfsh .im{width:92px;height:102px;margin-bottom:8px}#mfsh .nm{font-size:14px;min-height:34px}#mfsh .mt{font-size:11.5px;margin:3px 0 10px}#mfsh .pr{height:36px;font-size:12.5px;border-radius:11px}#mfsh .ar{display:none}}' +
       '@media (prefers-reduced-motion:reduce){#mfsh .c{transition:none}}' +
-      '#' + HOME_HIDE[0] + ':has(~#' + HOME_HIDE[1] + ' #mfsh){display:none!important}#' + HOME_HIDE[1] + '>:not(#mfsh):not(style){display:none!important}#' + HOME_HIDE[1] + ':has(#mfsh){padding:0!important;margin:0!important;background:none!important}';
+      'body:has(#mfsh) #' + HOME_HIDE[0] + '{display:none!important}#' + HOME_HIDE[1] + ':has(>#mfsh)>:not(#mfsh):not(style){display:none!important}#' + HOME_HIDE[1] + ':has(>#mfsh){padding:0!important;margin:0!important;background:none!important}';
     document.head.appendChild(st);
   }
   var HOME_HIDE = ['tile-customer-review-ehiac2', 'tile-call-to-action-XVepaR'];
+  var HOME_SEC = null, HOME_OBS = null;
+  /* keep the row inside the Mini-Games section: if Ecwid re-renders that one section, put the row back (watches only that section) */
+  function attach(anchor) {
+    if (HOME_SEC.parentNode !== anchor) anchor.appendChild(HOME_SEC);
+    if (HOME_OBS && HOME_OBS.__t === anchor) return;
+    if (HOME_OBS) HOME_OBS.disconnect();
+    HOME_OBS = new MutationObserver(function () { if (homeOn() && HOME_SEC.parentNode !== anchor && document.contains(anchor)) anchor.appendChild(HOME_SEC); });
+    HOME_OBS.__t = anchor; HOME_OBS.observe(anchor, { childList: true });
+  }
   function homeRow() {
-    if (!homeOn() || document.getElementById('mfsh')) return true;
+    if (!homeOn()) return true;
     var anchor = document.getElementById(HOME_HIDE[1]);
-    if (!anchor || !anchor.parentNode) return false;
+    if (!anchor) return false;
     homeCss();
+    if (HOME_SEC) { attach(anchor); return true; }
     var L = EXTRA.concat(HOME_EXTRA).map(norm);
-    var sec = el('section'); sec.id = 'mfsh';
+    var sec = HOME_SEC = el('section'); sec.id = 'mfsh';
     var h = '<div class="w"><div class="hd"><div><h2>🔥 Latest SBC Solutions</h2><p class="sb">Every group solved. Grab all the cards in one go.</p></div><a class="all" href="/sbcsolutions">See all →</a></div><div class="rwp"><button class="ar l" aria-label="Scroll left" disabled>‹</button><div class="rw">';
     L.forEach(function (x) {
       h += '<a class="c" href="/sbcsolutions#sbc=' + esc(x.id) + '">' + (x.isNew ? '<span class="nw">NEW</span>' : '') +
@@ -543,7 +553,7 @@
     });
     h += '</div><button class="ar r" aria-label="Scroll right">›</button></div></div>';
     sec.innerHTML = h;
-    anchor.appendChild(sec);
+    attach(anchor);
     var rw = sec.querySelector('.rw'), bl = sec.querySelector('.ar.l'), br = sec.querySelector('.ar.r');
     function upd() { bl.disabled = rw.scrollLeft < 8; br.disabled = rw.scrollLeft + rw.clientWidth > rw.scrollWidth - 8; }
     bl.onclick = function () { rw.scrollBy({ left: -rw.clientWidth * .8, behavior: 'smooth' }); };
@@ -555,6 +565,7 @@
   function homeStart() {
     if (!homeOn()) return; var n = 0;
     (function t() { if (homeRow() || ++n > 8) return; setTimeout(t, 1000); })();
+    [3000, 6000, 12000].forEach(function (ms) { setTimeout(function () { if (HOME_SEC) homeRow(); }, ms); });
   }
   window.__mfsbcHome = homeStart;
   if (document.readyState === 'complete') setTimeout(homeStart, 800); else addEventListener('load', function () { setTimeout(homeStart, 800); });
@@ -590,5 +601,5 @@
     setTimeout(drop, 3500);
   })();
   var lastPath = location.pathname;
-  setInterval(function () { if (location.pathname !== lastPath) { lastPath = location.pathname; boot(); var mh = document.getElementById('mfsh'); if (mh && !homeOn()) mh.remove(); if (homeOn()) setTimeout(homeStart, 800); } else if (onPage() && document.getElementById('mfs-sbc') && !document.getElementById('mfsx')) boot(); }, 700);
+  setInterval(function () { if (location.pathname !== lastPath) { lastPath = location.pathname; boot(); if (!homeOn()) { if (HOME_OBS) { HOME_OBS.disconnect(); HOME_OBS = null; } if (HOME_SEC && HOME_SEC.parentNode) HOME_SEC.remove(); } if (homeOn()) setTimeout(homeStart, 800); } else if (onPage() && document.getElementById('mfs-sbc') && !document.getElementById('mfsx')) boot(); }, 700);
 })();
