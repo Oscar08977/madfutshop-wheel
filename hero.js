@@ -145,6 +145,18 @@
     if (n < 120) setTimeout(function () { find(n + 1); }, 150);
   }
   function boot() { find(0); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  // Ecwid can re-draw the cover section after we've built (happens on phones); rebuild it if it disappears
+  var pend = false;
+  var mo = new MutationObserver(function () {
+    if (pend) return; pend = true;
+    setTimeout(function () {
+      pend = false;
+      if (!(location.pathname === '/' || location.pathname === '' || window.MFH_FORCE)) return;
+      var tile = document.querySelector('.ins-tile--cover');
+      if (tile && !tile.querySelector('#mfh')) build(tile);
+    }, 120);
+  });
+  function go() { boot(); mo.observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   window.addEventListener('popstate', function () { setTimeout(boot, 300); });
 })();
