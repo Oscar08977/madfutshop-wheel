@@ -22,7 +22,14 @@
   var META = { zabiri: { cat: 'standard', groupNames: ['Morocco', 'Málaga CF', 'Real Sociedad', 'Levante', 'La Liga'] } };
   /* SBCs hosted with this script (newest first). These show above the ones in the page's own list. */
   var KX = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@8da2429/sbc/';
+  var KX2 = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@d5e6ad1/sbc/';
   var EXTRA = [
+    { id: 'konsa-world-potm', name: 'Konsa World POTM', rating: 94, tag: 'New', cat: 'madfut', added: '2026-12-15',
+      card: KX2 + 'konsa/card.webp', cards: 135,
+      images: [KX2 + 'konsa/card.webp'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13].map(function (n) { return KX2 + 'konsa/g' + n + '.jpg'; })),
+      groupNames: ['England', 'Croatia', 'Leeds United', 'Lille', 'Nottingham Forest', 'Bayern München', 'Everton', '2025-26 Europa League',
+        '2017 U-20 World Cup', 'EURO 2024', '2026 World Cup', 'World POTM Nominee', "Konsa's Hybrid"],
+      credit: 'u/tm4p29 on r/MADFUT' },
     { id: 'kane-world-potm', name: 'Kane World POTM', rating: 97, tag: 'New', cat: 'madfut', added: '2026-12-15',
       card: KX + 'kane/card.webp', cards: 146,
       images: [KX + 'kane/player.jpg'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(function (n) { return KX + 'kane/g' + n + '.jpg'; })),
