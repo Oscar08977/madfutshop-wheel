@@ -97,7 +97,8 @@ function mfqInit() {
     var checkout = /^(CART|CHECKOUT|ORDER)/.test(t) || /\/products\/(cart|checkout)/i.test(p);
     var product = t === 'PRODUCT' || (!t && /-p\d+$/.test(p));
     document.documentElement.classList.toggle('mfq-help', checkout);
-    document.documentElement.classList.toggle('mfq-tabs', !checkout && product && window.innerWidth < 1025);
+    var codes = /^\/madfutcodes/i.test(p);
+    document.documentElement.classList.toggle('mfq-tabs', !checkout && (product || codes) && window.innerWidth < 1025);
     liftTabs();
   }
   function liftTabs() {
