@@ -712,6 +712,12 @@
       A + '.form-control--button .form-control__button,' + A + 'button.form-control__button{background:linear-gradient(135deg,#ffd76a,#ff8a3c)!important;border:0!important;border-radius:14px!important;box-shadow:0 10px 26px -10px rgba(255,138,60,.85)!important}' +
       A + '.form-control__button-text,' + A + '.form-control__button *{color:#1a1300!important;font-weight:700!important}' +
       A + 'iframe{border-radius:12px}' +
+      A + '.ec-vertical-line{display:none!important}' +
+      A + '.ec-cart__body-inner *:not(a):not(a *):not(button):not(button *):not(input),' + A + '.ec-cart__sidebar-inner *:not(a):not(a *):not(button):not(button *):not(input){color:rgba(255,255,255,.75)!important}' +
+      A + '.ec-cart__body-inner h1,' + A + '.ec-cart__body-inner h2,' + A + '.ec-cart__body-inner h3,' + A + '.ec-cart__body-inner [class*=title],' + A + '.ec-cart__body-inner [class*=header-h],' + A + '.ec-cart__body-inner b,' + A + '.ec-cart__body-inner strong,' + A + '.ec-cart__sidebar-inner h1,' + A + '.ec-cart__sidebar-inner h2,' + A + '.ec-cart__sidebar-inner h3,' + A + '.ec-cart__sidebar-inner [class*=title],' + A + '.ec-cart__sidebar-inner [class*=header-h],' + A + '.ec-cart__sidebar-inner b,' + A + '.ec-cart__sidebar-inner strong{color:#fff!important}' +
+      A + '.ec-cart__body-inner .form-control__button-text,' + A + '.ec-cart__body-inner button *{color:#1a1300!important}' +
+      P + '.ec-footer a,' + P + '.ec-footer__link{color:#fff!important}' +
+      P + '.ec-footer__row{gap:12px}' + P + '.ec-footer__cell a,' + P + '.ec-footer__link{display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:12px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff!important;text-decoration:none!important;transition:background .2s,border-color .2s}' + P + '.ec-footer__cell a:hover,' + P + '.ec-footer__link:hover{background:rgba(255,181,71,.12);border-color:rgba(255,181,71,.45)}' + P + '.ec-footer svg,' + P + '.ec-footer svg *{color:#ffd76a!important;stroke:#ffd76a!important}' +
       /* stats panel */
       '#mfac{max-width:1168px;margin:0 auto;padding:40px 24px 8px;color:#fff;font-family:"Clash Display",sans-serif}' +
       '#mfac .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px}' +
