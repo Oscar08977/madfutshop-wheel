@@ -21,6 +21,7 @@
     ['Other MadFut', '/products/Other-MadFut-Products-c156984706', '156984706/6523483509.png'],
     ['Other FUT Games', '/products/Other-FUT-Games-c176165593', '176165593/6523483513.png']
   ];
+  var PIC = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@7ff3632/menu/';
   var CURS = [['GBP', 'GB', 'British Pound'], ['EUR', 'EU', 'Euro'], ['USD', 'US', 'US Dollar'], ['CAD', 'CA', 'Canadian Dollar'], ['AUD', 'AU', 'Australian Dollar'], ['SEK', 'SE', 'Swedish Krona'], ['NOK', 'NO', 'Norwegian Krone'], ['PLN', 'PL', 'Polish Zloty']];
 
   function svg(p, w) { return '<svg viewBox="0 0 24 24" width="' + (w || 20) + '" height="' + (w || 20) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
@@ -141,6 +142,57 @@ html.mfm-cur-silent .InApp_currency_converter_modal { opacity: 0 !important; poi
 #mfm .mfm-scroll > * { opacity: 0; transform: translateX(-10px); transition: opacity .35s ease, transform .35s ease; }
 html.mfm-open #mfm .mfm-scroll > * { opacity: 1; transform: none; }
 ${Array.from({ length: 12 }, function (_, i) { return 'html.mfm-open #mfm .mfm-scroll > *:nth-child(' + (i + 1) + ') { transition-delay: ' + (60 + i * 35) + 'ms; }'; }).join('\n')}
+
+/* picture icons with glow */
+#mfm .mfm-pic { position: relative; width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; }
+#mfm .mfm-pic::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--gl); filter: blur(12px); opacity: .55; transition: opacity .25s; }
+#mfm .mfm-pic img { position: relative; width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 0 6px var(--gl)) drop-shadow(0 2px 4px rgba(0,0,0,.4)); transition: transform .25s; }
+#mfm .mfm-prow:hover .mfm-pic::before { opacity: .9; }
+#mfm .mfm-prow:hover .mfm-pic img { transform: scale(1.08) rotate(-4deg); }
+#mfm .mfm-ic { box-shadow: 0 0 16px -2px var(--g2, rgba(139,92,246,.55)), inset 0 1px 0 rgba(255,255,255,.25) !important; }
+#mfm .mfm-row:nth-child(1) .mfm-ic[style*="60a5fa"] { --g2: rgba(59,130,246,.6); }
+#mfm .mfm-ic[style*="2dd4bf"] { --g2: rgba(45,212,191,.55); }
+#mfm .mfm-ic[style*="ffcc4d"] { --g2: rgba(255,184,0,.6); }
+#mfm .mfm-ic[style*="f472b6"] { --g2: rgba(236,72,153,.6); }
+#mfm .mfm-ic[style*="60a5fa"] { --g2: rgba(59,130,246,.6); }
+#mfm .mfm-ic[style*="a78bfa"] { --g2: rgba(139,92,246,.65); }
+/* status pill */
+#mfm .mfm-st { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 11px; font-weight: 600; color: #b9f5cf; padding: 4px 8px; border-radius: 999px; background: rgba(74,222,128,.1); border: 1px solid rgba(74,222,128,.28); box-shadow: 0 0 12px -2px rgba(74,222,128,.45); white-space: nowrap; }
+#mfm .mfm-st i { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px 2px rgba(74,222,128,.8); animation: mfmPulse 2s ease-in-out infinite; }
+@keyframes mfmPulse { 50% { opacity: .35; } }
+@media (max-width: 380px) { #mfm .mfm-st { font-size: 10px; padding: 3px 7px; } #mfm .mfm-t small { display: none; } }
+/* one cart badge only (hide Ecwid's own number) */
+html.mfm-on .ins-header__icon--cart::after { display: none !important; content: none !important; }
+html.mfm-on .ins-header__icon--cart .ins-cart-has-good { display: none !important; }
+/* dark header + no white bars on iPhone */
+html.mfm-on { background: #0f0b24 !important; }
+html.mfm-on .ins-header { background: radial-gradient(60% 140% at 50% 0%, rgba(139,92,246,.22), transparent 70%), #0f0b24 !important; color: #fff !important; border-bottom: 1px solid rgba(255,255,255,.06); }
+html.mfm-on .ins-header *:not(.mfm-badge):not(.mfm-cur):not(.mfm-cur *) { color: #fff !important; }
+html.mfm-on .ins-header svg { color: #fff; }
+html.mfm-on .mfm-cur.hdr { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16); color: #fff; }
+html.mfm-on .mfm-cur.hdr:hover { border-color: rgba(255,255,255,.3); }
+html.mfm-on .mfm-badge { box-shadow: 0 0 0 2px #0f0b24, 0 0 10px rgba(255,184,0,.6); }
+#mfm-safe-t, #mfm-safe-b { position: fixed; left: 0; right: 0; z-index: 2147483000; pointer-events: none; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+#mfm-safe-t { top: 0; height: env(safe-area-inset-top, 0px); background: linear-gradient(180deg, rgba(15,11,36,.85), rgba(15,11,36,.35)); -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
+#mfm-safe-b { bottom: 0; height: env(safe-area-inset-bottom, 0px); background: linear-gradient(0deg, rgba(15,11,36,.85), rgba(15,11,36,.3)); -webkit-mask-image: linear-gradient(0deg, #000 60%, transparent); mask-image: linear-gradient(0deg, #000 60%, transparent); }
+/* currency sheet: readable, scrollable, glowing flags */
+#mfm-cs { display: flex; flex-direction: column; width: 300px; padding: 8px 6px 6px; }
+#mfm-cs .srch { padding: 2px 6px 8px; }
+#mfm-cs .srch input { width: 100%; height: 40px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.07); color: #fff; padding: 0 12px; font: inherit; font-size: 16px; outline: none; -webkit-appearance: none; }
+#mfm-cs .srch input::placeholder { color: #a9a3cf; }
+#mfm-cs .srch input:focus { border-color: rgba(139,92,246,.7); box-shadow: 0 0 0 3px rgba(139,92,246,.2); }
+#mfm-cs .lst { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; min-height: 0; flex: 1; padding: 0 2px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
+#mfm-cs .sub { padding: 10px 10px 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #a9a3cf; }
+#mfm-cs button b { color: #fff; }
+#mfm-cs button .nm { color: #e4e0ff !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#mfm-cs .fflag, .mfm-cur .fflag { box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 0 10px rgba(255,255,255,.28); }
+#mfm-cs button.sel .fflag { box-shadow: 0 0 0 1px rgba(255,255,255,.3), 0 0 14px rgba(167,139,250,.9); }
+#mfm-cs .empty { padding: 14px 10px; color: #a9a3cf; font-size: 13px; text-align: center; }
+/* the app's own full list, if it ever opens: readable */
+html.mfm-on .InApp_currency_converter_modal .InApp_currency_converter_modal_btn { background: rgba(255,255,255,.06) !important; background-color: rgba(255,255,255,.06) !important; border: 1px solid rgba(255,255,255,.1) !important; }
+html.mfm-on .InApp_currency_converter_modal .InApp_currency_converter_modal_btn_label, html.mfm-on .InApp_currency_converter_modal .InApp_currency_converter_modal_btn_code { color: #f4f2ff !important; -webkit-text-fill-color: #f4f2ff !important; opacity: 1 !important; }
+html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; background: rgba(255,255,255,.1) !important; }
+
 @media (min-width: 768px) { #mfm { width: 440px; } #mfm .mfm-top { padding-left: 24px; padding-right: 24px; } #mfm .mfm-scroll { padding-left: 24px; padding-right: 24px; } #mfm .mfm-foot { padding-left: 24px; padding-right: 24px; } }
 @media (max-width: 480px) { html.mfm-on .mfm-cur.hdr { height: 34px; padding: 0 9px 0 8px; font-size: 12.5px; gap: 5px; } html.mfm-on .mfm-cur.hdr svg { display: none; } html.mfm-on .ins-header__right { gap: 6px; } }
 @media (prefers-reduced-motion: reduce) { #mfm, #mfm-bg, #mfm .mfm-scroll > * { transition: none !important; } }
@@ -166,6 +218,10 @@ ${Array.from({ length: 12 }, function (_, i) { return 'html.mfm-open #mfm .mfm-s
     var row = function (href, icon, color, title, sub, tag, attrs) {
       return '<a class="mfm-row" href="' + href + '"' + (attrs || '') + '><span class="mfm-ic" style="--c:' + color + '">' + icon + '</span><span class="mfm-t"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + (tag || '') + I.chev + '</a>';
     };
+    var prow = function (href, img, glow, title, sub, tag, attrs) {
+      return '<a class="mfm-row mfm-prow" href="' + href + '"' + (attrs || '') + ' style="--gl:' + glow + '"><span class="mfm-pic"><img alt="" src="' + PIC + img + '"></span><span class="mfm-t"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + (tag || '') + I.chev + '</a>';
+    };
+    var st2 = function (txt, id) { return '<span class="mfm-st"' + (id ? ' id="' + id + '"' : '') + '><i></i>' + txt + '</span>'; };
     var html = '<div id="mfm-bg"></div><nav id="mfm" aria-label="Main menu" aria-hidden="true">' +
       '<div class="mfm-top">' + (logoSrc ? '<img class="mfm-logo" alt="" src="' + logoSrc + '">' : '') + '<div class="mfm-brand"><b>MadFut Shop</b><small>MadFut 27 coins, packs & cards</small></div><button type="button" class="mfm-close" aria-label="Close menu">' + I.x + '</button></div>' +
       '<div class="mfm-scroll">' +
@@ -175,21 +231,21 @@ ${Array.from({ length: 12 }, function (_, i) { return 'html.mfm-open #mfm .mfm-s
         '<div class="mfm-cats">' + CATS.map(function (c) { return '<a class="mfm-cat" href="' + c[1] + '"><img alt="" loading="lazy" src="' + IMG + c[2] + '"><span>' + c[0] + '</span></a>'; }).join('') + '</div>' +
         '<div class="mfm-h">Free stuff</div>' +
         '<div class="mfm-list">' +
-          row('/MadFutCodes', I.codes, 'linear-gradient(135deg,#ffcc4d,#ff9f1a)', 'Daily Codes', 'Free MadFut pack codes', '<span class="mfm-tag live">DAILY</span>') +
-          row('#', I.wheel, 'linear-gradient(135deg,#8b5cf6,#d946ef)', 'Spin the Wheel', 'Free prize on orders of £25+', '<span class="mfm-tag">FREE</span>', ' data-act="wheel"') +
-          row('/mfminigames', I.game, 'linear-gradient(135deg,#22d3ee,#3b82f6)', 'Daily Mini-Games', '') +
-          row('/sbcsolutions', I.sbc, 'linear-gradient(135deg,#34d399,#059669)', 'SBC Solutions', '') +
-          row('/evolutions', I.evo, 'linear-gradient(135deg,#f472b6,#e11d48)', 'MadFut Evolutions', '') +
+          prow('/MadFutCodes', 'codes-gift.png', 'rgba(34,211,238,.7)', 'Daily Codes', 'Free MadFut pack codes', st2('Updated daily', 'mfm-codes-st')) +
+          prow('#', 'wheel.png', 'rgba(255,184,0,.7)', 'Spin the Wheel', 'Free prize on orders of £25+', '<span class="mfm-tag">FREE</span>', ' data-act="wheel"') +
+          prow('/mfminigames', 'games.png', 'rgba(109,93,252,.75)', 'Daily Mini-Games', 'New games every day', st2('Daily')) +
+          prow('/sbcsolutions', 'sbc.png', 'rgba(232,38,214,.7)', 'SBC Solutions', 'Cheap solutions for every SBC', st2('Updated daily')) +
+          prow('/evolutions', 'evo.png', 'rgba(34,197,94,.7)', 'MadFut Evolutions', 'Every new Evolution covered', st2('Updated weekly')) +
         '</div>' +
         '<div class="mfm-h">Help</div>' +
         '<div class="mfm-list">' +
-          row('/HowThisWorks', I.info, '#3a2d7a', 'How it works', '') +
-          row('/DeliveryReturns', I.truck, '#3a2d7a', 'Delivery & returns', '') +
-          row('/LoyaltySystem', I.star, '#3a2d7a', 'Loyalty system', '') +
-          row('mailto:contact@madfutshop.com', I.mail, '#3a2d7a', 'Contact us', 'contact@madfutshop.com') +
+          row('/HowThisWorks', I.info, 'linear-gradient(135deg,#60a5fa,#2563eb)', 'How it works', '') +
+          row('/DeliveryReturns', I.truck, 'linear-gradient(135deg,#2dd4bf,#0d9488)', 'Delivery & returns', '') +
+          row('/LoyaltySystem', I.star, 'linear-gradient(135deg,#ffcc4d,#ff9f1a)', 'Loyalty system', '') +
+          row('mailto:contact@madfutshop.com', I.mail, 'linear-gradient(135deg,#f472b6,#db2777)', 'Contact us', 'contact@madfutshop.com') +
         '</div>' +
         '<div class="mfm-h">Account</div>' +
-        '<div class="mfm-list">' + row('/products/account', I.user, '#3a2d7a', 'My account', 'Your orders and details') + '</div>' +
+        '<div class="mfm-list">' + row('/products/account', I.user, 'linear-gradient(135deg,#a78bfa,#7c3aed)', 'My account', 'Your orders and details') + '</div>' +
         '<button type="button" class="mfm-help" data-act="chat">' + I.chat + 'Need help? Chat with us</button>' +
       '</div>' +
       '<div class="mfm-foot"><div class="mfm-soc">' +
@@ -224,7 +280,34 @@ ${Array.from({ length: 12 }, function (_, i) { return 'html.mfm-open #mfm .mfm-s
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (cs.classList.contains('on')) hideSheet(); else if (H.classList.contains('mfm-open')) close(); } });
     var cs = document.getElementById('mfm-cs');
     wireSheet(cs);
+    var tc = document.querySelector('meta[name="theme-color"]'); if (!tc) { tc = document.createElement('meta'); tc.name = 'theme-color'; document.head.appendChild(tc); } tc.content = '#0f0b24';
+    if (!document.getElementById('mfm-safe-t')) document.body.insertAdjacentHTML('beforeend', '<div id="mfm-safe-t"></div><div id="mfm-safe-b"></div>');
+    codesDate();
     headerPill(); badge();
+  }
+
+  /* ---------- Daily Codes: real "updated" date from the codes page ---------- */
+  var MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+  function codesDate() {
+    var paint = function (d) {
+      var el = document.getElementById('mfm-codes-st'); if (!el || !d) return;
+      var today = new Date(); today.setHours(0, 0, 0, 0);
+      var days = Math.round((today - d) / 864e5), txt;
+      if (days <= 0) txt = 'Updated today'; else if (days === 1) txt = 'Updated yesterday'; else txt = 'Updated ' + days + ' days ago';
+      el.innerHTML = '<i></i>' + txt;
+    };
+    var parse = function (s) {
+      var m = String(s).match(/(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})/); if (!m) return null;
+      var mi = MONTHS.indexOf(m[2].toLowerCase()); if (mi < 0) return null;
+      return new Date(+m[3], mi, +m[1]);
+    };
+    try { var c = JSON.parse(sessionStorage.getItem('mfm_codes_d') || 'null'); if (c && Date.now() - c.t < 30 * 60e3) return paint(new Date(c.d)); } catch (e) {}
+    fetch('/MadFutCodes', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+      var m = h.match(/UPDATED[^'"<]{0,20}['"]([^'"]{6,40})['"]/i) || h.match(/UPDATED\s+([0-9]{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]+\s+[0-9]{4})/i);
+      var d = m && parse(m[1]); if (!d) return;
+      try { sessionStorage.setItem('mfm_codes_d', JSON.stringify({ t: Date.now(), d: +d })); } catch (e) {}
+      paint(d);
+    }).catch(function () {});
   }
 
   /* ---------- open / close ---------- */
@@ -256,23 +339,60 @@ ${Array.from({ length: 12 }, function (_, i) { return 'html.mfm-open #mfm .mfm-s
       if (cs.classList.contains('on') && !e.target.closest('#mfm-cs')) hideSheet();
     }, true);
     cs.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
+      var b = e.target.closest('button[data-c]'); if (!b) return;
       var code = b.getAttribute('data-c'); hideSheet();
       if (code === 'more') { var ob = document.querySelector('.InApp_currency_converter_header_new .InApp_currency_converter_btn'); close(); if (ob) setTimeout(function () { ob.click(); }, 200); return; }
       setCurrency(code);
     });
     window.addEventListener('resize', function () { if (cs.classList.contains('on')) hideSheet(); });
   }
+  var ALL = null;
+  try { ALL = JSON.parse(localStorage.getItem('mfm_curs') || 'null'); } catch (e) {}
+  function loadAll(cb) {
+    if (ALL && ALL.length > 20) return cb();
+    var ob = document.querySelector('.InApp_currency_converter_header_new .InApp_currency_converter_btn'); if (!ob) return cb();
+    H.classList.add('mfm-cur-silent'); ob.click();
+    var n = 0; (function grab() {
+      var bs = document.querySelectorAll('.InApp_currency_converter_modal_btn');
+      if (bs.length > 20) {
+        ALL = [].map.call(bs, function (b) {
+          var c = b.querySelector('.InApp_currency_converter_modal_btn_code'), l = b.querySelector('.InApp_currency_converter_modal_btn_label'), f = b.querySelector('.fflag');
+          return [c ? c.textContent.replace(/[()\s]/g, '') : '', f ? ((String(f.className).match(/fflag-([A-Z]{2})/) || [])[1] || '') : '', l ? l.textContent.trim() : ''];
+        }).filter(function (x) { return x[0]; });
+        try { localStorage.setItem('mfm_curs', JSON.stringify(ALL)); } catch (e) {}
+        var m = document.querySelector('.InApp_currency_converter_modal_close'); if (m) m.click();
+        setTimeout(function () { H.classList.remove('mfm-cur-silent'); }, 200); cb();
+      } else if (n++ < 30) setTimeout(grab, 100); else { H.classList.remove('mfm-cur-silent'); cb(); }
+    })();
+  }
+  function curBtn(c, now) { return '<button type="button" role="option" data-c="' + c[0] + '" data-s="' + (c[0] + ' ' + c[2]).toLowerCase() + '"' + (c[0] === now ? ' class="sel" aria-selected="true"' : '') + '><span class="fflag' + (c[1] ? ' fflag-' + c[1] : '') + '"></span><b>' + c[0] + '</b><span class="nm">' + c[2] + '</span>' + (c[0] === now ? I.check : '') + '</button>'; }
   function showSheet(p) {
     var cs = document.getElementById('mfm-cs'), now = curNow().code; sheetFor = p;
-    cs.innerHTML = '<div class="h">Show prices in</div>' + CURS.map(function (c) { return '<button type="button" role="option" data-c="' + c[0] + '"' + (c[0] === now ? ' class="sel" aria-selected="true"' : '') + '><span class="fflag fflag-' + c[1] + '"></span><b>' + c[0] + '</b><span class="nm">' + c[2] + '</span>' + (c[0] === now ? I.check : '') + '</button>'; }).join('') + '<button type="button" class="more" data-c="more">All currencies</button>';
-    var r = p.getBoundingClientRect(), w = Math.min(280, innerWidth - 24);
+    var pop = CURS.map(function (c) { return c[0]; });
+    var rest = (ALL || []).filter(function (c) { return pop.indexOf(c[0]) === -1; });
+    cs.innerHTML = '<div class="h">Show prices in</div><div class="srch"><input type="search" placeholder="Search currency" aria-label="Search currency" autocomplete="off"></div>' +
+      '<div class="lst"><div class="sub">Popular</div>' + CURS.map(function (c) { return curBtn(c, now); }).join('') +
+      '<div class="sub">All currencies</div><div class="rest">' + (rest.length ? rest.map(function (c) { return curBtn(c, now); }).join('') : '<div class="empty">Loading…</div>') + '</div><div class="empty nores" hidden>No currency found</div></div>';
+    var r = p.getBoundingClientRect(), w = Math.min(300, innerWidth - 24);
+    cs.style.width = w + 'px';
     var left = Math.min(Math.max(12, r.right - w), innerWidth - w - 12);
     cs.style.left = left + 'px';
-    var below = r.bottom + 8, h = 470;
-    if (below + h > innerHeight && r.top - 8 - h > 0) { cs.style.top = 'auto'; cs.style.bottom = (innerHeight - r.top + 8) + 'px'; }
-    else { cs.style.bottom = 'auto'; cs.style.top = below + 'px'; }
+    var spaceBelow = innerHeight - r.bottom - 20, spaceAbove = r.top - 20;
+    if (spaceBelow < 320 && spaceAbove > spaceBelow) { cs.style.top = 'auto'; cs.style.bottom = (innerHeight - r.top + 8) + 'px'; cs.style.maxHeight = Math.min(560, spaceAbove) + 'px'; }
+    else { cs.style.bottom = 'auto'; cs.style.top = (r.bottom + 8) + 'px'; cs.style.maxHeight = Math.min(560, spaceBelow) + 'px'; }
     cs.classList.add('on');
+    var inp = cs.querySelector('input');
+    inp.addEventListener('input', function () {
+      var q = inp.value.trim().toLowerCase(), any = false;
+      [].forEach.call(cs.querySelectorAll('.lst button'), function (b) { var m = !q || b.getAttribute('data-s').indexOf(q) > -1; b.style.display = m ? '' : 'none'; if (m) any = true; });
+      [].forEach.call(cs.querySelectorAll('.sub'), function (s) { s.style.display = q ? 'none' : ''; });
+      cs.querySelector('.nores').hidden = any;
+    });
+    if (!rest.length) loadAll(function () {
+      if (!cs.classList.contains('on')) return;
+      var rs = (ALL || []).filter(function (c) { return pop.indexOf(c[0]) === -1; });
+      cs.querySelector('.rest').innerHTML = rs.length ? rs.map(function (c) { return curBtn(c, now); }).join('') : '<div class="empty">Could not load the full list</div>';
+    });
   }
   function hideSheet() { var cs = document.getElementById('mfm-cs'); if (cs) cs.classList.remove('on'); }
   function setCurrency(code) {
