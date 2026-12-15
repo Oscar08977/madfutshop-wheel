@@ -207,8 +207,9 @@ html.mfc-on .ec-cart .ec-cart-coupon__buttons { display: flex !important; gap: 6
 html.mfc-on .ec-cart .ec-cart-coupon__buttons .form-control { margin: 0 !important; width: auto !important; }
 html.mfc-on .ec-cart .ec-cart-coupon__buttons .form-control__button { height: 46px !important; min-width: 0 !important; padding: 0 18px !important; border-radius: 12px !important; border: 0 !important; background: var(--mfc-ink) !important; color: #fff !important; font-weight: 700 !important; font-size: 14px !important; box-shadow: none !important; }
 html.mfc-on .ec-cart .ec-cart-coupon__buttons .form-control__button * { color: #fff !important; -webkit-text-fill-color: #fff !important; filter: none !important; font-weight: 700 !important; }
-html.mfc-on .ec-cart .ec-cart-coupon__buttons .form-control:not(:first-child) .form-control__button { background: transparent !important; color: var(--mfc-mut) !important; padding: 0 8px !important; }
-html.mfc-on .ec-cart .ec-cart-coupon__buttons .form-control:not(:first-child) .form-control__button * { color: var(--mfc-mut) !important; -webkit-text-fill-color: var(--mfc-mut) !important; }
+html.mfc-on .ec-cart .ec-cart-coupon__button--cancel .form-control__button { background: transparent !important; padding: 0 8px !important; }
+html.mfc-on .ec-cart .ec-cart-coupon__button--cancel .form-control__button * { color: var(--mfc-mut) !important; -webkit-text-fill-color: var(--mfc-mut) !important; }
+html.mfc-on .ec-cart .ec-cart-coupon__button--apply .form-control__button { background: var(--mfc-ink) !important; }
 
 /* completed steps: compact summary rows */
 html.mfc-on .ec-cart .ec-cart-step--done { margin: 0 0 8px !important; }
@@ -220,6 +221,8 @@ html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__icon svg * { stroke: #ff
 html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__block > .ec-cart-step__wrap { flex: 1 !important; min-width: 0 !important; }
 html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__title { font-size: 11px !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: .06em !important; color: var(--mfc-mut) !important; margin: 0 0 2px !important; }
 html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__body, html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__section { display: flex !important; align-items: baseline !important; justify-content: space-between !important; gap: 10px !important; margin: 0 !important; padding: 0 !important; }
+html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__body, html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__section { width: 100% !important; }
+html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__change { margin-left: auto !important; }
 html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__text { font-size: 15px !important; color: var(--mfc-ink) !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; min-width: 0 !important; }
 html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__change { font-size: 13px !important; font-weight: 600 !important; white-space: nowrap !important; margin: 0 !important; }
 html.mfc-on .ec-cart .ec-cart-step--done + .ec-cart-step--current { margin-top: 14px !important; }
@@ -227,7 +230,7 @@ html.mfc-on .ec-cart .ec-cart-step--done + .ec-cart-step--current { margin-top: 
 /* delivery + payment options: compact rows */
 html.mfc-on .ec-cart .ec-radiogroup .ec-radiogroup__item { padding: 12px 14px !important; min-height: 0 !important; display: flex !important; align-items: center !important; gap: 12px !important; border-radius: 12px !important; }
 html.mfc-on .ec-cart .ec-radiogroup fieldset, html.mfc-on .ec-cart .ec-radiogroup__items-inner { gap: 8px !important; }
-html.mfc-on .ec-cart .ec-radiogroup__radio { margin: 0 !important; padding: 0 !important; flex-shrink: 0 !important; width: auto !important; }
+html.mfc-on .ec-cart .ec-radiogroup__radio { margin: 0 !important; padding: 0 !important; flex-shrink: 0 !important; width: auto !important; min-height: 0 !important; height: auto !important; align-items: center !important; }
 html.mfc-on .ec-cart .ec-radiogroup__radio .form-control { margin: 0 !important; min-height: 0 !important; }
 html.mfc-on .ec-cart .ec-radiogroup__item-wrap, html.mfc-on .ec-cart .ec-radiogroup__body, html.mfc-on .ec-cart .ec-radiogroup__container { margin: 0 !important; padding: 0 !important; min-height: 0 !important; flex: 1 !important; min-width: 0 !important; }
 html.mfc-on .ec-cart .ec-radiogroup__text.mfc-empty { display: none !important; }
