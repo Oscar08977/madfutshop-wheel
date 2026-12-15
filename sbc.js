@@ -20,6 +20,15 @@
   var API = 'https://countapi.mileshilliard.com/api/v1/';
   /* extra info for SBCs already on the page */
   var META = { zabiri: { cat: 'standard' } };
+  /* SBCs hosted with this script (newest first). These show above the ones in the page's own list. */
+  var KX = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@e7e06be/sbc/';
+  var EXTRA = [
+    { id: 'kane-world-potm', name: 'Kane World POTM', rating: 97, tag: 'New', cat: 'madfut', added: '2026-12-15',
+      card: KX + 'kane/card.webp',
+      images: [KX + 'kane/player.jpg'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13].map(function (n) { return KX + 'kane/g' + n + '.jpg'; })),
+      note: 'Hybrid groups: no icons, except Charlton, who you need.',
+      credit: 'u/michelhallal10 on r/MADFUT' }
+  ];
 
   var CATS = [
     { id: 'madfut', name: 'Madfut', b: ['m2', 'm1', 'm3'], c1: '#ffb547', c2: '#ff5e3a', live: false },
@@ -141,6 +150,7 @@
     '#mfsv .hd b{display:block;font-size:19px;font-weight:600}',
     '#mfsv .hd small{color:rgba(255,255,255,.6);font-size:12.5px}',
     '#mfsv .x{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font-size:20px;line-height:1;cursor:pointer}',
+    '#mfsv .nt{margin:0 16px 10px;padding:9px 12px;border-radius:12px;background:rgba(255,211,77,.1);border:1px solid rgba(255,211,77,.3);color:#ffe9a6;font-size:12.5px;line-height:1.35}',
     '#mfsv .gt{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}',
     '#mfsv .gt::-webkit-scrollbar{display:none}',
     '#mfsv .gt button{flex:0 0 auto;height:32px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:600 12.5px "Clash Display",sans-serif;cursor:pointer}',
@@ -179,7 +189,7 @@
   function build() {
     root = document.getElementById('mfs-sbc');
     if (!root || root.querySelector('#mfsx')) return;
-    LIST = readList(root).map(norm);
+    LIST = EXTRA.concat(readList(root)).map(norm);
     if (!LIST.length) return;
     if (!document.getElementById('mfsx-css')) { var s = el('style'); s.id = 'mfsx-css'; s.textContent = CSS; document.head.appendChild(s); }
     [].forEach.call(root.children, function (c) { if (/^mfs-(hero|h|sub|tabs|panel-wrap)$/.test(c.className)) c.style.display = 'none'; });
@@ -301,10 +311,11 @@
     V = el('div'); V.id = 'mfsv';
     var labels = x.images.map(function (_, i) { return i === 0 ? 'Player' : 'Group ' + i; });
     V.innerHTML = '<div class="sh" role="dialog" aria-label="' + esc(x.name) + ' solution"><div class="hd"><img src="' + esc(x.card) + '" alt=""><div class="tt"><b>' + esc(x.name) + (x.rating ? ' · ' + esc(x.rating) : '') + '</b><small>' + x.groups + ' groups · ' + x.cards + ' cards</small></div><button type="button" class="x" aria-label="Close">×</button></div>' +
+      (x.note ? '<div class="nt">💡 ' + esc(x.note) + '</div>' : '') +
       '<div class="gt">' + labels.map(function (l, i) { return '<button type="button" data-i="' + i + '">' + l + '</button>'; }).join('') + '</div>' +
       '<div class="im"><button type="button" class="nv p" aria-label="Previous">‹</button><div class="st"></div><button type="button" class="nv n" aria-label="Next">›</button></div>' +
       '<div class="ft"><div class="fr"><button type="button" class="ok"></button><div class="fr" style="gap:8px"><span class="vq"></span><div class="vb"><button type="button" class="up">👍 <span></span></button><button type="button" class="dn">👎</button></div></div></div>' +
-      '<button type="button" class="by">⚡ Skip it — get all ' + x.cards + ' cards for ' + money(x.price) + '</button><div class="bn">Cards of your choice, delivered same day · ' + money(PER_CARD) + ' per card</div></div></div>';
+      '<button type="button" class="by">⚡ Skip it — get all ' + x.cards + ' cards for ' + money(x.price) + '</button><div class="bn">Cards of your choice, delivered same day · ' + money(PER_CARD) + ' per card' + (x.credit ? '<br>Solution credit: ' + esc(x.credit) : '') + '</div></div></div>';
     document.body.appendChild(V); document.documentElement.classList.add('mfsv-lock');
     requestAnimationFrame(function () { V.classList.add('on'); });
     try { history.replaceState(null, '', '#sbc=' + x.id); } catch (e) {}
