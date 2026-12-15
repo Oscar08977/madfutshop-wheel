@@ -120,7 +120,15 @@ html.mfc-on .ec-cart .ec-form__row--continue .form-control__button {
 html.mfc-on .ec-cart .form-control--button.form-control--primary .form-control__button *,
 html.mfc-on .ec-cart .ec-form__row--continue .form-control__button * { color: #1a1033 !important; font-weight: 700 !important; }
 html.mfc-on .ec-cart .ec-cart__buttons > div { display: flex; flex-direction: column; gap: 10px; }
-html.mfc-on .ec-cart .ec-cart__buttons > div > div:last-child { order: -2; }
+html.mfc-on .ec-cart .ec-cart__buttons > div > .mfc-express { order: -2; }
+html.mfc-on .ec-cart .ec-cart__checkout { display: flex !important; flex-direction: column !important; }
+html.mfc-on .ec-cart .ec-cart__checkout > .ec-form { order: -1; margin-top: 18px !important; }
+html.mfc-on .ec-cart .ec-cart__checkout > .ec-cart__agreement { order: 0; }
+html.mfc-on .ec-cart .ec-cart__checkout > .ec-cart__buttons { order: 2; margin-top: 8px !important; }
+html.mfc-on .ec-cart .form-control__button .form-control__button-text, html.mfc-on .ec-cart .form-control__button .form-control__button-text * { -webkit-text-fill-color: currentColor !important; }
+html.mfc-on .ec-cart .ec-cart__button--checkout .form-control__button, html.mfc-on .ec-cart .ec-form__row--continue .form-control__button { -webkit-text-fill-color: #1a1033 !important; }
+html.mfc-on .ec-store .ec-cart .form-control.mfc-valid input.form-control__text[type] { border-color: var(--mfc-ok) !important; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") no-repeat right 14px center / 20px !important; }
+html.mfc-on .ec-store .ec-cart .form-control.mfc-invalid input.form-control__text[type] { border-color: #ef4444 !important; }
 html.mfc-on .ec-cart .ec-cart__buttons .mfc-or { order: -1; display: flex; align-items: center; gap: 10px; color: #a7a2bb; font: 600 12px "Clash Display", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em !important; margin: 2px 0; }
 html.mfc-on .ec-cart .ec-cart__buttons .mfc-or::before, html.mfc-on .ec-cart .ec-cart__buttons .mfc-or::after { content: ""; flex: 1; height: 1px; background: var(--mfc-line); }
 html.mfc-on .ec-cart .ec-cart__button--stripe-express { border-radius: 14px; overflow: hidden; }
@@ -289,10 +297,12 @@ html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__title { font-size: 13px 
         if (final && v && !ok) { if (!err) { err = document.createElement('span'); err.className = 'mfc-err'; box.parentNode.appendChild(err); } err.textContent = 'Check your email. It looks incomplete.'; }
         else if (err) err.remove();
       };
+      em.__mfcCheck = check;
       em.addEventListener('input', function () { check(false); });
       em.addEventListener('blur', function () { check(true); });
       check(false);
     }
+    if (em && em.__mfcCheck) em.__mfcCheck(false);
     var nm = $('#ec-full-name', cart); if (nm) nm.setAttribute('autocapitalize', 'words');
   }
 
@@ -300,6 +310,7 @@ html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__title { font-size: 13px 
   function express(cart) {
     var wrap = $('.ec-cart__buttons > div', cart); if (!wrap) return;
     var stripe = $('.ec-cart__button--stripe-express', wrap);
+    if (stripe && stripe.parentNode !== wrap && stripe.parentNode.parentNode === wrap) stripe.parentNode.classList.add('mfc-express');
     var hasExpress = stripe && stripe.offsetHeight > 20;
     var or = $('.mfc-or', wrap);
     if (hasExpress && !or) { or = document.createElement('div'); or.className = 'mfc-or'; or.textContent = 'or pay by card'; wrap.appendChild(or); }
@@ -352,7 +363,7 @@ html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__title { font-size: 13px 
     if (!on || !cart) { H.classList.remove('mfc-cart'); if (bar) bar.classList.remove('on'); return; }
     if (mo) mo.disconnect();
     try {
-      cleanText(cart); progress(cart); trust(cart); fields(cart); express(cart); expand(cart); addon(cart); sticky(cart);
+      cleanText(cart); var foot = $('.ec-footer'); if (foot) cleanText(foot); progress(cart); trust(cart); fields(cart); express(cart); expand(cart); addon(cart); sticky(cart);
     } catch (e) { if (window.console) console.warn('[mfc]', e); }
     if (mo) mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
