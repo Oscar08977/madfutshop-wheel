@@ -769,6 +769,7 @@
   }
   var PIDS_ALL = {}; for (var pk in PIDS) PIDS_ALL[PIDS[pk]] = 1; PIDS_ALL[BUNDLE_ID] = 1;
   function acBuild() {
+    var old = document.getElementById('mfac'); if (old) old.remove();
     var sec = el('section'); sec.id = 'mfac';
     sec.innerHTML = '<div class="hd"><div><h2>Your <em>MadFut</em> stats</h2><p>Spins, SBCs and your cart, all in one place.</p></div><span class="nt">Saved on this device</span></div><div class="g">' +
       '<div class="s" data-s="spin" role="button" tabindex="0"><span class="k">🎡 Daily spin</span><span class="v">–</span><span class="d"></span><span class="go"></span></div>' +
@@ -810,7 +811,7 @@
     var t = document.getElementById(AC_TILE); if (!t) return false;
     acCss();
     if (!AC_SEC) AC_SEC = acBuild();
-    var fresh = !AC_FALL; if (!AC_FALL) { AC_FALL = el('div'); AC_FALL.id = 'mfac-fall'; }
+    var fresh = !AC_FALL; if (!AC_FALL) { var of = document.getElementById('mfac-fall'); if (of) of.remove(); AC_FALL = el('div'); AC_FALL.id = 'mfac-fall'; }
     if (AC_SEC.parentNode !== t) t.insertBefore(AC_SEC, t.firstChild);
     if (AC_FALL.parentNode !== t) t.insertBefore(AC_FALL, t.firstChild);
     if (!AC_OBS || AC_OBS.__t !== t) {
