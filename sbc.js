@@ -26,20 +26,21 @@
   var KX3 = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@9f35226/sbc/';
   var KX4 = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@ed2e861/sbc/';
   var KX5 = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@618d92b/sbc/';
+  var BDG = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@dc24e9f/sbc/badges/';
   var EXTRA = [
     { id: 'varane', name: 'Raphaël Varane', tag: 'New', cat: 'madfut', added: '2026-12-15',
-      card: KX5 + 'varane/card.webp',
-      images: [KX5 + 'varane/card.webp'].concat([1,2,3,4,5,6,7,8].map(function (n) { return KX5 + 'varane/g' + n + '.jpg'; })),
+      card: BDG + 'varane.webp',
+      images: [BDG + 'varane.webp'].concat([1,2,3,4,5,6,7,8].map(function (n) { return KX5 + 'varane/g' + n + '.jpg'; })),
       groupNames: ['France', 'Lens', 'Real Madrid', 'Manchester United', '3x La Liga Champion', '13-14 Champions League', '2018 World Cup', "Varane's Hybrid"],
       credit: 'u/biko_nellic on r/MADFUT' },
     { id: 'zola', name: 'Gianfranco Zola', tag: 'New', cat: 'madfut', added: '2026-12-15',
-      card: KX4 + 'zola/card.webp',
-      images: [KX4 + 'zola/card.webp'].concat([1,2,3,4,5,6,7].map(function (n) { return KX4 + 'zola/g' + n + '.jpg'; })),
+      card: BDG + 'zola.webp',
+      images: [BDG + 'zola.webp'].concat([1,2,3,4,5,6,7].map(function (n) { return KX4 + 'zola/g' + n + '.jpg'; })),
       groupNames: ['Italy', 'Napoli', 'Parma', 'Chelsea', 'Serie A Champion', '1994 World Cup', "Zola's Hybrid"],
       credit: 'u/biko_nellic on r/MADFUT' },
     { id: 'blaszczykowski', name: 'Jakub Błaszczykowski', tag: 'New', cat: 'madfut', added: '2026-12-15',
-      card: KX4 + 'kuba/card.webp',
-      images: [KX4 + 'kuba/card.webp'].concat([1,2,3,4,5].map(function (n) { return KX4 + 'kuba/g' + n + '.jpg'; })),
+      card: BDG + 'kuba.webp',
+      images: [BDG + 'kuba.webp'].concat([1,2,3,4,5].map(function (n) { return KX4 + 'kuba/g' + n + '.jpg'; })),
       groupNames: ['Poland', 'Borussia Dortmund', '11-12 Bundesliga', '12-13 Champions League', "Błaszczykowski's Hybrid"],
       credit: 'u/biko_nellic on r/MADFUT' },
     { id: 'malen-world-potm', name: 'Malen World POTM', rating: 94, tag: 'New', cat: 'madfut', added: '2026-12-15',
