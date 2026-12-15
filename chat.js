@@ -1,4 +1,4 @@
-/* MadFutShop live support chat widget v1.4 (replaces Chatway)
+/* MadFutShop live support chat widget v1.5 (replaces Chatway)
    Load with: <script src="https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@<commit>/chat.js" defer></script> */
 /* ======== SETTINGS ======== */
 window.MFQ_CHAT_CONFIG = window.MFQ_CHAT_CONFIG || {
@@ -100,7 +100,7 @@ function mfqInit() {
     liftTabs();
   }
   function liftTabs() {
-    var bar = document.querySelector('.InApp_sticky-add-to-cart.is-visible'), h = 16;
+    var bar = document.querySelector('.InApp_sticky-add-to-cart.is-visible, .mfc-sticky.on'), h = 16;
     if (bar) { var r = bar.getBoundingClientRect(); if (r.height && r.top < window.innerHeight) h = Math.round(window.innerHeight - r.top) + 12; }
     document.documentElement.style.setProperty('--mfq-tab-bottom', h + 'px');
   }

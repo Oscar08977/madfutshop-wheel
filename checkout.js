@@ -1,0 +1,369 @@
+/* MadFutShop checkout upgrade v1 (light premium)
+   Cart + checkout restyle, clearer fields, progress bar, trust strip,
+   sticky total bar on phones, express pay first, one-tap add-on.
+   Load with: <script src="https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@<commit>/checkout.js" defer></script>
+   To switch off: delete that one line in Ecwid. */
+(function () {
+  if (window.__mfcLoaded) return; window.__mfcLoaded = true;
+
+  var CFG = {
+    addon: { id: 869011220, name: '50K Coins', price: 7.00, label: 'Add 50K Coins to your order', img: '' },
+    trust: ['43,500+ orders', 'Same-day delivery', 'Secure checkout']
+  };
+
+  /* ---------------- styles ---------------- */
+  var css = `
+html.mfc-on { --mfc-ink:#14102b; --mfc-mut:#6b6684; --mfc-line:#ebe8f3; --mfc-bg:#f7f6fb; --mfc-pur:#7c3aed; --mfc-gold1:#ffcc4d; --mfc-gold2:#ff9f1a; --mfc-ok:#16a34a; --mfc-r:18px; }
+html.mfc-on .ec-cart, html.mfc-on .ec-cart * { font-family: "Clash Display", system-ui, -apple-system, "Segoe UI", sans-serif !important; letter-spacing: 0 !important; }
+html.mfc-on .ec-cart { color: var(--mfc-ink); }
+html.mfc-on .ec-cart .ec-text-muted, html.mfc-on .ec-cart .ec-cart-step__body { color: var(--mfc-mut) !important; }
+
+/* page titles */
+html.mfc-on .ec-cart .ec-page-title { margin: 0 0 14px !important; }
+html.mfc-on .ec-cart .ec-header-h1 { font-size: 28px !important; line-height: 1.1 !important; font-weight: 700 !important; }
+
+/* progress bar */
+.mfc-progress { display: flex; align-items: center; gap: 6px; margin: 0 0 22px; padding: 12px 14px; background: var(--mfc-bg); border: 1px solid var(--mfc-line); border-radius: 16px; font-family: "Clash Display", system-ui, sans-serif; }
+.mfc-progress .mfc-st { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #a39fb8; white-space: nowrap; }
+.mfc-progress .mfc-st i { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; font-weight: 700; background: #fff; border: 1.5px solid #d9d5e6; color: #a39fb8; flex-shrink: 0; }
+.mfc-progress .mfc-st.on { color: var(--mfc-ink); }
+.mfc-progress .mfc-st.on i { background: linear-gradient(135deg, var(--mfc-gold1), var(--mfc-gold2)); border-color: transparent; color: #1a1033; }
+.mfc-progress .mfc-st.done i { background: var(--mfc-ink); border-color: var(--mfc-ink); color: #fff; }
+.mfc-progress .mfc-st.done { color: var(--mfc-ink); }
+.mfc-progress .mfc-ln { flex: 1; height: 2px; min-width: 8px; border-radius: 2px; background: #e2deee; }
+.mfc-progress .mfc-ln.done { background: var(--mfc-ink); }
+@media (max-width: 400px) { .mfc-progress .mfc-st span { display: none; } .mfc-progress .mfc-st.on span { display: inline; } }
+
+/* cards */
+html.mfc-on .ec-cart .ec-cart__products,
+html.mfc-on .ec-cart .ec-cart__summary,
+html.mfc-on .ec-cart .ec-cart-step--current > .ec-cart-step__wrap,
+html.mfc-on .ec-cart .ec-cart__credits-and-coupons {
+  background: #fff; border: 1px solid var(--mfc-line) !important; border-radius: var(--mfc-r) !important; box-shadow: 0 10px 30px -18px rgba(26,16,51,.25);
+}
+html.mfc-on .ec-cart .ec-cart__products { padding: 6px 14px !important; margin-bottom: 14px !important; }
+html.mfc-on .ec-cart .ec-cart-item { padding: 14px 0 !important; border-bottom: 1px solid var(--mfc-line) !important; margin: 0 !important; }
+html.mfc-on .ec-cart .ec-cart-item:last-child, html.mfc-on .ec-cart .ec-cart-item--summary { border-bottom: 0 !important; }
+html.mfc-on .ec-cart .ec-cart-item__picture { border-radius: 12px !important; overflow: hidden; }
+html.mfc-on .ec-cart .ec-cart-item__image { border-radius: 12px; overflow: hidden; }
+html.mfc-on .ec-cart .ec-cart-item__title { font-size: 15px !important; font-weight: 600 !important; line-height: 1.3 !important; color: var(--mfc-ink) !important; }
+html.mfc-on .ec-cart .ec-cart-item__price, html.mfc-on .ec-cart .ec-cart-item__price-inner { font-weight: 700 !important; color: var(--mfc-ink) !important; }
+html.mfc-on .ec-cart .ec-cart-item__count, html.mfc-on .ec-cart .ec-cart-item__count * { color: var(--mfc-mut) !important; font-size: 13px !important; }
+html.mfc-on .ec-cart .ec-cart-item__control-inner { color: #b8b3cc !important; }
+html.mfc-on .ec-cart .ec-cart-item__pills .ec-pill, html.mfc-on .ec-cart .ec-cart-item__pills > * { background: var(--mfc-bg) !important; border-radius: 8px !important; font-size: 12px !important; }
+
+/* summary */
+html.mfc-on .ec-cart .ec-cart__summary { width: 100%; border-collapse: separate !important; padding: 6px 16px !important; margin-bottom: 0 !important; }
+html.mfc-on .ec-cart .ec-cart-summary__row td { padding-top: 10px !important; padding-bottom: 10px !important; }
+html.mfc-on .ec-cart .ec-cart-summary__row--total td { font-size: 20px !important; font-weight: 700 !important; text-transform: none !important; }
+html.mfc-on .ec-cart .ec-cart-summary__row--total .ec-cart-summary__title { font-size: 16px !important; }
+
+/* trust strip */
+.mfc-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin: 12px 0 18px; font-family: "Clash Display", system-ui, sans-serif; font-size: 12px; font-weight: 600; color: var(--mfc-mut); }
+.mfc-trust span { display: inline-flex; align-items: center; gap: 5px; }
+.mfc-trust svg { width: 14px; height: 14px; color: var(--mfc-ok); flex-shrink: 0; }
+
+/* add-on */
+.mfc-addon { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 12px 14px; border-radius: 16px; border: 1.5px dashed #d6cff0; background: linear-gradient(135deg, #faf8ff, #fff8ea); font-family: "Clash Display", system-ui, sans-serif; }
+.mfc-addon .mfc-ai { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--mfc-gold1), var(--mfc-gold2)); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #1a1033; font-size: 12px; flex-shrink: 0; }
+.mfc-addon .mfc-at { flex: 1; min-width: 0; }
+.mfc-addon b { display: block; font-size: 14px; color: var(--mfc-ink); }
+.mfc-addon small { display: block; font-size: 12px; color: var(--mfc-mut); margin-top: 1px; }
+.mfc-addon button { border: 0; cursor: pointer; font: 700 13px "Clash Display", system-ui, sans-serif; padding: 10px 14px; border-radius: 12px; background: var(--mfc-ink); color: #fff; white-space: nowrap; }
+.mfc-addon button:disabled { opacity: .6; }
+
+/* coupon */
+html.mfc-on .ec-cart .ec-cart__credits-and-coupons { padding: 14px 16px !important; margin: 0 0 18px !important; }
+html.mfc-on .ec-cart .ec-cart__credits-and-coupons--title b { font-size: 14px !important; font-weight: 600 !important; }
+html.mfc-on .ec-cart .ec-cart-coupon__text, html.mfc-on .ec-cart .ec-cart-coupon__text * { font-size: 14px !important; }
+html.mfc-on .ec-cart .ec-link { color: var(--mfc-pur) !important; }
+
+/* step cards */
+html.mfc-on .ec-cart .ec-cart-step--current > .ec-cart-step__wrap { padding: 18px 16px !important; }
+html.mfc-on .ec-cart .ec-cart-step--email.ec-cart-step--current { background: #fff; border: 1px solid var(--mfc-line); border-radius: var(--mfc-r); box-shadow: 0 10px 30px -18px rgba(26,16,51,.25); padding: 18px 16px !important; }
+html.mfc-on .ec-cart .ec-cart-step--email.ec-cart-step--current .ec-cart__credits-and-coupons { box-shadow: none; background: var(--mfc-bg); }
+html.mfc-on .ec-cart .ec-cart-step__title.ec-header-h4 { font-size: 20px !important; font-weight: 700 !important; }
+
+/* field labels */
+html.mfc-on .ec-cart .ec-cart-email__text,
+html.mfc-on .ec-cart .ec-form__title { font-size: 14px !important; font-weight: 600 !important; color: var(--mfc-ink) !important; margin: 0 0 8px !important; line-height: 1.3 !important; }
+.mfc-help { display: block; font-size: 12px; font-weight: 500; color: var(--mfc-mut); margin: -4px 0 8px; font-family: "Clash Display", system-ui, sans-serif; }
+
+/* inputs */
+html.mfc-on .ec-cart .form-control:not(.form-control--button):not(.form-control--checkbox):not(.form-control--radio):not(.form-control--select-inline) input.form-control__text,
+html.mfc-on .ec-store .ec-cart input.form-control__text[type],
+html.mfc-on .ec-cart select.form-control__select {
+  height: 52px !important; border-radius: 14px !important; border: 1.5px solid #e2deee !important; background: #fff !important; font-size: 16px !important; color: var(--mfc-ink) !important; padding: 0 44px 0 16px !important; box-shadow: none !important; transition: border-color .15s, box-shadow .15s;
+}
+html.mfc-on .ec-cart input.form-control__text:focus { border-color: var(--mfc-pur) !important; box-shadow: 0 0 0 4px rgba(124,58,237,.12) !important; outline: none !important; }
+html.mfc-on .ec-cart .form-control__placeholder, html.mfc-on .ec-cart .form-control__placeholder-inner { color: #a7a2bb !important; font-size: 15px !important; left: 16px !important; }
+html.mfc-on .ec-cart .form-control.mfc-valid input.form-control__text { border-color: var(--mfc-ok) !important; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") no-repeat right 14px center / 20px !important; }
+html.mfc-on .ec-cart .form-control.mfc-invalid input.form-control__text { border-color: #ef4444 !important; }
+.mfc-err { display: block; font-size: 12px; color: #dc2626; margin-top: 6px; font-family: "Clash Display", system-ui, sans-serif; }
+
+/* checkboxes */
+html.mfc-on .ec-cart .ec-cart__agreement { margin: 16px 0 6px !important; }
+html.mfc-on .ec-cart .form-control--checkbox { display: flex !important; align-items: flex-start; gap: 10px; margin-bottom: 12px !important; }
+html.mfc-on .ec-cart .form-control__checkbox-view { width: 24px !important; height: 24px !important; border-radius: 8px !important; border: 1.5px solid #cfcae0 !important; background: #fff !important; }
+html.mfc-on .ec-cart .form-control__checkbox:checked + .form-control__checkbox-view { background: var(--mfc-ink) !important; border-color: var(--mfc-ink) !important; color: #fff !important; }
+html.mfc-on .ec-cart .form-control__checkbox-view svg { width: 14px !important; height: 12px !important; }
+html.mfc-on .ec-cart .form-control--checkbox .form-control__inline-label, html.mfc-on .ec-cart .form-control--checkbox .form-control__inline-label * { font-size: 13px !important; line-height: 1.45 !important; color: var(--mfc-mut) !important; }
+html.mfc-on .ec-cart .form-control--checkbox .form-control__inline-label a { color: var(--mfc-ink) !important; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: #cfcae0; }
+html.mfc-on .ec-cart .form-control--checkbox .form-control__inline-label > label:first-child { color: var(--mfc-ink) !important; }
+
+/* buttons */
+html.mfc-on .ec-cart .form-control--button.form-control--primary .form-control__button,
+html.mfc-on .ec-cart .ec-form__row--continue .form-control__button {
+  height: 56px !important; border-radius: 14px !important; background: linear-gradient(135deg, var(--mfc-gold1), var(--mfc-gold2)) !important; color: #1a1033 !important; border: 0 !important; box-shadow: 0 12px 26px -12px rgba(255,159,26,.9) !important; font-weight: 700 !important; font-size: 17px !important;
+}
+html.mfc-on .ec-cart .form-control--button.form-control--primary .form-control__button *,
+html.mfc-on .ec-cart .ec-form__row--continue .form-control__button * { color: #1a1033 !important; font-weight: 700 !important; }
+html.mfc-on .ec-cart .ec-cart__buttons > div { display: flex; flex-direction: column; gap: 10px; }
+html.mfc-on .ec-cart .ec-cart__buttons > div > div:last-child { order: -2; }
+html.mfc-on .ec-cart .ec-cart__buttons .mfc-or { order: -1; display: flex; align-items: center; gap: 10px; color: #a7a2bb; font: 600 12px "Clash Display", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em !important; margin: 2px 0; }
+html.mfc-on .ec-cart .ec-cart__buttons .mfc-or::before, html.mfc-on .ec-cart .ec-cart__buttons .mfc-or::after { content: ""; flex: 1; height: 1px; background: var(--mfc-line); }
+html.mfc-on .ec-cart .ec-cart__button--stripe-express { border-radius: 14px; overflow: hidden; }
+
+/* radio lists (delivery + payment) */
+html.mfc-on .ec-cart .ec-radiogroup__items, html.mfc-on .ec-cart .ec-radiogroup__items-inner { border: 0 !important; display: flex; flex-direction: column; gap: 10px; }
+html.mfc-on .ec-cart .ec-radiogroup__item { border: 1.5px solid #e6e2f0 !important; border-radius: 14px !important; padding: 14px !important; margin: 0 !important; background: #fff !important; }
+html.mfc-on .ec-cart .ec-radiogroup__item--checked { border-color: var(--mfc-ink) !important; box-shadow: 0 0 0 3px rgba(20,16,43,.06) !important; }
+html.mfc-on .ec-cart .ec-radiogroup__title, html.mfc-on .ec-cart .ec-radiogroup__text { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; color: var(--mfc-ink) !important; font-size: 15px !important; line-height: 1.35 !important; }
+html.mfc-on .ec-cart .ec-radiogroup__item--checked .ec-radiogroup__title { font-weight: 600 !important; }
+html.mfc-on .ec-cart .ec-radiogroup__body { min-width: 0; padding-right: 4px; }
+html.mfc-on .ec-cart .ec-radiogroup__item--Klarna .ec-radiogroup__item-wrap { padding-right: 52px; }
+html.mfc-on .ec-cart .form-control__radio-view { border-color: #cfcae0 !important; }
+html.mfc-on .ec-cart .form-control__radio:checked + .form-control__radio-view { border-color: var(--mfc-ink) !important; background: var(--mfc-ink) !important; }
+html.mfc-on .ec-cart .form-control__radio:checked + .form-control__radio-view .form-control__radio-view-inner { background: #fff !important; }
+
+/* next steps list */
+html.mfc-on .ec-cart .ec-cart-next__header { font-size: 15px !important; font-weight: 700 !important; color: var(--mfc-mut) !important; text-transform: uppercase; letter-spacing: .06em !important; border: 0 !important; margin-top: 26px !important; }
+html.mfc-on .ec-cart .ec-cart-step--empty .ec-cart-step__wrap { padding: 12px 0 !important; border-bottom: 1px solid var(--mfc-line); }
+html.mfc-on .ec-cart .ec-cart-step--empty .ec-cart-step__title { font-size: 15px !important; font-weight: 600 !important; color: var(--mfc-ink) !important; }
+html.mfc-on .ec-cart .ec-cart-step--empty .ec-cart-step__body, html.mfc-on .ec-cart .ec-cart-step--empty .ec-cart-step__body * { font-size: 13px !important; }
+html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__title { font-size: 13px !important; color: var(--mfc-mut) !important; }
+
+/* sticky total bar (phones, cart page) */
+.mfc-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147482000; display: none; align-items: center; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--mfc-line); box-shadow: 0 -10px 30px -20px rgba(26,16,51,.35); font-family: "Clash Display", system-ui, sans-serif; transform: translateY(110%); transition: transform .25s ease; }
+.mfc-sticky.on { transform: none; }
+.mfc-sticky .mfc-sl { flex: 1; min-width: 0; }
+.mfc-sticky small { display: block; font-size: 11px; font-weight: 600; color: var(--mfc-mut); text-transform: uppercase; letter-spacing: .06em; }
+.mfc-sticky b { display: block; font-size: 20px; font-weight: 700; color: var(--mfc-ink); line-height: 1.1; }
+.mfc-sticky button { border: 0; cursor: pointer; height: 48px; padding: 0 22px; border-radius: 14px; background: linear-gradient(135deg, var(--mfc-gold1), var(--mfc-gold2)); color: #1a1033; font: 700 16px "Clash Display", system-ui, sans-serif; box-shadow: 0 10px 22px -12px rgba(255,159,26,.9); }
+@media (max-width: 820px) { html.mfc-cart .mfc-sticky { display: flex; } }
+`;
+  var st = document.createElement('style'); st.id = 'mfc-css'; st.textContent = css;
+  (document.head || document.documentElement).appendChild(st);
+
+  /* ---------------- helpers ---------------- */
+  var H = document.documentElement, pageType = '';
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  function stepIndex() {
+    var t = pageType, p = location.pathname;
+    if (/PAYMENT/.test(t) || /checkout\/payment/.test(p)) return 4;
+    if (/DELIVERY|SHIPPING|PICKUP/.test(t) || /checkout\/(delivery|shipping|pickup)/.test(p)) return 3;
+    if (/ADDRESS/.test(t) || /checkout\/address/.test(p)) return 2;
+    if (/ORDER_CONFIRMATION/.test(t) || /checkout\/order-confirmation/.test(p)) return 5;
+    return 1;
+  }
+  function isCheckout() { return /^(CART|CHECKOUT)/.test(pageType) || /\/products\/(cart|checkout)/i.test(location.pathname); }
+
+  /* wording: only inside the cart/checkout */
+  var REWRITE = [
+    [/^-->\s*Enter Your Email To Receive Order Updates!?$/i, 'Email for order updates'],
+    [/^-->\s*Instagram\s*\/\s*Discord Username$/i, 'Instagram or Discord username'],
+    [/^-->\s*First and Last Name$/i, 'Full name'],
+    [/^-->\s*Digital Collection options$/i, 'Contact details'],
+    [/^Select how the order will be shipped to you\.?$/i, 'Your name, so we know who the order is for.'],
+    [/^-->\s*Digital Pickup options$/i, 'Delivery method'],
+    [/^Choose how you.ll be picking up your order\.?$/i, 'Choose where you want to receive your items.'],
+    [/^Pickup method$/i, 'Delivery method'],
+    [/^Select your preferred pickup method\.?$/i, 'Choose where you want to receive your order.'],
+    [/^Subscribe For Updates and Exclusive Bundles!?$/i, 'Send me exclusive deals & new bundles'],
+    [/^I agree with$/i, 'I agree to the'],
+    [/^Next$/, 'Next steps'],
+    [/^-->\s*/, '']
+  ];
+  function cleanText(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (node) {
+      var raw = node.nodeValue; if (!raw || !raw.trim()) return;
+      var t = raw.replace(/​/g, '').trim(), out = t;
+      if (node.parentNode && node.parentNode.closest && node.parentNode.closest('.ec-radiogroup__title')) out = out.replace(/^\|\s*/, '');
+      for (var i = 0; i < REWRITE.length; i++) { if (REWRITE[i][0].test(out)) { out = out.replace(REWRITE[i][0], REWRITE[i][1]); if (i < REWRITE.length - 1) break; } }
+      if (out !== t) node.nodeValue = raw.replace(raw.replace(/^\s+|\s+$/g, ''), out);
+    });
+  }
+
+  /* progress bar */
+  function progress(cart) {
+    var idx = stepIndex(), el = $('.mfc-progress', cart);
+    var labels = ['Cart', 'Details', 'Delivery', 'Payment'];
+    if (!el) { el = document.createElement('div'); el.className = 'mfc-progress'; cart.insertBefore(el, cart.firstChild); }
+    if (el.getAttribute('data-i') === String(idx)) return;
+    el.setAttribute('data-i', idx);
+    el.innerHTML = labels.map(function (l, i) {
+      var n = i + 1, cls = n < idx ? 'done' : n === idx ? 'on' : '';
+      return (i ? '<span class="mfc-ln' + (n <= idx ? ' done' : '') + '"></span>' : '') + '<span class="mfc-st ' + cls + '"><i>' + (n < idx ? '✓' : n) + '</i><span>' + l + '</span></span>';
+    }).join('');
+  }
+
+  /* trust strip under the total */
+  function trust(cart) {
+    var sum = $('.ec-cart__summary', cart); if (!sum || (sum.nextElementSibling && sum.nextElementSibling.classList.contains('mfc-trust'))) return;
+    var t = document.createElement('div'); t.className = 'mfc-trust';
+    t.innerHTML = CFG.trust.map(function (x) { return '<span>' + CHECK + x + '</span>'; }).join('');
+    sum.parentNode.insertBefore(t, sum.nextSibling);
+  }
+
+  /* currency: follow the currency converter shown in the total */
+  function fx() {
+    var base = $('.ec-cart-summary__total'), conv = $('.ec-cart-summary__price.InApp_currency_converter_CART');
+    var num = function (s) { s = (s || '').replace(/\([^)]*\)/g, '').replace(/[^\d.,]/g, ''); if (/,\d{2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.'); else s = s.replace(/,/g, ''); return parseFloat(s); };
+    if (base && conv && conv.offsetParent !== null) {
+      var b = num(base.firstChild ? base.firstChild.textContent : base.textContent), c = num(conv.textContent);
+      var sym = (conv.textContent.match(/[^\d\s.,]+/) || ['£'])[0];
+      if (b > 0 && c > 0) return { rate: c / b, sym: sym, total: conv.textContent.trim() };
+    }
+    var bt = base ? (base.firstChild ? base.firstChild.textContent : base.textContent).trim() : '';
+    return { rate: 1, sym: '£', total: bt };
+  }
+
+  /* one-tap add-on */
+  var addonBusy = false, inCartIds = null;
+  function refreshCartIds() {
+    try { Ecwid.Cart.get(function (c) { inCartIds = (c.items || []).map(function (i) { return i.product && i.product.id; }); }); } catch (e) {}
+  }
+  function addon(cart) {
+    var A = CFG.addon, prods = $('.ec-cart__products', cart), ex = $('.mfc-addon', cart);
+    var show = stepIndex() === 1 && prods && inCartIds && inCartIds.indexOf(A.id) === -1;
+    if (!show) { if (ex && !addonBusy) ex.remove(); return; }
+    var f = fx(), price = f.sym + (A.price * f.rate).toFixed(2);
+    if (!ex) {
+      ex = document.createElement('div'); ex.className = 'mfc-addon';
+      ex.innerHTML = '<div class="mfc-ai">50K</div><div class="mfc-at"><b></b><small></small></div><button type="button">+ Add</button>';
+      ex.querySelector('button').addEventListener('click', function () {
+        var btn = this; addonBusy = true; btn.disabled = true; btn.textContent = 'Adding…';
+        try { Ecwid.Cart.addProduct({ id: A.id, quantity: 1, callback: function (ok) { addonBusy = false; if (ok) { inCartIds = (inCartIds || []).concat(A.id); ex.remove(); } else { btn.disabled = false; btn.textContent = '+ Add'; } } }); }
+        catch (e) { location.href = '/products/' + A.id; }
+      });
+      prods.parentNode.insertBefore(ex, prods.nextSibling);
+    }
+    ex.querySelector('b').textContent = A.label;
+    ex.querySelector('small').textContent = 'One tap • ' + price + ' • same-day delivery';
+  }
+
+  /* show all items instead of the collapsed "2 items" row */
+  var expanded = false;
+  function expand(cart) {
+    if (expanded || stepIndex() !== 1) return;
+    var items = $$('.ec-cart-item:not(.ec-cart-item--summary)', cart);
+    var hidden = items.length && items.every(function (i) { return i.offsetHeight === 0; });
+    var toggle = $('.ec-cart-item-sum--items .form-control', cart);
+    if (hidden && toggle) { expanded = true; toggle.click(); }
+  }
+
+  /* fields: helper text + live email check */
+  function fields(cart) {
+    var title = $('.ec-form__title', cart);
+    $$('.ec-form__cell', cart).forEach(function (cell) {
+      var inp = $('input[name="jphvajj"]', cell); if (!inp || $('.mfc-help', cell)) return;
+      var h = document.createElement('span'); h.className = 'mfc-help'; h.textContent = 'So we can deliver your items fast. e.g. @yourname or Discord name';
+      var t = $('.ec-form__title', cell); if (t) t.parentNode.insertBefore(h, t.nextSibling);
+      inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('autocorrect', 'off'); inp.setAttribute('spellcheck', 'false');
+    });
+    var em = $('#ec-cart-email-input', cart);
+    if (em && !em.__mfc) {
+      em.__mfc = true;
+      var box = em.closest('.form-control');
+      var check = function (final) {
+        var v = em.value.trim(), ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+        box.classList.toggle('mfc-valid', ok);
+        box.classList.toggle('mfc-invalid', !!(final && v && !ok));
+        var err = box.parentNode.querySelector('.mfc-err');
+        if (final && v && !ok) { if (!err) { err = document.createElement('span'); err.className = 'mfc-err'; box.parentNode.appendChild(err); } err.textContent = 'Check your email. It looks incomplete.'; }
+        else if (err) err.remove();
+      };
+      em.addEventListener('input', function () { check(false); });
+      em.addEventListener('blur', function () { check(true); });
+      check(false);
+    }
+    var nm = $('#ec-full-name', cart); if (nm) nm.setAttribute('autocapitalize', 'words');
+  }
+
+  /* express pay first, with an "or" divider */
+  function express(cart) {
+    var wrap = $('.ec-cart__buttons > div', cart); if (!wrap) return;
+    var stripe = $('.ec-cart__button--stripe-express', wrap);
+    var hasExpress = stripe && stripe.offsetHeight > 20;
+    var or = $('.mfc-or', wrap);
+    if (hasExpress && !or) { or = document.createElement('div'); or.className = 'mfc-or'; or.textContent = 'or pay by card'; wrap.appendChild(or); }
+    if (!hasExpress && or) or.remove();
+  }
+
+  /* sticky total + checkout bar on phones (cart step only) */
+  var bar, io, target;
+  function sticky(cart) {
+    var on = stepIndex() === 1;
+    H.classList.toggle('mfc-cart', on && isCheckout());
+    if (!bar) {
+      bar = document.createElement('div'); bar.className = 'mfc-sticky';
+      bar.innerHTML = '<div class="mfc-sl"><small>Order total</small><b></b></div><button type="button">Checkout</button>';
+      bar.querySelector('button').addEventListener('click', function () {
+        var em = $('#ec-cart-email-input'), agree = $('#form-control__checkbox--agree'), user = $('input[name="jphvajj"]');
+        var first = (em && !em.value.trim() && em) || (user && !user.value.trim() && user);
+        var dest = first || (agree && !agree.checked && agree) || $('.ec-cart__buttons');
+        if (!dest) return;
+        dest.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (e) {} }, 450);
+      });
+      document.body.appendChild(bar);
+    }
+    bar.querySelector('b').textContent = fx().total;
+    var btns = $('.ec-cart__buttons', cart);
+    if (btns !== target) {
+      target = btns; if (io) io.disconnect();
+      if (btns && 'IntersectionObserver' in window) {
+        io = new IntersectionObserver(function (es) { visible = es[0].isIntersecting; paint(); });
+        io.observe(btns);
+      }
+    }
+    paint();
+  }
+  var visible = false;
+  function paint() {
+    if (!bar) return;
+    var show = H.classList.contains('mfc-cart') && !visible && window.scrollY > 120;
+    bar.classList.toggle('on', show);
+  }
+  window.addEventListener('scroll', paint, { passive: true });
+
+  /* ---------------- main loop ---------------- */
+  var queued = false;
+  function run() {
+    queued = false;
+    var on = isCheckout(), cart = $('.ec-cart');
+    H.classList.toggle('mfc-on', on && !!cart);
+    if (!on || !cart) { H.classList.remove('mfc-cart'); if (bar) bar.classList.remove('on'); return; }
+    if (mo) mo.disconnect();
+    try {
+      cleanText(cart); progress(cart); trust(cart); fields(cart); express(cart); expand(cart); addon(cart); sticky(cart);
+    } catch (e) { if (window.console) console.warn('[mfc]', e); }
+    if (mo) mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  function queue() { if (!queued) { queued = true; (window.requestAnimationFrame || setTimeout)(run); } }
+  var mo = ('MutationObserver' in window) ? new MutationObserver(queue) : null;
+
+  function hook(n) {
+    if (window.Ecwid && Ecwid.OnPageLoaded && Ecwid.OnPageLoaded.add) {
+      Ecwid.OnPageLoaded.add(function (p) { pageType = (p && p.type) || ''; expanded = false; refreshCartIds(); queue(); });
+      if (Ecwid.OnCartChanged && Ecwid.OnCartChanged.add) Ecwid.OnCartChanged.add(function (c) { inCartIds = ((c && c.items) || []).map(function (i) { return i.product && i.product.id; }); queue(); });
+    } else if (n < 60) setTimeout(function () { hook(n + 1); }, 250);
+  }
+  function start() { hook(0); run(); if (mo) mo.observe(document.body, { childList: true, subtree: true, characterData: true }); window.addEventListener('popstate', queue); }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
