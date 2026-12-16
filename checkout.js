@@ -188,6 +188,12 @@ html.mfc-on .mfc-progress .mfc-ln { flex: 1 !important; height: 2px !important; 
 html.mfc-on .mfc-progress .mfc-ln.done { background: var(--mfc-ink) !important; }
 @media (max-width: 400px) { html.mfc-on .mfc-progress .mfc-st span { display: none !important; } html.mfc-on .mfc-progress .mfc-st.on span { display: inline !important; } }
 
+/* trust row under the steps */
+html.mfc-on .mfc-trust-top { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 4px 16px !important; margin: -12px 0 20px !important; padding: 0 4px !important; font: 600 12.5px/1.3 "Clash Display", system-ui, sans-serif !important; color: rgba(255,255,255,.62) !important; letter-spacing: 0 !important; }
+html.mfc-on .mfc-trust-top span { display: inline-flex !important; align-items: center !important; gap: 5px !important; white-space: nowrap !important; color: inherit !important; }
+html.mfc-on .mfc-trust-top svg { width: 13px !important; height: 13px !important; color: #2bff88 !important; flex-shrink: 0 !important; }
+@media (max-width: 420px) { html.mfc-on .mfc-trust-top { gap: 4px 12px !important; font-size: 11.5px !important; margin-top: -14px !important; } html.mfc-on .mfc-trust-top svg { width: 12px !important; height: 12px !important; } }
+
 /* desktop: two tidy columns */
 @media (min-width: 821px) {
   html.mfc-on .ec-cart { gap: 32px !important; align-items: flex-start !important; }
@@ -349,7 +355,8 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
   function progress(cart) {
     var idx = stepIndex(), el = $('.mfc-progress');
     var labels = ['Cart', 'Details', 'Delivery', 'Payment'];
-    if (!el || el.nextElementSibling !== cart) { if (el) el.remove(); el = document.createElement('div'); el.className = 'mfc-progress'; cart.parentNode.insertBefore(el, cart); }
+    var nx = el && el.nextElementSibling; if (nx && nx.classList.contains('mfc-trust')) nx = nx.nextElementSibling;
+    if (!el || nx !== cart) { if (el) el.remove(); var ot = $('.mfc-trust'); if (ot) ot.remove(); el = document.createElement('div'); el.className = 'mfc-progress'; cart.parentNode.insertBefore(el, cart); }
     if (el.getAttribute('data-i') === String(idx)) return;
     el.setAttribute('data-i', idx);
     el.innerHTML = labels.map(function (l, i) {
@@ -358,12 +365,14 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
     }).join('');
   }
 
-  /* trust strip under the total */
+  /* trust strip: one slim row right under the Cart / Details / Delivery / Payment steps */
   function trust(cart) {
-    var sum = $('.ec-cart__summary', cart); if (!sum || (sum.nextElementSibling && sum.nextElementSibling.classList.contains('mfc-trust'))) return;
-    var t = document.createElement('div'); t.className = 'mfc-trust';
+    var pr = $('.mfc-progress'); if (!pr) return;
+    var old = $$('.mfc-trust').filter(function (x) { return x.previousElementSibling !== pr; }); old.forEach(function (x) { x.remove(); });
+    if (pr.nextElementSibling && pr.nextElementSibling.classList.contains('mfc-trust')) return;
+    var t = document.createElement('div'); t.className = 'mfc-trust mfc-trust-top';
     t.innerHTML = CFG.trust.map(function (x) { return '<span>' + CHECK + x + '</span>'; }).join('');
-    sum.parentNode.insertBefore(t, sum.nextSibling);
+    pr.parentNode.insertBefore(t, pr.nextSibling);
   }
 
   /* currency: follow the currency converter shown in the total */
