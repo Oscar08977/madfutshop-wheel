@@ -16,7 +16,7 @@
   var IMG = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@60f23e9/sbc/';
   var PER_CARD = 0.15, CUR = '£';
   var BUNDLE_ID = 883341821; /* generic "SBC Card Bundle" (fallback) */
-  var PIDS = { 'malen-world-potm': 883341349, 'konsa-world-potm': 883338380, 'kane-world-potm': 883338381, varane: 883338382, zola: 883341351, blaszczykowski: 883341904, zabiri: 883341352, 'chloe-kelly': 883341975, sinayoko: 883338437 };
+  var PIDS = { 'malen-world-potm': 883341349, 'konsa-world-potm': 883338380, 'kane-world-potm': 883338381, varane: 883338382, zola: 883341351, blaszczykowski: 883341904, zabiri: 883341352, 'chloe-kelly': 883341975, sinayoko: 883338437, calo: 883341978, fullkrug: 883338442, 'michael-olise': 883338444 };
   var BUNDLE_OPT = 'SBC';
   var API = 'https://countapi.mileshilliard.com/api/v1/';
   /* extra info for SBCs already on the page */
@@ -39,8 +39,6 @@
     { id: 'scottish-premiership', name: "Scottish Premiership", cat: 'leagues', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/johnstoneGroup.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/johnstoneGroup.png'], soon: true },
     { id: 'romanian-superliga', name: "Romanian Superliga", cat: 'leagues', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/dobrinGroup.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/dobrinGroup.png'], soon: true },
     { id: 'austrian-bundesliga', name: "Austrian Bundesliga", cat: 'leagues', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/prohaskaGroup.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/prohaskaGroup.png'], soon: true },
-    { id: 'calo', name: "Giacomo Calò", cat: 'standard', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/serieAGroup.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/serieAGroup.png'], soon: true },
-    { id: 'fullkrug', name: "Niclas Füllkrug", cat: 'standard', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/bundesligaGroup.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/bundesligaGroup.png'], soon: true },
     { id: 'nicolas-jackson', name: "Nicolas Jackson", cat: 'standard', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b9f40da/sbc/badges/premierLeague.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b9f40da/sbc/badges/premierLeague.png'], soon: true },
     { id: 'ainhoa-marin', name: "Ainhoa Marín", cat: 'standard', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/ligaFGroup.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/ligaFGroup.png'], soon: true },
     { id: 'mbappe', name: "Kylian Mbappé", cat: 'standard', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/laLigaGroup.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/laLigaGroup.png'], soon: true },
@@ -48,10 +46,21 @@
     { id: 'claudia-pina', name: "Claudia Pina", cat: 'standard', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/ligaFGroup.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/ligaFGroup.png'], soon: true },
     { id: 'raphinha', name: "Raphinha", cat: 'standard', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/laLigaGroup.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/laLigaGroup.png'], soon: true },
     { id: 'pascal-gross', name: "Pascal Groß", cat: 'standard', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b9f40da/sbc/badges/premierLeague.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b9f40da/sbc/badges/premierLeague.png'], soon: true },
-    { id: 'michael-olise', name: "Michael Olise", cat: 'standard', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/bundesligaGroup.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/bundesligaGroup.png'], soon: true },
     { id: 'malen-serie-a', name: "Donyell Malen (Serie A)", cat: 'standard', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/serieAGroup.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/serieAGroup.png'], soon: true }
   ];
   var EXTRA = [
+    { id: 'michael-olise', name: 'Michael Olise', rating: 91, tag: 'New', cat: 'standard', added: '2026-12-16',
+      card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/bundesligaGroup.png',
+      images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/bundesligaGroup.png'].concat([1,2,3,4,5].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@f2fbd6a/sbc/olise/g' + n + '.jpg'; })),
+      groupNames: ['France', 'Stuttgart', 'Elversberg', 'Union Berlin', "Olise's Hybrid"] },
+    { id: 'fullkrug', name: 'Niclas Füllkrug POTM', rating: 85, tag: 'New', cat: 'standard', added: '2026-12-16',
+      card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/bundesligaGroup.png',
+      images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/bundesligaGroup.png'].concat([1,2,3,4,5,6].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@f2fbd6a/sbc/fullkrug/g' + n + '.jpg'; })),
+      groupNames: ['Germany', 'Dortmund', 'Paderborn', 'Mainz', 'Hoffenheim', "Füllkrug's Hybrid"] },
+    { id: 'calo', name: 'Giacomo Calò POTM', rating: 85, tag: 'New', cat: 'standard', added: '2026-12-16',
+      card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/serieAGroup.png',
+      images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/serieAGroup.png'].concat([1, 2, 3, 4, 5].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@f2fbd6a/sbc/calo/g' + n + '.jpg'; })),
+      groupNames: ['Italy', 'Sassuolo', 'Atalanta', 'Lecce', "Calò's Hybrid"] },
     { id: 'chloe-kelly', name: 'Chloe Kelly', rating: 88, tag: 'New', cat: 'standard', added: '2026-12-16',
       card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/flashbackGroup.png',
       images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/flashbackGroup.png'].concat([1,2,3,4,5].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@bf2b222/sbc/kelly/g' + n + '.jpg'; })),
@@ -504,7 +513,7 @@
   (function () {
     if (document.getElementById('mfpol-css')) return;
     var st = document.createElement('style'); st.id = 'mfpol-css';
-    var hideP = [883341349, 883338380, 883338381, 883338382, 883341351, 883341904, 883341352, 883341821, 883341975, 883338437].map(function (i) { return '.grid-product--id-' + i; }).join(',');
+    var hideP = [883341349, 883338380, 883338381, 883338382, 883341351, 883341904, 883341352, 883341821, 883341975, 883338437, 883341978, 883338442, 883338444].map(function (i) { return '.grid-product--id-' + i; }).join(',');
     var T = ['kBZfsj', 'ZM5vyk', 'ygazAm', 'Zz5kFb', 'iqkbC9', 'xqXRCM'].map(function (k) { return '#tile-customer-review-' + k; });
     st.textContent =
       hideP + '{display:none!important}' +
