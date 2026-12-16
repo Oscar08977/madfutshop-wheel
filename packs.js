@@ -1,4 +1,4 @@
-/* MadFutShop Packs v3.3 — free pack opener. Mounts into <div id="mfs-packs"></div>.
+/* MadFutShop Packs v3.4 — free pack opener. Mounts into <div id="mfs-packs"></div>.
    Hidden until LAUNCH except for the owner's preview link (?preview=CODE). */
 (function(){
 'use strict';
@@ -45,8 +45,8 @@ var PACKS=[
  {k:'gold80',name:'80+ Gold Pack',min:80,art:'80+',cls:'g80',img:'pack-80.jpg',a:'#fff1b3',b:'#ff9f1a',sub:'9 players · all 80+'},
  {k:'super',name:'Super Gold Pack',min:83,art:'SUPER',cls:'prem',img:'pack-super.jpg',a:'#ff9f1a',b:'#ff2d87',tag:'Popular',sub:'9 players · all 83+'},
  {k:'p85',name:'85+ Pack',min:85,art:'85+',cls:'prem',img:'pack-85.jpg',a:'#22e4ff',b:'#2bff88',tag:'Best odds',sub:'9 players · all 85+'},
- {k:'silver',name:'Silver Pack',min:65,low:'s',art:'SILVER',cls:'silv',a:'#eef2f8',b:'#8b97aa',sub:'9 players · 65–74 rated'},
- {k:'bronze',name:'Bronze Pack',min:0,low:'b',art:'BRONZE',cls:'bron',a:'#f0b27a',b:'#8a4f22',sub:'9 players · under 65'}];
+ {k:'silver',name:'Silver Pack',min:65,low:'s',art:'SILVER',cls:'silv',img:'pack-silver.jpg',a:'#eef2f8',b:'#8b97aa',sub:'9 players · 65–74 rated'},
+ {k:'bronze',name:'Bronze Pack',min:0,low:'b',art:'BRONZE',cls:'bron',img:'pack-bronze.jpg',a:'#f0b27a',b:'#8a4f22',sub:'9 players · under 65'}];
 // Silver and bronze: own packs, loaded from sb.json when first opened. Shop price 7.5p silver, 5p bronze (6p / 4p pulled).
 var LOWT={s:[{min:72,max:74,odds:.15},{min:70,max:71,odds:.25},{min:67,max:69,odds:.30},{min:65,max:66,odds:.30}],b:[{min:60,max:64,odds:.50},{min:55,max:59,odds:.35},{min:0,max:54,odds:.15}]};
 var SLV={min:65,max:74,price:.075,cls:'silver'},BRZ={min:0,max:64,price:.05,cls:'bronze'},SB=null,SBP={};
@@ -461,7 +461,7 @@ var STATS=null;
 var statBusy=0;function loadStats(){if(!CFG.STATS||document.visibilityState==='hidden')return;if(statBusy&&Date.now()-statBusy<12000)return;statBusy=Date.now();var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort()},10000);fetch(CFG.STATS+(LIVE?'?':'?test=1&')+'_='+Date.now(),{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){return r.json()}).then(function(d){clearTimeout(to);statBusy=0;if(d&&typeof d.packs==='number'){STATS=d;statAt=Date.now();renderStats(true);updAgo()}}).catch(function(){clearTimeout(to);statBusy=0})}
 function bumpStats(cards){if(!STATS)STATS={packs:0,cards:0,value:0,walkouts:0,untradeables:0,promos:0,added:0};STATS.packs++;cards.forEach(function(c){if(!c.p)return;STATS.cards++;STATS.value+=priceOf(c);if(c.p[1]>=91)STATS.walkouts++;if(c.sp)STATS.untradeables++;if(c.promo)STATS.promos++});renderStats(false)}
 function cnt(el,to,money){if(!el)return;var from=+(el.dataset.v||0);el.dataset.v=to;if(from===to){el.textContent=money?'£'+Math.round(to).toLocaleString():to.toLocaleString();return}var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1200),v=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=money?'£'+Math.round(v).toLocaleString():Math.round(v).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)}
-var VER='3.3',statAt=0;
+var VER='3.4',statAt=0;
 function osIcon(k){var fr=function(f,c){return '<i class="fr'+(c?' '+c:'')+'" style="background-image:url('+BASE+f+')"></i>'};
  if(k==='packs')return '<div class="os-i os-pk">'+PACKS.filter(function(pk){return pk.img}).map(function(pk,i){return '<span'+(i===2?' class="on"':'')+' style="background-image:url('+BASE+pk.img+')"></span>'}).join('')+'</div>';
  if(k==='cards')return '<div class="os-i os-fan">'+fr('card-goldr.webp')+fr('card-goldr.webp')+fr('card-goldr.webp')+'</div>';
