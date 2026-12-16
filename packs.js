@@ -1,4 +1,4 @@
-/* MadFutShop Packs v1.4 — free pack opener. Mounts into <div id="mfs-packs"></div>.
+/* MadFutShop Packs v1.5 — free pack opener. Mounts into <div id="mfs-packs"></div>.
    Hidden until LAUNCH except for the owner's preview link (?preview=CODE). */
 (function(){
 'use strict';
@@ -393,7 +393,7 @@ function setupSets(root){
   tog.onclick=function(){var on=!drop.classList.contains('on');drop.classList.toggle('on',on);tog.setAttribute('aria-expanded',on);tog.firstChild.nodeValue=on?'Hide cards ':'See all cards ';if(on&&!built)build()};
  });
 }
-var d_sp=[]; // special cards: [{set:'potm'|'icon', p:[name,rating,pos,club,nationIndex,[6 stats]]}]
+var d_sp=[{"set": "potm", "p": ["Kane", 97, "ST", "FC Bayern München", 29, [87, 98, 96, 92, 63, 95]]}, {"set": "potm", "p": ["Wirtz", 94, "CAM", "Liverpool", 36, [90, 92, 95, 96, 67, 80]]}, {"set": "potm", "p": ["Malen", 94, "ST", "AS Roma", 43, [96, 95, 88, 94, 53, 85]]}, {"set": "potm", "p": ["Konsa", 94, "CB", "Arsenal", 29, [85, 68, 85, 84, 95, 92]]}, {"set": "potm", "p": ["Nico Paz", 94, "CAM", "Como", 3, [93, 94, 94, 96, 65, 81]]}, {"set": "potm", "p": ["Hermoso", 93, "CB", "AS Roma", 85, [88, 76, 89, 85, 94, 93]]}]; // special cards: [{set:'potm'|'icon', p:[name,rating,pos,club,nationIndex,[6 stats]]}]
 // ---------- mount ----------
 function mount(root){
  if(root.dataset.mfp)return;root.dataset.mfp='1';
