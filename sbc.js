@@ -460,7 +460,7 @@
         '<div class="sbn">⏳ Solutions coming soon</div>';
       return cs;
     }
-    var c = el('div', 'cd' + (DONE[x.id] ? ' dn' : ''));
+    var c = el('div', 'cd' + (DONE[x.id] ? ' dn' : '')); c.dataset.id = x.id;
     var n = votes(x.id);
     c.innerHTML = '<div class="tp">' + pcHTML(x) + '<div><div class="nm">' + esc(x.name) + '</div><div class="tg">' + tags(x) + '</div></div></div>' +
       incl(x) + '<div class="rw"><button type="button" class="ok' + (DONE[x.id] ? ' on' : '') + '"><i>' + (DONE[x.id] ? '✓' : '') + '</i>' + (DONE[x.id] ? 'Completed' : 'Mark done') + '</button><span class="lk">' + (n ? '👍 ' + n + ' worked' : 'View solution →') + '</span></div>' +
