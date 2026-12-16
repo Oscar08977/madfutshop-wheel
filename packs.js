@@ -1,4 +1,4 @@
-/* MadFutShop Packs v2.2 — free pack opener. Mounts into <div id="mfs-packs"></div>.
+/* MadFutShop Packs v2.3 — free pack opener. Mounts into <div id="mfs-packs"></div>.
    Hidden until LAUNCH except for the owner's preview link (?preview=CODE). */
 (function(){
 'use strict';
@@ -141,19 +141,9 @@ var CSS='\
 .mfp .card.fr::after{display:none}\
 .mfp .card.fr::before{content:"";position:absolute;left:10%;right:10%;top:54%;bottom:9%;background:radial-gradient(ellipse at center,rgba(0,0,0,.5),transparent 72%);pointer-events:none}\
 .mfp .card.fr .c-top,.mfp .card.fr .c-name,.mfp .card.fr .c-st{text-shadow:0 2px 6px rgba(0,0,0,.7)}\
-.mfp .card.fr .c-fimg{position:absolute;left:2%;width:100%;top:-4%;height:auto;pointer-events:none;-webkit-mask-image:linear-gradient(#000 50%,transparent 64%);mask-image:linear-gradient(#000 50%,transparent 64%)}\
-.mfp .card.fr .c-fimg.hs{left:24%;width:62%;top:9%;-webkit-mask-image:linear-gradient(#000 80%,transparent 100%);mask-image:linear-gradient(#000 80%,transparent 100%)}\
-.mfp .card.fr.s-potm .c-top{top:10%;left:12%}.mfp .card.fr.s-potm .c-rt{font-size:calc(var(--cw)*.18)}.mfp .card.fr.s-potm .c-name{top:51.5%}.mfp .card.fr.s-potm .c-st{top:60%;font-size:calc(var(--cw)*.064)}.mfp .card.fr.s-potm .c-wm{bottom:11%}.mfp .card.fr.s-potm .c-fimg{top:-8%;left:4%;width:92%}\
 .mfp .card.fr .c-top,.mfp .card.fr .c-name,.mfp .card.fr .c-st{z-index:1}\
 .mfp .card.fr .c-st,.mfp .card.fr .c-st span,.mfp .card.fr .c-st b,.mfp .card.fr .c-st i{line-height:1.25}\
 .mfp .card.fr .c-wm{position:absolute;left:0;right:0;bottom:7.5%;text-align:center;font:600 calc(var(--cw)*.042)/1 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(0,0,0,.8);z-index:1}\
-.mfp .card.fr.s-gold{color:#3d2b04}.mfp .card.fr.s-gold .c-top,.mfp .card.fr.s-gold .c-name,.mfp .card.fr.s-gold .c-st{text-shadow:none}.mfp .card.fr.s-gold::before{display:none}.mfp .card.fr.s-gold .c-wm{color:rgba(61,43,4,.6);text-shadow:none}.mfp .card.fr.s-gold .c-st{border-top-color:rgba(61,43,4,.35)}.mfp .card.fr.s-gold .c-top{top:9%;left:11%}.mfp .card.fr.s-gold .c-rt{font-size:calc(var(--cw)*.21)}.mfp .card.fr.s-gold .c-name{top:64%}.mfp .card.fr.s-gold .c-st{top:71.5%;font-size:calc(var(--cw)*.064)}.mfp .card.fr.s-gold .c-wm{bottom:4.2%;font-size:calc(var(--cw)*.038)}.mfp .card.fr.s-gold .c-fimg.hs{left:29%;width:64%;top:17%;-webkit-mask-image:linear-gradient(#000 90%,transparent 100%);mask-image:linear-gradient(#000 90%,transparent 100%)}\
-.mfp .card.fr .c-top{left:13%;top:15%}\
-.mfp .card.fr .c-rt{font-size:calc(var(--cw)*.2)}\
-.mfp .card.fr .c-pos{font-size:calc(var(--cw)*.085)}\
-.mfp .card.fr .c-fl{font-size:calc(var(--cw)*.09)}\
-.mfp .card.fr .c-name{top:56%;font-size:calc(var(--cw)*.1)}\
-.mfp .card.fr .c-st{top:65%;left:20%;right:20%;font-size:calc(var(--cw)*.07)}\
 @media(max-width:560px){.mfp .set-h{grid-template-columns:72px minmax(0,1fr);gap:14px;padding:16px}.mfp .set-art,.mfp .set-art img{width:72px}.mfp .set-art .card{--cw:72px}.mfp .cgrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.mfp .cgrid .card{--cw:96px}}\
 .mfp .tools{margin-top:40px}\
 .mfp .tools>div{border:1px dashed rgba(255,255,255,.2);border-radius:18px;padding:16px 18px}\
@@ -246,6 +236,25 @@ var CSS='\
 @media(prefers-reduced-motion:reduce){.mfp .sw-s.in,.mfp .sw-s.out{animation-duration:.01s}}\
 .mfp .slam{animation:mfpSlam .55s cubic-bezier(.2,1.4,.3,1) both}\
 @keyframes mfpSlam{0%{transform:scale(2.6);opacity:0;filter:blur(8px)}100%{transform:scale(1);opacity:1;filter:none}}\
+.mfp .card.fr{--line:63%}\
+.mfp .card.fr.s-potm{--line:56%}.mfp .card.fr.s-potm .c-s6{left:14%;right:14%;top:calc(var(--line) + 8.5%)}.mfp .card.fr.s-potm .c-s6 b{font-size:calc(var(--cw)*.068)}.mfp .card.fr.s-potm .c-s6 i{font-size:calc(var(--cw)*.045)}.mfp .card.fr.s-potm .c-name{font-size:calc(var(--cw)*.09)}.mfp .card.fr.s-icons{--line:62%}.mfp .card.fr.s-totw,.mfp .card.fr.s-rb,.mfp .card.fr.s-fcpro{--line:64%}\
+.mfp .card.fr .c-top{left:9.5%;top:14%;z-index:1;justify-items:center;line-height:.95}\
+.mfp .card.fr.s-potm .c-top{top:10%}\
+.mfp .card.fr .c-rt{font-size:calc(var(--cw)*.2);letter-spacing:-.02em}\
+.mfp .card.fr .c-pos{font-size:calc(var(--cw)*.082);font-weight:700;margin-top:1px}\
+.mfp .card.fr .c-fl{font-size:calc(var(--cw)*.085);margin-top:4px}\
+.mfp .card.fr .c-fimg{position:absolute;left:4%;width:96%;top:-2%;height:auto;pointer-events:none;-webkit-mask-image:linear-gradient(#000 54%,transparent 62%);mask-image:linear-gradient(#000 54%,transparent 62%)}\
+.mfp .card.fr .c-fimg.hs{left:23%;width:64%;top:calc(var(--line) - 64% * var(--ar));-webkit-mask-image:linear-gradient(#000 92%,transparent 100%);mask-image:linear-gradient(#000 92%,transparent 100%)}\
+.mfp .card.fr .c-name{top:calc(var(--line) + .5%);left:8%;right:8%;font-size:calc(var(--cw)*.105);text-transform:none;z-index:1}\
+.mfp .card.fr .c-s6{position:absolute;left:9%;right:9%;top:calc(var(--line) + 9%);display:grid;grid-template-columns:repeat(6,1fr);z-index:1;text-align:center}\
+.mfp .card.fr .c-s6 span{display:grid;justify-items:center;gap:1px}\
+.mfp .card.fr .c-s6 i{font-style:normal;font-weight:700;font-size:calc(var(--cw)*.052);line-height:1.1;opacity:.92}\
+.mfp .card.fr .c-s6 b{font-weight:800;font-size:calc(var(--cw)*.078);line-height:1.05}\
+.mfp .card.fr .c-top,.mfp .card.fr .c-name,.mfp .card.fr .c-s6{text-shadow:0 2px 6px rgba(0,0,0,.7)}\
+.mfp .card.fr .c-wm{bottom:8.5%}\
+.mfp .card.fr.s-potm .c-wm{bottom:12%}\
+.mfp .card.fr.s-gold{color:#3d2b04}.mfp .card.fr.s-gold .c-top,.mfp .card.fr.s-gold .c-name,.mfp .card.fr.s-gold .c-s6{text-shadow:none}.mfp .card.fr.s-gold::before{display:none}.mfp .card.fr.s-gold .c-wm{color:rgba(61,43,4,.6);text-shadow:none;bottom:7%}\
+.mfp .card.fr.s-icons,.mfp .card.fr.s-futicon{color:#2e2516}.mfp .card.fr.s-icons .c-top,.mfp .card.fr.s-icons .c-name,.mfp .card.fr.s-icons .c-s6,.mfp .card.fr.s-futicon .c-top,.mfp .card.fr.s-futicon .c-name,.mfp .card.fr.s-futicon .c-s6{text-shadow:0 1px 6px rgba(255,255,255,.6)}.mfp .card.fr.s-icons::before,.mfp .card.fr.s-futicon::before{display:none}.mfp .card.fr.s-icons .c-wm,.mfp .card.fr.s-futicon .c-wm{color:rgba(46,37,22,.65);text-shadow:none}\
 .mfp .rv{display:grid;justify-items:center;gap:22px}\
 .mfp .rv .card{--cw:min(62vw,280px)}\
 .mfp .rise{animation:mfpRise 1s cubic-bezier(.2,1,.3,1) both}\
@@ -314,7 +323,7 @@ var FACEURL='https://trivela.b-cdn.net/27/';
 function faceImg(f){if(!f)return '';var n=f[0]==='n';return '<img class="c-fimg'+(n?' hs':'')+'" src="'+FACEURL+(n?'normalFacesBig/'+f.slice(1):'faces/'+f)+'.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'}
 function cardHTML(c,w){
  var fst=c.set||(c.p&&!c.shop?SETS[0]:null);
- if(fst&&fst.frame){var p=c.p,fk=fst.id==='gold'?(p[1]>=FACE&&p[8]?'n'+p[8]:''):p[6];c={p:p,set:fst};L=p[2]==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'];var frm=c.set.frame;if(c.set.id==='gold'&&p[1]<75)frm=p[1]<65?'card-bronze.webp':'card-silver.webp';return '<div class="card fr s-'+c.set.id+'" style="--cw:'+w+'px;--ar:'+(c.set.ar||.82)+';background-image:url('+BASE+frm+')">'+faceImg(fk)+'<div class="c-top"><b class="c-rt">'+p[1]+'</b><span class="c-pos">'+esc(p[2])+'</span><span class="c-fl">'+(p[4]!=null&&NAT[p[4]]?NAT[p[4]][1]:'')+'</span></div><div class="c-name">'+esc(lastName(p[0]))+'</div><div class="c-st">'+(p[5]||[]).map(function(v,i){return '<span><b>'+v+'</b><i>'+L[i]+'</i></span>'}).join('')+'</div><div class="c-wm">madfutshop.com</div></div>'}
+ if(fst&&fst.frame){var p=c.p,fk=fst.id==='gold'?(p[1]>=FACE&&p[8]?'n'+p[8]:''):p[6];c={p:p,set:fst};L=p[2]==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'];var frm=c.set.frame;if(c.set.id==='gold'&&p[1]<75)frm=p[1]<65?'card-bronze.webp':'card-silver.webp';return '<div class="card fr s-'+c.set.id+'" style="--cw:'+w+'px;--ar:'+(c.set.ar||.82)+';background-image:url('+BASE+frm+')">'+faceImg(fk)+'<div class="c-top"><b class="c-rt">'+p[1]+'</b><span class="c-pos">'+esc(p[2])+'</span><span class="c-fl">'+(p[4]!=null&&NAT[p[4]]?NAT[p[4]][1]:'')+'</span></div><div class="c-name">'+esc(lastName(p[0]))+'</div><div class="c-s6">'+(p[5]||[]).map(function(v,i){return '<span><i>'+L[i]+'</i><b>'+v+'</b></span>'}).join('')+'</div><div class="c-wm">madfutshop.com</div></div>'}
 
  if(c.shop){var s=c.shop;return '<div class="card shop '+(s.id==='whole'?'whole':'')+' shine" style="--cw:'+w+'px"><div class="s-lab">'+s.lab+'</div><svg class="s-ic" viewBox="0 0 100 100" aria-hidden="true">'+ICON[s.ic]+'</svg><div class="s-t">'+esc(s.t)+'</div><div class="s-d">'+esc(s.d)+'</div><div class="s-m">MADFUTSHOP</div></div>'}
  var p=c.p,r=p[1],pos=p[2],t=tierOf(r),L=pos==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'],face=r>=FACE,sc=t.cls==='gold'?'#6b4e0a':t.cls==='rare'?'#5a3e00':'#fff';
