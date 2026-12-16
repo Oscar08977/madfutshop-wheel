@@ -1,5 +1,12 @@
-/* MadFutShop critical CSS v1 - the styles the site scripts inject, loaded up front so the old Ecwid look never flashes.
+/* MadFutShop critical CSS v1.1 - the styles the site scripts inject, loaded up front so the old Ecwid look never flashes.
    Built from the live injected <style> tags (ids below). The scripts still inject them too; same rules, same order. */
+/* ==== load guard: while <html> has mf-wait (set in the Ecwid head code, removed as soon as the new sections exist, or after 5s),
+   hide the original Ecwid sections the scripts rebuild, so the old look never shows. Space is kept, so nothing jumps. ==== */
+html.mf-wait.mf-home .ins-tile--cta>*:not(#mfsh):not(style),
+html.mf-wait.mf-home #tile-image-text-XBQkCA>*:not(#mfwy):not(style),
+html.mf-wait.mf-home #tile-customer-review-Fomjzp>*:not(#mfh-mq):not(style),
+html.mf-wait.mfsx-pg #mfs-sbc>*:not(#mfsx):not(style):not(script){visibility:hidden!important}
+html.mf-wait.mf-home #tile-customer-review-ehiac2{display:none!important}
 /* ==== mfq-css ==== */
 #mfq, :where(#mfq) * { box-sizing: border-box; margin: 0; padding: 0; }
 #mfq {
