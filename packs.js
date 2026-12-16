@@ -1,4 +1,4 @@
-/* MadFutShop Packs v2.6 — free pack opener. Mounts into <div id="mfs-packs"></div>.
+/* MadFutShop Packs v2.7 — free pack opener. Mounts into <div id="mfs-packs"></div>.
    Hidden until LAUNCH except for the owner's preview link (?preview=CODE). */
 (function(){
 'use strict';
@@ -44,6 +44,7 @@ var PACKS=[
  {k:'gold80',name:'80+ Gold Pack',min:80,art:'80+',cls:'g80',img:'pack-80.jpg',a:'#fff1b3',b:'#ff9f1a',sub:'9 players · all 80+'},
  {k:'super',name:'Super Gold Pack',min:83,art:'SUPER',cls:'prem',img:'pack-super.jpg',a:'#ff9f1a',b:'#ff2d87',tag:'Popular',sub:'9 players · all 83+'},
  {k:'p85',name:'85+ Pack',min:85,art:'85+',cls:'prem',img:'pack-85.jpg',a:'#22e4ff',b:'#2bff88',tag:'Best odds',sub:'9 players · all 85+'}];
+var HPK=[[0,-4,8,1,9,-14],[2,84,6,1.05,10,12],[3,6,56,.8,11,8],[1,88,58,.85,8.5,-10],[1,24,-6,.6,12,6],[0,68,-4,.62,10.5,-8],[3,30,74,.55,9.5,-6],[2,64,76,.58,11.5,10]];
 var BASE=(document.currentScript&&document.currentScript.src||'').replace(/[^\/]*$/,'');
 var SETS=[
  {id:'gold',name:'Gold Players',tag:'',frame:'card-goldr.webp',ar:.719,col:'#f5c542',desc:'Every EA FC 27 player rated 75 or higher. Drops in every pack.',cards:null},
@@ -76,6 +77,16 @@ var CSS='\
 .mfp .dot{width:9px;height:9px;border-radius:50%;background:#2bff88;box-shadow:0 0 0 0 rgba(43,255,136,.6);animation:mfpPing 2s infinite}\
 @keyframes mfpPing{70%{box-shadow:0 0 0 8px rgba(43,255,136,0)}100%{box-shadow:0 0 0 0 rgba(43,255,136,0)}}\
 .mfp .t{font:700 clamp(48px,9vw,86px)/.98 var(--fd);letter-spacing:-.02em;margin:26px 0 18px;position:relative}\
+.mfp .hpk{position:absolute;inset:0;overflow:hidden;pointer-events:none}\
+.mfp .hpk::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,rgba(13,8,34,.86),rgba(13,8,34,.35) 70%,rgba(13,8,34,.15)),linear-gradient(transparent 70%,#0b0720)}\
+.mfp .hp{position:absolute;width:calc(150px*var(--s));aspect-ratio:2/3.1;animation:mfpFloat var(--t) var(--dl) ease-in-out infinite;will-change:transform}\
+.mfp .hp img{width:100%;height:100%;object-fit:cover;border-radius:10px;box-shadow:0 20px 40px -12px rgba(0,0,0,.7),0 0 30px -6px rgba(255,204,77,.35);transform:rotate(var(--r))}\
+.mfp .hp::after{content:"";position:absolute;inset:0;border-radius:10px;transform:rotate(var(--r));background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;mix-blend-mode:overlay;animation:mfpSheen 4.5s var(--dl) ease-in-out infinite}\
+.mfp .hp:nth-child(n+5){filter:blur(1.5px);opacity:.7}\
+@keyframes mfpFloat{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-22px,0) rotate(3deg)}}\
+@keyframes mfpSheen{0%,55%{background-position:120% 0}100%{background-position:-120% 0}}\
+@media(prefers-reduced-motion:reduce){.mfp .hp,.mfp .hp::after{animation:none}}\
+@media(max-width:560px){#mfp.mfp .hero{padding:30px 0 26px}#mfp.mfp .hp{width:calc(78px*var(--s));opacity:.75}#mfp.mfp .hpk::after{background:radial-gradient(75% 60% at 50% 48%,rgba(13,8,34,.93),rgba(13,8,34,.55) 75%,rgba(13,8,34,.25)),linear-gradient(transparent 70%,#0b0720)}#mfp.mfp .live{font-size:10.5px;padding:6px 12px;gap:7px;letter-spacing:.1em}#mfp.mfp .t{font-size:clamp(34px,11vw,44px);margin:14px 0 10px}#mfp.mfp .sub{font-size:14px;line-height:1.45;max-width:320px}#mfp.mfp .stats{flex-wrap:nowrap;gap:8px;margin-top:16px}#mfp.mfp .stat{flex:1 1 0;padding:9px 6px;border-radius:12px}#mfp.mfp .stat b{font-size:19px}#mfp.mfp .stat small{font-size:9.5px;margin-top:4px;letter-spacing:.06em}#mfp.mfp .chips{margin-top:12px;gap:6px}#mfp.mfp .chip{min-height:36px;padding:6px 13px;font-size:12px}}\
 .mfp .t span{background:linear-gradient(90deg,#ffcc4d,#fff6d6,#ffcc4d,#ff9f1a,#ffcc4d);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:mfpShim 5s linear infinite}\
 @keyframes mfpShim{to{background-position:-200% 0}}\
 .mfp .sub{color:var(--mute);font-size:17px;max-width:560px;margin:0 auto;position:relative}\
@@ -512,11 +523,11 @@ function mount(root){
  if(!document.getElementById('mfp-css')){var st=document.createElement('style');st.id='mfp-css';st.textContent=CSS;document.head.appendChild(st);
   var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap';document.head.appendChild(lk)}
  root.innerHTML='<div id="mfp" class="mfp">'+
-  '<section class="hero"><div class="beams"></div><div class="in">'+
+  '<section class="hero"><div class="hpk" aria-hidden="true">'+HPK.map(function(h,i){return '<div class="hp" style="left:'+h[1]+'%;top:'+h[2]+'%;--s:'+h[3]+';--t:'+h[4]+'s;--dl:-'+(i*1.3).toFixed(1)+'s;--r:'+h[5]+'deg"><img src="'+BASE+PACKS[h[0]].img+'" alt=""></div>'}).join('')+'</div><div class="in">'+
   '<span class="live"><span class="dot"></span>Free packs · Open unlimited</span>'+
   '<h1 class="t">MadFut 27 <span>Packs</span></h1>'+
   '<p class="sub">Open free packs as many times as you like. Every card you pull is 20% under the shop price, so add the ones you want to your basket and skip the rest.</p>'+
-  '<div class="stats"><div class="stat"><b>'+PACKS.length+'</b><small>Packs</small></div><div class="stat"><b class="mfp-n">2,555</b><small>Players</small></div><div class="stat"><b>16p</b><small>Cards from</small></div></div>'+
+  '<div class="stats"><div class="stat"><b>'+PACKS.length+'</b><small>Packs</small></div><div class="stat"><b class="mfp-n">2,555</b><small>Cards</small></div><div class="stat"><b>16p</b><small>Cards from</small></div></div>'+
   '<div class="chips"><button class="chip mfp-oddsbtn">View odds</button><button class="chip mfp-sound">Sound on</button></div>'+
   '</div></section>'+
   '<div class="tick"><div class="tick-r"><span><i>★</i>Free to open · as many as you like</span><span><i>★</i>Every card 20% under shop price</span><span><i>★</i>85+ Pack · 1 in 3 has a 91+ walkout</span><span><i>★</i>Cards from 16p</span><span><i>★</i>Odds published for every pack</span><span><i>★</i>Win Shop cards · free trades & more</span><span><i>★</i>Untradeable MadFut cards · 1 in 100 packs</span><span><i>★</i>TOTW, Icons & Heroes · 1 in 20 packs</span><span><i>★</i>Free to open · as many as you like</span><span><i>★</i>Every card 20% under shop price</span><span><i>★</i>85+ Pack · 1 in 3 has a 91+ walkout</span><span><i>★</i>Cards from 16p</span><span><i>★</i>Odds published for every pack</span><span><i>★</i>Win Shop cards · free trades & more</span><span><i>★</i>Untradeable MadFut cards · 1 in 100 packs</span><span><i>★</i>TOTW, Icons & Heroes · 1 in 20 packs</span></div></div>'+
@@ -543,7 +554,7 @@ function mount(root){
  root.querySelector('.mfp-oddsbtn').onclick=function(){$('mfp-odds').classList.add('on')};
  fx.querySelector('.mfp-oddsclose').onclick=function(){$('mfp-odds').classList.remove('on')};
  $('mfp-bar').querySelector('.go').onclick=function(){close();try{Ecwid.Cart.gotoCheckout()}catch(e){location.href='/products/cart'}};
- fetch(CFG.DATA).then(function(r){return r.json()}).then(function(d){NAT=d.nations;DATA=d.cards;PROMO=d.promos||[];TIERS.forEach(function(t){POOLS[t.min]=[];DATA.forEach(function(c,i){if(c[1]>=t.min&&c[1]<=t.max)POOLS[t.min].push(i)})});setupSets(root)}).catch(function(){toast('Could not load the cards. Refresh to try again.')});
+ fetch(CFG.DATA).then(function(r){return r.json()}).then(function(d){NAT=d.nations;DATA=d.cards;PROMO=d.promos||[];TIERS.forEach(function(t){POOLS[t.min]=[];DATA.forEach(function(c,i){if(c[1]>=t.min&&c[1]<=t.max)POOLS[t.min].push(i)})});setupSets(root);var tn=root.querySelector('.mfp-n');if(tn)tn.textContent=(DATA.length+PRC.length+SPC.length).toLocaleString()}).catch(function(){toast('Could not load the cards. Refresh to try again.')});
 }
 var tries=0;(function find(){var r=document.getElementById('mfs-packs');if(r)return mount(r);if(++tries<80)setTimeout(find,250)})();
 })();
