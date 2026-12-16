@@ -1,6 +1,6 @@
 /* MadFutShop home self-check v1
    Now and then (rarely, and a reload always fixes it) a home product row shows unstyled: black title, white card,
-   squashed layout. This checks the rows a few times after load and while scrolling; if one is broken it first asks
+   squashed layout. This checks the rows a few times after load (never during scrolling, to keep it smooth); if one is broken it first asks
    Ecwid to lay the page out again, and if it is still broken it reloads once (at most once every 10 minutes).
    Each repair is counted (madfutshop_st_heal_*) so we can see how often it happens. */
 (function () {
@@ -37,6 +37,5 @@
     }, 700);
   }
   var n = 0, iv = setInterval(function () { check(); if (++n > 12) clearInterval(iv); }, 1500);
-  var q = 0; addEventListener('scroll', function () { if (q) return; q = setTimeout(function () { q = 0; check(); }, 400); }, { passive: true });
   addEventListener('pageshow', function (e) { if (e.persisted) { n = 0; setTimeout(check, 300); } });
 })();

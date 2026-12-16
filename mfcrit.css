@@ -1,4 +1,4 @@
-/* MadFutShop critical CSS v1.5 - the styles the site scripts inject, loaded up front so the old Ecwid look never flashes.
+/* MadFutShop critical CSS v1.6 - the styles the site scripts inject, loaded up front so the old Ecwid look never flashes.
    Built from the live injected <style> tags (ids below). The scripts still inject them too; same rules, same order. */
 /* ==== load guard: while <html> has mf-wait (set in the Ecwid head code, removed as soon as the new sections exist, or after 5s),
    hide the original Ecwid sections the scripts rebuild, so the old look never shows. Space is kept, so nothing jumps. ==== */
@@ -944,24 +944,12 @@ body:has(.ec-confirmation) #mfs-small{display:none!important}
 @keyframes mfcfTick{0%{opacity:0;width:0;height:0}100%{opacity:1}}
 @keyframes mfcfUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){html .ec-confirmation__step,html .ec-confirmation__title::before,html .ec-confirmation__title::after{animation:none!important}}
-/* ==== v1.4: scroll entrance for the whole home page, same feel as the categories (cards rise in one after another).
-   Uses keyframes + translate/scale so it works alongside the phone carousel's own transforms. ==== */
+/* ==== v1.6: home scroll reveal, same feel as "Why we're #1": the title then the row fade in and slide up 22px (0.7s).
+   Only a couple of light elements per section move (set by reveal.js), never every card, so scrolling stays smooth.
+   The older whole-tile fade and per-card blur are switched off. ==== */
+html.mf-rv body .ins-tile.mfrv,html.mf-rv body .ins-tile.mfrv:not(.mfrv-in){opacity:1!important;transform:none!important;transition:none!important}
+html.mf-rv body .mfrv-in .ins-tile__product-card{animation:none!important}
 @media (prefers-reduced-motion:no-preference){
-html.mf-rv body .ins-tile.mfrv,html.mf-rv body .ins-tile.mfrv:not(.mfrv-in){opacity:1;transform:none;transition:none}
-html.mf-rv body .ins-tile.mfrv:not(.mfrv-in):not(#tile-category-collection-4gi64W):not(:has(#mfwy)) .ins-tile__product-card,
-html.mf-rv body .ins-tile.mfrv:not(.mfrv-in):not(#tile-category-collection-4gi64W):not(:has(#mfwy)) .ins-tile__title,
-html.mf-rv body .ins-tile.mfrv:not(.mfrv-in):not(#tile-category-collection-4gi64W):not(:has(#mfwy)):not(:has(.ins-tile__product-card)):not(:has(#mfsh))>*:not(style),
-html.mf-rv body .ins-tile.mfrv:not(.mfrv-in) #mfsh h2,html.mf-rv body .ins-tile.mfrv:not(.mfrv-in) #mfsh .sb,html.mf-rv body .ins-tile.mfrv:not(.mfrv-in) #mfsh .c{opacity:0!important}
-html.mf-rv body .ins-tile.mfrv.mfrv-in:not(#tile-category-collection-4gi64W):not(:has(#mfwy)) .ins-tile__product-card{animation:mfRise .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 90ms + 120ms)}
-html.mf-rv body .ins-tile.mfrv.mfrv-in:not(#tile-category-collection-4gi64W):not(:has(#mfwy)) .ins-tile__title,
-html.mf-rv body .ins-tile.mfrv.mfrv-in #mfsh h2,html.mf-rv body .ins-tile.mfrv.mfrv-in #mfsh .sb{animation:mfRiseT .7s cubic-bezier(.2,.8,.2,1) backwards}
-html.mf-rv body .ins-tile.mfrv.mfrv-in:not(#tile-category-collection-4gi64W):not(:has(#mfwy)):not(:has(.ins-tile__product-card)):not(:has(#mfsh))>*:not(style){animation:mfRise .8s cubic-bezier(.2,.8,.2,1) backwards}
-html.mf-rv body .ins-tile.mfrv.mfrv-in #mfsh .c{animation:mfRise .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:120ms}
-html.mf-rv body .ins-tile.mfrv.mfrv-in #mfsh .c:nth-child(2){animation-delay:210ms}
-html.mf-rv body .ins-tile.mfrv.mfrv-in #mfsh .c:nth-child(3){animation-delay:300ms}
-html.mf-rv body .ins-tile.mfrv.mfrv-in #mfsh .c:nth-child(4){animation-delay:390ms}
-html.mf-rv body .ins-tile.mfrv.mfrv-in #mfsh .c:nth-child(5){animation-delay:480ms}
-html.mf-rv body .ins-tile.mfrv.mfrv-in #mfsh .c:nth-child(n+6){animation-delay:570ms}
-@keyframes mfRise{from{opacity:0;translate:0 28px;scale:.95}to{opacity:1;translate:0 0;scale:1}}
-@keyframes mfRiseT{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+html.mf-mr [data-mr]{opacity:0;translate:0 22px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.2,1)}
+html.mf-mr [data-mr].mr-in{opacity:1;translate:0 0}
 }
