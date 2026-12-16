@@ -1,4 +1,4 @@
-/* MadFutShop Packs v1.2 — free pack opener. Mounts into <div id="mfs-packs"></div>.
+/* MadFutShop Packs v1.3 — free pack opener. Mounts into <div id="mfs-packs"></div>.
    Hidden until LAUNCH except for the owner's preview link (?preview=CODE). */
 (function(){
 'use strict';
@@ -36,39 +36,66 @@ var SHOP=[
  {id:'elite',lab:'SHOP ELITE',t:'Unlimited trades',d:'Unlimited bot trades for 7 days',p:.001,ic:'inf'},
  {id:'whole',lab:'THE WHOLE SHOP',t:'The Whole Shop',d:'The full shop bundle. 1 per month',p:.0001,ic:'crown'}];
 var PACKS=[
- {k:'gold',name:'Gold Pack',min:75,art:'GOLD',cls:'',img:'pack-gold.jpg',sub:'9 players · 75+ rated'},
- {k:'gold80',name:'80+ Gold Pack',min:80,art:'80+',cls:'g80',img:'pack-80.jpg',sub:'9 players · all 80+'},
- {k:'super',name:'Super Gold Pack',min:83,art:'SUPER',cls:'prem',img:'pack-super.jpg',sub:'9 players · all 83+'},
- {k:'p85',name:'85+ Pack',min:85,art:'85+',cls:'prem',img:'pack-85.jpg',sub:'9 players · all 85+'}];
+ {k:'gold',name:'Gold Pack',min:75,art:'GOLD',cls:'',img:'pack-gold.jpg',a:'#ffcc4d',b:'#8b5cf6',sub:'9 players · 75+ rated'},
+ {k:'gold80',name:'80+ Gold Pack',min:80,art:'80+',cls:'g80',img:'pack-80.jpg',a:'#fff1b3',b:'#ff9f1a',sub:'9 players · all 80+'},
+ {k:'super',name:'Super Gold Pack',min:83,art:'SUPER',cls:'prem',img:'pack-super.jpg',a:'#ff9f1a',b:'#ff2d87',tag:'Popular',sub:'9 players · all 83+'},
+ {k:'p85',name:'85+ Pack',min:85,art:'85+',cls:'prem',img:'pack-85.jpg',a:'#22e4ff',b:'#2bff88',tag:'Best odds',sub:'9 players · all 85+'}];
 var BASE=(document.currentScript&&document.currentScript.src||'').replace(/[^\/]*$/,'');
 var GLOW={gold:'#f5c542',rare:'#ffd84d',elite:'#ffb300',legend:'#b56cff',shop:'#f5c542',whole:'#ffe9a3'};
 
 // ---------- styles (all scoped to .mfp) ----------
 var CSS='\
-.mfp{--bg:#0f0b24;--bg2:#201c33;--mute:#b9b4d6;--gold:#ca8a04;--gold2:#f5c542;--line:#2f2a4a;--glow:#f5c542;font:16px/1.5 Outfit,system-ui,sans-serif;color:#fff;text-align:left}\
+.mfp{--bg:#07061a;--bg2:rgba(255,255,255,.06);--mute:#b9b3d6;--gold:#ff9f1a;--gold2:#ffcc4d;--line:rgba(255,255,255,.12);--glow:#ffcc4d;--fd:"Clash Display","Barlow Condensed",system-ui,sans-serif;font:16px/1.55 var(--fd);color:#fff;text-align:left}\
 .mfp *,.mfp *::before,.mfp *::after{box-sizing:border-box;min-width:0}\
 .mfp button{font:inherit;cursor:pointer;border:0;color:inherit;background:none;margin:0;text-transform:none;letter-spacing:normal;box-shadow:none;line-height:1.2}\
 .mfp button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}\
-.mfp h1,.mfp h2,.mfp h3,.mfp p{margin:0;color:inherit;letter-spacing:normal}\
-#mfp{background:var(--bg);border-radius:18px;overflow:hidden}\
-.mfp .hero{max-width:1240px;margin:0 auto;padding:clamp(24px,5vw,48px) clamp(16px,4vw,40px);display:grid;gap:26px}\
-.mfp .hero h1{font:800 clamp(34px,6vw,56px)/1.02 "Barlow Condensed",sans-serif;text-transform:uppercase}\
-.mfp .hero h1 span{color:var(--gold2)}\
-.mfp .hero p{color:var(--mute);max-width:62ch;font-size:17px;margin-top:10px}\
-.mfp .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}\
-.mfp .chip{background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px;min-height:40px;display:inline-flex;align-items:center;gap:6px}\
-.mfp .chip strong{color:var(--gold2)}\
-.mfp .packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}\
-.mfp .pk{background:radial-gradient(120% 80% at 50% 0%,#2c2552 0%,var(--bg2) 60%);border:1px solid var(--line);border-radius:18px;padding:22px 18px;display:grid;justify-items:center;gap:12px;text-align:center}\
-.mfp .pk h2{font:700 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}\
+.mfp h1,.mfp h2,.mfp h3,.mfp p{margin:0;color:inherit;letter-spacing:normal;font-family:var(--fd)}\
+#mfp{position:relative;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;padding-bottom:70px;background:radial-gradient(1200px 600px at 15% -10%,rgba(124,58,237,.45),transparent 60%),radial-gradient(900px 500px at 95% 10%,rgba(255,45,135,.28),transparent 60%),linear-gradient(#1a0b3d,#07061a 55%)}\
+.mfp .in{max-width:1240px;margin:0 auto;padding:0 20px;position:relative}\
+.mfp .hero{position:relative;text-align:center;padding:clamp(56px,9vw,110px) 0 clamp(40px,6vw,64px);overflow:hidden}\
+.mfp .beams{position:absolute;inset:-40px -20% -40px;background:conic-gradient(from 180deg at 50% 0%,transparent 0deg,rgba(34,228,255,.18) 8deg,transparent 16deg,transparent 30deg,rgba(255,204,77,.16) 38deg,transparent 46deg,transparent 314deg,rgba(255,45,135,.18) 322deg,transparent 330deg,transparent 344deg,rgba(124,58,237,.25) 352deg,transparent 360deg);filter:blur(6px);opacity:.9;animation:mfpSweep2 9s ease-in-out infinite alternate;pointer-events:none}\
+@keyframes mfpSweep2{from{transform:translateX(-4%) rotate(-3deg)}to{transform:translateX(4%) rotate(3deg)}}\
+.mfp .live{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;position:relative}\
+.mfp .dot{width:9px;height:9px;border-radius:50%;background:#2bff88;box-shadow:0 0 0 0 rgba(43,255,136,.6);animation:mfpPing 2s infinite}\
+@keyframes mfpPing{70%{box-shadow:0 0 0 8px rgba(43,255,136,0)}100%{box-shadow:0 0 0 0 rgba(43,255,136,0)}}\
+.mfp .t{font:700 clamp(48px,9vw,86px)/.98 var(--fd);letter-spacing:-.02em;margin:26px 0 18px;position:relative}\
+.mfp .t span{background:linear-gradient(90deg,#ffcc4d,#fff6d6,#ffcc4d,#ff9f1a,#ffcc4d);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:mfpShim 5s linear infinite}\
+@keyframes mfpShim{to{background-position:-200% 0}}\
+.mfp .sub{color:var(--mute);font-size:17px;max-width:560px;margin:0 auto;position:relative}\
+.mfp .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px;position:relative}\
+.mfp .stat{border:1px solid rgba(255,255,255,.12);background:linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,.03));border-radius:16px;padding:12px 14px;flex:0 1 130px;text-align:center}\
+.mfp .stat b{display:block;font:700 26px/1 var(--fd)}\
+.mfp .stat small{display:block;margin-top:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}\
+.mfp .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px;position:relative}\
+.mfp .chip{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;letter-spacing:.06em;min-height:40px;display:inline-flex;align-items:center;gap:6px}\
+.mfp .chip:hover{border-color:rgba(255,204,77,.6)}\
+.mfp .tick{border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.35);overflow:hidden;white-space:nowrap}\
+.mfp .tick-r{display:inline-flex;gap:48px;padding:13px 0;animation:mfpTick 38s linear infinite}\
+.mfp .tick-r span{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}\
+.mfp .tick-r i{font-style:normal;color:var(--gold2);margin-right:10px}\
+@keyframes mfpTick{to{transform:translateX(-50%)}}\
+.mfp .h2{display:flex;align-items:center;gap:20px;font:700 clamp(28px,4vw,34px)/1.4 var(--fd);letter-spacing:-.01em;margin:56px 0 24px}\
+.mfp .h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.25),transparent)}\
+.mfp .packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}\
+.mfp .pk{--a:#8b5cf6;--b:#f0abfc;position:relative;border-radius:22px;padding:1.5px;background:linear-gradient(160deg,var(--a),rgba(255,255,255,.08) 45%,var(--b));transition:transform .25s}\
+.mfp .pk:hover{transform:translateY(-4px)}\
+.mfp .pk>div{border-radius:21px;background:linear-gradient(180deg,#1c1240,#0d0a24);padding:22px 18px 20px;display:grid;justify-items:center;gap:10px;text-align:center;height:100%}\
+.mfp .pk h3{font:700 22px/1.15 var(--fd);margin-top:6px}\
 .mfp .pk small{color:var(--mute);font-size:14px}\
-.mfp .open{background:linear-gradient(180deg,#f9d25a,#ca8a04);color:#1b1300;font-weight:800;border-radius:12px;padding:14px 26px;min-height:48px;font-size:17px}\
-.mfp .open:hover{filter:brightness(1.08)}\
-.mfp .ghost{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;font-size:15px;color:#fff}\
-.mfp .ghost:hover{border-color:var(--gold)}\
-.mfp .tools{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 32px}\
-.mfp .tools>div{border:1px dashed var(--line);border-radius:14px;padding:14px 18px}\
-.mfp .tools b{display:block;margin-bottom:10px}\
+.mfp .pk .tag{position:absolute;top:14px;right:14px;z-index:1;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:linear-gradient(135deg,#ffcc4d,#ff9f1a);color:#1a1033}\
+.mfp .open{background:linear-gradient(135deg,#ffcc4d,#ff9f1a);color:#1a1033;font-weight:700;letter-spacing:.04em;border-radius:14px;padding:15px 28px;min-height:48px;font-size:16px;box-shadow:0 10px 30px -10px rgba(255,159,26,.6)}\
+.mfp .open:hover{filter:brightness(1.07)}\
+.mfp .pk .open{width:100%;margin-top:4px}\
+.mfp .ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 18px;min-height:46px;font-size:15px;font-weight:600;color:#fff}\
+.mfp .ghost:hover{border-color:rgba(255,204,77,.6)}\
+.mfp .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}\
+.mfp .how div{border:1px solid rgba(255,255,255,.12);background:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.02));border-radius:18px;padding:18px}\
+.mfp .how b{display:block;font:700 17px/1.3 var(--fd);margin-bottom:4px}\
+.mfp .how b i{font-style:normal;color:var(--gold2);margin-right:8px}\
+.mfp .how p{color:var(--mute);font-size:15px}\
+.mfp .tools{margin-top:40px}\
+.mfp .tools>div{border:1px dashed rgba(255,255,255,.2);border-radius:18px;padding:16px 18px}\
+.mfp .tools b{display:block;margin-bottom:10px;font-weight:600}\
 .mfp .trow{display:flex;flex-wrap:wrap;gap:10px}\
 .mfp .note{font-size:13px;color:var(--mute);margin-top:10px}\
 .mfp .pack{--w:min(46vw,180px);width:var(--w);aspect-ratio:5/8;border-radius:12px;position:relative;overflow:hidden;background:linear-gradient(155deg,#fff6c2 0%,#f2cd5c 18%,#b98a1c 46%,#f7d877 70%,#a8790f 100%);box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 2px rgba(255,255,255,.15) inset}\
@@ -80,7 +107,7 @@ var CSS='\
 .mfp .lab b{font:800 calc(var(--w)*.24)/.9 "Barlow Condensed",sans-serif}\
 .mfp .lab i{font:700 calc(var(--w)*.075)/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.18em}\
 .mfp .lab em{font:800 calc(var(--w)*.08)/1 "Barlow Condensed",sans-serif;font-style:normal;background:#3a2600;color:#f7d877;padding:4px 10px;border-radius:4px}\
-.mfp .pack.img{aspect-ratio:7/10;background:#0f0b24 center/cover no-repeat;border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.85)}\
+.mfp .pack.img{--w:min(44vw,170px);aspect-ratio:7/10;background:#0f0b24 center/cover no-repeat;border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.85)}\
 .mfp .pack.g80{background:linear-gradient(155deg,#fff9d6 0%,#ffd84d 22%,#d19a12 48%,#ffe27a 72%,#b07a05 100%);box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 3px #fff3b0 inset}\
 .mfp .pack.prem{background:linear-gradient(155deg,#3a3020 0%,#0e0b06 35%,#1d1609 60%,#4a3a14 100%);box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 2px #d9a93a inset}\
 .mfp .pack.prem .lab{color:#f5c542}.mfp .pack.prem .lab em{background:#f5c542;color:#1a1100}\
@@ -121,7 +148,7 @@ var CSS='\
 #mfp-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\
 .mfp .sc{position:absolute;inset:0;display:grid;place-items:center}\
 .mfp .skip{position:absolute;top:14px;right:14px;z-index:5;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:10px 18px;min-height:44px}\
-.mfp .hint{position:absolute;bottom:12%;left:0;right:0;text-align:center;font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;color:var(--mute);animation:mfpPulse 1.4s ease-in-out infinite}\
+.mfp .hint{position:absolute;bottom:12%;left:0;right:0;text-align:center;font:600 16px/1 var(--fd);letter-spacing:.3em;color:var(--mute);animation:mfpPulse 1.4s ease-in-out infinite}\
 @keyframes mfpPulse{50%{opacity:.35}}\
 #mfp-stage .pack{--w:min(58vw,250px);cursor:pointer;filter:drop-shadow(0 0 calc(var(--g,0)*60px) var(--glow));transition:filter .3s}\
 #mfp-stage .pack.shake{animation:mfpShake .14s linear infinite}\
@@ -132,18 +159,18 @@ var CSS='\
 .mfp .flash.go{animation:mfpFlash .7s ease-out}\
 @keyframes mfpFlash{10%{opacity:.95}100%{opacity:0}}\
 .mfp .wo{display:grid;justify-items:center;gap:10px;text-align:center;padding:0 16px}\
-.mfp .wo .big{font:800 clamp(64px,18vw,160px)/.9 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 0 40px var(--glow),0 6px 0 rgba(0,0,0,.4)}\
+.mfp .wo .big{font:700 clamp(56px,15vw,140px)/.95 var(--fd);letter-spacing:-.02em;text-transform:uppercase;color:#fff;text-shadow:0 0 40px var(--glow),0 6px 0 rgba(0,0,0,.4)}\
 .mfp .wo .flag{font-family:system-ui;font-size:clamp(90px,26vw,200px);line-height:1;filter:drop-shadow(0 0 30px var(--glow))}\
-.mfp .wo .sub{font:700 clamp(18px,4vw,28px)/1 "Barlow Condensed",sans-serif;letter-spacing:.3em;color:var(--glow);text-transform:uppercase}\
+.mfp .wo .sub{font:600 clamp(16px,3.4vw,24px)/1 var(--fd);letter-spacing:.3em;color:var(--glow);text-transform:uppercase}\
 .mfp .slam{animation:mfpSlam .55s cubic-bezier(.2,1.4,.3,1) both}\
 @keyframes mfpSlam{0%{transform:scale(2.6);opacity:0;filter:blur(8px)}100%{transform:scale(1);opacity:1;filter:none}}\
 .mfp .rv{display:grid;justify-items:center;gap:22px}\
 .mfp .rv .card{--cw:min(62vw,280px)}\
 .mfp .rise{animation:mfpRise 1s cubic-bezier(.2,1,.3,1) both}\
 @keyframes mfpRise{0%{transform:perspective(900px) rotateY(540deg) translateY(60px) scale(.4);opacity:0}70%{opacity:1}100%{transform:none}}\
-.mfp .win{font:800 clamp(22px,5vw,34px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--glow);text-align:center;padding:0 16px}\
-.mfp .sum{position:absolute;inset:0;overflow-y:auto;padding:70px clamp(16px,4vw,40px) 140px;background:rgba(10,8,26,.9)}\
-.mfp .sum h2{font:800 clamp(30px,5vw,44px)/1 "Barlow Condensed",sans-serif;margin:0 0 6px;text-transform:uppercase;text-align:center}\
+.mfp .win{font:700 clamp(22px,5vw,32px)/1.1 var(--fd);letter-spacing:-.01em;color:var(--glow);text-align:center;padding:0 16px}\
+.mfp .sum{position:absolute;inset:0;overflow-y:auto;padding:70px clamp(16px,4vw,40px) 140px;background:radial-gradient(1000px 500px at 15% -10%,rgba(124,58,237,.4),transparent 60%),radial-gradient(800px 450px at 95% 10%,rgba(255,45,135,.22),transparent 60%),linear-gradient(#1a0b3d,#07061a 60%)}\
+.mfp .sum h2{font:700 clamp(32px,5vw,48px)/1.05 var(--fd);letter-spacing:-.02em;margin:0 0 10px;text-align:center}\
 .mfp .sum>p{color:var(--mute);margin:0 auto 22px;text-align:center;max-width:60ch}\
 .mfp .grid{display:flex;flex-wrap:wrap;gap:22px 18px;justify-content:center;max-width:1000px;margin:0 auto}\
 .mfp .slot{display:grid;justify-items:center;gap:8px;width:150px;animation:mfpDeal .5s cubic-bezier(.2,1,.3,1) both}\
@@ -151,26 +178,26 @@ var CSS='\
 .mfp .pr{font-size:14px;color:var(--mute);text-align:center;line-height:1.3}\
 .mfp .pr b{color:#fff;font-size:18px}\
 .mfp .pr s{opacity:.7}\
-.mfp .claim{width:100%;min-height:44px;border-radius:10px;font-weight:700;background:#fff;color:#14102b;text-align:center}\
-.mfp .claim.on{background:var(--gold2);color:#1b1300}\
-.mfp .claim.prize{background:linear-gradient(180deg,#f9d25a,#ca8a04);color:#1b1300}\
+.mfp .claim{width:100%;min-height:44px;border-radius:12px;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;text-align:center}\
+.mfp .claim.on{background:linear-gradient(135deg,#ffcc4d,#ff9f1a);border-color:transparent;color:#1a1033}\
+.mfp .claim.prize{background:linear-gradient(135deg,#ffcc4d,#ff9f1a);border-color:transparent;color:#1a1033}\
 .mfp .claim[disabled]{opacity:.6;cursor:default}\
 .mfp .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}\
-#mfp-bar{position:fixed;left:0;right:0;bottom:0;z-index:2147483001;background:#fff;color:#14102b;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,4vw,40px);box-shadow:0 -10px 30px rgba(0,0,0,.4);transform:translateY(110%);transition:transform .35s}\
+#mfp-bar{position:fixed;left:0;right:0;bottom:0;z-index:2147483001;background:rgba(20,12,48,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.12);color:#fff;font-family:"Clash Display",system-ui,sans-serif;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,4vw,40px);box-shadow:0 -10px 30px rgba(0,0,0,.4);transform:translateY(110%);transition:transform .35s}\
 #mfp-bar.on{transform:none}\
 #mfp-bar .bi{margin-right:auto;line-height:1.25}\
 #mfp-bar .bi b{font-size:20px}\
-#mfp-bar .bi small{display:block;color:#5d577a;font-size:13px}\
-#mfp-bar .go{background:#14102b;color:#fff;font-weight:700;border-radius:10px;padding:12px 20px;min-height:48px}\
-#mfp-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483002;background:#201c33;color:#fff;border:1px solid #ca8a04;border-radius:12px;padding:12px 18px;max-width:min(92vw,520px);text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}\
+#mfp-bar .bi small{display:block;color:#b9b3d6;font-size:13px}\
+#mfp-bar .go{background:linear-gradient(135deg,#ffcc4d,#ff9f1a);color:#1a1033;font-weight:700;border-radius:14px;padding:12px 22px;min-height:48px}\
+#mfp-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483002;background:rgba(20,12,48,.96);color:#fff;font-family:"Clash Display",system-ui,sans-serif;border:1px solid rgba(255,204,77,.5);border-radius:12px;padding:12px 18px;max-width:min(92vw,520px);text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}\
 #mfp-toast.on{opacity:1}\
 #mfp-odds{position:fixed;inset:0;z-index:2147483003;display:none;place-items:center;background:rgba(0,0,0,.6);padding:16px}\
 #mfp-odds.on{display:grid}\
-#mfp-odds>div{background:#201c33;border:1px solid #2f2a4a;border-radius:16px;padding:22px;max-width:620px;width:100%;max-height:90vh;overflow:auto}\
-#mfp-odds h3{font:800 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}\
+#mfp-odds>div{font-family:"Clash Display",system-ui,sans-serif;background:linear-gradient(180deg,#1c1240,#0d0a24);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px;max-width:620px;width:100%;max-height:90vh;overflow:auto}\
+#mfp-odds h3{font:700 26px/1.1 "Clash Display",system-ui,sans-serif}\
 #mfp-odds p{color:var(--mute);margin:6px 0 14px;font-size:15px}\
 #mfp-odds table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:18px;color:#fff}\
-#mfp-odds th,#mfp-odds td{text-align:left;padding:7px 6px;border-bottom:1px solid #2f2a4a;background:none}\
+#mfp-odds th,#mfp-odds td{text-align:left;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.1);background:none}\
 #mfp-odds th{color:var(--mute);font-weight:500;font-size:13px}\
 #mfp-odds td+td,#mfp-odds th+th{text-align:right}\
 html.mfp-open #mfs-btn,html.mfp-open #mfq,html.mfp-open #mfs-pop{display:none!important}\
@@ -303,11 +330,18 @@ function mount(root){
  if(!document.getElementById('mfp-css')){var st=document.createElement('style');st.id='mfp-css';st.textContent=CSS;document.head.appendChild(st);
   var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap';document.head.appendChild(lk)}
  root.innerHTML='<div id="mfp" class="mfp">'+
-  '<section class="hero"><div><h1>Open packs. <span>Keep what you love.</span></h1><p>Packs are free to open, as many as you like. Every card you pull is 20% under the shop price. Add the ones you want to your basket and skip the rest.</p>'+
-  '<div class="chips"><span class="chip">Free packs <strong>Unlimited</strong></span><button class="chip mfp-oddsbtn">Odds</button><button class="chip mfp-sound">Sound on</button></div></div>'+
-  '<div class="packs">'+PACKS.map(function(pk,i){return '<div class="pk">'+packHTML(pk)+'<h2>'+esc(pk.name)+'</h2><small>'+esc(pk.sub)+'</small><button class="open" data-pk="'+i+'">Open free</button></div>'}).join('')+'</div></section>'+
+  '<section class="hero"><div class="beams"></div><div class="in">'+
+  '<span class="live"><span class="dot"></span>Free packs · Open unlimited</span>'+
+  '<h1 class="t">MadFut 27 <span>Packs</span></h1>'+
+  '<p class="sub">Open free packs as many times as you like. Every card you pull is 20% under the shop price, so add the ones you want to your basket and skip the rest.</p>'+
+  '<div class="stats"><div class="stat"><b>'+PACKS.length+'</b><small>Packs</small></div><div class="stat"><b class="mfp-n">2,555</b><small>Players</small></div><div class="stat"><b>16p</b><small>Cards from</small></div></div>'+
+  '<div class="chips"><button class="chip mfp-oddsbtn">View odds</button><button class="chip mfp-sound">Sound on</button></div>'+
+  '</div></section>'+
+  '<div class="tick"><div class="tick-r"><span><i>★</i>Free to open · as many as you like</span><span><i>★</i>Every card 20% under shop price</span><span><i>★</i>85+ Pack · 1 in 3 has a 91+ walkout</span><span><i>★</i>Cards from 16p</span><span><i>★</i>Odds published for every pack</span><span><i>★</i>Win Shop cards · free trades & more</span><span><i>★</i>Free to open · as many as you like</span><span><i>★</i>Every card 20% under shop price</span><span><i>★</i>85+ Pack · 1 in 3 has a 91+ walkout</span><span><i>★</i>Cards from 16p</span><span><i>★</i>Odds published for every pack</span><span><i>★</i>Win Shop cards · free trades & more</span></div></div>'+
+  '<div class="in"><h2 class="h2">Choose your pack</h2><div class="packs">'+PACKS.map(function(pk,i){return '<div class="pk" style="--a:'+pk.a+';--b:'+pk.b+'">'+(pk.tag?'<span class="tag">'+pk.tag+'</span>':'')+'<div>'+packHTML(pk)+'<h3>'+esc(pk.name)+'</h3><small>'+esc(pk.sub)+'</small><button class="open" data-pk="'+i+'">Open free</button></div></div>'}).join('')+'</div>'+
+  '<h2 class="h2">How it works</h2><div class="how"><div><b><i>01</i>Open a pack</b><p>Pick any pack and tap to open. It\'s free, every time.</p></div><div><b><i>02</i>Keep what you love</b><p>Add the cards you want to your basket at 20% under the shop price.</p></div><div><b><i>03</i>Check out</b><p>Pay as normal and your cards are delivered to your MadFut account.</p></div></div>'+
   (PREVIEW?'<section class="tools"><div><b>Preview tools · only you can see this'+(LIVE?'':' · goes live '+new Date(CFG.LAUNCH).toLocaleString())+'</b><div class="trow"><button class="ghost" data-force="walkout">Force a 91+ walkout</button><button class="ghost" data-force="elite">Force an 89–90 glow-up</button><button class="ghost" data-force="shop">Force a Shop card</button><button class="ghost" data-force="whole">Force The Whole Shop</button></div><p class="note">To turn preview off on this device, add ?preview=off to the page address.</p></div></section>':'')+
-  '</div>';
+  '</div></div>';
  var fx=document.createElement('div');fx.className='mfp';
  fx.innerHTML='<div id="mfp-stage" aria-live="polite"><div class="beams"></div><div class="floor"></div><canvas id="mfp-fx"></canvas><div class="sc"></div><div class="flash"></div><button class="skip">Skip</button></div>'+
   '<div id="mfp-bar"><div class="bi"><b>£0.00</b> · <span>0 cards added</span><small>Pulled prices, already in your basket</small></div><button class="go">Checkout</button></div><div id="mfp-toast"></div>'+
