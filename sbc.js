@@ -1009,7 +1009,9 @@
     [3000, 6000, 12000].forEach(function (ms) { setTimeout(function () { if (HOME_SEC) homeRow(); if (WHY_SEC) whyRow(); }, ms); });
   }
   window.__mfsbcHome = homeStart;
-  if (document.readyState === 'complete') setTimeout(homeStart, 800); else addEventListener('load', function () { setTimeout(homeStart, 800); });
+  /* build the home sections as soon as the page structure is there (not after every image has loaded, which can take 5s+ on phones
+     and let Ecwid's original sections show); run again after load as a safety net */
+  try { homeStart(); } catch (e) {} if (document.readyState !== 'complete') addEventListener('load', function () { setTimeout(homeStart, 300); });
 
   function boot() { tries = 0; go(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
