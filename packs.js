@@ -1,4 +1,4 @@
-/* MadFutShop Packs v1.8 — free pack opener. Mounts into <div id="mfs-packs"></div>.
+/* MadFutShop Packs v1.8.1 — free pack opener. Mounts into <div id="mfs-packs"></div>.
    Hidden until LAUNCH except for the owner's preview link (?preview=CODE). */
 (function(){
 'use strict';
@@ -133,16 +133,17 @@ var CSS='\
 .mfp .card.fr::after{display:none}\
 .mfp .card.fr::before{content:"";position:absolute;left:10%;right:10%;top:54%;bottom:9%;background:radial-gradient(ellipse at center,rgba(0,0,0,.5),transparent 72%);pointer-events:none}\
 .mfp .card.fr .c-top,.mfp .card.fr .c-name,.mfp .card.fr .c-st{text-shadow:0 2px 6px rgba(0,0,0,.7)}\
-.mfp .card.fr .c-fimg{position:absolute;left:17%;width:70%;top:3%;height:auto;pointer-events:none;-webkit-mask-image:linear-gradient(#000 52%,transparent 70%);mask-image:linear-gradient(#000 52%,transparent 70%)}\
+.mfp .card.fr .c-fimg{position:absolute;left:14%;width:76%;top:1%;height:auto;pointer-events:none;-webkit-mask-image:linear-gradient(#000 52%,transparent 70%);mask-image:linear-gradient(#000 52%,transparent 70%)}\
 .mfp .card.fr .c-fimg.hs{left:30%;width:50%;top:13%;-webkit-mask-image:linear-gradient(#000 60%,transparent 98%);mask-image:linear-gradient(#000 60%,transparent 98%)}\
 .mfp .card.fr .c-top,.mfp .card.fr .c-name,.mfp .card.fr .c-st{z-index:1}\
-.mfp .card.fr .c-wm{position:absolute;left:0;right:0;bottom:8.5%;text-align:center;font:600 calc(var(--cw)*.042)/1 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(0,0,0,.8);z-index:1}\
+.mfp .card.fr .c-st,.mfp .card.fr .c-st span,.mfp .card.fr .c-st b,.mfp .card.fr .c-st i{line-height:1.25}\
+.mfp .card.fr .c-wm{position:absolute;left:0;right:0;bottom:7.5%;text-align:center;font:600 calc(var(--cw)*.042)/1 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(0,0,0,.8);z-index:1}\
 .mfp .card.fr .c-top{left:13%;top:15%}\
 .mfp .card.fr .c-rt{font-size:calc(var(--cw)*.2)}\
 .mfp .card.fr .c-pos{font-size:calc(var(--cw)*.085)}\
 .mfp .card.fr .c-fl{font-size:calc(var(--cw)*.09)}\
-.mfp .card.fr .c-name{top:59%;font-size:calc(var(--cw)*.1)}\
-.mfp .card.fr .c-st{top:69%;left:20%;right:20%;font-size:calc(var(--cw)*.07)}\
+.mfp .card.fr .c-name{top:56%;font-size:calc(var(--cw)*.1)}\
+.mfp .card.fr .c-st{top:65%;left:20%;right:20%;font-size:calc(var(--cw)*.07)}\
 @media(max-width:560px){.mfp .set-h{grid-template-columns:72px minmax(0,1fr);gap:14px;padding:16px}.mfp .set-art,.mfp .set-art img{width:72px}.mfp .set-art .card{--cw:72px}.mfp .cgrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.mfp .cgrid .card{--cw:96px}}\
 .mfp .tools{margin-top:40px}\
 .mfp .tools>div{border:1px dashed rgba(255,255,255,.2);border-radius:18px;padding:16px 18px}\
@@ -300,7 +301,7 @@ var ICON={trade:'<path d="M20 38h52l-12-12M80 62H28l12 12" fill="none" stroke="c
  crown:'<path d="M12 74 6 26l24 18L50 14l20 30 24-18-6 48z" fill="currentColor"/><rect x="12" y="80" width="76" height="10" rx="3" fill="currentColor"/>'};
 function lastName(n){var p=n.split(' ');return p.length>1&&n.length>10?p[p.length-1]:n}
 var FACEURL='https://trivela.b-cdn.net/27/';
-function faceImg(f){if(!f)return '';var n=f[0]==='n';return '<img class="c-fimg'+(n?' hs':'')+'" src="'+FACEURL+(n?'normalFacesBig/':'faces/')+f.slice(1)+'.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'}
+function faceImg(f){if(!f)return '';var n=f[0]==='n';return '<img class="c-fimg'+(n?' hs':'')+'" src="'+FACEURL+(n?'normalFacesBig/'+f.slice(1):'faces/'+f)+'.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'}
 function cardHTML(c,w){
  if(c.set&&c.set.frame){var p=c.p,L=p[2]==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'];return '<div class="card fr" style="--cw:'+w+'px;--ar:'+(c.set.ar||.82)+';background-image:url('+BASE+c.set.frame+')">'+faceImg(p[6])+'<div class="c-top"><b class="c-rt">'+p[1]+'</b><span class="c-pos">'+esc(p[2])+'</span><span class="c-fl">'+(p[4]!=null&&NAT[p[4]]?NAT[p[4]][1]:'')+'</span></div><div class="c-name">'+esc(lastName(p[0]))+'</div><div class="c-st">'+(p[5]||[]).map(function(v,i){return '<span><b>'+v+'</b><i>'+L[i]+'</i></span>'}).join('')+'</div><div class="c-wm">madfutshop.com</div></div>'}
 
