@@ -168,6 +168,25 @@
     row.parentNode.insertBefore(box, row.nextSibling);
 
     var codes = codeInfo(root);
+    /* the vote counts are already on the page (votes script), so use them straight away instead of waiting for the counter */
+    function domVotes() {
+      var m = {}, n = 0;
+      [].forEach.call(root.querySelectorAll('.mfc-vote'), function (v) {
+        var p = v.previousElementSibling, c = p && p.getAttribute && p.getAttribute('data-c');
+        if (!c) { var cc = v.closest('.mfc-card, .mfc-row'), ce = cc && cc.querySelector('[data-c]'); c = ce && ce.getAttribute('data-c'); }
+        var x = v.querySelector('.mfc-vbtn.up .mfc-vn'), k = x ? parseInt(x.textContent, 10) : NaN;
+        if (c && CODE_RE.test(c.trim()) && !isNaN(k)) { m[c.trim()] = Math.max(m[c.trim()] || 0, k); n++; }
+      });
+      if (!n) return 0;
+      var sum = 0, top = null;
+      Object.keys(m).forEach(function (c) { sum += m[c]; if (m[c] && (!top || m[c] > top.v)) top = { id: c, v: m[c] }; });
+      var el = box.querySelector('[data-k=worked]'); if (el && sum > (+el.dataset.v || 0)) cnt(el, sum);
+      if (top) { var it = null; codeInfo(root).forEach(function (i) { if (i.id === top.id) it = i; }); it = it || { id: top.id, name: '', img: '' };
+        setWide(box, 'topw', '<b>' + esc(it.id) + (it.name ? ' · ' + esc(it.name) : '') + '</b><small>' + top.v.toLocaleString() + (top.v === 1 ? ' player says' : ' players say') + ' it worked</small>', it.img, false); }
+      return n;
+    }
+    var dv = 0, dvT = setInterval(function () { if (!document.body.contains(box) || ++dv > 20) return clearInterval(dvT); domVotes(); }, 600);
+    domVotes();
 
     once(ls, 'mfst_cv_' + day(), 'codes_visits', function (v) { if (v) bump('visits'); });
     /* count each code the first time any visitor's device sees it: an all-time "codes posted" total */
@@ -185,7 +204,8 @@
       all.forEach(function (it) { req('get', '!madfutshop_up_' + it.id, function (v) {
         if (v) { sum += v; if (!top || v > top.v) top = { it: it, v: v }; }
         if (--left) return;
-        if (top) setWide(box, 'topw', '<b>' + esc(top.it.id) + (top.it.name ? ' · ' + esc(top.it.name) : '') + '</b><small>' + top.v.toLocaleString() + (top.v === 1 ? ' player says' : ' players say') + ' it worked</small>', top.it.img, false);
+        var cur = box.querySelector('[data-k=topw] small'), cv = cur ? parseInt(cur.textContent, 10) || 0 : 0;
+        if (top && top.v > cv) setWide(box, 'topw', '<b>' + esc(top.it.id) + (top.it.name ? ' · ' + esc(top.it.name) : '') + '</b><small>' + top.v.toLocaleString() + (top.v === 1 ? ' player says' : ' players say') + ' it worked</small>', top.it.img, false);
         var el = box.querySelector('[data-k=worked]'); if (el && sum > (+el.dataset.v || 0)) cnt(el, sum);
       }); });
     }

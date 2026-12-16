@@ -1421,7 +1421,7 @@
       '@media (max-width:768px){#mfs-btn{width:44px!important;height:44px!important;font-size:20px!important}html:not(.mfq-tabs) #mfq .mfq-launch{width:44px!important;height:44px!important}html:not(.mfq-tabs) #mfq .mfq-launch svg{width:22px!important;height:22px!important}body{padding-bottom:64px!important}}' +
       'html.mfst-prod #mfs-btn,html.mfc-on #mfs-btn{display:none!important}' +
       '.mf-lowrev{display:none!important}' +
-      '#mf-srch{position:fixed;z-index:9990;width:40px;height:40px;border-radius:12px;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;cursor:pointer;padding:0;transition:background .2s,opacity .2s}#mf-srch.on{display:flex}#mf-srch:hover{background:rgba(255,255,255,.14)}#mf-srch svg{width:19px;height:19px}#mf-srch.off{opacity:0;pointer-events:none}html.mfc-on #mf-srch{display:none}' +
+      '#mf-srch{position:fixed;z-index:9990;width:40px;height:40px;border-radius:12px;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;cursor:pointer;padding:0;transition:background .2s,opacity .2s}#mf-srch.on{display:flex}#mf-srch:hover{background:rgba(255,255,255,.14)}#mf-srch svg{width:19px;height:19px}#mf-srch.off{opacity:0;pointer-events:none}html.mfc-on #mf-srch{display:none}#mf-srch.st{position:relative!important;z-index:2;flex:none;box-sizing:border-box}.ins-header__left:has(>#mf-srch){display:flex!important;align-items:center}.ins-header__left>#mf-srch{margin-left:8px}' +
       'html .mf-dtag{position:absolute!important;top:10px;left:10px;z-index:5;padding:6px 11px!important;border-radius:999px!important;font:800 12px/1 "Clash Display",system-ui,sans-serif!important;letter-spacing:.02em;color:#1a1300!important;-webkit-text-fill-color:#1a1300!important;background:linear-gradient(135deg,#ffd76a,#ff8a3c)!important;box-shadow:0 6px 16px -6px rgba(255,138,60,.9);pointer-events:none;white-space:nowrap}html .mf-dtag.val{color:#04210f!important;-webkit-text-fill-color:#04210f!important;background:linear-gradient(135deg,#6ef5a8,#22c55e)!important;box-shadow:0 6px 16px -6px rgba(34,197,94,.9)}html .mf-dtag.mf-dtag-pp{position:static!important;display:inline-block!important;margin:0 0 10px!important}' +
       '.details-product-option.mf-bonus-src{display:none!important}#mf-bonus{margin:4px 0 18px}#mf-bonus .t{font:700 15px/1.2 "Clash Display",system-ui,sans-serif;color:#fff;margin:0 0 10px}#mf-bonus .t small{font-weight:500;color:rgba(255,255,255,.55);margin-left:4px}#mf-bonus .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}#mf-bonus button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:52px;padding:10px 12px;border-radius:14px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:600 13px/1.25 "Clash Display",system-ui,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}#mf-bonus button b{font-weight:700;color:#ffd76a;font-size:12.5px}#mf-bonus button.on{border-color:#ffb547;background:rgba(255,181,71,.12);box-shadow:0 0 0 3px rgba(255,181,71,.15)}#mf-bonus button.no{grid-column:1/-1;min-height:44px;align-items:center;flex-direction:row;justify-content:center}' +
       'html #mf-trust{display:flex!important;flex-wrap:wrap;gap:6px 16px!important;margin:12px 0 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}html #mf-trust span{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:13px!important;color:rgba(255,255,255,.72)!important;pointer-events:none}' +
@@ -1563,14 +1563,14 @@
     }
     var SB = null;
     function srchPos() {
+      /* sits inside the header (not floating), so the header never jumps: next to the menu icon on phones, before the bag/account icons on bigger screens */
       if (!SB) return;
-      var ic = [].slice.call(document.querySelectorAll('.ins-header__icon--cart, .ins-header__icon--account')).filter(function (e) { return e.offsetWidth; });
-      if (!ic.length || document.documentElement.classList.contains('mfc-on')) { SB.classList.remove('on'); return; }
-      var L = Infinity, ref = null; ic.forEach(function (e) { var r = e.getBoundingClientRect(); if (r.left < L) { L = r.left; ref = r; } });
-      var x = L - 48, lg = document.querySelector('.ins-header__logo, .ins-header__logo-img, .ins-header [class*=logo] img');
-      if (lg) { var lr = lg.getBoundingClientRect(); if (lr.width && x < lr.right + 6) { var mn = document.querySelector('.ins-header__menu-link, .ins-header__icon--menu, [href="#menu"]'); if (mn) { var mr = mn.getBoundingClientRect(); x = mr.right + 8; } } }
-      SB.style.left = Math.round(x) + 'px'; SB.style.top = Math.round(ref.top + ref.height / 2 - 20) + 'px';
-      SB.classList.add('on'); SB.classList.toggle('off', ref.bottom < 0);
+      if (document.documentElement.classList.contains('mfc-on')) { SB.classList.remove('on'); return; }
+      var mob = innerWidth <= 768, host = document.querySelector(mob ? '.ins-header__left' : '.ins-header__icons');
+      if (!host) { SB.classList.remove('on'); return; }
+      if (mob) { var bg = host.querySelector('.ins-header__icon--burger'); if (SB.parentNode !== host || (bg && SB.previousElementSibling !== bg)) host.insertBefore(SB, bg ? bg.nextSibling : null); }
+      else if (SB.parentNode !== host || host.firstElementChild !== SB) host.insertBefore(SB, host.firstChild);
+      SB.style.left = ''; SB.style.top = ''; SB.classList.add('st', 'on'); SB.classList.remove('off');
     }
     function srch() {
       if (!SB) { SB = document.createElement('button'); SB.type = 'button'; SB.id = 'mf-srch'; SB.setAttribute('aria-label', 'Search products');

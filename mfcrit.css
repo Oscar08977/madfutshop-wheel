@@ -1,4 +1,4 @@
-/* MadFutShop critical CSS v1.1 - the styles the site scripts inject, loaded up front so the old Ecwid look never flashes.
+/* MadFutShop critical CSS v1.2 - the styles the site scripts inject, loaded up front so the old Ecwid look never flashes.
    Built from the live injected <style> tags (ids below). The scripts still inject them too; same rules, same order. */
 /* ==== load guard: while <html> has mf-wait (set in the Ecwid head code, removed as soon as the new sections exist, or after 5s),
    hide the original Ecwid sections the scripts rebuild, so the old look never shows. Space is kept, so nothing jumps. ==== */
@@ -7,6 +7,17 @@ html.mf-wait.mf-home #tile-image-text-XBQkCA>*:not(#mfwy):not(style),
 html.mf-wait.mf-home #tile-customer-review-Fomjzp>*:not(#mfh-mq):not(style),
 html.mf-wait.mfsx-pg #mfs-sbc>*:not(#mfsx):not(style):not(script){visibility:hidden!important}
 html.mf-wait.mf-home #tile-customer-review-ehiac2{display:none!important}
+/* ==== v1.2: dark page behind everything (no white flashes while loading or scrolling fast). Text pages (/products/pages/…) stay light. ==== */
+html:not(.mf-light),html:not(.mf-light) body,html:not(.mf-light) #ec-instantsite,html:not(.mf-light) .ins-tile--product-browser{background-color:#0f0b24!important}
+/* ==== v1.2: header keeps its final shape from the first frame: search button and currency pill spaces are drawn until the scripts fill them ==== */
+html.mfm-on:not(.mf-ckpg):not(.mfc-on) .ins-header__icons:not(:has(#mf-srch))::before{content:"";flex:none;order:-1;width:40px;height:40px;border-radius:12px;box-sizing:border-box;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/19px no-repeat}
+html.mfm-on .ins-header__right:not(:has(.mfm-cur.hdr))::after{content:"";flex:none;width:102px;height:38px;border-radius:999px;box-sizing:border-box;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08)}
+@media (max-width:768px){
+html.mfm-on .ins-header__icons::before{display:none!important}
+html.mfm-on .ins-header__left{display:flex!important;align-items:center}
+html.mfm-on:not(.mf-ckpg):not(.mfc-on) .ins-header__left:not(:has(#mf-srch))::after{content:"";flex:none;margin-left:8px;width:40px;height:40px;border-radius:12px;box-sizing:border-box;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/19px no-repeat}
+}
+@media (max-width:480px){html.mfm-on .ins-header__right:not(:has(.mfm-cur.hdr))::after{width:72px;height:34px}}
 /* ==== mfq-css ==== */
 #mfq, :where(#mfq) * { box-sizing: border-box; margin: 0; padding: 0; }
 #mfq {
@@ -891,3 +902,6 @@ html.mfsx-pg,html.mfsx-pg body,html.mfsx-pg #ec-instantsite{background:#0f0b24!i
 @keyframes mfstGlow{50%{opacity:.45;transform:scale(.9)}}
 @media(max-width:760px){.mfst .ost{grid-template-columns:repeat(2,1fr);gap:8px}.mfst .os{padding:12px;border-radius:14px;gap:6px}.mfst .os-t>b{font-size:22px}.mfst .os small{font-size:10.5px}.mfst .os-i{--z:38px}.mfst .os.wide .os-i{--z:54px}.mfst .os.wide [data-k] b{font-size:16px}.mfst .os.wide [data-k] small{font-size:12px}.mfst .os-cy span{border-radius:4px}}
 @media(prefers-reduced-motion:reduce){.mfst *,.mfst *::before,.mfst *::after{animation:none!important}}
+
+/* ==== v1.2: "Need help?" pill on phones keeps its full width (it was clipped to "Ne") ==== */
+@media (max-width:768px){html.mfq-help:not(.mfq-tabs) #mfq .mfq-launch{width:auto!important;height:44px!important}html.mfq-help:not(.mfq-tabs) #mfq .mfq-launch svg{width:20px!important;height:20px!important}}

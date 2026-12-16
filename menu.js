@@ -212,7 +212,9 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
     var flag = f ? (String(f.className).match(/fflag-([A-Z]{2})/) || [])[1] : 'GB';
     return { code: code || 'GBP', flag: flag || 'GB' };
   }
-  function pillHTML(cls) { var c = curNow(); return '<button type="button" class="mfm-cur ' + cls + '" aria-haspopup="listbox" aria-label="Currency: ' + c.code + '"><span class="fflag fflag-' + c.flag + '"></span>' + c.code + I.down + '</button>'; }
+  /* flag pictures: the currency app no longer supplies them, so they come from flagcdn */
+  function flagSt(cc) { return cc ? ' style="background:url(https://flagcdn.com/w40/' + String(cc).toLowerCase() + '.png) center/cover no-repeat"' : ''; }
+  function pillHTML(cls) { var c = curNow(); return '<button type="button" class="mfm-cur ' + cls + '" aria-haspopup="listbox" aria-label="Currency: ' + c.code + '"><span class="fflag fflag-' + c.flag + '"' + flagSt(c.flag) + '></span>' + c.code + I.down + '</button>'; }
 
   function build() {
     if (document.getElementById('mfm')) return;
@@ -369,7 +371,7 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
       } else if (n++ < 30) setTimeout(grab, 100); else { H.classList.remove('mfm-cur-silent'); cb(); }
     })();
   }
-  function curBtn(c, now) { return '<button type="button" role="option" data-c="' + c[0] + '" data-s="' + (c[0] + ' ' + c[2]).toLowerCase() + '"' + (c[0] === now ? ' class="sel" aria-selected="true"' : '') + '><span class="fflag' + (c[1] ? ' fflag-' + c[1] : '') + '"></span><b>' + c[0] + '</b><span class="nm">' + c[2] + '</span>' + (c[0] === now ? I.check : '') + '</button>'; }
+  function curBtn(c, now) { return '<button type="button" role="option" data-c="' + c[0] + '" data-s="' + (c[0] + ' ' + c[2]).toLowerCase() + '"' + (c[0] === now ? ' class="sel" aria-selected="true"' : '') + '><span class="fflag' + (c[1] ? ' fflag-' + c[1] : '') + '"' + flagSt(c[1]) + '></span><b>' + c[0] + '</b><span class="nm">' + c[2] + '</span>' + (c[0] === now ? I.check : '') + '</button>'; }
   function showSheet(p) {
     var cs = document.getElementById('mfm-cs'), now = curNow().code; sheetFor = p;
     var pop = CURS.map(function (c) { return c[0]; });
