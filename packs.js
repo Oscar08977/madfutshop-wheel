@@ -1,4 +1,4 @@
-/* MadFutShop Packs v2.3 — free pack opener. Mounts into <div id="mfs-packs"></div>.
+/* MadFutShop Packs v2.4 — free pack opener. Mounts into <div id="mfs-packs"></div>.
    Hidden until LAUNCH except for the owner's preview link (?preview=CODE). */
 (function(){
 'use strict';
@@ -240,16 +240,16 @@ var CSS='\
 .mfp .card.fr.s-potm{--line:56%}.mfp .card.fr.s-potm .c-s6{left:14%;right:14%;top:calc(var(--line) + 8.5%)}.mfp .card.fr.s-potm .c-s6 b{font-size:calc(var(--cw)*.068)}.mfp .card.fr.s-potm .c-s6 i{font-size:calc(var(--cw)*.045)}.mfp .card.fr.s-potm .c-name{font-size:calc(var(--cw)*.09)}.mfp .card.fr.s-icons{--line:62%}.mfp .card.fr.s-totw,.mfp .card.fr.s-rb,.mfp .card.fr.s-fcpro{--line:64%}\
 .mfp .card.fr .c-top{left:9.5%;top:14%;z-index:1;justify-items:center;line-height:.95}\
 .mfp .card.fr.s-potm .c-top{top:10%}\
-.mfp .card.fr .c-rt{font-size:calc(var(--cw)*.2);letter-spacing:-.02em}\
+.mfp .card.fr .c-top{gap:0}.mfp .card.fr .c-rt{font-size:calc(var(--cw)*.2);letter-spacing:-.02em;line-height:.82}\
 .mfp .card.fr .c-pos{font-size:calc(var(--cw)*.082);font-weight:700;margin-top:1px}\
 .mfp .card.fr .c-fl{font-size:calc(var(--cw)*.085);margin-top:4px}\
 .mfp .card.fr .c-fimg{position:absolute;left:4%;width:96%;top:-2%;height:auto;pointer-events:none;-webkit-mask-image:linear-gradient(#000 54%,transparent 62%);mask-image:linear-gradient(#000 54%,transparent 62%)}\
 .mfp .card.fr .c-fimg.hs{left:23%;width:64%;top:calc(var(--line) - 64% * var(--ar));-webkit-mask-image:linear-gradient(#000 92%,transparent 100%);mask-image:linear-gradient(#000 92%,transparent 100%)}\
 .mfp .card.fr .c-name{top:calc(var(--line) + .5%);left:8%;right:8%;font-size:calc(var(--cw)*.105);text-transform:none;z-index:1}\
-.mfp .card.fr .c-s6{position:absolute;left:9%;right:9%;top:calc(var(--line) + 9%);display:grid;grid-template-columns:repeat(6,1fr);z-index:1;text-align:center}\
+.mfp .card.fr .c-s6{position:absolute;left:7%;right:7%;top:calc(var(--line) + 9%);display:grid;grid-template-columns:repeat(6,1fr);z-index:1;text-align:center}\
 .mfp .card.fr .c-s6 span{display:grid;justify-items:center;gap:1px}\
-.mfp .card.fr .c-s6 i{font-style:normal;font-weight:700;font-size:calc(var(--cw)*.052);line-height:1.1;opacity:.92}\
-.mfp .card.fr .c-s6 b{font-weight:800;font-size:calc(var(--cw)*.078);line-height:1.05}\
+.mfp .card.fr .c-s6 i{font-style:normal;font-weight:700;font-size:calc(var(--cw)*.054);line-height:1.1;opacity:.92}\
+.mfp .card.fr .c-s6 b{font-weight:800;font-size:calc(var(--cw)*.094);line-height:1.05}\
 .mfp .card.fr .c-top,.mfp .card.fr .c-name,.mfp .card.fr .c-s6{text-shadow:0 2px 6px rgba(0,0,0,.7)}\
 .mfp .card.fr .c-wm{bottom:8.5%}\
 .mfp .card.fr.s-potm .c-wm{bottom:12%}\
