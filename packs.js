@@ -1,4 +1,4 @@
-/* MadFutShop Packs v1.9 — free pack opener. Mounts into <div id="mfs-packs"></div>.
+/* MadFutShop Packs v2.0 — free pack opener. Mounts into <div id="mfs-packs"></div>.
    Hidden until LAUNCH except for the owner's preview link (?preview=CODE). */
 (function(){
 'use strict';
@@ -29,7 +29,9 @@ var TIERS=[
  {min:78,max:79,price:.2,odds:.19,cls:'gold'},
  {min:75,max:77,price:.2,odds:.20,cls:'gold'}];
 var DISC=.2, FACE=82, WALK=91, FLARE=87, SIZE=9;
-var SP={pack:.01,price:7}; // untradeable MadFut cards: chance per pack, shop price
+var SP={pack:.01,price:7};
+var PR={pack:.05}; // promo cards (TOTW, OTW, Heroes, Icons): chance per pack, priced like gold cards of the same rating
+var PRC=[]; // untradeable MadFut cards: chance per pack, shop price
 var SPC=[];
 var SHOP=[
  {id:'bronze',lab:'SHOP BRONZE',t:'Free trade',d:'1 free bot trade',p:.03,ic:'trade'},
@@ -44,7 +46,13 @@ var PACKS=[
  {k:'p85',name:'85+ Pack',min:85,art:'85+',cls:'prem',img:'pack-85.jpg',a:'#22e4ff',b:'#2bff88',tag:'Best odds',sub:'9 players · all 85+'}];
 var BASE=(document.currentScript&&document.currentScript.src||'').replace(/[^\/]*$/,'');
 var SETS=[
- {id:'gold',name:'Gold Players',tag:'',desc:'Every EA FC 27 player rated 75 or higher. Drops in every pack.',cards:null},
+ {id:'gold',name:'Gold Players',tag:'',frame:'card-goldr.webp',ar:.719,col:'#f5c542',desc:'Every EA FC 27 player rated 75 or higher. Drops in every pack.',cards:null},
+ {id:'totw',name:'Team of the Week',tag:'Promo',promo:1,frame:'card-totw.webp',ar:.785,col:'#f5c542',desc:'Every TOTW card released in MadFut 27 so far.',cards:[]},
+ {id:'otw',name:'Ones to Watch',tag:'Promo',promo:1,frame:'card-otw.webp',ar:.773,col:'#22e4ff',desc:'Ones to Watch cards from MadFut 27.',cards:[]},
+ {id:'hero',name:'FUT Heroes',tag:'Promo',promo:1,frame:'card-hero.webp',ar:.808,col:'#ff4d6d',desc:'FUT Hero cards from MadFut 27.',cards:[]},
+ {id:'icons',name:'Icons',tag:'Promo',promo:1,frame:'card-icon2.webp',ar:.771,col:'#ffe08a',desc:'Base Icons, the legends of the game.',cards:[]},
+ {id:'futicon',name:'FUT Icons',tag:'Promo',promo:1,frame:'card-futicon.webp',ar:.771,col:'#e8b48a',desc:'FUT Icon cards from MadFut 27.',cards:[]},
+ {id:'rb',name:'Rulebreakers',tag:'Promo',promo:1,frame:'card-rb.webp',ar:.76,col:'#2bd4c4',desc:'Rulebreakers cards, added as soon as they release in MadFut 27.',cards:[]},
  {id:'potm',name:'World POTM Cards',tag:'Untradeable',frame:'card-potm.webp',ar:.867,col:'#f5c542',desc:'Player of the Month cards from leagues around the world. Untradeable MadFut cards.',cards:[]},
  {id:'nominee',name:'World POTM Nominees',tag:'Untradeable',frame:'card-nominee.webp',ar:.712,col:'#e0a82e',desc:'The nominee versions of the World POTM cards. Untradeable MadFut cards.',cards:[]},
  {id:'fcpro',name:'FC Pro Live',tag:'Untradeable',frame:'card-fcpro.webp',ar:.781,col:'#b56cff',desc:'Cards for the FC Pro Live players. Untradeable MadFut cards.',cards:[]},
@@ -139,6 +147,7 @@ var CSS='\
 .mfp .card.fr .c-top,.mfp .card.fr .c-name,.mfp .card.fr .c-st{z-index:1}\
 .mfp .card.fr .c-st,.mfp .card.fr .c-st span,.mfp .card.fr .c-st b,.mfp .card.fr .c-st i{line-height:1.25}\
 .mfp .card.fr .c-wm{position:absolute;left:0;right:0;bottom:7.5%;text-align:center;font:600 calc(var(--cw)*.042)/1 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(0,0,0,.8);z-index:1}\
+.mfp .card.fr.s-gold{color:#3d2b04}.mfp .card.fr.s-gold .c-top,.mfp .card.fr.s-gold .c-name,.mfp .card.fr.s-gold .c-st{text-shadow:none}.mfp .card.fr.s-gold::before{display:none}.mfp .card.fr.s-gold .c-wm{color:rgba(61,43,4,.6);text-shadow:none}.mfp .card.fr.s-gold .c-st{border-top-color:rgba(61,43,4,.35)}.mfp .card.fr.s-gold .c-top{top:13%}.mfp .card.fr.s-gold .c-name{top:59%}.mfp .card.fr.s-gold .c-st{top:68%}\
 .mfp .card.fr .c-top{left:13%;top:15%}\
 .mfp .card.fr .c-rt{font-size:calc(var(--cw)*.2)}\
 .mfp .card.fr .c-pos{font-size:calc(var(--cw)*.085)}\
@@ -283,7 +292,7 @@ function money(n){return '£'+n.toFixed(2)}
 function pulled(p){return Math.round(p*(1-DISC)*100)/100}
 function priceOf(c){return c.sp?SP.price:tierOf(c.p[1]).price}
 function tierOf(r){for(var i=0;i<TIERS.length;i++)if(r>=TIERS[i].min&&r<=TIERS[i].max)return TIERS[i];return TIERS[TIERS.length-1]}
-var DATA=null,NAT=[],POOLS={},sound=true,busy=false,skip=false,actx=null,inBasket=0,basketVal=0;
+var DATA=null,PROMO=[],NAT=[],POOLS={},sound=true,busy=false,skip=false,actx=null,inBasket=0,basketVal=0;
 
 // ---------- sound ----------
 function ac(){if(!sound)return null;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}catch(e){return null}}
@@ -304,7 +313,8 @@ function lastName(n){var p=n.split(' ');return p.length>1&&n.length>10?p[p.lengt
 var FACEURL='https://trivela.b-cdn.net/27/';
 function faceImg(f){if(!f)return '';var n=f[0]==='n';return '<img class="c-fimg'+(n?' hs':'')+'" src="'+FACEURL+(n?'normalFacesBig/'+f.slice(1):'faces/'+f)+'.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'}
 function cardHTML(c,w){
- if(c.set&&c.set.frame){var p=c.p,L=p[2]==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'];return '<div class="card fr s-'+c.set.id+'" style="--cw:'+w+'px;--ar:'+(c.set.ar||.82)+';background-image:url('+BASE+c.set.frame+')">'+faceImg(p[6])+'<div class="c-top"><b class="c-rt">'+p[1]+'</b><span class="c-pos">'+esc(p[2])+'</span><span class="c-fl">'+(p[4]!=null&&NAT[p[4]]?NAT[p[4]][1]:'')+'</span></div><div class="c-name">'+esc(lastName(p[0]))+'</div><div class="c-st">'+(p[5]||[]).map(function(v,i){return '<span><b>'+v+'</b><i>'+L[i]+'</i></span>'}).join('')+'</div><div class="c-wm">madfutshop.com</div></div>'}
+ var fst=c.set||(c.p&&!c.shop?SETS[0]:null);
+ if(fst&&fst.frame){var p=c.p,fk=fst.id==='gold'?(p[1]>=FACE&&p[8]?'n'+p[8]:''):p[6];c={p:p,set:fst};L=p[2]==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'];return '<div class="card fr s-'+c.set.id+'" style="--cw:'+w+'px;--ar:'+(c.set.ar||.82)+';background-image:url('+BASE+c.set.frame+')">'+faceImg(fk)+'<div class="c-top"><b class="c-rt">'+p[1]+'</b><span class="c-pos">'+esc(p[2])+'</span><span class="c-fl">'+(p[4]!=null&&NAT[p[4]]?NAT[p[4]][1]:'')+'</span></div><div class="c-name">'+esc(lastName(p[0]))+'</div><div class="c-st">'+(p[5]||[]).map(function(v,i){return '<span><b>'+v+'</b><i>'+L[i]+'</i></span>'}).join('')+'</div><div class="c-wm">madfutshop.com</div></div>'}
 
  if(c.shop){var s=c.shop;return '<div class="card shop '+(s.id==='whole'?'whole':'')+' shine" style="--cw:'+w+'px"><div class="s-lab">'+s.lab+'</div><svg class="s-ic" viewBox="0 0 100 100" aria-hidden="true">'+ICON[s.ic]+'</svg><div class="s-t">'+esc(s.t)+'</div><div class="s-d">'+esc(s.d)+'</div><div class="s-m">MADFUTSHOP</div></div>'}
  var p=c.p,r=p[1],pos=p[2],t=tierOf(r),L=pos==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'],face=r>=FACE,sc=t.cls==='gold'?'#6b4e0a':t.cls==='rare'?'#5a3e00':'#fff';
@@ -328,6 +338,8 @@ function gen(pk,force){var used={},out=[],i,s=null;
  out.sort(function(a,b){return b.p[1]-a.p[1]});
  if(force==='shop')s=SHOP[Math.floor(Math.random()*4)];else if(force==='whole')s=SHOP[4];
  else{var r=Math.random();for(i=0;i<SHOP.length;i++){if((r-=SHOP[i].p)<=0){s=SHOP[i];break}}}
+ var pr=null;if(force==='promo'||Math.random()<PR.pack){var pe=PRC.filter(function(c){return c.p[1]>=pk.min});if(pe.length)pr=pe[Math.floor(Math.random()*pe.length)]}
+ if(pr){out.pop();out.push(pr);out.sort(function(a,b){return b.p[1]-a.p[1]})}
  var sp=null;if(force==='special'||Math.random()<SP.pack){var el=SPC.filter(function(c){return pk.min<=75||c.p[1]>=pk.min});if(el.length)sp=el[Math.floor(Math.random()*el.length)]}
  if(sp){out.pop();out.unshift(sp)}
  if(s){out.pop();out.unshift({shop:s})}
@@ -344,7 +356,7 @@ function open(pk,force){
  if(busy||!DATA)return;busy=true;skip=false;ac();stage.querySelector('.skip').style.display='';
  var cards=gen(pk,force),best=cards[0],isShop=!!best.shop,br=best.p?best.p[1]:99,t=best.p?tierOf(br):null;
  var col=isShop?GLOW[best.shop.id==='whole'?'whole':'shop']:GLOW[t.cls];
- if(best.sp)col=best.set.col||col;
+ if(best.sp||best.promo)col=best.set.col||col;
  var walk=isShop?['gold','elite','whole'].indexOf(best.shop.id)>=0:(best.sp||br>=WALK), flare=!walk&&br>=FLARE;
  setGlow(br>=85||isShop||best.sp?col:'#f5c542');stage.classList.remove('hot');stage.classList.add('on');document.documentElement.style.overflow='hidden';document.documentElement.classList.add('mfp-open');fit();
  sc.innerHTML='<div style="display:grid;justify-items:center">'+packHTML(pk)+'</div><div class="hint">TAP THE PACK</div>';
@@ -375,7 +387,7 @@ function rareSwipe(c,pk){
 
 function walkout(c,col){
  sc.innerHTML='<div class="wo"></div>';var wo=sc.querySelector('.wo');
- var steps=c.shop?[['big','MADFUT<br>SHOP',''],['sub','SHOP CARD',''],['big',esc(c.shop.t),'']]:[['flag',NAT[c.p[4]][1],esc(NAT[c.p[4]][0])],['big',esc(c.p[2]),'Position'],c.p[3]?['big',esc(c.p[3]),'Club']:['big',esc(c.set.name),'Untradeable']];
+ var steps=c.shop?[['big','MADFUT<br>SHOP',''],['sub','SHOP CARD',''],['big',esc(c.shop.t),'']]:[['flag',NAT[c.p[4]][1],esc(NAT[c.p[4]][0])],['big',esc(c.p[2]),'Position'],c.p[3]?['big',esc(c.p[3]),'Club']:['big',esc(c.set.name),c.sp?'Untradeable':'Card type']];
  var i=0;
  function next(){if(i>=steps.length||skip){flash();return Promise.resolve()}var s=steps[i++];
   wo.innerHTML='<div class="'+s[0]+' slam">'+s[1]+'</div>'+(s[2]?'<div class="sub slam" style="animation-delay:.12s">'+s[2]+'</div>':'');
@@ -385,7 +397,7 @@ function walkout(c,col){
 
 function reveal(c,col,walk){
  var w=Math.min(innerWidth*.62,280);
- var title=c.sp?c.set.name+' pull':c.shop?(c.shop.id==='whole'?'You packed The Whole Shop':'Shop card: '+c.shop.t):(c.p[1]>=91?'Legend pull':c.p[1]>=87?'Elite pull':c.p[1]>=82?'Face card':'Best in pack');
+ var title=c.sp||c.promo?c.set.name+' pull':c.shop?(c.shop.id==='whole'?'You packed The Whole Shop':'Shop card: '+c.shop.t):(c.p[1]>=91?'Legend pull':c.p[1]>=87?'Elite pull':c.p[1]>=82?'Face card':'Best in pack');
  sc.innerHTML='<div class="rv"><div class="rise">'+cardHTML(c,w)+'</div><div class="win">'+esc(title)+'</div><button class="open mfp-see">See all cards</button></div>';
  shimmer();if(walk||c.shop||c.sp||c.p[1]>=82)confetti(c.shop?['#f5c542','#fff','#6c2bd9']:[col,'#fff','#f5c542',c.p[1]>=91?'#19c3d8':'#ca8a04'],walk?220:90);
  skip=false;return wait(sc.querySelector('.mfp-see'))}
@@ -406,7 +418,7 @@ function close(){stage.classList.remove('on');document.documentElement.style.ove
 
 // ---------- basket (real Ecwid cart) ----------
 function addCard(c,b,quiet){
- var pr=priceOf(c),pid=CFG.PRODUCTS[String(pr)],label=c.p[0]+' '+c.p[1]+' '+c.p[2]+(c.sp?' ('+c.set.name+')':'');
+ var pr=priceOf(c),pid=CFG.PRODUCTS[String(pr)],label=c.p[0]+' '+c.p[1]+' '+c.p[2]+(c.sp||c.promo?' ('+c.set.name+')':'');
  b.disabled=true;b.textContent='Adding…';
  if(!window.Ecwid||!Ecwid.Cart||!pid){b.disabled=false;b.textContent='Add to basket';toast('Basket isn\'t ready yet. Try again in a second.');return}
  Ecwid.Cart.addProduct({id:pid,quantity:1,options:{'Player':label},callback:function(ok){
@@ -425,6 +437,7 @@ var tt=0;function toast(m){var t=$('mfp-toast');t.textContent=m;t.classList.add(
 // ---------- "What you can pack" ----------
 function setupSets(root){
  SETS[0].cards=DATA.map(function(p,i){return {id:i,p:p}});
+ (PROMO||[]).forEach(function(x){var st=SETS.filter(function(z){return z.id===x[6]})[0];if(st){var c={p:[x[0],x[1],x[2],x[3],x[4],x[5],x[7]],set:st,promo:true};st.cards.push(c);PRC.push(c)}});
  if(d_sp&&d_sp.length)d_sp.forEach(function(x){var st=SETS.filter(function(z){return z.id===x.set})[0];if(st){var c={p:x.p,set:st,sp:true};st.cards.push(c);SPC.push(c)}});
  SETS.forEach(function(st){
   var box=root.querySelector('.set[data-set="'+st.id+'"]');if(!box)return;
@@ -460,18 +473,18 @@ function mount(root){
   '<div class="stats"><div class="stat"><b>'+PACKS.length+'</b><small>Packs</small></div><div class="stat"><b class="mfp-n">2,555</b><small>Players</small></div><div class="stat"><b>16p</b><small>Cards from</small></div></div>'+
   '<div class="chips"><button class="chip mfp-oddsbtn">View odds</button><button class="chip mfp-sound">Sound on</button></div>'+
   '</div></section>'+
-  '<div class="tick"><div class="tick-r"><span><i>★</i>Free to open · as many as you like</span><span><i>★</i>Every card 20% under shop price</span><span><i>★</i>85+ Pack · 1 in 3 has a 91+ walkout</span><span><i>★</i>Cards from 16p</span><span><i>★</i>Odds published for every pack</span><span><i>★</i>Win Shop cards · free trades & more</span><span><i>★</i>Untradeable MadFut cards · 1 in 100 packs</span><span><i>★</i>Free to open · as many as you like</span><span><i>★</i>Every card 20% under shop price</span><span><i>★</i>85+ Pack · 1 in 3 has a 91+ walkout</span><span><i>★</i>Cards from 16p</span><span><i>★</i>Odds published for every pack</span><span><i>★</i>Win Shop cards · free trades & more</span><span><i>★</i>Untradeable MadFut cards · 1 in 100 packs</span></div></div>'+
+  '<div class="tick"><div class="tick-r"><span><i>★</i>Free to open · as many as you like</span><span><i>★</i>Every card 20% under shop price</span><span><i>★</i>85+ Pack · 1 in 3 has a 91+ walkout</span><span><i>★</i>Cards from 16p</span><span><i>★</i>Odds published for every pack</span><span><i>★</i>Win Shop cards · free trades & more</span><span><i>★</i>Untradeable MadFut cards · 1 in 100 packs</span><span><i>★</i>TOTW, Icons & Heroes · 1 in 20 packs</span><span><i>★</i>Free to open · as many as you like</span><span><i>★</i>Every card 20% under shop price</span><span><i>★</i>85+ Pack · 1 in 3 has a 91+ walkout</span><span><i>★</i>Cards from 16p</span><span><i>★</i>Odds published for every pack</span><span><i>★</i>Win Shop cards · free trades & more</span><span><i>★</i>Untradeable MadFut cards · 1 in 100 packs</span><span><i>★</i>TOTW, Icons & Heroes · 1 in 20 packs</span></div></div>'+
   '<div class="in"><h2 class="h2">Choose your pack</h2><div class="packs">'+PACKS.map(function(pk,i){return '<div class="pk" style="--a:'+pk.a+';--b:'+pk.b+'">'+(pk.tag?'<span class="tag">'+pk.tag+'</span>':'')+'<div>'+packHTML(pk)+'<h3>'+esc(pk.name)+'</h3><small>'+esc(pk.sub)+'</small><button class="open" data-pk="'+i+'">Open free</button></div></div>'}).join('')+'</div>'+
   '<h2 class="h2">What you can pack</h2><div class="sets">'+SETS.map(function(st){return '<div class="set" data-set="'+st.id+'"><div class="set-h"><div class="set-art mfp-art"></div><div><h3>'+esc(st.name)+(st.tag?'<span class="pill u">'+esc(st.tag)+'</span>':'')+'</h3><p>'+esc(st.desc)+'</p><div class="set-m"><span class="mfp-cnt"></span><button class="tog" aria-expanded="false">See all cards <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div></div><div class="drop"></div></div>'}).join('')+'</div>'+
   '<h2 class="h2">How it works</h2><div class="how"><div><b><i>01</i>Open a pack</b><p>Pick any pack and tap to open. It\'s free, every time.</p></div><div><b><i>02</i>Keep what you love</b><p>Add the cards you want to your basket at 20% under the shop price.</p></div><div><b><i>03</i>Check out</b><p>Pay as normal and your cards are delivered to your MadFut account.</p></div></div>'+
-  (PREVIEW?'<section class="tools"><div><b>Preview tools · only you can see this'+(LIVE?'':' · goes live '+new Date(CFG.LAUNCH).toLocaleString())+'</b><div class="trow"><button class="ghost" data-force="walkout">Force a 91+ walkout</button><button class="ghost" data-force="elite">Force an 89–90 glow-up</button><button class="ghost" data-force="special">Force an untradeable card</button><button class="ghost" data-force="shop">Force a Shop card</button><button class="ghost" data-force="whole">Force The Whole Shop</button></div><p class="note">To turn preview off on this device, add ?preview=off to the page address.</p></div></section>':'')+
+  (PREVIEW?'<section class="tools"><div><b>Preview tools · only you can see this'+(LIVE?'':' · goes live '+new Date(CFG.LAUNCH).toLocaleString())+'</b><div class="trow"><button class="ghost" data-force="walkout">Force a 91+ walkout</button><button class="ghost" data-force="elite">Force an 89–90 glow-up</button><button class="ghost" data-force="promo">Force a promo card</button><button class="ghost" data-force="special">Force an untradeable card</button><button class="ghost" data-force="shop">Force a Shop card</button><button class="ghost" data-force="whole">Force The Whole Shop</button></div><p class="note">To turn preview off on this device, add ?preview=off to the page address.</p></div></section>':'')+
   '</div></div>';
  var fx=document.createElement('div');fx.className='mfp';
  fx.innerHTML='<div id="mfp-stage" aria-live="polite"><div class="beams"></div><div class="floor"></div><canvas id="mfp-fx"></canvas><div class="sc"></div><div class="flash"></div><button class="skip">Skip</button></div>'+
   '<div id="mfp-bar"><div class="bi"><b>£0.00</b> · <span>0 cards added</span><small>Pulled prices, already in your basket</small></div><button class="go">Checkout</button></div><div id="mfp-toast"></div>'+
   '<div id="mfp-odds"><div><h3>Pack odds</h3><p>Packs are free to open. Each card in a pack is rolled on its own with the chances below. 80+ and Super Gold packs only use the tiers they include, scaled up to 100%. You only pay for cards you add to your basket.</p><table><thead><tr><th>Rating</th><th>Chance per card</th><th>Shop price</th><th>Pulled price</th></tr></thead><tbody>'+
   TIERS.map(function(t){return '<tr><td>'+(t.min===91?'91+':t.min===t.max?t.min:t.min+'–'+t.max)+'</td><td>'+Math.round(t.odds*100)+'%</td><td>'+money(t.price)+'</td><td>'+money(pulled(t.price))+'</td></tr>'}).join('')+
-  '</tbody></table><h3 style="font-size:22px">Untradeable MadFut cards</h3><p>World POTM, Nominee, FC Pro Live and Draft League cards. Each pack has a '+(SP.pack*100)+'% chance (1 in '+Math.round(1/SP.pack)+') of holding one, picked at random from the cards that fit the pack (80+, Super Gold and 85+ packs only use cards at or above their rating). Shop price '+money(SP.price)+', pulled price '+money(pulled(SP.price))+'.</p><h3 style="font-size:22px">Shop cards</h3><p>Free prizes, chance per pack. Prizes are checked by us before they are given, one prize per person per week.</p><table><thead><tr><th>Card</th><th>Prize</th><th>Chance</th></tr></thead><tbody>'+
+  '</tbody></table><h3 style="font-size:22px">Promo cards</h3><p>TOTW, Ones to Watch, FUT Heroes, Icons and FUT Icons. Each pack has a '+(PR.pack*100)+'% chance (1 in '+Math.round(1/PR.pack)+') of holding one, picked at random from the promo cards at or above the pack\'s rating. Promo cards are priced like gold cards of the same rating.</p><h3 style="font-size:22px">Untradeable MadFut cards</h3><p>World POTM, Nominee, FC Pro Live and Draft League cards. Each pack has a '+(SP.pack*100)+'% chance (1 in '+Math.round(1/SP.pack)+') of holding one, picked at random from the cards that fit the pack (80+, Super Gold and 85+ packs only use cards at or above their rating). Shop price '+money(SP.price)+', pulled price '+money(pulled(SP.price))+'.</p><h3 style="font-size:22px">Shop cards</h3><p>Free prizes, chance per pack. Prizes are checked by us before they are given, one prize per person per week.</p><table><thead><tr><th>Card</th><th>Prize</th><th>Chance</th></tr></thead><tbody>'+
   SHOP.map(function(s){return '<tr><td>'+s.lab+'</td><td>'+esc(s.d)+'</td><td>'+(s.p*100).toFixed(s.p<.001?2:1)+'%</td></tr>'}).join('')+
   '</tbody></table><button class="open mfp-oddsclose">Close</button></div></div>';
  document.body.appendChild(fx);
@@ -483,7 +496,7 @@ function mount(root){
  root.querySelector('.mfp-oddsbtn').onclick=function(){$('mfp-odds').classList.add('on')};
  fx.querySelector('.mfp-oddsclose').onclick=function(){$('mfp-odds').classList.remove('on')};
  $('mfp-bar').querySelector('.go').onclick=function(){close();try{Ecwid.Cart.gotoCheckout()}catch(e){location.href='/products/cart'}};
- fetch(CFG.DATA).then(function(r){return r.json()}).then(function(d){NAT=d.nations;DATA=d.cards;TIERS.forEach(function(t){POOLS[t.min]=[];DATA.forEach(function(c,i){if(c[1]>=t.min&&c[1]<=t.max)POOLS[t.min].push(i)})});setupSets(root)}).catch(function(){toast('Could not load the cards. Refresh to try again.')});
+ fetch(CFG.DATA).then(function(r){return r.json()}).then(function(d){NAT=d.nations;DATA=d.cards;PROMO=d.promos||[];TIERS.forEach(function(t){POOLS[t.min]=[];DATA.forEach(function(c,i){if(c[1]>=t.min&&c[1]<=t.max)POOLS[t.min].push(i)})});setupSets(root)}).catch(function(){toast('Could not load the cards. Refresh to try again.')});
 }
 var tries=0;(function find(){var r=document.getElementById('mfs-packs');if(r)return mount(r);if(++tries<80)setTimeout(find,250)})();
 })();
