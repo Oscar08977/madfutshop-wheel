@@ -1,4 +1,4 @@
-/* MadFutShop critical CSS v1.2 - the styles the site scripts inject, loaded up front so the old Ecwid look never flashes.
+/* MadFutShop critical CSS v1.3 - the styles the site scripts inject, loaded up front so the old Ecwid look never flashes.
    Built from the live injected <style> tags (ids below). The scripts still inject them too; same rules, same order. */
 /* ==== load guard: while <html> has mf-wait (set in the Ecwid head code, removed as soon as the new sections exist, or after 5s),
    hide the original Ecwid sections the scripts rebuild, so the old look never shows. Space is kept, so nothing jumps. ==== */
@@ -905,3 +905,6 @@ html.mfsx-pg,html.mfsx-pg body,html.mfsx-pg #ec-instantsite{background:#0f0b24!i
 
 /* ==== v1.2: "Need help?" pill on phones keeps its full width (it was clipped to "Ne") ==== */
 @media (max-width:768px){html.mfq-help:not(.mfq-tabs) #mfq .mfq-launch{width:auto!important;height:44px!important}html.mfq-help:not(.mfq-tabs) #mfq .mfq-launch svg{width:20px!important;height:20px!important}}
+/* ==== v1.3: chat panel on phones. A will-change:transform hint on #mfq made the full-screen panel size itself
+   against the 0x0 chat button, so on cart/checkout it opened invisible while the page scroll was locked (looked frozen). ==== */
+html.mfq-is-open #mfq,html.mfq-help.mfq-is-open #mfq{will-change:auto!important;transform:none!important;filter:none!important;contain:none!important}
