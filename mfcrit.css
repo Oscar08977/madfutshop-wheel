@@ -1,4 +1,4 @@
-/* MadFutShop critical CSS v1.3 - the styles the site scripts inject, loaded up front so the old Ecwid look never flashes.
+/* MadFutShop critical CSS v1.4 - the styles the site scripts inject, loaded up front so the old Ecwid look never flashes.
    Built from the live injected <style> tags (ids below). The scripts still inject them too; same rules, same order. */
 /* ==== load guard: while <html> has mf-wait (set in the Ecwid head code, removed as soon as the new sections exist, or after 5s),
    hide the original Ecwid sections the scripts rebuild, so the old look never shows. Space is kept, so nothing jumps. ==== */
@@ -908,3 +908,39 @@ html.mfsx-pg,html.mfsx-pg body,html.mfsx-pg #ec-instantsite{background:#0f0b24!i
 /* ==== v1.3: chat panel on phones. A will-change:transform hint on #mfq made the full-screen panel size itself
    against the 0x0 chat button, so on cart/checkout it opened invisible while the page scroll was locked (looked frozen). ==== */
 html.mfq-is-open #mfq,html.mfq-help.mfq-is-open #mfq{will-change:auto!important;transform:none!important;filter:none!important;contain:none!important}
+/* ==== v1.4: order confirmation page, MadFut style (was Ecwid's plain white default) ==== */
+html .ec-store__confirmation-page,html .ec-confirmation{color:#fff!important}
+html .ec-confirmation{max-width:720px;margin:8px auto 40px!important;font-family:"Clash Display",system-ui,-apple-system,sans-serif!important}
+html .ec-confirmation *{font-family:inherit!important;letter-spacing:0!important}
+html .ec-confirmation,html .ec-confirmation p,html .ec-confirmation div,html .ec-confirmation span,html .ec-confirmation li,html .ec-confirmation strong,html .ec-confirmation b,html .ec-confirmation h1,html .ec-confirmation h2,html .ec-confirmation h3,html .ec-confirmation h4,html .ec-confirmation h5{color:#fff!important;-webkit-text-fill-color:currentColor}
+html .ec-confirmation .ec-text-muted,html .ec-confirmation small{color:rgba(255,255,255,.62)!important}
+html .ec-confirmation__title,html .ec-confirmation .ec-header-h1{text-align:center;font-size:clamp(28px,6vw,40px)!important;line-height:1.08!important;font-weight:700!important;margin:6px 0 10px!important;background:linear-gradient(90deg,#fff 15%,#ffd76a 70%,#ff8a3c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent!important;color:transparent!important}
+html .ec-confirmation__title::before{content:"";display:block;width:74px;height:74px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#3dffa0,#10b765) center/100% no-repeat;box-shadow:0 0 0 8px rgba(43,255,136,.12),0 0 40px rgba(43,255,136,.45);
+  -webkit-mask:none;animation:mfcfPop .7s cubic-bezier(.3,1.6,.5,1) both}
+html .ec-confirmation__title::after{content:"";position:absolute;left:50%;top:20px;width:30px;height:16px;margin:0 0 0 -15px;border-left:5px solid #06321c;border-bottom:5px solid #06321c;transform:rotate(-45deg);border-radius:2px;animation:mfcfTick .5s .45s ease both}
+html .ec-confirmation__title{position:relative}
+html .ec-confirmation__number{display:table!important;margin:0 auto 26px!important;padding:8px 16px!important;border-radius:999px;background:rgba(255,215,106,.12);border:1px solid rgba(255,215,106,.45);color:#ffd76a!important;font-weight:700!important;font-size:14px!important}
+html .ec-confirmation .ec-confirmation__number,html .ec-confirmation .ec-confirmation__number *{color:#ffd76a!important;-webkit-text-fill-color:#ffd76a!important}
+html .ec-confirmation .ec-confirmation__title *{-webkit-text-fill-color:transparent!important;color:transparent!important}
+html .ec-confirmation__email{text-align:center;margin:0 0 18px!important;color:rgba(255,255,255,.7)!important}
+html .ec-confirmation__steps{display:flex!important;flex-direction:column;gap:14px}
+html .ec-confirmation__step{background:linear-gradient(170deg,rgba(36,28,86,.92),rgba(17,13,44,.96))!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:20px!important;padding:18px 20px!important;margin:0!important;box-shadow:0 18px 40px -24px rgba(0,0,0,.9);animation:mfcfUp .6s cubic-bezier(.2,.8,.2,1) both}
+html .ec-confirmation__step:nth-child(2){animation-delay:.08s}html .ec-confirmation__step:nth-child(3){animation-delay:.16s}html .ec-confirmation__step:nth-child(4){animation-delay:.24s}html .ec-confirmation__step:nth-child(n+5){animation-delay:.32s}
+html .ec-confirmation__step::before,html .ec-confirmation__step::after{border:0!important}
+html .ec-confirmation hr{border:0!important;border-top:1px solid rgba(255,255,255,.1)!important;margin:12px 0!important}
+html .ec-confirmation .ec-header-h5{font-size:12px!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.14em!important;color:rgba(255,255,255,.55)!important;margin:0 0 10px!important}
+html .ec-confirmation__step,html .ec-confirmation__step p,html .ec-confirmation__step div{font-size:15px!important;line-height:1.45!important}
+html .ec-confirmation__step--paidstatusinfo{border-color:rgba(43,255,136,.35)!important;box-shadow:0 0 30px -14px rgba(43,255,136,.6),0 18px 40px -24px rgba(0,0,0,.9)!important}
+html .ec-confirmation__step--cartitems img{border-radius:12px!important}
+html .ec-confirmation__step--cartitems [class*=option],html .ec-confirmation__step--cartitems [class*=Option]{background:rgba(255,255,255,.08)!important;border-radius:10px!important;color:#fff!important}
+html .ec-confirmation a,html .ec-confirmation .ec-link{color:#ffd76a!important;-webkit-text-fill-color:#ffd76a}
+html .ec-confirmation__section--description{text-align:center}
+html .ec-confirmation__section--description img{max-width:100%!important;height:auto!important;border-radius:18px!important}
+html .ec-confirmation__continue{text-align:center;margin-top:22px!important}
+html .ec-confirmation__continue a,html .ec-confirmation__continue button,html .ec-confirmation__continue .form-control__button{display:inline-flex!important;align-items:center;justify-content:center;min-width:240px;height:52px!important;padding:0 26px!important;border:0!important;border-radius:999px!important;background:linear-gradient(135deg,#ffd76a,#ff8a3c)!important;color:#1a1300!important;-webkit-text-fill-color:#1a1300!important;font-weight:700!important;font-size:16px!important;box-shadow:0 12px 28px -10px rgba(255,138,60,.85)!important;text-decoration:none!important}
+html .ec-confirmation__continue a *,html .ec-confirmation__continue button *{color:#1a1300!important;-webkit-text-fill-color:#1a1300!important}
+body:has(.ec-confirmation) #mfs-small{display:none!important}
+@keyframes mfcfPop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes mfcfTick{0%{opacity:0;width:0;height:0}100%{opacity:1}}
+@keyframes mfcfUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html .ec-confirmation__step,html .ec-confirmation__title::before,html .ec-confirmation__title::after{animation:none!important}}
