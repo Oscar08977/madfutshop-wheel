@@ -3514,9 +3514,9 @@ try {
     function dType(s) {
       s = String(s);
       if (/coin/i.test(s)) return 'coins'; if (/LTM/i.test(s)) return 'ltm'; if (/bot trade/i.test(s)) return 'bot';
-      if (/choice/i.test(s)) return 'coc'; if (/untradeable/i.test(s)) return 'untrade'; if (/token/i.test(s)) return 'token';
+      if (/untradeable/i.test(s)) return 'untrade'; if (/token/i.test(s)) return 'token';
       if (/collection/i.test(s)) return 'coll'; if (/XP|level/i.test(s)) return 'xp'; if (/POTM/i.test(s) && /card/i.test(s)) return 'potm';
-      if (/pack/i.test(s)) return 'packs'; if (/card/i.test(s)) return 'cards'; return 'tool';
+      if (/pack/i.test(s)) return 'packs'; if (/choice/i.test(s)) return 'coc'; if (/card/i.test(s)) return 'cards'; return 'tool';
     }
     function dIcon(t, lbl) {
       var rt = (String(lbl || '').match(/(\d{2})\+/) || [])[1] || '91';
@@ -3530,8 +3530,12 @@ try {
       if (MFINC[id]) return MFINC[id].map(function (a) { return { t: a[0], a: a[1] }; });
       var n = name.replace(/^MadFut 27\s*/i, '').replace(/^MadFut\s*/i, '').trim(), m;
       /* text list inside the section (e.g. World POTM deals) */
-      if (sec && !sec.querySelector('img')) {
-        var lines = (sec.innerText || sec.textContent || '').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean), out = [];
+      if (sec && !(sec.closest('details') || sec).querySelector('section img')) {
+        var cl = (sec.closest('details') || sec).cloneNode(true);
+        cl.querySelectorAll('.mfdz-card,summary').forEach(function (e) { e.remove(); });
+        cl.querySelectorAll('br').forEach(function (b) { b.replaceWith('\n'); });
+        cl.querySelectorAll('p,div,li,h1,h2,h3,h4,h5,span').forEach(function (b) { b.appendChild(document.createTextNode('\n')); });
+        var lines = (cl.textContent || '').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean), out = [];
         lines.forEach(function (l) { var k = l.replace(/[.!]+$/, '').match(/^(x?[\d][\d.,]*[KM]?|Unlimited)\s+(?:MadFut\s+)?(.+)$/i); if (k) out.push({ t: dType(k[2]), a: k[1].replace(/^X/, 'x'), l: k[2] }); });
         if (out.length) return out;
       }
@@ -3580,7 +3584,7 @@ try {
     function dIncl(id, title, pimg, sec) {
       var items = dItems(id, title, sec), types = items.map(function (x) { return x.t; });
       var tiles = items.map(function (x) { return x.opt ? '<div class="mfdz-it mfdz-it-opt mfdz-t-' + x.t + '">' + dIcon(x.t, x.l) + '<b class="mfdz-oa">Pick your amount</b><span>' + dEsc(x.l) + '</span><div class="mfdz-chips"></div></div>' : dTile(x.t, x.a, x.l); }).join('');
-      var cnt = items.length > 1 ? items.length + ' items in this bundle' : 'Included in this product';
+      var cnt = items.length > 1 ? items.length + ' items in this bundle' : items[0] && items[0].opt ? 'Pick how many you want below' : 'Included in this product';
       return '<div class="mfdz-incl-top">' + dGlow(pimg, 'mfg-md') + '<div class="mfdz-incl-h"><span class="mfdz-k">What’s included</span><h3>' + dEsc(title) + '</h3><p>' + cnt + '</p></div></div>' +
         '<div class="mfdz-grid' + (items.length === 1 ? ' mfdz-grid-1' : '') + '">' + tiles + '</div>' + dFaq(types, title);
     }
@@ -3649,11 +3653,12 @@ try {
         var c = document.createElement('div');
         c.className = 'mfdz-card' + (/Included/i.test(s) ? ' mfdz-incl' : '');
         c.innerHTML = html + dFoot();
-        [].slice.call(sec.childNodes).forEach(function (ch) {
+        [].slice.call(dt.childNodes).forEach(function (ch) {
           if (ch.nodeType === 3) { if (!ch.textContent.trim()) return; var w = document.createElement('span'); ch.parentNode.insertBefore(w, ch); w.appendChild(ch); ch = w; }
-          if (ch.nodeType === 1 && !ch.classList.contains('mfdz-card')) { ch.dataset.mfdz = '1'; ch.style.display = 'none'; }
+          if (ch.nodeType === 1 && ch.tagName !== 'SUMMARY' && !ch.classList.contains('mfdz-card')) { ch.dataset.mfdz = '1'; ch.style.display = 'none'; }
         });
-        sec.insertBefore(c, sec.firstChild);
+        var sm = dt.querySelector('summary');
+        dt.insertBefore(c, sm ? sm.nextSibling : dt.firstChild);
         if (/Included/i.test(s)) dOptSync(c);
       });
     }
