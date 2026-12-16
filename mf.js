@@ -3718,7 +3718,17 @@ try {
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function day() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function key(k) { k = String(k); return k.charAt(0) === '!' ? k.slice(1).replace(/[^A-Za-z0-9_-]/g, '') : P + k.replace(/[^A-Za-z0-9_-]/g, ''); }
-  function req(op, k, cb) {
+  /* the counter drops requests sent all at once, so they go out a few at a time (counts one at a time) */
+  var Q = [], running = 0, hitOn = 0, MAXRUN = 3;
+  function req(op, k, cb) { Q.push([op, k, cb]); pump(); }
+  function pump() {
+    while (running < MAXRUN && Q.length && !hitOn) {
+      var j = Q[0], h = j[0] === 'hit'; if (h && running > 0) break;
+      Q.shift(); running++; if (h) hitOn = 1;
+      send(j[0], j[1], (function (cb, h) { return function (v) { running--; if (h) hitOn = 0; setTimeout(pump, 60); cb && cb(v); }; })(j[2], h));
+    }
+  }
+  function send(op, k, cb) {
     var done = false, ac = window.AbortController ? new AbortController() : null;
     var t = setTimeout(function () { if (!done) { done = true; if (ac) ac.abort(); cb && cb(null); } }, 8000);
     try {
