@@ -1,4 +1,4 @@
-/* MadFutShop Packs v1.1 — free pack opener. Mounts into <div id="mfs-packs"></div>.
+/* MadFutShop Packs v1.2 — free pack opener. Mounts into <div id="mfs-packs"></div>.
    Hidden until LAUNCH except for the owner's preview link (?preview=CODE). */
 (function(){
 'use strict';
@@ -36,9 +36,11 @@ var SHOP=[
  {id:'elite',lab:'SHOP ELITE',t:'Unlimited trades',d:'Unlimited bot trades for 7 days',p:.001,ic:'inf'},
  {id:'whole',lab:'THE WHOLE SHOP',t:'The Whole Shop',d:'The full shop bundle. 1 per month',p:.0001,ic:'crown'}];
 var PACKS=[
- {k:'gold',name:'Gold Pack',min:75,art:'GOLD',cls:'',sub:'9 players · 75+ rated'},
- {k:'gold80',name:'80+ Gold Pack',min:80,art:'80+',cls:'g80',sub:'9 players · all 80+'},
- {k:'super',name:'Super Gold Pack',min:83,art:'SUPER',cls:'prem',sub:'9 players · all 83+'}];
+ {k:'gold',name:'Gold Pack',min:75,art:'GOLD',cls:'',img:'pack-gold.jpg',sub:'9 players · 75+ rated'},
+ {k:'gold80',name:'80+ Gold Pack',min:80,art:'80+',cls:'g80',img:'pack-80.jpg',sub:'9 players · all 80+'},
+ {k:'super',name:'Super Gold Pack',min:83,art:'SUPER',cls:'prem',img:'pack-super.jpg',sub:'9 players · all 83+'},
+ {k:'p85',name:'85+ Pack',min:85,art:'85+',cls:'prem',img:'pack-85.jpg',sub:'9 players · all 85+'}];
+var BASE=(document.currentScript&&document.currentScript.src||'').replace(/[^\/]*$/,'');
 var GLOW={gold:'#f5c542',rare:'#ffd84d',elite:'#ffb300',legend:'#b56cff',shop:'#f5c542',whole:'#ffe9a3'};
 
 // ---------- styles (all scoped to .mfp) ----------
@@ -78,6 +80,7 @@ var CSS='\
 .mfp .lab b{font:800 calc(var(--w)*.24)/.9 "Barlow Condensed",sans-serif}\
 .mfp .lab i{font:700 calc(var(--w)*.075)/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.18em}\
 .mfp .lab em{font:800 calc(var(--w)*.08)/1 "Barlow Condensed",sans-serif;font-style:normal;background:#3a2600;color:#f7d877;padding:4px 10px;border-radius:4px}\
+.mfp .pack.img{aspect-ratio:7/10;background:#0f0b24 center/cover no-repeat;border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.85)}\
 .mfp .pack.g80{background:linear-gradient(155deg,#fff9d6 0%,#ffd84d 22%,#d19a12 48%,#ffe27a 72%,#b07a05 100%);box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 3px #fff3b0 inset}\
 .mfp .pack.prem{background:linear-gradient(155deg,#3a3020 0%,#0e0b06 35%,#1d1609 60%,#4a3a14 100%);box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 2px #d9a93a inset}\
 .mfp .pack.prem .lab{color:#f5c542}.mfp .pack.prem .lab em{background:#f5c542;color:#1a1100}\
@@ -201,7 +204,7 @@ function cardHTML(c,w){
  if(c.shop){var s=c.shop;return '<div class="card shop '+(s.id==='whole'?'whole':'')+' shine" style="--cw:'+w+'px"><div class="s-lab">'+s.lab+'</div><svg class="s-ic" viewBox="0 0 100 100" aria-hidden="true">'+ICON[s.ic]+'</svg><div class="s-t">'+esc(s.t)+'</div><div class="s-d">'+esc(s.d)+'</div><div class="s-m">MADFUTSHOP</div></div>'}
  var p=c.p,r=p[1],pos=p[2],t=tierOf(r),L=pos==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'],face=r>=FACE,sc=t.cls==='gold'?'#6b4e0a':t.cls==='rare'?'#5a3e00':'#fff';
  return '<div class="card '+t.cls+(face?' shine':'')+'" style="--cw:'+w+'px"><div class="c-top"><b class="c-rt">'+r+'</b><span class="c-pos">'+esc(pos)+'</span><span class="c-fl">'+NAT[p[4]][1]+'</span></div><div class="c-face">'+SIL(sc,face?.75:.35)+'</div><div class="c-name">'+esc(lastName(p[0]))+'</div><div class="c-st">'+p[5].map(function(v,i){return '<span><b>'+v+'</b><i>'+L[i]+'</i></span>'}).join('')+'</div></div>'}
-function packHTML(pk){return '<div class="pack '+pk.cls+'"><div class="crimp t"></div><div class="lab"><i>MADFUTSHOP</i><b>'+pk.art+'</b><em>'+SIZE+' PLAYERS</em></div><div class="crimp b"></div></div>'}
+function packHTML(pk){if(pk.img)return '<div class="pack img" role="img" aria-label="'+esc(pk.name)+'" style="background-image:url('+BASE+pk.img+')"></div>';return '<div class="pack '+pk.cls+'"><div class="crimp t"></div><div class="lab"><i>MADFUTSHOP</i><b>'+pk.art+'</b><em>'+SIZE+' PLAYERS</em></div><div class="crimp b"></div></div>'}
 
 // ---------- particles ----------
 var cv,cx,P=[],raf=0;
