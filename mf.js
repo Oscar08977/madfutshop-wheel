@@ -3468,7 +3468,7 @@ try {
       var nmEl = cp && cp.querySelector('.page-title__name');
       if (!d || !nmEl) { de.classList.remove('mfcat-hh'); return; }
       var name = nmEl.textContent.trim(), id = (cp.className.match(/category-page--(\d+)/) || [])[1] || name;
-      var pics = [].slice.call(cp.querySelectorAll('.grid-product__image img, .grid-category__image img')).map(function (i) { return i.currentSrc || i.src; }).filter(function (u) { return /^https?:/.test(u || ''); });
+      var pics = [].slice.call(cp.querySelectorAll('.grid-product__image, .grid-category__image')).map(function (w) { return w.querySelector('img'); }).filter(Boolean).map(function (i) { return i.currentSrc || i.src; }).filter(function (u) { return /^https?:/.test(u || ''); });
       var uniq = []; pics.forEach(function (p) { if (uniq.indexOf(p) < 0) uniq.push(p); }); pics = uniq.slice(0, 3);
       if (!pics.length) { var bi = d.querySelector('.grid__description-inner img'); if (bi) pics = [bi.currentSrc || bi.src]; }
       var nP = cp.querySelectorAll('.grid-product:not(.mf-freehide)').length, nC = cp.querySelectorAll('.grid-category').length;
