@@ -23,7 +23,7 @@
     H.classList.add('mf-mr');
     [].forEach.call(document.querySelectorAll('.ins-tile'), function (t) {
       if (/ins-tile--(header|cover|footer)/.test(t.className) || t.id === 'tile-category-collection-4gi64W') return;
-      if (t.querySelector('#mfwy') || t.querySelector('#mfh')) return;   /* these have their own animations */
+      if (t.id === 'tile-image-text-XBQkCA' || t.querySelector('#mfwy') || t.querySelector('#mfh')) return;   /* these have their own animations */
       var sh = t.querySelector('#mfsh');
       if (sh) { mark(sh.querySelector('h2'), 0); mark(sh.querySelector('.sb'), 0.08); mark(sh.querySelector('.rw'), 0.16); return; }
       var row = t.querySelector('.ins-tile__slider, .ins-tile__products, .ins-tile__grid');
@@ -31,6 +31,12 @@
       mark(t.querySelector('.section__container') || t.firstElementChild, 0);
     });
   }
+  /* backup: a fast flick can jump right past an element without it ever counting as on screen; show anything already reached */
+  setInterval(function () {
+    if (!home() || document.hidden) return;
+    var p = document.querySelectorAll('[data-mr]:not(.mr-in)');
+    for (var i = 0; i < p.length; i++) { var r = p[i].getBoundingClientRect(); if (r.height && r.top < innerHeight * 0.95) { p[i].classList.add('mr-in'); io.unobserve(p[i]); } }
+  }, 300);
   var n = 0, iv = setInterval(function () { scan(); if (++n > 15) clearInterval(iv); }, 1000);
   scan();
   var last = location.pathname;
