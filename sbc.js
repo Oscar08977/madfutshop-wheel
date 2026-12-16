@@ -403,7 +403,7 @@
 
   function pcHTML(x) {
     var real = /\/card\.(webp|png|jpg)/i.test(x.card || '');
-    if (real || !x.rating) return '<div class="pc"><img src="' + esc(x.card) + '" alt="' + esc(x.name) + '" loading="lazy"></div>';
+    if (true) return '<div class="pc"><img src="' + esc(x.card) + '" alt="' + esc(x.name) + '" loading="lazy"></div>';
     var short = String(x.name).replace(/\s+(World\s+)?POTM$/i, '').split(/\s+/).pop();
     return '<div class="pc rwc' + (x.cat === 'madfut' ? ' mf' : '') + '" title="Reward: ' + esc(x.name) + '"><span class="r">' + esc(x.rating) + '</span><img src="' + esc(x.card) + '" alt="' + esc(x.name) + ' reward" loading="lazy"><span class="n">' + esc(short) + '</span></div>';
   }
