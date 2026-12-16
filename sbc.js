@@ -172,7 +172,7 @@
     '#mfsx{--bg:#0f0b24;--gl:rgba(255,255,255,.06);--ln:rgba(255,255,255,.12);--mut:rgba(255,255,255,.62);color:#fff;font-family:"Clash Display",sans-serif;position:relative;margin:-56px -20px -64px;padding:96px 20px 70px;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}',
     '#mfsx *{box-sizing:border-box}',
     '#mfsx .pc.rwc{position:relative;padding:16px 8px 18px;background:linear-gradient(160deg,#fff1b8 0%,#f2c14e 30%,#c98a12 70%,#7a4f08 100%);clip-path:polygon(50% 0,92% 6%,100% 16%,100% 84%,50% 100%,0 84%,0 16%,8% 6%);border-radius:0;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}#mfsx .pc.rwc.mf{background:linear-gradient(160deg,#f1d9ff 0%,#a66bff 35%,#5b21b6 75%,#2a0f5c 100%)}#mfsx .pc.rwc::after{content:"";position:absolute;inset:3px;clip-path:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);pointer-events:none}',
-    '#mfsx .pc.rwc img{width:78%;height:auto;margin-top:6px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}#mfsx .pc.rwc .r{position:absolute;left:12%;top:9%;font:800 17px/1 "Clash Display",sans-serif;color:#3a2600}#mfsx .pc.rwc.mf .r,#mfsx .pc.rwc.mf .n{color:#fff}#mfsx .pc.rwc .n{position:absolute;left:4px;right:4px;bottom:11%;text-align:center;font:700 10px/1 "Clash Display",sans-serif;color:#3a2600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}',
+    '#mfsx .pc.rwc img{width:66%;height:auto;margin-top:0;margin-bottom:8px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}#mfsx .pc.rwc .r{position:absolute;left:12%;top:9%;font:800 17px/1 "Clash Display",sans-serif;color:#3a2600}#mfsx .pc.rwc.mf .r,#mfsx .pc.rwc.mf .n{color:#fff}#mfsx .pc.rwc .n{position:absolute;left:4px;right:4px;bottom:11%;text-align:center;font:700 10px/1 "Clash Display",sans-serif;color:#3a2600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}',
 
     '#mfsx .inc{margin:8px 0 2px;padding:6px 10px;border-radius:10px;background:rgba(255,215,106,.1);border:1px solid rgba(255,215,106,.3);font-size:12.5px;color:rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mfsx .inc b{color:#ffd76a;font-weight:600}',
     '#mfsx .h{font-size:clamp(28px,4.4vw,46px);font-weight:600;letter-spacing:-.02em;margin:0 0 6px;line-height:1.05}',
@@ -1343,11 +1343,11 @@
       var di = REC.deals.indexOf(id), picks = [], tags = [];
       if (di >= 0 && di < REC.deals.length - 1) { picks.push(REC.deals[di + 1]); tags.push('⬆️ Level up'); }
       else if (di < 0) { picks.push(REC.deals[2]); tags.push('🔥 Top deal'); }
-      var bs = REC.bundles.filter(function (b) { return b !== id; }); picks.push(bs[id % bs.length]); tags.push('🎁 Christmas bundle');
+      var bs = REC.bundles.filter(function (b) { return b !== id; }); picks.push(bs[id % bs.length]); tags.push('🎁 Bundle');
       var us = REC.unl.filter(function (u) { return u !== id; }); if (us.length) { picks.push(us[id % us.length]); tags.push('♾️ Unlimited'); }
-      if (picks.length < 3) { var b2 = bs[(id + 1) % bs.length]; if (picks.indexOf(b2) < 0) { picks.push(b2); tags.push('🎁 Christmas bundle'); } }
+      if (picks.length < 3) { var b2 = bs[(id + 1) % bs.length]; if (picks.indexOf(b2) < 0) { picks.push(b2); tags.push('🎁 Bundle'); } }
       box = document.createElement('div'); box.id = 'mf-rec'; box._id = id;
-      box.innerHTML = '<div class="hd"><b>Customers also bought</b><small>Popular with this item</small></div><div class="ls"></div>';
+      box.innerHTML = '<div class="hd"><b>Customers also bought</b></div><div class="ls"></div>';
       var ls = box.querySelector('.ls');
       picks.slice(0, 3).forEach(function (pid, k) {
         var a = document.createElement('a'); a.className = 'it'; a.href = '/products/p-p' + pid;
