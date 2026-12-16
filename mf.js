@@ -1083,6 +1083,10 @@ html.mfm-cur-silent .InApp_currency_converter_modal { opacity: 0 !important; poi
 #mfm .mfm-scroll > * { opacity: 0; transform: translateX(-10px); transition: opacity .35s ease, transform .35s ease; }
 html.mfm-open #mfm .mfm-scroll > * { opacity: 1; transform: none; }
 ${Array.from({ length: 12 }, function (_, i) { return 'html.mfm-open #mfm .mfm-scroll > *:nth-child(' + (i + 1) + ') { transition-delay: ' + (60 + i * 35) + 'ms; }'; }).join('\n')}
+/* items further down fade and rise in as the menu is scrolled (same feel as the home page) */
+#mfm .mfm-rv { opacity: 0; translate: 0 16px; transition: opacity .5s ease, translate .5s cubic-bezier(.2,.8,.2,1); }
+#mfm .mfm-rv.mfm-rv-in { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { #mfm .mfm-rv { opacity: 1; translate: none; transition: none; } }
 
 /* picture icons with glow */
 #mfm .mfm-pic { position: relative; width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; }
@@ -1254,6 +1258,26 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
     }).catch(function () {});
   }
 
+  /* ---------- scroll reveal inside the menu: items below the visible part fade in as they are scrolled to ---------- */
+  var RV = null;
+  function scrollReveal(nav) {
+    var sc = nav.querySelector('.mfm-scroll'); if (!sc || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (RV) RV.disconnect();
+    var items = sc.querySelectorAll('.mfm-h, .mfm-cat, .mfm-row');
+    var box = sc.getBoundingClientRect(), off = sc.scrollTop;
+    RV = new IntersectionObserver(function (es) {
+      var k = 0;
+      es.forEach(function (e) { if (!e.isIntersecting) return; var el = e.target; el.style.transitionDelay = (k++ * 60) + 'ms'; el.classList.add('mfm-rv-in'); RV.unobserve(el); });
+    }, { root: sc, threshold: 0.2 });
+    [].forEach.call(items, function (el) {
+      el.classList.remove('mfm-rv', 'mfm-rv-in'); el.style.transitionDelay = '';
+      /* position inside the menu once it is open (the drawer may still be sliding in, so use offsets, not the screen) */
+      var top = el.getBoundingClientRect().top - box.top;
+      if (top < box.height - 10) return;   /* already visible when the menu opens */
+      el.classList.add('mfm-rv'); RV.observe(el);
+    });
+  }
   /* ---------- open / close ---------- */
   var lastFocus = null;
   function open() {
@@ -1261,6 +1285,7 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
     var nav = document.getElementById('mfm');
     var inMenu = nav.querySelector('.mfm-cur.in-menu'); if (inMenu) inMenu.outerHTML = pillHTML('in-menu');
     H.classList.add('mfm-open'); nav.setAttribute('aria-hidden', 'false');
+    try { scrollReveal(nav); } catch (e) {}
     setTimeout(function () { try { nav.querySelector('.mfm-close').focus({ preventScroll: true }); } catch (e) {} }, 50);
   }
   function close() {
