@@ -123,8 +123,10 @@ function mfqInit() {
   $('.mfq-back').onclick = function () { root.classList.remove('chatting'); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
   window.mfqOpenChat = function () { setOpen(true); startChat(); };
-  function hash() { if (location.hash === '#chat') window.mfqOpenChat(); }
-  hash(); window.addEventListener('hashchange', hash);
+  function clearHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  // a link ending in #chat should not pop the chat open on arrival; only an in-page #chat link opens it
+  if (location.hash === '#chat') clearHash();
+  window.addEventListener('hashchange', function () { if (location.hash === '#chat') { clearHash(); window.mfqOpenChat(); } });
 
   // chat flow
   var msgs = $('.mfq-msgs'), ta = $('.mfq-in textarea'), sendBtn = $('.mfq-send');
