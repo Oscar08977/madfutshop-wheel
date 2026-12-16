@@ -1,4 +1,4 @@
-/* MadFutShop Packs v1.0 — free pack opener. Mounts into <div id="mfs-packs"></div>.
+/* MadFutShop Packs v1.1 — free pack opener. Mounts into <div id="mfs-packs"></div>.
    Hidden until LAUNCH except for the owner's preview link (?preview=CODE). */
 (function(){
 'use strict';
@@ -170,6 +170,7 @@ var CSS='\
 #mfp-odds th,#mfp-odds td{text-align:left;padding:7px 6px;border-bottom:1px solid #2f2a4a;background:none}\
 #mfp-odds th{color:var(--mute);font-weight:500;font-size:13px}\
 #mfp-odds td+td,#mfp-odds th+th{text-align:right}\
+html.mfp-open #mfs-btn,html.mfp-open #mfq,html.mfp-open #mfs-pop{display:none!important}\
 @media (prefers-reduced-motion:reduce){.mfp *,.mfp *::before,.mfp *::after{animation:none!important;transition:none!important}}';
 
 // ---------- helpers ----------
@@ -234,7 +235,7 @@ function open(pk,force){
  var cards=gen(pk,force),best=cards[0],isShop=!!best.shop,br=best.p?best.p[1]:99,t=best.p?tierOf(br):null;
  var col=isShop?GLOW[best.shop.id==='whole'?'whole':'shop']:GLOW[t.cls];
  var walk=isShop?['gold','elite','whole'].indexOf(best.shop.id)>=0:br>=WALK, flare=!walk&&br>=FLARE;
- setGlow(br>=85||isShop?col:'#f5c542');stage.classList.remove('hot');stage.classList.add('on');document.documentElement.style.overflow='hidden';fit();
+ setGlow(br>=85||isShop?col:'#f5c542');stage.classList.remove('hot');stage.classList.add('on');document.documentElement.style.overflow='hidden';document.documentElement.classList.add('mfp-open');fit();
  sc.innerHTML='<div style="display:grid;justify-items:center">'+packHTML(pk)+'</div><div class="hint">TAP THE PACK</div>';
  var el=sc.querySelector('.pack'),iv;el.style.setProperty('--g',0);
  Promise.race([wait(el),new Promise(function(r){iv=setInterval(function(){if(skip)r()},100)})]).then(function(){clearInterval(iv);
@@ -274,7 +275,7 @@ function summary(cards,pk){
  [].forEach.call(sum.querySelectorAll('.claim[data-prize]'),function(b){b.onclick=function(){claimPrize(cards[+b.dataset.prize].shop,b)}});
  sum.querySelector('.mfp-all').onclick=function(e){var btn=e.currentTarget;[].forEach.call(sum.querySelectorAll('.claim[data-i]:not([disabled])'),function(b){addCard(cards[+b.dataset.i],b,true)});btn.disabled=true;btn.textContent='All added';toast('Pack added to your basket.')};
  return new Promise(function(r){sum.querySelector('.mfp-close').onclick=function(){close();r()};sum.querySelector('.mfp-again').onclick=function(){close();r();setTimeout(function(){open(pk)},50)}})}
-function close(){stage.classList.remove('on');document.documentElement.style.overflow='';sc.innerHTML='';P=[]}
+function close(){stage.classList.remove('on');document.documentElement.style.overflow='';document.documentElement.classList.remove('mfp-open');sc.innerHTML='';P=[]}
 
 // ---------- basket (real Ecwid cart) ----------
 function addCard(c,b,quiet){
