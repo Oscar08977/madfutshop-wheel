@@ -3507,7 +3507,12 @@ try {
         '882694382': X('500', '500', '500K', '5M'), '882694381': X('200', '200', '200K'),
         '869044325': S('2,500', '2.5M'), '869044324': S('1,200', '1.2M'), '869029452': S('800', '800K'), '869054770': S('400', '400K'),
         '869029450': S('200', '200K'), '869029449': S('100', '100K'), '869029440': S('50', '50K'), '869054768': S('25', '25K'),
-        '869054883': S('100', '1M', [['ltm', '1K'], ['xr', '50']]), '869044467': S('250', '2.5M', [['ltm', '10K'], ['xr', '100']])
+        '869054883': S('100', '1M', [['ltm', '1K'], ['xr', '50']]), '869044467': S('250', '2.5M', [['ltm', '10K'], ['xr', '100']]),
+        '882725345': [['untrade', U], ['coll', U, '100% Collection']], '882725346': [['cards', U], ['coins', U]],
+        '882725344': [['ltm', U], ['token', U]], '882682457': [['bot', U], ['packs', U]],
+        '882682455': [['cards', U], ['coll', U, '100% Collection']], '882682456': [['token', U], ['coins', U]],
+        '882725342': [['packs', U], ['coins', U]], '882694393': [['packs', U], ['cards', U]],
+        '882682453': [['coins', U], ['untrade', U]], '882725341': [['bot', U], ['ltm', U]]
       };
     })();
     var MFLBL = { packs: 'Packs', cards: 'Cards', ltm: 'LTM Points', coins: 'Coins', untrade: 'Untradeable Cards', coc: 'Cards Of Your Choice', bot: 'Bot Trades', xr: 'x15 Random Special Packs', token: 'Ultimate Tokens', coll: 'Collection', xp: 'XP Levels', potm: 'World POTM Cards', tool: '' };
@@ -3527,7 +3532,7 @@ try {
     }
     function dTile(t, amt, lbl, extra) { return '<div class="mfdz-it mfdz-t-' + t + '">' + dIcon(t, lbl) + '<b>' + dEsc(amt) + '</b><span>' + dEsc(lbl || MFLBL[t] || '') + '</span>' + (extra || '') + '</div>'; }
     function dItems(id, name, sec) {
-      if (MFINC[id]) return MFINC[id].map(function (a) { return { t: a[0], a: a[1] }; });
+      if (MFINC[id]) return MFINC[id].map(function (a) { return { t: a[0], a: a[1], l: a[2] }; });
       var n = name.replace(/^MadFut 27\s*/i, '').replace(/^MadFut\s*/i, '').trim(), m;
       /* text list inside the section (e.g. World POTM deals) */
       if (sec && !(sec.closest('details') || sec).querySelector('section img')) {
