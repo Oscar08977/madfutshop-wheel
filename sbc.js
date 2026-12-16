@@ -1096,7 +1096,7 @@
         }
       }
       var dg = pp.querySelector('.mfdg'), sb = pp.querySelector('.product-details__sidebar');
-      if (dg) { var w = ''; if (innerWidth > 900 && sb && sb.offsetHeight) { var gr = dg.getBoundingClientRect(), sr = sb.getBoundingClientRect(); if (gr.top > sr.bottom + 16 && sr.right > gr.right) w = Math.round(sr.right - gr.left) + 'px'; } if (dg.style.width !== w) dg.style.width = w; }
+      if (dg) { var w = ''; if (innerWidth > 900 && sb && sb.offsetHeight) { var gr = dg.getBoundingClientRect(), sr = sb.getBoundingClientRect(); var wide = dg.style.width !== ''; if ((gr.top > sr.bottom + 16 || (wide && gr.top > sr.bottom - 40)) && sr.right > gr.left + 200) w = Math.round(sr.right - gr.left) + 'px'; } if (dg.style.width !== w) dg.style.width = w; }
       var th = pp.querySelector('.details-gallery__thumbs--preview');
       if (th && !th._mfg && th.scrollWidth > th.clientWidth + 5) {
         th._mfg = 1; var raf = 0;
