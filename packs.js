@@ -1,4 +1,4 @@
-/* MadFutShop Packs v1.8.1 — free pack opener. Mounts into <div id="mfs-packs"></div>.
+/* MadFutShop Packs v1.9 — free pack opener. Mounts into <div id="mfs-packs"></div>.
    Hidden until LAUNCH except for the owner's preview link (?preview=CODE). */
 (function(){
 'use strict';
@@ -133,8 +133,9 @@ var CSS='\
 .mfp .card.fr::after{display:none}\
 .mfp .card.fr::before{content:"";position:absolute;left:10%;right:10%;top:54%;bottom:9%;background:radial-gradient(ellipse at center,rgba(0,0,0,.5),transparent 72%);pointer-events:none}\
 .mfp .card.fr .c-top,.mfp .card.fr .c-name,.mfp .card.fr .c-st{text-shadow:0 2px 6px rgba(0,0,0,.7)}\
-.mfp .card.fr .c-fimg{position:absolute;left:14%;width:76%;top:1%;height:auto;pointer-events:none;-webkit-mask-image:linear-gradient(#000 52%,transparent 70%);mask-image:linear-gradient(#000 52%,transparent 70%)}\
-.mfp .card.fr .c-fimg.hs{left:30%;width:50%;top:13%;-webkit-mask-image:linear-gradient(#000 60%,transparent 98%);mask-image:linear-gradient(#000 60%,transparent 98%)}\
+.mfp .card.fr .c-fimg{position:absolute;left:2%;width:100%;top:-4%;height:auto;pointer-events:none;-webkit-mask-image:linear-gradient(#000 50%,transparent 64%);mask-image:linear-gradient(#000 50%,transparent 64%)}\
+.mfp .card.fr .c-fimg.hs{left:24%;width:62%;top:9%;-webkit-mask-image:linear-gradient(#000 80%,transparent 100%);mask-image:linear-gradient(#000 80%,transparent 100%)}\
+.mfp .card.fr.s-potm .c-top{top:10%;left:12%}.mfp .card.fr.s-potm .c-rt{font-size:calc(var(--cw)*.18)}.mfp .card.fr.s-potm .c-name{top:51.5%}.mfp .card.fr.s-potm .c-st{top:60%;font-size:calc(var(--cw)*.064)}.mfp .card.fr.s-potm .c-wm{bottom:11%}.mfp .card.fr.s-potm .c-fimg{top:-8%;left:4%;width:92%}\
 .mfp .card.fr .c-top,.mfp .card.fr .c-name,.mfp .card.fr .c-st{z-index:1}\
 .mfp .card.fr .c-st,.mfp .card.fr .c-st span,.mfp .card.fr .c-st b,.mfp .card.fr .c-st i{line-height:1.25}\
 .mfp .card.fr .c-wm{position:absolute;left:0;right:0;bottom:7.5%;text-align:center;font:600 calc(var(--cw)*.042)/1 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(0,0,0,.8);z-index:1}\
@@ -303,7 +304,7 @@ function lastName(n){var p=n.split(' ');return p.length>1&&n.length>10?p[p.lengt
 var FACEURL='https://trivela.b-cdn.net/27/';
 function faceImg(f){if(!f)return '';var n=f[0]==='n';return '<img class="c-fimg'+(n?' hs':'')+'" src="'+FACEURL+(n?'normalFacesBig/'+f.slice(1):'faces/'+f)+'.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'}
 function cardHTML(c,w){
- if(c.set&&c.set.frame){var p=c.p,L=p[2]==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'];return '<div class="card fr" style="--cw:'+w+'px;--ar:'+(c.set.ar||.82)+';background-image:url('+BASE+c.set.frame+')">'+faceImg(p[6])+'<div class="c-top"><b class="c-rt">'+p[1]+'</b><span class="c-pos">'+esc(p[2])+'</span><span class="c-fl">'+(p[4]!=null&&NAT[p[4]]?NAT[p[4]][1]:'')+'</span></div><div class="c-name">'+esc(lastName(p[0]))+'</div><div class="c-st">'+(p[5]||[]).map(function(v,i){return '<span><b>'+v+'</b><i>'+L[i]+'</i></span>'}).join('')+'</div><div class="c-wm">madfutshop.com</div></div>'}
+ if(c.set&&c.set.frame){var p=c.p,L=p[2]==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'];return '<div class="card fr s-'+c.set.id+'" style="--cw:'+w+'px;--ar:'+(c.set.ar||.82)+';background-image:url('+BASE+c.set.frame+')">'+faceImg(p[6])+'<div class="c-top"><b class="c-rt">'+p[1]+'</b><span class="c-pos">'+esc(p[2])+'</span><span class="c-fl">'+(p[4]!=null&&NAT[p[4]]?NAT[p[4]][1]:'')+'</span></div><div class="c-name">'+esc(lastName(p[0]))+'</div><div class="c-st">'+(p[5]||[]).map(function(v,i){return '<span><b>'+v+'</b><i>'+L[i]+'</i></span>'}).join('')+'</div><div class="c-wm">madfutshop.com</div></div>'}
 
  if(c.shop){var s=c.shop;return '<div class="card shop '+(s.id==='whole'?'whole':'')+' shine" style="--cw:'+w+'px"><div class="s-lab">'+s.lab+'</div><svg class="s-ic" viewBox="0 0 100 100" aria-hidden="true">'+ICON[s.ic]+'</svg><div class="s-t">'+esc(s.t)+'</div><div class="s-d">'+esc(s.d)+'</div><div class="s-m">MADFUTSHOP</div></div>'}
  var p=c.p,r=p[1],pos=p[2],t=tierOf(r),L=pos==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'],face=r>=FACE,sc=t.cls==='gold'?'#6b4e0a':t.cls==='rare'?'#5a3e00':'#fff';
