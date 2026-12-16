@@ -1,4 +1,4 @@
-/* MadFutShop Packs v1.3 — free pack opener. Mounts into <div id="mfs-packs"></div>.
+/* MadFutShop Packs v1.4 — free pack opener. Mounts into <div id="mfs-packs"></div>.
    Hidden until LAUNCH except for the owner's preview link (?preview=CODE). */
 (function(){
 'use strict';
@@ -41,6 +41,10 @@ var PACKS=[
  {k:'super',name:'Super Gold Pack',min:83,art:'SUPER',cls:'prem',img:'pack-super.jpg',a:'#ff9f1a',b:'#ff2d87',tag:'Popular',sub:'9 players · all 83+'},
  {k:'p85',name:'85+ Pack',min:85,art:'85+',cls:'prem',img:'pack-85.jpg',a:'#22e4ff',b:'#2bff88',tag:'Best odds',sub:'9 players · all 85+'}];
 var BASE=(document.currentScript&&document.currentScript.src||'').replace(/[^\/]*$/,'');
+var SETS=[
+ {id:'gold',name:'Gold Players',tag:'',desc:'Every EA FC 27 player rated 75 or higher. Drops in every pack.',cards:null},
+ {id:'potm',name:'World POTM Cards',tag:'Untradeable',frame:'card-potm.webp',ar:.867,desc:'Player of the Month cards from leagues around the world. Untradeable MadFut cards.',cards:[]},
+ {id:'icon',name:'MadFut Icons',tag:'Untradeable',frame:'card-icon.webp',ar:.773,desc:'Legends of the game in MadFut\'s own Icon design. Untradeable MadFut cards.',cards:[]}];
 var GLOW={gold:'#f5c542',rare:'#ffd84d',elite:'#ffb300',legend:'#b56cff',shop:'#f5c542',whole:'#ffe9a3'};
 
 // ---------- styles (all scoped to .mfp) ----------
@@ -93,6 +97,44 @@ var CSS='\
 .mfp .how b{display:block;font:700 17px/1.3 var(--fd);margin-bottom:4px}\
 .mfp .how b i{font-style:normal;color:var(--gold2);margin-right:8px}\
 .mfp .how p{color:var(--mute);font-size:15px}\
+.mfp .sets{display:grid;gap:16px}\
+.mfp .set{border:1px solid rgba(255,255,255,.12);background:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.02));border-radius:22px;overflow:hidden}\
+.mfp .set-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:18px 20px}\
+.mfp .set-art{width:96px;display:grid;place-items:center}\
+.mfp .set-art img{width:96px;height:auto;display:block;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))}\
+.mfp .set-art .card{--cw:96px}\
+.mfp .set h3{font:700 22px/1.2 var(--fd);display:flex;flex-wrap:wrap;align-items:center;gap:10px}\
+.mfp .pill{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:#fff;background:rgba(255,255,255,.08)}\
+.mfp .pill.u{border-color:rgba(43,255,136,.45);color:#7dffb7;background:rgba(43,255,136,.08)}\
+.mfp .set p{color:var(--mute);font-size:15px;margin-top:4px}\
+.mfp .set-m{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}\
+.mfp .set-m span{font-size:14px;font-weight:600}\
+.mfp .tog{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600;font-size:14px}\
+.mfp .tog:hover{border-color:rgba(255,204,77,.6)}\
+.mfp .tog svg{width:14px;height:14px;transition:transform .25s}\
+.mfp .tog[aria-expanded=true] svg{transform:rotate(180deg)}\
+.mfp .drop{display:none;border-top:1px solid rgba(255,255,255,.1);padding:18px 20px 22px;background:rgba(0,0,0,.18)}\
+.mfp .drop.on{display:block}\
+.mfp .flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}\
+.mfp .flt input{flex:1 1 220px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.3);color:#fff;font:16px var(--fd);padding:0 14px}\
+.mfp .flt input::placeholder{color:#8f89b3}\
+.mfp .flt button{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);border-radius:999px;padding:8px 14px;min-height:44px;font-size:14px;font-weight:600}\
+.mfp .flt button.on{background:linear-gradient(135deg,#ffcc4d,#ff9f1a);color:#1a1033;border-color:transparent}\
+.mfp .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:16px 12px;justify-items:center}\
+.mfp .cgrid .card{--cw:112px}\
+.mfp .more{display:block;margin:20px auto 0}\
+.mfp .empty{color:var(--mute);text-align:center;padding:24px 10px}\
+.mfp .card.fr{clip-path:none;aspect-ratio:var(--ar,.82);background:center/100% 100% no-repeat;color:#fff}\
+.mfp .card.fr::after{display:none}\
+.mfp .card.fr::before{content:"";position:absolute;left:10%;right:10%;top:54%;bottom:9%;background:radial-gradient(ellipse at center,rgba(0,0,0,.5),transparent 72%);pointer-events:none}\
+.mfp .card.fr .c-top,.mfp .card.fr .c-name,.mfp .card.fr .c-st{text-shadow:0 2px 6px rgba(0,0,0,.7)}\
+.mfp .card.fr .c-top{left:13%;top:15%}\
+.mfp .card.fr .c-rt{font-size:calc(var(--cw)*.2)}\
+.mfp .card.fr .c-pos{font-size:calc(var(--cw)*.085)}\
+.mfp .card.fr .c-fl{font-size:calc(var(--cw)*.09)}\
+.mfp .card.fr .c-name{top:59%;font-size:calc(var(--cw)*.1)}\
+.mfp .card.fr .c-st{top:69%;left:20%;right:20%;font-size:calc(var(--cw)*.07)}\
+@media(max-width:560px){.mfp .set-h{grid-template-columns:72px minmax(0,1fr);gap:14px;padding:16px}.mfp .set-art,.mfp .set-art img{width:72px}.mfp .set-art .card{--cw:72px}.mfp .cgrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.mfp .cgrid .card{--cw:96px}}\
 .mfp .tools{margin-top:40px}\
 .mfp .tools>div{border:1px dashed rgba(255,255,255,.2);border-radius:18px;padding:16px 18px}\
 .mfp .tools b{display:block;margin-bottom:10px;font-weight:600}\
@@ -228,6 +270,8 @@ var ICON={trade:'<path d="M20 38h52l-12-12M80 62H28l12 12" fill="none" stroke="c
  crown:'<path d="M12 74 6 26l24 18L50 14l20 30 24-18-6 48z" fill="currentColor"/><rect x="12" y="80" width="76" height="10" rx="3" fill="currentColor"/>'};
 function lastName(n){var p=n.split(' ');return p.length>1&&n.length>10?p[p.length-1]:n}
 function cardHTML(c,w){
+ if(c.set&&c.set.frame){var p=c.p,L=p[2]==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'];return '<div class="card fr" style="--cw:'+w+'px;--ar:'+(c.set.ar||.82)+';background-image:url('+BASE+c.set.frame+')"><div class="c-top"><b class="c-rt">'+p[1]+'</b><span class="c-pos">'+esc(p[2])+'</span><span class="c-fl">'+(p[4]!=null&&NAT[p[4]]?NAT[p[4]][1]:'')+'</span></div><div class="c-name">'+esc(lastName(p[0]))+'</div><div class="c-st">'+(p[5]||[]).map(function(v,i){return '<span><b>'+v+'</b><i>'+L[i]+'</i></span>'}).join('')+'</div></div>'}
+
  if(c.shop){var s=c.shop;return '<div class="card shop '+(s.id==='whole'?'whole':'')+' shine" style="--cw:'+w+'px"><div class="s-lab">'+s.lab+'</div><svg class="s-ic" viewBox="0 0 100 100" aria-hidden="true">'+ICON[s.ic]+'</svg><div class="s-t">'+esc(s.t)+'</div><div class="s-d">'+esc(s.d)+'</div><div class="s-m">MADFUTSHOP</div></div>'}
  var p=c.p,r=p[1],pos=p[2],t=tierOf(r),L=pos==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'],face=r>=FACE,sc=t.cls==='gold'?'#6b4e0a':t.cls==='rare'?'#5a3e00':'#fff';
  return '<div class="card '+t.cls+(face?' shine':'')+'" style="--cw:'+w+'px"><div class="c-top"><b class="c-rt">'+r+'</b><span class="c-pos">'+esc(pos)+'</span><span class="c-fl">'+NAT[p[4]][1]+'</span></div><div class="c-face">'+SIL(sc,face?.75:.35)+'</div><div class="c-name">'+esc(lastName(p[0]))+'</div><div class="c-st">'+p[5].map(function(v,i){return '<span><b>'+v+'</b><i>'+L[i]+'</i></span>'}).join('')+'</div></div>'}
@@ -324,6 +368,32 @@ function claimPrize(s,b){
 function renderBar(){var bar=$('mfp-bar');bar.classList.toggle('on',inBasket>0);bar.querySelector('b').textContent=money(basketVal);bar.querySelector('span').textContent=inBasket+(inBasket===1?' card added':' cards added')}
 var tt=0;function toast(m){var t=$('mfp-toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},3600)}
 
+
+// ---------- "What you can pack" ----------
+function setupSets(root){
+ SETS[0].cards=DATA.map(function(p,i){return {id:i,p:p}});
+ if(d_sp&&d_sp.length)d_sp.forEach(function(x){var st=SETS.filter(function(z){return z.id===x.set})[0];if(st)st.cards.push({p:x.p,set:st})});
+ SETS.forEach(function(st){
+  var box=root.querySelector('.set[data-set="'+st.id+'"]');if(!box)return;
+  var art=box.querySelector('.mfp-art'),cnt=box.querySelector('.mfp-cnt'),tog=box.querySelector('.tog'),drop=box.querySelector('.drop');
+  art.innerHTML=st.frame?'<img src="'+BASE+st.frame+'" alt="'+esc(st.name)+' card design" loading="lazy">':cardHTML(st.cards[0],96);
+  cnt.textContent=st.cards.length?st.cards.length.toLocaleString()+' cards':'Card list coming soon';
+  var built=false,q='',min=0,shown=0,list=[];
+  function filter(){var ql=q.toLowerCase();list=st.cards.filter(function(c){return c.p[1]>=min&&(!ql||(c.p[0]+' '+c.p[3]).toLowerCase().indexOf(ql)>=0)});shown=0;drop.querySelector('.cgrid').innerHTML='';page()}
+  function page(){var g=drop.querySelector('.cgrid'),next=list.slice(shown,shown+30);g.insertAdjacentHTML('beforeend',next.map(function(c){return cardHTML(c,112)}).join(''));shown+=next.length;
+   var m=drop.querySelector('.more');m.style.display=shown<list.length?'':'none';m.textContent='Show more ('+(list.length-shown).toLocaleString()+' left)';
+   drop.querySelector('.empty').style.display=list.length?'none':''}
+  function build(){built=true;
+   if(!st.cards.length){drop.innerHTML='<p class="empty">The full '+esc(st.name)+' list is coming soon.</p>';return}
+   var mins=st.id==='gold'?[0,90,85,80]:[];
+   drop.innerHTML='<div class="flt"><input type="search" placeholder="Search a player or club" aria-label="Search '+esc(st.name)+'">'+mins.map(function(m){return '<button data-min="'+m+'" class="'+(m===0?'on':'')+'">'+(m?m+'+':'All')+'</button>'}).join('')+'</div><div class="cgrid"></div><p class="empty" style="display:none">No cards match that search.</p><button class="ghost more">Show more</button>';
+   var inp=drop.querySelector('input'),tm=0;inp.oninput=function(){clearTimeout(tm);tm=setTimeout(function(){q=inp.value.trim();filter()},150)};
+   [].forEach.call(drop.querySelectorAll('[data-min]'),function(b){b.onclick=function(){[].forEach.call(drop.querySelectorAll('[data-min]'),function(x){x.classList.remove('on')});b.classList.add('on');min=+b.dataset.min;filter()}});
+   drop.querySelector('.more').onclick=page;filter()}
+  tog.onclick=function(){var on=!drop.classList.contains('on');drop.classList.toggle('on',on);tog.setAttribute('aria-expanded',on);tog.firstChild.nodeValue=on?'Hide cards ':'See all cards ';if(on&&!built)build()};
+ });
+}
+var d_sp=[]; // special cards: [{set:'potm'|'icon', p:[name,rating,pos,club,nationIndex,[6 stats]]}]
 // ---------- mount ----------
 function mount(root){
  if(root.dataset.mfp)return;root.dataset.mfp='1';
@@ -339,6 +409,7 @@ function mount(root){
   '</div></section>'+
   '<div class="tick"><div class="tick-r"><span><i>★</i>Free to open · as many as you like</span><span><i>★</i>Every card 20% under shop price</span><span><i>★</i>85+ Pack · 1 in 3 has a 91+ walkout</span><span><i>★</i>Cards from 16p</span><span><i>★</i>Odds published for every pack</span><span><i>★</i>Win Shop cards · free trades & more</span><span><i>★</i>Free to open · as many as you like</span><span><i>★</i>Every card 20% under shop price</span><span><i>★</i>85+ Pack · 1 in 3 has a 91+ walkout</span><span><i>★</i>Cards from 16p</span><span><i>★</i>Odds published for every pack</span><span><i>★</i>Win Shop cards · free trades & more</span></div></div>'+
   '<div class="in"><h2 class="h2">Choose your pack</h2><div class="packs">'+PACKS.map(function(pk,i){return '<div class="pk" style="--a:'+pk.a+';--b:'+pk.b+'">'+(pk.tag?'<span class="tag">'+pk.tag+'</span>':'')+'<div>'+packHTML(pk)+'<h3>'+esc(pk.name)+'</h3><small>'+esc(pk.sub)+'</small><button class="open" data-pk="'+i+'">Open free</button></div></div>'}).join('')+'</div>'+
+  '<h2 class="h2">What you can pack</h2><div class="sets">'+SETS.map(function(st){return '<div class="set" data-set="'+st.id+'"><div class="set-h"><div class="set-art mfp-art"></div><div><h3>'+esc(st.name)+(st.tag?'<span class="pill u">'+esc(st.tag)+'</span>':'')+'</h3><p>'+esc(st.desc)+'</p><div class="set-m"><span class="mfp-cnt"></span><button class="tog" aria-expanded="false">See all cards <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div></div><div class="drop"></div></div>'}).join('')+'</div>'+
   '<h2 class="h2">How it works</h2><div class="how"><div><b><i>01</i>Open a pack</b><p>Pick any pack and tap to open. It\'s free, every time.</p></div><div><b><i>02</i>Keep what you love</b><p>Add the cards you want to your basket at 20% under the shop price.</p></div><div><b><i>03</i>Check out</b><p>Pay as normal and your cards are delivered to your MadFut account.</p></div></div>'+
   (PREVIEW?'<section class="tools"><div><b>Preview tools · only you can see this'+(LIVE?'':' · goes live '+new Date(CFG.LAUNCH).toLocaleString())+'</b><div class="trow"><button class="ghost" data-force="walkout">Force a 91+ walkout</button><button class="ghost" data-force="elite">Force an 89–90 glow-up</button><button class="ghost" data-force="shop">Force a Shop card</button><button class="ghost" data-force="whole">Force The Whole Shop</button></div><p class="note">To turn preview off on this device, add ?preview=off to the page address.</p></div></section>':'')+
   '</div></div>';
@@ -359,7 +430,7 @@ function mount(root){
  root.querySelector('.mfp-oddsbtn').onclick=function(){$('mfp-odds').classList.add('on')};
  fx.querySelector('.mfp-oddsclose').onclick=function(){$('mfp-odds').classList.remove('on')};
  $('mfp-bar').querySelector('.go').onclick=function(){close();try{Ecwid.Cart.gotoCheckout()}catch(e){location.href='/products/cart'}};
- fetch(CFG.DATA).then(function(r){return r.json()}).then(function(d){NAT=d.nations;DATA=d.cards;TIERS.forEach(function(t){POOLS[t.min]=[];DATA.forEach(function(c,i){if(c[1]>=t.min&&c[1]<=t.max)POOLS[t.min].push(i)})})}).catch(function(){toast('Could not load the cards. Refresh to try again.')});
+ fetch(CFG.DATA).then(function(r){return r.json()}).then(function(d){NAT=d.nations;DATA=d.cards;TIERS.forEach(function(t){POOLS[t.min]=[];DATA.forEach(function(c,i){if(c[1]>=t.min&&c[1]<=t.max)POOLS[t.min].push(i)})});setupSets(root)}).catch(function(){toast('Could not load the cards. Refresh to try again.')});
 }
 var tries=0;(function find(){var r=document.getElementById('mfs-packs');if(r)return mount(r);if(++tries<80)setTimeout(find,250)})();
 })();
