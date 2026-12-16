@@ -1,4 +1,4 @@
-/* MadFutShop Packs v1.6 — free pack opener. Mounts into <div id="mfs-packs"></div>.
+/* MadFutShop Packs v1.7 — free pack opener. Mounts into <div id="mfs-packs"></div>.
    Hidden until LAUNCH except for the owner's preview link (?preview=CODE). */
 (function(){
 'use strict';
@@ -209,6 +209,26 @@ var CSS='\
 .mfp .wo .big{font:700 clamp(56px,15vw,140px)/.95 var(--fd);letter-spacing:-.02em;text-transform:uppercase;color:#fff;text-shadow:0 0 40px var(--glow),0 6px 0 rgba(0,0,0,.4)}\
 .mfp .wo .flag{font-family:system-ui;font-size:clamp(90px,26vw,200px);line-height:1;filter:drop-shadow(0 0 30px var(--glow))}\
 .mfp .wo .sub{font:600 clamp(16px,3.4vw,24px)/1 var(--fd);letter-spacing:.3em;color:var(--glow);text-transform:uppercase}\
+.mfp .sw{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}\
+.mfp .sw-s{position:absolute;left:-10%;right:-10%;top:50%;height:min(52vh,420px);margin-top:calc(min(52vh,420px)/-2);display:grid;place-items:center;transform:skewY(-7deg) translateX(120%);background:linear-gradient(100deg,transparent 0,rgba(0,0,0,.55) 6%,rgba(0,0,0,.55) 94%,transparent 100%),linear-gradient(100deg,var(--sc) 0,transparent 60%);border-top:3px solid var(--sc);border-bottom:3px solid var(--sc);box-shadow:0 0 80px -10px var(--sc),inset 0 0 120px -40px var(--sc)}\
+.mfp .sw-s::before,.mfp .sw-s::after{content:"";position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--sc),#fff,var(--sc),transparent);opacity:.7}\
+.mfp .sw-s::before{top:14px}.mfp .sw-s::after{bottom:14px}\
+.mfp .sw-s.in{animation:mfpSwIn .5s cubic-bezier(.16,1.1,.3,1) forwards}\
+.mfp .sw-s.out{animation:mfpSwOut .38s cubic-bezier(.7,0,.84,0) forwards}\
+@keyframes mfpSwIn{0%{transform:skewY(-7deg) translateX(120%)}100%{transform:skewY(-7deg) translateX(0)}}\
+@keyframes mfpSwOut{0%{transform:skewY(-7deg) translateX(0)}100%{transform:skewY(-7deg) translateX(-125%)}}\
+.mfp .sw-c{transform:skewY(7deg);display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,36px);text-align:center;padding:0 12%}\
+.mfp .sw-c>div{display:grid;gap:8px;justify-items:center}\
+.mfp .sw .k{font:600 clamp(13px,2.6vw,20px)/1 var(--fd);letter-spacing:.32em;text-transform:uppercase;color:var(--sc)}\
+.mfp .sw .h{font:700 clamp(40px,10vw,112px)/.95 var(--fd);letter-spacing:-.02em;text-transform:uppercase;color:#fff;text-shadow:0 0 36px var(--sc),0 5px 0 rgba(0,0,0,.45)}\
+.mfp .sw .n{font:600 clamp(14px,2.8vw,19px)/1.3 var(--fd);color:#e9e4ff}\
+.mfp .sw img{height:clamp(120px,30vh,230px);width:auto;filter:drop-shadow(0 0 30px var(--sc));animation:mfpSwImg .7s cubic-bezier(.2,1.3,.3,1) .15s both}\
+@keyframes mfpSwImg{0%{transform:translateX(80px) rotate(12deg) scale(.7);opacity:0}100%{transform:none;opacity:1}}\
+.mfp .sw .bars{display:flex;gap:6px;margin-top:4px}\
+.mfp .sw .bars i{width:clamp(22px,5vw,40px);height:10px;border-radius:3px;background:rgba(255,255,255,.15);transform:skewX(-20deg)}\
+.mfp .sw .bars i.on{background:var(--sc);box-shadow:0 0 14px var(--sc);animation:mfpBar .3s ease-out both}\
+@keyframes mfpBar{0%{opacity:0;transform:skewX(-20deg) scaleY(3)}100%{opacity:1;transform:skewX(-20deg)}}\
+@media(prefers-reduced-motion:reduce){.mfp .sw-s.in,.mfp .sw-s.out{animation-duration:.01s}}\
 .mfp .slam{animation:mfpSlam .55s cubic-bezier(.2,1.4,.3,1) both}\
 @keyframes mfpSlam{0%{transform:scale(2.6);opacity:0;filter:blur(8px)}100%{transform:scale(1);opacity:1;filter:none}}\
 .mfp .rv{display:grid;justify-items:center;gap:22px}\
@@ -327,7 +347,23 @@ function open(pk,force){
   function step(){if(i>steps||skip)return Promise.resolve();el.style.setProperty('--g',i/steps);if(i%2)tick();sparks(walk||br>=85?col:'#f5c542',walk?8:flare?6:4);i++;return sleep(95).then(step)}
   return step()}).then(function(){
   if(walk||flare)stage.classList.add('hot');flash();boom(walk?1.2:flare?1:.7);el.classList.remove('shake');el.classList.add('burst');return sleep(450)
- }).then(function(){return walk?walkout(best,col):null}).then(function(){return reveal(best,col,walk)}).then(function(){return summary(cards,pk)}).then(function(){busy=false},function(e){busy=false;close();console.error(e)})}
+ }).then(function(){return best.sp?rareSwipe(best,pk):null}).then(function(){return walk?walkout(best,col):null}).then(function(){return reveal(best,col,walk)}).then(function(){return summary(cards,pk)}).then(function(){busy=false},function(e){busy=false;close();console.error(e)})}
+
+function rareSwipe(c,pk){
+ var col=c.set.col||'#f5c542',n=SPC.filter(function(x){return pk.min<=75||x.p[1]>=pk.min}).length||1,odds=Math.round(n/SP.pack);
+ sc.innerHTML='';var sw=document.createElement('div');sw.className='sw';sw.style.setProperty('--sc',col);stage.insertBefore(sw,stage.querySelector('.flash'));
+ var slides=[
+  '<div><div class="k">MadFut exclusive</div><div class="h">Untradeable</div><div class="n">You can\'t buy this card anywhere in the game</div></div>',
+  '<img src="'+BASE+c.set.frame+'" alt=""><div><div class="k">Card type</div><div class="h" style="font-size:clamp(34px,8vw,92px)">'+esc(c.set.name)+'</div></div>',
+  '<div><div class="k">How rare</div><div class="h">1 in <span class="mfp-cnt2">0</span></div><div class="n">packs for this exact card · only 1 in '+Math.round(1/SP.pack)+' packs holds any untradeable</div><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div>'];
+ var i=0;
+ function next(){if(i>=slides.length||skip){sw.remove();return Promise.resolve()}
+  var el=document.createElement('div');el.className='sw-s';el.innerHTML='<div class="sw-c">'+slides[i]+'</div>';sw.appendChild(el);void el.offsetWidth;el.classList.add('in');whoosh(.5);sparks(col,12);
+  var last=i===2;i++;
+  if(last){var num=el.querySelector('.mfp-cnt2'),t0=performance.now();(function up(t){var k=Math.min(1,(t-t0)/900);num.textContent=Math.round(odds*(1-Math.pow(1-k,3))).toLocaleString();if(k<1&&!skip)requestAnimationFrame(up);else num.textContent=odds.toLocaleString()})(t0);
+   [].forEach.call(el.querySelectorAll('.bars i'),function(b,j){setTimeout(function(){b.classList.add('on');tick()},500+j*140)})}
+  return sleep(last?2300:1500).then(function(){el.classList.remove('in');el.classList.add('out');return sleep(360)}).then(function(){el.remove();return next()})}
+ return next()}
 
 function walkout(c,col){
  sc.innerHTML='<div class="wo"></div>';var wo=sc.querySelector('.wo');
