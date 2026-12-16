@@ -261,7 +261,7 @@ var CSS='\
 .mfp .s-t{position:absolute;left:10%;right:10%;top:53%;text-align:center;font-weight:800;font-size:calc(var(--cw)*.11);line-height:.95;text-transform:uppercase}\
 .mfp .s-d{position:absolute;left:14%;right:14%;top:72%;text-align:center;font:500 calc(var(--cw)*.075)/1.15 Outfit,sans-serif;color:#fff}\
 .mfp .s-m{position:absolute;bottom:7%;left:0;right:0;text-align:center;font-weight:800;font-size:calc(var(--cw)*.075);letter-spacing:.1em}\
-#mfp-stage{position:fixed;inset:0;z-index:2147483000;display:none;overflow:hidden;background:radial-gradient(80% 60% at 50% 55%,#2a1f5c 0%,#0f0b24 55%,#05040d 100%)}\
+#mfp-stage,#mfp-stage *{touch-action:manipulation}html.mfp-zl,html.mfp-zl body{overscroll-behavior:none}#mfp-stage{position:fixed;inset:0;z-index:2147483000;display:none;overflow:hidden;background:radial-gradient(80% 60% at 50% 55%,#2a1f5c 0%,#0f0b24 55%,#05040d 100%)}\
 #mfp-stage.on{display:block}\
 .mfp .beams{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--glow) 22%,transparent) 0deg 6deg,transparent 6deg 22deg);animation:mfpSpin 18s linear infinite;opacity:.35;-webkit-mask-image:radial-gradient(circle,#000 10%,transparent 55%);mask-image:radial-gradient(circle,#000 10%,transparent 55%);transition:opacity .6s}\
 #mfp-stage.hot .beams{opacity:.9;animation-duration:6s}\
@@ -461,7 +461,7 @@ var STATS=null;
 var statBusy=0;function loadStats(){if(!CFG.STATS||document.visibilityState==='hidden')return;if(statBusy&&Date.now()-statBusy<12000)return;statBusy=Date.now();var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort()},10000);fetch(CFG.STATS+(LIVE?'?':'?test=1&')+'_='+Date.now(),{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){return r.json()}).then(function(d){clearTimeout(to);statBusy=0;if(d&&typeof d.packs==='number'){STATS=d;statAt=Date.now();renderStats(true);updAgo()}}).catch(function(){clearTimeout(to);statBusy=0})}
 function bumpStats(cards){if(!STATS)STATS={packs:0,cards:0,value:0,walkouts:0,untradeables:0,promos:0,added:0};STATS.packs++;cards.forEach(function(c){if(!c.p)return;STATS.cards++;STATS.value+=priceOf(c);if(c.p[1]>=91)STATS.walkouts++;if(c.sp)STATS.untradeables++;if(c.promo)STATS.promos++});renderStats(false)}
 function cnt(el,to,money){if(!el)return;var from=+(el.dataset.v||0);el.dataset.v=to;if(from===to){el.textContent=money?'£'+Math.round(to).toLocaleString():to.toLocaleString();return}var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1200),v=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=money?'£'+Math.round(v).toLocaleString():Math.round(v).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)}
-var VER='3.4',statAt=0;
+var VER='3.5',statAt=0;
 function osIcon(k){var fr=function(f,c){return '<i class="fr'+(c?' '+c:'')+'" style="background-image:url('+BASE+f+')"></i>'};
  if(k==='packs')return '<div class="os-i os-pk">'+PACKS.filter(function(pk){return pk.img}).map(function(pk,i){return '<span'+(i===2?' class="on"':'')+' style="background-image:url('+BASE+pk.img+')"></span>'}).join('')+'</div>';
  if(k==='cards')return '<div class="os-i os-fan">'+fr('card-goldr.webp')+fr('card-goldr.webp')+fr('card-goldr.webp')+'</div>';
@@ -591,12 +591,23 @@ function thunder(){var a=ac();if(!a)return;var n=noise(a,2.4),f=a.createBiquadFi
 function heart(){boom(.75);setTimeout(function(){boom(.5)},230)}
 function pop(){var a=ac();if(!a)return;var n=noise(a,.4),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;f.type='highpass';f.frequency.value=900;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);n.connect(f).connect(g).connect(a.destination);n.start(t)}
 
+var VPM=null,VPO=null,ZLB=0;
+function lockZoom(){
+ try{VPM=document.querySelector('meta[name=viewport]');if(!VPM){VPM=document.createElement('meta');VPM.name='viewport';document.head.appendChild(VPM);VPO=null}else if(VPO===null)VPO=VPM.getAttribute('content');
+ VPM.setAttribute('content','width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover')}catch(e){}
+ if(ZLB)return;ZLB=1;
+ var on=function(){return document.documentElement.classList.contains('mfp-zl')};
+ ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){if(on())e.preventDefault()},{passive:false})});
+ document.addEventListener('touchmove',function(e){if(on()&&(e.touches.length>1||(e.scale&&e.scale!==1)))e.preventDefault()},{passive:false});
+ document.addEventListener('dblclick',function(e){if(on())e.preventDefault()},{passive:false});
+}
+function unlockZoom(){try{if(VPM){if(VPO!==null)VPM.setAttribute('content',VPO);else VPM.remove()}VPO=null;VPM=null}catch(e){}}
 function open(pk,force){
  if(pk.low&&!SB){if(open.ld)return;open.ld=1;toast('Loading '+pk.name+'…');fetch(CFG.DATA.replace(/cards\.json$/,'sb.json')).then(function(r){return r.json()}).then(function(d){SB=d;open.ld=0;open(pk,force)}).catch(function(){open.ld=0;toast('Couldn\'t load that pack. Try again.')});return}
- if(busy||!DATA)return;busy=true;skip=false;ac();stage.querySelector('.skip').style.display='';
+ if(busy||!DATA)return;busy=true;skip=false;ac();stage.querySelector('.skip').style.display='';stage.querySelector('.skip').textContent='Skip';
  var cards=gen(pk,force);track({t:'open',pack:pk.name,cards:cards.filter(function(c){return c.p}).map(function(c){return [c.p[0],c.p[1],c.sp?'sp':c.promo?'pr':'g',priceOf(c),c.lo?(c.p[1]>=65?'Silver':'Bronze'):c.set?c.set.name:'Gold']})});bumpStats(cards);
  var best=cards[0],L=lvlOf(best),col=colOf(best);
- stage.classList.remove('hot','dark');setGlow(TEASE);stage.classList.add('on');document.documentElement.style.overflow='hidden';document.documentElement.classList.add('mfp-open');fit();
+ stage.classList.remove('hot','dark');setGlow(TEASE);stage.classList.add('on');document.documentElement.style.overflow='hidden';document.documentElement.classList.add('mfp-open','mfp-zl');lockZoom();fit();
  sc.innerHTML='<div class="po"><div class="pw"><div class="pi">'+packHTML(pk)+CRK+'</div></div></div><div class="hint">TAP THE PACK</div>';
  var po=sc.querySelector('.po'),pi=po.querySelector('.pi');whoosh(.55);setTimeout(function(){if(busy&&!skip){boom(.45);ring(TEASE,.5)}},560);
  Promise.race([wait(pi),skipP()]).then(function(){return charge(po,L,col)})
@@ -677,7 +688,7 @@ function reveal(c,col,L){
   if(L>=4){fireworks(col,L>=5?7:4);embers(col)}else if(L>=2)embers(col);
   if(L>=5){bolt(col);setTimeout(function(){if(busy){bolt(col);bolt('#fff');thunder()}},300)}
   return sleep(750)})
- .then(function(){fi.classList.remove('flip');fi.classList.add('done');rv.classList.add('shown');skip=false;return wait(rv.querySelector('.mfp-see'))})}
+ .then(function(){fi.classList.remove('flip');fi.classList.add('done');rv.classList.add('shown');skip=false;stage.querySelector('.skip').textContent='See all';return wait(rv.querySelector('.mfp-see'))})}
 
 function summary(cards,pk){
  stage.classList.remove('hot','dark');stage.querySelector('.skip').style.display='none';
@@ -695,7 +706,7 @@ function summary(cards,pk){
  [].forEach.call(sum.querySelectorAll('.claim[data-prize]'),function(b){b.onclick=function(){claimPrize(cards[+b.dataset.prize].shop,b)}});
  sum.querySelector('.mfp-all').onclick=function(e){var btn=e.currentTarget;[].forEach.call(sum.querySelectorAll('.claim[data-i]:not([disabled])'),function(b){addCard(cards[+b.dataset.i],b,true)});btn.disabled=true;btn.textContent='All added';toast('Pack added to your basket.')};
  return new Promise(function(r){sum.querySelector('.mfp-close').onclick=function(){close();r()};sum.querySelector('.mfp-again').onclick=function(){close();r();setTimeout(function(){open(pk)},50)}})}
-function close(){embers(false);stage.classList.remove('on','hot','dark');document.documentElement.style.overflow='';document.documentElement.classList.remove('mfp-open');sc.innerHTML='';P=[]}
+function close(){embers(false);stage.classList.remove('on','hot','dark');document.documentElement.style.overflow='';document.documentElement.classList.remove('mfp-open','mfp-zl');unlockZoom();sc.innerHTML='';P=[]}
 
 // ---------- basket (real Ecwid cart) ----------
 function addCard(c,b,quiet){
@@ -780,7 +791,7 @@ function mount(root){
   '</tbody></table><button class="open mfp-oddsclose">Close</button></div></div>';
  document.body.appendChild(fx);
  stage=$('mfp-stage');sc=stage.querySelector('.sc');cv=$('mfp-fx');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
- stage.querySelector('.skip').onclick=function(){skip=true};
+ stage.querySelector('.skip').onclick=function(){var see=sc.querySelector('.rv.shown .mfp-see');if(see){see.click();return}skip=true};
  var sm=$('mfp-sm');sm.querySelector('.sm-x').onclick=closeSet;sm.querySelector('.sm-bg').onclick=closeSet;sm.querySelector('.sm-w').onclick=function(e){if(e.target===e.currentTarget)closeSet()};addEventListener('keydown',function(e){if(e.key==='Escape')closeSet()});
  [].forEach.call(root.querySelectorAll('[data-pk]'),function(b){b.onclick=function(){open(PACKS[+b.dataset.pk])}});
  [].forEach.call(root.querySelectorAll('[data-force]'),function(b){b.onclick=function(){open(PACKS[0],b.dataset.force)}});
