@@ -50,12 +50,14 @@
 #mfh .cap { margin-top: 12px; font-size: clamp(14px, 1.35vw, 20px); font-weight: 800; color: #111; display: flex; align-items: center; gap: 12px; }
 #mfh .cap i { font-style: normal; font-size: .7em; }
 /* falling MF items behind the box */
-#mfh-top { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; opacity: .32; -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.35), #000); mask-image: linear-gradient(180deg, rgba(0,0,0,.35), #000); }
+#mfh-top { position: absolute; left: 0; width: 100%; z-index: 9; pointer-events: none; overflow: hidden; background: radial-gradient(60% 140% at 50% 0%, rgba(139,92,246,.22), transparent 70%), #0f0b24; }
+html.mfh-top-on .ins-header { background: transparent !important; }
+#mfh-top .in { position: absolute; inset: 0; opacity: .32; -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.35), #000); mask-image: linear-gradient(180deg, rgba(0,0,0,.35), #000); }
 #mfh-top canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 #mfh-top .fall { position: absolute; z-index: 0; pointer-events: none; will-change: transform; display: flex; flex-direction: column; align-items: center; }
 #mfh-top .fall .tr { width: 46%; height: var(--tl); margin-bottom: -6px; border-radius: 999px; background: linear-gradient(180deg, transparent, var(--tc)); filter: blur(3px); opacity: .75; }
 #mfh-top .fall img { display: block; width: auto; animation: mfhSpin var(--sd) linear infinite; }
-@media (prefers-reduced-motion: reduce) { #mfh-top { display: none; } }
+@media (prefers-reduced-motion: reduce) { #mfh-top .in { display: none; } }
 #mfh .fall { position: absolute; top: -110px; z-index: 2; pointer-events: none; will-change: transform; display: flex; flex-direction: column; align-items: center; }
 #mfh .fall .tr { width: 46%; height: var(--tl); margin-bottom: -6px; border-radius: 999px; background: linear-gradient(180deg, transparent, var(--tc)); filter: blur(3px); opacity: .75; }
 #mfh .fall img { display: block; width: auto; filter: drop-shadow(0 0 8px var(--tc)) drop-shadow(0 4px 8px rgba(0,0,0,.45)); animation: mfhSpin var(--sd) linear infinite; }
@@ -94,14 +96,15 @@
 
   /* header strip that the snow and items fall through, faded, before they reach the hero */
   function topLayer(host) {
-    var hd = document.querySelector('.ins-header');
-    if (!hd || window.innerWidth < 300) return null;
-    var tl = hd.querySelector('#mfh-top');
-    if (!tl) { tl = document.createElement('div'); tl.id = 'mfh-top'; tl.setAttribute('aria-hidden', 'true'); tl.innerHTML = '<canvas></canvas>'; hd.insertBefore(tl, hd.firstChild); hd.classList.add('mfh-top-on');
-      [].forEach.call(hd.children, function (c) { if (c !== tl && getComputedStyle(c).position === 'static') { c.style.position = 'relative'; c.style.zIndex = '1'; } }); }
-    return tl;
+    var hd = document.querySelector('.ins-tile--header');
+    if (!hd) return null;
+    var wrap = document.getElementById('mfh-top');
+    if (!wrap) { wrap = document.createElement('div'); wrap.id = 'mfh-top'; wrap.setAttribute('aria-hidden', 'true'); wrap.innerHTML = '<div class="in"><canvas></canvas></div>'; document.body.appendChild(wrap); document.documentElement.classList.add('mfh-top-on'); }
+    var r = hd.getBoundingClientRect(), y = Math.round(r.top + window.scrollY), h = Math.round(host.getBoundingClientRect().top - r.top);
+    wrap.style.top = y + 'px'; wrap.style.height = Math.max(0, h) + 'px';
+    return wrap.querySelector('.in');
   }
-  function topH(host) { var hd = document.querySelector('.ins-header'); if (!hd) return 0; var d = host.getBoundingClientRect().top - hd.getBoundingClientRect().top; return d > 20 && d < 400 ? d : 0; }
+  function topH(host) { var hd = document.querySelector('.ins-tile--header'); if (!hd) return 0; var d = host.getBoundingClientRect().top - hd.getBoundingClientRect().top; return d > 20 && d < 400 ? d : 0; }
   function snow(cv, host) {
     var ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0, T = 0, flakes = [], run = true, last = 0, tl = null, tc = null, tctx = null;
     function size() { W = host.clientWidth; H = host.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -120,6 +123,7 @@
       requestAnimationFrame(tick);
     }
     size(); window.addEventListener('resize', size);
+    var lt = setInterval(function () { if (!host.isConnected) { clearInterval(lt); var w = document.getElementById('mfh-top'); if (w) w.remove(); document.documentElement.classList.remove('mfh-top-on'); return; } topLayer(host); }, 1000);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !run) { run = true; last = 0; requestAnimationFrame(tick); } else if (!v) run = false; }).observe(host);
     if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) requestAnimationFrame(tick); else { run = false; tick(0); }
   }
@@ -284,7 +288,7 @@
     if (pend) return; pend = true;
     setTimeout(function () {
       pend = false;
-      if (!(location.pathname === '/' || location.pathname === '' || window.MFH_FORCE)) { var oq = document.getElementById('mfh-ql'); if (oq) oq.remove(); return; }
+      if (!(location.pathname === '/' || location.pathname === '' || window.MFH_FORCE)) { var oq = document.getElementById('mfh-ql'); if (oq) oq.remove(); var ot = document.getElementById('mfh-top'); if (ot) ot.remove(); document.documentElement.classList.remove('mfh-top-on'); return; }
       var tile = document.querySelector('.ins-tile--cover');
       if (tile && !tile.querySelector('#mfh')) build(tile);
       else if (tile && tile.nextElementSibling && !tile.nextElementSibling.querySelector('#mfh-mq')) marquee(tile);
