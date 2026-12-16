@@ -1,4 +1,4 @@
-/* MadFutShop Packs v2.1 — free pack opener. Mounts into <div id="mfs-packs"></div>.
+/* MadFutShop Packs v2.2 — free pack opener. Mounts into <div id="mfs-packs"></div>.
    Hidden until LAUNCH except for the owner's preview link (?preview=CODE). */
 (function(){
 'use strict';
@@ -147,7 +147,7 @@ var CSS='\
 .mfp .card.fr .c-top,.mfp .card.fr .c-name,.mfp .card.fr .c-st{z-index:1}\
 .mfp .card.fr .c-st,.mfp .card.fr .c-st span,.mfp .card.fr .c-st b,.mfp .card.fr .c-st i{line-height:1.25}\
 .mfp .card.fr .c-wm{position:absolute;left:0;right:0;bottom:7.5%;text-align:center;font:600 calc(var(--cw)*.042)/1 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(0,0,0,.8);z-index:1}\
-.mfp .card.fr.s-gold{color:#3d2b04}.mfp .card.fr.s-gold .c-top,.mfp .card.fr.s-gold .c-name,.mfp .card.fr.s-gold .c-st{text-shadow:none}.mfp .card.fr.s-gold::before{display:none}.mfp .card.fr.s-gold .c-wm{color:rgba(61,43,4,.6);text-shadow:none}.mfp .card.fr.s-gold .c-st{border-top-color:rgba(61,43,4,.35)}.mfp .card.fr.s-gold .c-top{top:13%}.mfp .card.fr.s-gold .c-name{top:59%}.mfp .card.fr.s-gold .c-st{top:68%}\
+.mfp .card.fr.s-gold{color:#3d2b04}.mfp .card.fr.s-gold .c-top,.mfp .card.fr.s-gold .c-name,.mfp .card.fr.s-gold .c-st{text-shadow:none}.mfp .card.fr.s-gold::before{display:none}.mfp .card.fr.s-gold .c-wm{color:rgba(61,43,4,.6);text-shadow:none}.mfp .card.fr.s-gold .c-st{border-top-color:rgba(61,43,4,.35)}.mfp .card.fr.s-gold .c-top{top:9%;left:11%}.mfp .card.fr.s-gold .c-rt{font-size:calc(var(--cw)*.21)}.mfp .card.fr.s-gold .c-name{top:64%}.mfp .card.fr.s-gold .c-st{top:71.5%;font-size:calc(var(--cw)*.064)}.mfp .card.fr.s-gold .c-wm{bottom:4.2%;font-size:calc(var(--cw)*.038)}.mfp .card.fr.s-gold .c-fimg.hs{left:29%;width:64%;top:17%;-webkit-mask-image:linear-gradient(#000 90%,transparent 100%);mask-image:linear-gradient(#000 90%,transparent 100%)}\
 .mfp .card.fr .c-top{left:13%;top:15%}\
 .mfp .card.fr .c-rt{font-size:calc(var(--cw)*.2)}\
 .mfp .card.fr .c-pos{font-size:calc(var(--cw)*.085)}\
@@ -314,7 +314,7 @@ var FACEURL='https://trivela.b-cdn.net/27/';
 function faceImg(f){if(!f)return '';var n=f[0]==='n';return '<img class="c-fimg'+(n?' hs':'')+'" src="'+FACEURL+(n?'normalFacesBig/'+f.slice(1):'faces/'+f)+'.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'}
 function cardHTML(c,w){
  var fst=c.set||(c.p&&!c.shop?SETS[0]:null);
- if(fst&&fst.frame){var p=c.p,fk=fst.id==='gold'?(p[1]>=FACE&&p[8]?'n'+p[8]:''):p[6];c={p:p,set:fst};L=p[2]==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'];return '<div class="card fr s-'+c.set.id+'" style="--cw:'+w+'px;--ar:'+(c.set.ar||.82)+';background-image:url('+BASE+c.set.frame+')">'+faceImg(fk)+'<div class="c-top"><b class="c-rt">'+p[1]+'</b><span class="c-pos">'+esc(p[2])+'</span><span class="c-fl">'+(p[4]!=null&&NAT[p[4]]?NAT[p[4]][1]:'')+'</span></div><div class="c-name">'+esc(lastName(p[0]))+'</div><div class="c-st">'+(p[5]||[]).map(function(v,i){return '<span><b>'+v+'</b><i>'+L[i]+'</i></span>'}).join('')+'</div><div class="c-wm">madfutshop.com</div></div>'}
+ if(fst&&fst.frame){var p=c.p,fk=fst.id==='gold'?(p[1]>=FACE&&p[8]?'n'+p[8]:''):p[6];c={p:p,set:fst};L=p[2]==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'];var frm=c.set.frame;if(c.set.id==='gold'&&p[1]<75)frm=p[1]<65?'card-bronze.webp':'card-silver.webp';return '<div class="card fr s-'+c.set.id+'" style="--cw:'+w+'px;--ar:'+(c.set.ar||.82)+';background-image:url('+BASE+frm+')">'+faceImg(fk)+'<div class="c-top"><b class="c-rt">'+p[1]+'</b><span class="c-pos">'+esc(p[2])+'</span><span class="c-fl">'+(p[4]!=null&&NAT[p[4]]?NAT[p[4]][1]:'')+'</span></div><div class="c-name">'+esc(lastName(p[0]))+'</div><div class="c-st">'+(p[5]||[]).map(function(v,i){return '<span><b>'+v+'</b><i>'+L[i]+'</i></span>'}).join('')+'</div><div class="c-wm">madfutshop.com</div></div>'}
 
  if(c.shop){var s=c.shop;return '<div class="card shop '+(s.id==='whole'?'whole':'')+' shine" style="--cw:'+w+'px"><div class="s-lab">'+s.lab+'</div><svg class="s-ic" viewBox="0 0 100 100" aria-hidden="true">'+ICON[s.ic]+'</svg><div class="s-t">'+esc(s.t)+'</div><div class="s-d">'+esc(s.d)+'</div><div class="s-m">MADFUTSHOP</div></div>'}
  var p=c.p,r=p[1],pos=p[2],t=tierOf(r),L=pos==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'],face=r>=FACE,sc=t.cls==='gold'?'#6b4e0a':t.cls==='rare'?'#5a3e00':'#fff';
