@@ -1837,13 +1837,13 @@
         cl.querySelectorAll('br').forEach(function (b) { b.replaceWith('\n'); });
         cl.querySelectorAll('p,div,li,h1,h2,h3,h4,h5,span').forEach(function (b) { b.appendChild(document.createTextNode('\n')); });
         var lines = (cl.textContent || '').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean), out = [];
-        lines.forEach(function (l) { var k = l.replace(/[.!]+$/, '').match(/^(x?[\d][\d.,]*[KM]?|Unlimited)\s+(?:MadFut\s+)?(.+)$/i); if (k) out.push({ t: dType(k[2]), a: k[1].replace(/^X/, 'x'), l: k[2] }); });
+        lines.forEach(function (l) { var k = l.replace(/[.!]+$/, '').match(/^(x?[\d][\d.,]*[KM]?|Unlimited)\s+(?:MadFut\s+(?:27\s+)?)?(.+)$/i); if (k) out.push({ t: dType(k[2]), a: /^unlimited$/i.test(k[1]) ? 'Unlimited' : k[1].replace(/^X/, 'x'), l: k[2] }); });
         if (out.length) return out;
       }
       if ((m = n.match(/x\s?([\d,]+)\s+(?:MadFut\s+)?Season Pass/i))) { var v = parseInt(m[1].replace(/,/g, ''), 10); return [{ t: 'coc', a: m[1] }, { t: 'coins', a: (v >= 1000 ? (v / 1000) + 'M' : v + 'K') }, { t: 'bot', a: m[1] }, { t: 'packs', a: m[1] }]; }
       if (/Ultimate Tokens/i.test(n)) return [{ t: 'token', a: 'x999' }];
       if (/100% Collection/i.test(n)) return [{ t: 'coll', a: '100%', l: 'Collection complete' }];
-      if ((m = n.match(/^Unlimited\s+(.+)$/i))) return [{ t: dType(m[1]), a: 'Unlimited', l: m[1] }];
+      if ((m = n.match(/^Unlimited\s+(.+)$/i))) return [{ t: dType(m[1]), a: 'Unlimited', l: m[1].replace(/^MadFut\s+(27\s+)?/i, '') }];
       if ((m = n.match(/^([\d][\d.,]*[KM]?)\s+(Coins|LTM Points|Cards Of Your Choice)/i))) return [{ t: dType(m[2]), a: m[1] }];
       if ((m = n.match(/^x\s?([\d,]+)\s+Bot Trades/i))) return [{ t: 'bot', a: 'x' + m[1] }];
       if ((m = n.match(/^(.+?)\s+(\d{2})\s+World POTM Card/i))) return [{ t: 'potm', a: '1×', l: m[1] + ' ' + m[2] + ' World POTM' }];
