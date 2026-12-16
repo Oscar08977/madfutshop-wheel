@@ -355,7 +355,7 @@
   function build() {
     root = document.getElementById('mfs-sbc');
     if (!root || root.querySelector('#mfsx')) return;
-    LIST = EXTRA.concat(readList(root)).concat(SOON).map(norm);
+    LIST = EXTRA.concat(readList(root)).concat(SOON).map(norm); window.__mfsbcList = LIST;
     if (!LIST.length) return;
     if (!document.getElementById('mfsx-css')) { var s = el('style'); s.id = 'mfsx-css'; s.textContent = CSS; document.head.appendChild(s); }
     [].forEach.call(root.children, function (c) { if (/^mfs-(hero|h|sub|tabs|panel-wrap)$/.test(c.className)) c.style.display = 'none'; });

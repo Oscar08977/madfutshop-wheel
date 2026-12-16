@@ -2054,7 +2054,7 @@ try {
   function build() {
     root = document.getElementById('mfs-sbc');
     if (!root || root.querySelector('#mfsx')) return;
-    LIST = EXTRA.concat(readList(root)).concat(SOON).map(norm);
+    LIST = EXTRA.concat(readList(root)).concat(SOON).map(norm); window.__mfsbcList = LIST;
     if (!LIST.length) return;
     if (!document.getElementById('mfsx-css')) { var s = el('style'); s.id = 'mfsx-css'; s.textContent = CSS; document.head.appendChild(s); }
     [].forEach.call(root.children, function (c) { if (/^mfs-(hero|h|sub|tabs|panel-wrap)$/.test(c.className)) c.style.display = 'none'; });
@@ -3904,11 +3904,8 @@ try {
   }, true);
 
   /* =================== SBC PAGE =================== */
-  function sbcItems(w) {
-    return [].map.call(w.querySelectorAll('.gr .cd[data-id]'), function (c) {
-      var im = c.querySelector('.pc img'), nm = c.querySelector('.nm');
-      return { id: c.dataset.id, name: nm ? nm.textContent.trim() : c.dataset.id, img: im ? im.currentSrc || im.src : '' };
-    });
+  function sbcItems() {
+    return (window.__mfsbcList || []).filter(function (x) { return x && x.id && !x.soon; }).map(function (x) { return { id: x.id, name: x.name + (x.rating ? ' ' + x.rating : ''), img: x.card || '' }; });
   }
   function sbcPage(w) {
     if (w.querySelector('.mfst')) return;
@@ -3924,7 +3921,7 @@ try {
       '</div><div class="os-live"><span class="ldot"></span><span data-k="upd">Connecting…</span></div>';
     var gr = w.querySelector('.gr'); if (gr && gr.nextSibling) w.insertBefore(box, gr.nextSibling); else w.appendChild(box);
     function best() {
-      var items = sbcItems(w);
+      var items = sbcItems();
       topOf(items, 'sview_', function (b) { if (b) setWide(box, 'topv', '<b>' + esc(b.it.name) + '</b><small>Viewed ' + b.v.toLocaleString() + (b.v === 1 ? ' time' : ' times') + '</small>', b.it.img, true); });
       topOf(items, 'sdone_', function (b) { if (b) setWide(box, 'topd', '<b>' + esc(b.it.name) + '</b><small>Completed ' + b.v.toLocaleString() + (b.v === 1 ? ' time' : ' times') + '</small>', b.it.img, true); });
       var left = items.length, sum = 0;
@@ -3961,7 +3958,7 @@ try {
       if (r && r.dataset.ready && r.querySelector('[data-c]')) return codesPage(r);
     } else if (p.indexOf('/sbcsolutions') === 0) {
       var w = document.getElementById('mfsx');
-      if (w && w.querySelector('.gr .cd')) return sbcPage(w);
+      if (w && window.__mfsbcList) return sbcPage(w);
     } else return;
     if (n++ < 300) setTimeout(go, 150);
   }
