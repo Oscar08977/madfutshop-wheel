@@ -1,4 +1,4 @@
-/* MadFutShop Packs v2.7 — free pack opener. Mounts into <div id="mfs-packs"></div>.
+/* MadFutShop Packs v2.8 — free pack opener. Mounts into <div id="mfs-packs"></div>.
    Hidden until LAUNCH except for the owner's preview link (?preview=CODE). */
 (function(){
 'use strict';
@@ -9,6 +9,7 @@ var CFG={
   PRODUCTS:{ '0.2':0, '0.35':0, '7':0 }    // Ecwid product id per shop price (filled in below)
 };
 // Ecwid "Pack pull" products, one per price. Each has a text option called "Player".
+CFG.STATS='https://script.google.com/macros/s/AKfycbwW25Fz5r9Ywy0gLT3bxVHr2nO24osyCNZ5t5a-grEmX9FQ9h-SwcohUlLLR1L6gX8a/exec';   // Google Apps Script web app URL (MadFutShop Pack Stats sheet)
 CFG.PRODUCTS={ '0.2':883585928, '0.35':883593665, '7':883587678, '1':883618566, '2':883612277 };
 
 var LS=function(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null};
@@ -152,6 +153,16 @@ var CSS='\
 #mfp-sm .sm-h small{font-weight:700;font-size:13px}\
 @media(max-width:560px){#mfp-sm .sm-w{padding:70px 8px 8px;align-items:end}#mfp-sm .sm-p{max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);border-radius:22px 22px 16px 16px;padding:16px 12px}#mfp-sm .sm-h img{width:54px}#mfp-sm .sm-h h3{font-size:20px}#mfp-sm .cgrid{grid-template-columns:repeat(3,1fr);gap:14px 8px}#mfp-sm .cgrid .card{--cw:calc((100vw - 64px)/3)!important}}\
 @media(prefers-reduced-motion:reduce){#mfp-sm .ssi{animation:none;display:none}}\
+.mfp .ldot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2bff88;box-shadow:0 0 10px #2bff88;margin-right:8px;vertical-align:1px;animation:mfpPulse 1.6s ease-in-out infinite}\
+.mfp .ost{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:10px}\
+.mfp .os{border:1px solid rgba(255,255,255,.12);background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.02));border-radius:18px;padding:16px 14px;display:grid;gap:4px;align-content:start;position:relative;overflow:hidden}\
+.mfp .os::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);background-size:250% 100%;animation:mfpSheen 6s ease-in-out infinite}\
+.mfp .os>b{font:700 clamp(24px,3vw,34px)/1 var(--fd);background:linear-gradient(90deg,#ffcc4d,#fff3c4);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}\
+.mfp .os small{color:var(--mute);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}\
+.mfp .os.wide{grid-column:span 2}\
+.mfp .os.wide [data-k] b{display:block;font:700 20px/1.2 var(--fd);color:#fff;margin-top:4px}\
+.mfp .os.wide [data-k] small{text-transform:none;letter-spacing:0;font-size:13px}\
+@media(max-width:760px){.mfp .ost{grid-template-columns:repeat(2,1fr);gap:8px}.mfp .os{padding:12px;border-radius:14px}.mfp .os>b{font-size:22px}.mfp .os small{font-size:10.5px}.mfp .os.wide [data-k] b{font-size:16px}}\
 .mfp .pill{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:#fff;background:rgba(255,255,255,.08)}\
 .mfp .pill.u{border-color:rgba(43,255,136,.45);color:#7dffb7;background:rgba(43,255,136,.08)}\
 .mfp .flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}\
@@ -335,6 +346,15 @@ function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function money(n){return '£'+n.toFixed(2)}
 function pulled(p){return Math.round(p*(1-DISC)*100)/100}
+function track(o){if(!CFG.STATS)return;o.test=!LIVE;try{fetch(CFG.STATS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),keepalive:true}).catch(function(){})}catch(e){}}
+var STATS=null;
+function loadStats(){if(!CFG.STATS)return;fetch(CFG.STATS).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.packs==='number'){STATS=d;renderStats(true)}}).catch(function(){})}
+function bumpStats(cards){if(!STATS||!LIVE)return;STATS.packs++;cards.forEach(function(c){if(!c.p)return;STATS.cards++;STATS.value+=priceOf(c);if(c.p[1]>=91)STATS.walkouts++;if(c.sp)STATS.untradeables++;if(c.promo)STATS.promos++});renderStats(false)}
+function cnt(el,to,money){if(!el)return;var from=+(el.dataset.v||0);el.dataset.v=to;if(from===to){el.textContent=money?'£'+Math.round(to).toLocaleString():to.toLocaleString();return}var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1200),v=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=money?'£'+Math.round(v).toLocaleString():Math.round(v).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)}
+function renderStats(anim){var r=document.querySelector('.mfp .ost');if(!r||!STATS)return;var d=STATS;
+ ['packs','cards','walkouts','untradeables','promos','added'].forEach(function(k){cnt(r.querySelector('[data-k='+k+']'),d[k]||0,false)});cnt(r.querySelector('[data-k=value]'),d.value||0,true);var av=r.querySelector('[data-k=avg]');if(av)av.textContent='£'+(d.packs?(d.value/d.packs):0).toFixed(2);
+ r.querySelector('[data-k=top]').innerHTML=d.top?'<b>'+esc(d.top.n)+' '+d.top.r+'</b><small>'+esc(d.top.s)+' · packed '+d.top.c.toLocaleString()+' times</small>':'<b>Waiting for packs</b><small>Open one to start the count</small>';
+ r.querySelector('[data-k=best]').innerHTML=d.best?'<b>'+esc(d.best.n)+' '+d.best.r+'</b><small>'+esc(d.best.s)+'</small>':'<b>Waiting for packs</b><small>Will it be yours?</small>'}
 function priceOf(c){if(c.sp)return SP.price;if(c.promo){var k=c.set.id;return k==='icons'||k==='futicon'?2:k==='hero'||k==='otw'||c.p[1]>=88?1:.35}return tierOf(c.p[1]).price}
 function tierOf(r){for(var i=0;i<TIERS.length;i++)if(r>=TIERS[i].min&&r<=TIERS[i].max)return TIERS[i];return TIERS[TIERS.length-1]}
 var DATA=null,PROMO=[],NAT=[],POOLS={},sound=true,busy=false,skip=false,actx=null,inBasket=0,basketVal=0;
@@ -399,7 +419,7 @@ function wait(el){return new Promise(function(r){el.addEventListener('click',r,{
 
 function open(pk,force){
  if(busy||!DATA)return;busy=true;skip=false;ac();stage.querySelector('.skip').style.display='';
- var cards=gen(pk,force),best=cards[0],isShop=!!best.shop,br=best.p?best.p[1]:99,t=best.p?tierOf(br):null;
+ var cards=gen(pk,force);track({t:'open',pack:pk.name,cards:cards.filter(function(c){return c.p}).map(function(c){return [c.p[0],c.p[1],c.sp?'sp':c.promo?'pr':'g',priceOf(c),c.set?c.set.name:'Gold']})});bumpStats(cards);var best=cards[0],isShop=!!best.shop,br=best.p?best.p[1]:99,t=best.p?tierOf(br):null;
  var col=isShop?GLOW[best.shop.id==='whole'?'whole':'shop']:GLOW[t.cls];
  if(best.sp||best.promo)col=best.set.col||col;
  var walk=isShop?['gold','elite','whole'].indexOf(best.shop.id)>=0:(best.sp||br>=WALK), flare=!walk&&br>=FLARE;
@@ -471,7 +491,7 @@ function addCard(c,b,quiet){
  b.disabled=true;b.textContent='Adding…';
  if(!window.Ecwid||!Ecwid.Cart||!pid){b.disabled=false;b.textContent='Add to basket';toast('Basket isn\'t ready yet. Try again in a second.');return}
  Ecwid.Cart.addProduct({id:pid,quantity:1,options:{'Player':label},callback:function(ok){
-  if(ok){b.classList.add('on');b.textContent='In basket';inBasket++;basketVal+=pulled(pr);renderBar();if(!quiet)toast(label+' added to your basket.')}
+  if(ok){track({t:'add',n:1,v:pulled(pr)});if(STATS&&LIVE){STATS.added++;renderStats(false)}b.classList.add('on');b.textContent='In basket';inBasket++;basketVal+=pulled(pr);renderBar();if(!quiet)toast(label+' added to your basket.')}
   else{b.disabled=false;b.textContent='Add to basket';toast('Couldn\'t add that card. Try again.')}}})}
 function claimPrize(s,b){
  var code='MFP-'+s.id.toUpperCase()+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
@@ -534,6 +554,9 @@ function mount(root){
   '<div class="in"><h2 class="h2">Choose your pack</h2><div class="packs">'+PACKS.map(function(pk,i){return '<div class="pk" style="--a:'+pk.a+';--b:'+pk.b+'">'+(pk.tag?'<span class="tag">'+pk.tag+'</span>':'')+'<div>'+packHTML(pk)+'<h3>'+esc(pk.name)+'</h3><small>'+esc(pk.sub)+'</small><button class="open" data-pk="'+i+'">Open free</button></div></div>'}).join('')+'</div>'+
   '<h2 class="h2">What you can pack</h2><p class="sets-sub">Tap a card type to see every card in it.</p><div class="sets">'+SETS.map(function(st){return '<button class="set" data-set="'+st.id+'" style="--sc:'+(st.col||'#f5c542')+'"><span class="set-art mfp-art"></span><b>'+esc(st.name)+'</b><small class="mfp-cnt"></small>'+(st.tag?'<i class="pill u">'+esc(st.tag)+'</i>':'')+'</button>'}).join('')+'</div>'+
   '<h2 class="h2">How it works</h2><div class="how"><div><b><i>01</i>Open a pack</b><p>Pick any pack and tap to open. It\'s free, every time.</p></div><div><b><i>02</i>Keep what you love</b><p>Add the cards you want to your basket at 20% under the shop price.</p></div><div><b><i>03</i>Check out</b><p>Pay as normal and your cards are delivered to your MadFut account.</p></div></div>'+
+  '<h2 class="h2">Our Statistics</h2><p class="sets-sub"><span class="ldot"></span>Live from every pack opened on madfutshop.com'+(LIVE?'':' · counting starts '+new Date(CFG.LAUNCH).toLocaleDateString('en-GB',{day:'numeric',month:'long'}))+'</p><div class="ost">'+
+  [['packs','Packs opened'],['cards','Cards pulled'],['value','Value pulled'],['walkouts','91+ walkouts'],['untradeables','Untradeables packed'],['promos','Promos packed'],['added','Cards claimed'],['avg','Avg pack value']].map(function(x){return '<div class="os"><b data-k="'+x[0]+'">'+(x[0]==='value'||x[0]==='avg'?'£0':'0')+'</b><small>'+x[1]+'</small></div>'}).join('')+
+  '<div class="os wide"><small>Most packed player</small><div data-k="top"><b>Waiting for packs</b><small>Open one to start the count</small></div></div><div class="os wide"><small>Best pull ever</small><div data-k="best"><b>Waiting for packs</b><small>Will it be yours?</small></div></div></div>'+
   (PREVIEW?'<section class="tools"><div><b>Preview tools · only you can see this'+(LIVE?'':' · goes live '+new Date(CFG.LAUNCH).toLocaleString())+'</b><div class="trow"><button class="ghost" data-force="walkout">Force a 91+ walkout</button><button class="ghost" data-force="elite">Force an 89–90 glow-up</button><button class="ghost" data-force="promo">Force a promo card</button><button class="ghost" data-force="special">Force an untradeable card</button><button class="ghost" data-force="shop">Force a Shop card</button><button class="ghost" data-force="whole">Force The Whole Shop</button></div><p class="note">To turn preview off on this device, add ?preview=off to the page address.</p></div></section>':'')+
   '</div></div>';
  var fx=document.createElement('div');fx.className='mfp';
@@ -554,7 +577,7 @@ function mount(root){
  root.querySelector('.mfp-oddsbtn').onclick=function(){$('mfp-odds').classList.add('on')};
  fx.querySelector('.mfp-oddsclose').onclick=function(){$('mfp-odds').classList.remove('on')};
  $('mfp-bar').querySelector('.go').onclick=function(){close();try{Ecwid.Cart.gotoCheckout()}catch(e){location.href='/products/cart'}};
- fetch(CFG.DATA).then(function(r){return r.json()}).then(function(d){NAT=d.nations;DATA=d.cards;PROMO=d.promos||[];TIERS.forEach(function(t){POOLS[t.min]=[];DATA.forEach(function(c,i){if(c[1]>=t.min&&c[1]<=t.max)POOLS[t.min].push(i)})});setupSets(root);var tn=root.querySelector('.mfp-n');if(tn)tn.textContent=(DATA.length+PRC.length+SPC.length).toLocaleString()}).catch(function(){toast('Could not load the cards. Refresh to try again.')});
+ fetch(CFG.DATA).then(function(r){return r.json()}).then(function(d){NAT=d.nations;DATA=d.cards;PROMO=d.promos||[];TIERS.forEach(function(t){POOLS[t.min]=[];DATA.forEach(function(c,i){if(c[1]>=t.min&&c[1]<=t.max)POOLS[t.min].push(i)})});setupSets(root);loadStats();setInterval(loadStats,60000);var tn=root.querySelector('.mfp-n');if(tn)tn.textContent=(DATA.length+PRC.length+SPC.length).toLocaleString()}).catch(function(){toast('Could not load the cards. Refresh to try again.')});
 }
 var tries=0;(function find(){var r=document.getElementById('mfs-packs');if(r)return mount(r);if(++tries<80)setTimeout(find,250)})();
 })();
