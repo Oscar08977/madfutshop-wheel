@@ -91,6 +91,7 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
   #mfh-mq .tr { animation-duration: 45s; }
   .mfh-mq-on { height: 48px !important; }
 }
+@media (min-width: 701px) and (max-width: 1100px) { #mfh .midw { flex: 0 0 min(520px, 58%); } #mfh .stage { height: clamp(230px, 30vw, 300px); } #mfh .cap { font-size: 18px; } }
 @media (prefers-reduced-motion: reduce) { #mfh *, #mfh { animation: none !important; transition: none !important; } #mfh .ord, #mfh .mid { opacity: 1 !important; transform: none !important; } #mfh .stage .pk { opacity: 1; transform: translateX(-68%) rotate(-9deg); } #mfh .stage .gd { opacity: 1; transform: translateX(68%) rotate(9deg); } #mfh .fall { display: none; } #mfh-mq .tr { animation: none !important; } }
 `;
 
