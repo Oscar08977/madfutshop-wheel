@@ -1,4 +1,4 @@
-/* MadFutShop Packs v2.9.1 — free pack opener. Mounts into <div id="mfs-packs"></div>.
+/* MadFutShop Packs v2.10 — free pack opener. Mounts into <div id="mfs-packs"></div>.
    Hidden until LAUNCH except for the owner's preview link (?preview=CODE). */
 (function(){
 'use strict';
@@ -157,12 +157,41 @@ var CSS='\
 .mfp .ost{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:10px}\
 .mfp .os{border:1px solid rgba(255,255,255,.12);background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.02));border-radius:18px;padding:16px 14px;display:grid;gap:4px;align-content:start;position:relative;overflow:hidden}\
 .mfp .os::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);background-size:250% 100%;animation:mfpSheen 6s ease-in-out infinite}\
-.mfp .os>b{font:700 clamp(24px,3vw,34px)/1 var(--fd);background:linear-gradient(90deg,#ffcc4d,#fff3c4);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}\
+.mfp .os{grid-template-columns:1fr auto;align-items:center;gap:10px}\
+.mfp .os-t{display:grid;gap:4px;min-width:0;position:relative;z-index:1}\
+.mfp .os-t>b{font:700 clamp(24px,3vw,34px)/1 var(--fd);background:linear-gradient(90deg,#ffcc4d,#fff3c4);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}\
 .mfp .os small{color:var(--mute);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}\
 .mfp .os.wide{grid-column:span 2}\
+.mfp .os-i{--z:64px;width:var(--z);height:var(--z);position:relative;display:grid;place-items:center;z-index:1;flex:none}\
+.mfp .os-i::before{content:"";position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(closest-side,var(--gl,rgba(255,204,77,.45)),transparent);animation:mfpGlowP 3s ease-in-out infinite}\
+.mfp .os-i svg{width:100%;height:100%;position:relative;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}\
+.mfp .os-i .fr{position:absolute;width:62%;aspect-ratio:.72;background:center/contain no-repeat;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}\
+.mfp .os-pk{animation:mfpBob 3.2s ease-in-out infinite}\
+.mfp .os-pk span{position:absolute;inset:4% 18%;border-radius:7px;background:center/cover no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 10px 22px -6px rgba(0,0,0,.7),0 0 26px rgba(255,204,77,.55);opacity:0;transition:opacity .8s;overflow:hidden}\
+.mfp .os-pk span.on{opacity:1}\
+.mfp .os-pk span::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:300% 100%;animation:mfpSh2 2.8s ease-in-out infinite}\
+.mfp .os-fan .fr:nth-child(1){transform:translateX(-26%) rotate(-14deg)}.mfp .os-fan .fr:nth-child(3){transform:translateX(26%) rotate(14deg)}.mfp .os-fan .fr:nth-child(2){z-index:1;animation:mfpBob 3s ease-in-out infinite}\
+.mfp .os-wo .fr{width:66%;animation:mfpBob 2.8s ease-in-out infinite}.mfp .os-wo .ray{position:absolute;inset:-10%;background:repeating-conic-gradient(rgba(255,214,90,.5) 0 6deg,transparent 6deg 24deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent);animation:mfpSpin 9s linear infinite}\
+.mfp .os-i .fr.bob{animation:mfpBob 3s ease-in-out infinite}\
+.mfp .os-coin svg{animation:mfpCoin 4s ease-in-out infinite}\
+.mfp .os-face{border-radius:50%;background:radial-gradient(circle at 50% 35%,#3a2a7a,#140d33);box-shadow:0 0 0 2px var(--rc,#ffcc4d),0 0 24px var(--gl,rgba(255,204,77,.5));overflow:hidden}\
+.mfp .os-face::before{display:none}\
+.mfp .os-face img{position:absolute;left:50%;bottom:-4%;width:96%;transform:translateX(-50%);height:auto}\
+.mfp .os-face img.hs{width:118%;bottom:-14%}\
+.mfp .os-face svg{position:absolute;inset:12% 12% 0;width:76%;height:88%}\
+.mfp .os.wide .os-i{--z:84px}\
+.mfp .os.wide .os-t{gap:2px}\
+.mfp .os-live{display:flex;justify-content:flex-end;gap:6px;align-items:center;color:var(--mute);font-size:12px;margin:2px 2px 0}\
+@keyframes mfpSh2{0%,40%{background-position:120% 0}100%{background-position:-120% 0}}\
+@keyframes mfpBob{50%{transform:translateY(-5px)}}\
+@keyframes mfpSpin{to{transform:rotate(360deg)}}\
+@keyframes mfpGlowP{50%{opacity:.45;transform:scale(.9)}}\
+@keyframes mfpCoin{0%,70%,100%{transform:rotateY(0)}85%{transform:rotateY(180deg)}}\
+@media(max-width:760px){.mfp .os{gap:6px}.mfp .os-i{--z:38px}.mfp .os.wide .os-i{--z:54px}.mfp .os-pk span{border-radius:4px}}\
+@media(max-width:560px){#mfp.mfp .packs{grid-template-columns:repeat(2,1fr);gap:10px}#mfp.mfp .pk{border-radius:16px}#mfp.mfp .pk>div{border-radius:15px;padding:16px 10px 12px;gap:7px}#mfp.mfp .pk .pack{--w:calc((100vw - 92px)/2)}#mfp.mfp .pk h3{font-size:15.5px;margin-top:2px}#mfp.mfp .pk small{font-size:11.5px;line-height:1.3}#mfp.mfp .pk .open{padding:10px 8px;min-height:42px;font-size:14px;border-radius:11px}#mfp.mfp .pk .tag{top:8px;right:8px;font-size:8.5px;padding:3px 7px}}\
 .mfp .os.wide [data-k] b{display:block;font:700 20px/1.2 var(--fd);color:#fff;margin-top:4px}\
 .mfp .os.wide [data-k] small{text-transform:none;letter-spacing:0;font-size:13px}\
-@media(max-width:760px){.mfp .ost{grid-template-columns:repeat(2,1fr);gap:8px}.mfp .os{padding:12px;border-radius:14px}.mfp .os>b{font-size:22px}.mfp .os small{font-size:10.5px}.mfp .os.wide [data-k] b{font-size:16px}}\
+@media(max-width:760px){.mfp .ost{grid-template-columns:repeat(2,1fr);gap:8px}.mfp .os{padding:12px;border-radius:14px}.mfp .os-t>b{font-size:22px}.mfp .os small{font-size:10.5px}.mfp .os.wide [data-k] b{font-size:16px}}\
 .mfp .pill{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:#fff;background:rgba(255,255,255,.08)}\
 .mfp .pill.u{border-color:rgba(43,255,136,.45);color:#7dffb7;background:rgba(43,255,136,.08)}\
 .mfp .flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}\
@@ -348,13 +377,28 @@ function money(n){return '£'+n.toFixed(2)}
 function pulled(p){return Math.round(p*(1-DISC)*100)/100}
 function track(o){if(!CFG.STATS)return;o.test=!LIVE;try{fetch(CFG.STATS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),keepalive:true}).catch(function(){})}catch(e){}}
 var STATS=null;
-var statBusy=false;function loadStats(){if(!CFG.STATS||statBusy||document.visibilityState==='hidden')return;statBusy=true;fetch(CFG.STATS+(LIVE?'':'?test=1')+(LIVE?'?':'&')+'_='+Date.now()).then(function(r){return r.json()}).then(function(d){statBusy=false;if(d&&typeof d.packs==='number'){STATS=d;renderStats(true)}}).catch(function(){statBusy=false})}
-function bumpStats(cards){if(!STATS)return;STATS.packs++;cards.forEach(function(c){if(!c.p)return;STATS.cards++;STATS.value+=priceOf(c);if(c.p[1]>=91)STATS.walkouts++;if(c.sp)STATS.untradeables++;if(c.promo)STATS.promos++});renderStats(false)}
+var statBusy=0;function loadStats(){if(!CFG.STATS||document.visibilityState==='hidden')return;if(statBusy&&Date.now()-statBusy<12000)return;statBusy=Date.now();var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort()},10000);fetch(CFG.STATS+(LIVE?'?':'?test=1&')+'_='+Date.now(),{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){return r.json()}).then(function(d){clearTimeout(to);statBusy=0;if(d&&typeof d.packs==='number'){STATS=d;statAt=Date.now();renderStats(true);updAgo()}}).catch(function(){clearTimeout(to);statBusy=0})}
+function bumpStats(cards){if(!STATS)STATS={packs:0,cards:0,value:0,walkouts:0,untradeables:0,promos:0,added:0};STATS.packs++;cards.forEach(function(c){if(!c.p)return;STATS.cards++;STATS.value+=priceOf(c);if(c.p[1]>=91)STATS.walkouts++;if(c.sp)STATS.untradeables++;if(c.promo)STATS.promos++});renderStats(false)}
 function cnt(el,to,money){if(!el)return;var from=+(el.dataset.v||0);el.dataset.v=to;if(from===to){el.textContent=money?'£'+Math.round(to).toLocaleString():to.toLocaleString();return}var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1200),v=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=money?'£'+Math.round(v).toLocaleString():Math.round(v).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)}
+var VER='2.10',statAt=0;
+function osIcon(k){var fr=function(f,c){return '<i class="fr'+(c?' '+c:'')+'" style="background-image:url('+BASE+f+')"></i>'};
+ if(k==='packs')return '<div class="os-i os-pk">'+PACKS.map(function(pk,i){return '<span'+(i===2?' class="on"':'')+' style="background-image:url('+BASE+pk.img+')"></span>'}).join('')+'</div>';
+ if(k==='cards')return '<div class="os-i os-fan">'+fr('card-goldr.webp')+fr('card-goldr.webp')+fr('card-goldr.webp')+'</div>';
+ if(k==='walkouts')return '<div class="os-i os-wo"><i class="ray"></i>'+fr('card-goldr.webp')+'</div>';
+ if(k==='untradeables')return '<div class="os-i" style="--gl:rgba(168,85,247,.6)">'+fr('card-potm.webp','bob')+'</div>';
+ if(k==='promos')return '<div class="os-i" style="--gl:rgba(56,189,248,.5)">'+fr('card-totw.webp','bob')+'</div>';
+ var G='<defs><linearGradient id="og'+k+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffcc4d"/><stop offset="1" stop-color="#e08a00"/></linearGradient></defs>',F='url(#og'+k+')';
+ if(k==='value')return '<div class="os-i os-coin"><svg viewBox="0 0 64 64">'+G+'<circle cx="32" cy="32" r="27" fill="'+F+'"/><circle cx="32" cy="32" r="21" fill="none" stroke="#9a5d00" stroke-opacity=".45" stroke-width="2.5"/><text x="32" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="27" fill="#7a4500">£</text></svg></div>';
+ if(k==='added')return '<div class="os-i" style="--gl:rgba(43,255,136,.4)"><svg viewBox="0 0 64 64">'+G+'<path d="M8 14h8l6 28h28l6-20H19" fill="none" stroke="'+F+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="51" r="4.5" fill="'+F+'"/><circle cx="46" cy="51" r="4.5" fill="'+F+'"/><circle cx="48" cy="16" r="11" fill="#2bff88"/><path d="M43 16l4 4 7-8" fill="none" stroke="#0b2a17" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+ return '<div class="os-i"><svg viewBox="0 0 64 64">'+G+'<rect x="10" y="34" width="10" height="20" rx="3" fill="'+F+'" opacity=".6"/><rect x="27" y="22" width="10" height="32" rx="3" fill="'+F+'" opacity=".8"/><rect x="44" y="12" width="10" height="42" rx="3" fill="'+F+'"/><path d="M10 26l17-10 10 5 17-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'}
+function faceFor(n,r){var i,c;for(i=0;i<PROMO.length;i++){c=PROMO[i];if(c[0]===n&&c[1]===r&&c[7])return c[7]}if(DATA)for(i=0;i<DATA.length;i++){c=DATA[i];if(c[0]===n&&c[1]===r&&c[8])return 'n'+c[8]}return ''}
+function setFace(r,k,o){var el=r.querySelector('[data-f='+k+']');if(!el)return;var key=o?o.n+'|'+o.r:'';if(el.dataset.key===key)return;el.dataset.key=key;var f=o?faceFor(o.n,o.r):'';el.innerHTML=f?faceImg(f).replace('c-fimg',''):SIL('#a78bfa',.9);var im=el.querySelector('img');if(im){im.className=f[0]==='n'?'hs':'';im.onerror=function(){el.innerHTML=SIL('#a78bfa',.9)}}}
+function cyclePk(){var r=document.querySelector('.mfp .os-pk');if(!r)return;var a=r.children,i=0;for(;i<a.length;i++)if(a[i].classList.contains('on'))break;if(a[i])a[i].classList.remove('on');a[(i+1)%a.length].classList.add('on')}
+function updAgo(){var u=document.querySelector('.mfp [data-k=upd]');if(!u)return;var t=statAt?Math.round((Date.now()-statAt)/1000):-1;u.textContent=(t<0?'Connecting…':'Live · updated '+(t<3?'just now':t+'s ago'))+(PREVIEW?' · v'+VER:'')}
 function renderStats(anim){var r=document.querySelector('.mfp .ost');if(!r||!STATS)return;var d=STATS;
  ['packs','cards','walkouts','untradeables','promos','added'].forEach(function(k){cnt(r.querySelector('[data-k='+k+']'),d[k]||0,false)});cnt(r.querySelector('[data-k=value]'),d.value||0,true);var av=r.querySelector('[data-k=avg]');if(av)av.textContent='£'+(d.packs?(d.value/d.packs):0).toFixed(2);
  r.querySelector('[data-k=top]').innerHTML=d.top?'<b>'+esc(d.top.n)+' '+d.top.r+'</b><small>'+esc(d.top.s)+' · packed '+d.top.c.toLocaleString()+(d.top.c===1?' time':' times')+'</small>':'<b>Waiting for packs</b><small>Open one to start the count</small>';
- r.querySelector('[data-k=best]').innerHTML=d.best?'<b>'+esc(d.best.n)+' '+d.best.r+'</b><small>'+esc(d.best.s)+'</small>':'<b>Waiting for packs</b><small>Will it be yours?</small>'}
+ setFace(r,'top',d.top);setFace(r,'best',d.best);r.querySelector('[data-k=best]').innerHTML=d.best?'<b>'+esc(d.best.n)+' '+d.best.r+'</b><small>'+esc(d.best.s)+'</small>':'<b>Waiting for packs</b><small>Will it be yours?</small>'}
 function priceOf(c){if(c.sp)return SP.price;if(c.promo){var k=c.set.id;return k==='icons'||k==='futicon'?2:k==='hero'||k==='otw'||c.p[1]>=88?1:.35}return tierOf(c.p[1]).price}
 function tierOf(r){for(var i=0;i<TIERS.length;i++)if(r>=TIERS[i].min&&r<=TIERS[i].max)return TIERS[i];return TIERS[TIERS.length-1]}
 var DATA=null,PROMO=[],NAT=[],POOLS={},sound=true,busy=false,skip=false,actx=null,inBasket=0,basketVal=0;
@@ -555,8 +599,7 @@ function mount(root){
   '<h2 class="h2">What you can pack</h2><p class="sets-sub">Tap a card type to see every card in it.</p><div class="sets">'+SETS.map(function(st){return '<button class="set" data-set="'+st.id+'" style="--sc:'+(st.col||'#f5c542')+'"><span class="set-art mfp-art"></span><b>'+esc(st.name)+'</b><small class="mfp-cnt"></small>'+(st.tag?'<i class="pill u">'+esc(st.tag)+'</i>':'')+'</button>'}).join('')+'</div>'+
   '<h2 class="h2">How it works</h2><div class="how"><div><b><i>01</i>Open a pack</b><p>Pick any pack and tap to open. It\'s free, every time.</p></div><div><b><i>02</i>Keep what you love</b><p>Add the cards you want to your basket at 20% under the shop price.</p></div><div><b><i>03</i>Check out</b><p>Pay as normal and your cards are delivered to your MadFut account.</p></div></div>'+
   '<h2 class="h2">Our Statistics</h2><p class="sets-sub"><span class="ldot"></span>Live from every pack opened on madfutshop.com'+(LIVE?'':' · <b>test mode</b>: showing your preview packs only. Public counting starts '+new Date(CFG.LAUNCH).toLocaleDateString('en-GB',{day:'numeric',month:'long'}))+'</p><div class="ost">'+
-  [['packs','Packs opened'],['cards','Cards pulled'],['value','Value pulled'],['walkouts','91+ walkouts'],['untradeables','Untradeables packed'],['promos','Promos packed'],['added','Cards claimed'],['avg','Avg pack value']].map(function(x){return '<div class="os"><b data-k="'+x[0]+'">'+(x[0]==='value'||x[0]==='avg'?'£0':'0')+'</b><small>'+x[1]+'</small></div>'}).join('')+
-  '<div class="os wide"><small>Most packed player</small><div data-k="top"><b>Waiting for packs</b><small>Open one to start the count</small></div></div><div class="os wide"><small>Best pull ever</small><div data-k="best"><b>Waiting for packs</b><small>Will it be yours?</small></div></div></div>'+
+  [['packs','Packs opened'],['cards','Cards pulled'],['value','Value pulled'],['walkouts','91+ walkouts'],['untradeables','Untradeables packed'],['promos','Promos packed'],['added','Cards claimed'],['avg','Avg pack value']].map(function(x){return '<div class="os"><div class="os-t"><b data-k="'+x[0]+'">'+(x[0]==='value'||x[0]==='avg'?'£0':'0')+'</b><small>'+x[1]+'</small></div>'+osIcon(x[0])+'</div>'}).join('')+'<div class="os wide"><div class="os-t"><small>Most packed player</small><div data-k="top"><b>Waiting for packs</b><small>Open one to start the count</small></div></div><div class="os-i os-face" data-f="top">'+SIL('#a78bfa',.9)+'</div></div><div class="os wide"><div class="os-t"><small>Best pull ever</small><div data-k="best"><b>Waiting for packs</b><small>Will it be yours?</small></div></div><div class="os-i os-face" data-f="best" style="--rc:#ffd65a">'+SIL('#a78bfa',.9)+'</div></div></div><div class="os-live"><span class="ldot"></span><span data-k="upd">Connecting…</span></div>'+
   (PREVIEW?'<section class="tools"><div><b>Preview tools · only you can see this'+(LIVE?'':' · goes live '+new Date(CFG.LAUNCH).toLocaleString())+'</b><div class="trow"><button class="ghost" data-force="walkout">Force a 91+ walkout</button><button class="ghost" data-force="elite">Force an 89–90 glow-up</button><button class="ghost" data-force="promo">Force a promo card</button><button class="ghost" data-force="special">Force an untradeable card</button><button class="ghost" data-force="shop">Force a Shop card</button><button class="ghost" data-force="whole">Force The Whole Shop</button></div><p class="note">To turn preview off on this device, add ?preview=off to the page address.</p></div></section>':'')+
   '</div></div>';
  var fx=document.createElement('div');fx.className='mfp';
@@ -577,7 +620,7 @@ function mount(root){
  root.querySelector('.mfp-oddsbtn').onclick=function(){$('mfp-odds').classList.add('on')};
  fx.querySelector('.mfp-oddsclose').onclick=function(){$('mfp-odds').classList.remove('on')};
  $('mfp-bar').querySelector('.go').onclick=function(){close();try{Ecwid.Cart.gotoCheckout()}catch(e){location.href='/products/cart'}};
- fetch(CFG.DATA).then(function(r){return r.json()}).then(function(d){NAT=d.nations;DATA=d.cards;PROMO=d.promos||[];TIERS.forEach(function(t){POOLS[t.min]=[];DATA.forEach(function(c,i){if(c[1]>=t.min&&c[1]<=t.max)POOLS[t.min].push(i)})});setupSets(root);loadStats();setInterval(loadStats,8000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')loadStats()});var tn=root.querySelector('.mfp-n');if(tn)tn.textContent=(DATA.length+PRC.length+SPC.length).toLocaleString()}).catch(function(){toast('Could not load the cards. Refresh to try again.')});
+ fetch(CFG.DATA).then(function(r){return r.json()}).then(function(d){NAT=d.nations;DATA=d.cards;PROMO=d.promos||[];TIERS.forEach(function(t){POOLS[t.min]=[];DATA.forEach(function(c,i){if(c[1]>=t.min&&c[1]<=t.max)POOLS[t.min].push(i)})});setupSets(root);loadStats();setInterval(loadStats,8000);setInterval(updAgo,1000);setInterval(cyclePk,3000);window.addEventListener('pageshow',loadStats);window.addEventListener('focus',loadStats);window.addEventListener('online',loadStats);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')loadStats()});var tn=root.querySelector('.mfp-n');if(tn)tn.textContent=(DATA.length+PRC.length+SPC.length).toLocaleString()}).catch(function(){toast('Could not load the cards. Refresh to try again.')});
 }
 var tries=0;(function find(){var r=document.getElementById('mfs-packs');if(r)return mount(r);if(++tries<80)setTimeout(find,250)})();
 })();
