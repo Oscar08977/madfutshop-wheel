@@ -1797,8 +1797,9 @@
       if (!d) return;
       var title = (document.querySelector('.product-details__product-title') || {}).textContent || 'MadFut 27';
       title = title.trim();
-      var gi = document.querySelector('.details-gallery__picture');
-      var pimg = gi ? (gi.currentSrc || gi.src) : LOGO;
+      var gi = document.querySelector('img.details-gallery__photoswipe-index-0') || document.querySelector('.details-gallery__picture');
+      var og = document.querySelector('meta[property="og:image"]');
+      var pimg = gi ? (gi.currentSrc || gi.src) : (og && og.content) || LOGO;
       /* top banner */
       var first = d.querySelector('img');
       if (first && !d.querySelector('.mfdz-hero') && !first.closest('details') && !first.dataset.mfdz && first.naturalWidth && first.naturalWidth / first.naturalHeight > 2.4) {
