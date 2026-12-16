@@ -13,7 +13,7 @@
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function day() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-  function key(k) { return P + String(k).replace(/[^A-Za-z0-9_-]/g, ''); }
+  function key(k) { k = String(k); return k.charAt(0) === '!' ? k.slice(1).replace(/[^A-Za-z0-9_-]/g, '') : P + k.replace(/[^A-Za-z0-9_-]/g, ''); }
   function req(op, k, cb) {
     var done = false, ac = window.AbortController ? new AbortController() : null;
     var t = setTimeout(function () { if (!done) { done = true; if (ac) ac.abort(); cb && cb(null); } }, 8000);
@@ -153,12 +153,11 @@
       tile('posted', 'Codes posted', icon('ticket', 'rgba(168,85,247,.55)', { bob: 1 })) +
       tile('visits', 'Visits', icon('eye', 'rgba(56,189,248,.5)', { bob: 1 })) +
       wide('topc', 'Most copied code', 'Waiting for copies', 'Tap a code to copy it') +
-      wide('newest', 'Codes posted today', '…', 'Fresh codes every day') +
+      wide('topw', 'Most trusted code', 'Waiting for votes', 'Tap 👍 under a code if it worked') +
       '</div><div class="os-live"><span class="ldot"></span><span data-k="upd">Connecting…</span></div>';
     row.parentNode.insertBefore(box, row.nextSibling);
 
-    var codes = codeInfo(root), today = root.querySelectorAll('.mfc-new').length;
-    setWide(box, 'newest', '<b>' + today + ' new ' + (today === 1 ? 'code' : 'codes') + ' today</b><small>' + codes.length + ' live codes on the page right now</small>');
+    var codes = codeInfo(root);
 
     once(ls, 'mfst_cv_' + day(), 'codes_visits', function (v) { if (v) bump('visits'); });
     /* count each code the first time any visitor's device sees it: an all-time "codes posted" total */
@@ -171,6 +170,14 @@
         if (!b) return;
         setWide(box, 'topc', '<b>' + esc(b.it.id) + (b.it.name ? ' · ' + esc(b.it.name) : '') + '</b><small>Copied ' + b.v.toLocaleString() + (b.v === 1 ? ' time' : ' times') + '</small>', b.it.img, false);
       });
+      /* uses the "Worked for you?" vote counters the page already has; the worked total never shows less than these add up to */
+      var all = codeInfo(root), left = all.length, sum = 0, top = null;
+      all.forEach(function (it) { req('get', '!madfutshop_up_' + it.id, function (v) {
+        if (v) { sum += v; if (!top || v > top.v) top = { it: it, v: v }; }
+        if (--left) return;
+        if (top) setWide(box, 'topw', '<b>' + esc(top.it.id) + (top.it.name ? ' · ' + esc(top.it.name) : '') + '</b><small>' + top.v.toLocaleString() + (top.v === 1 ? ' player says' : ' players say') + ' it worked</small>', top.it.img, false);
+        var el = box.querySelector('[data-k=worked]'); if (el && sum > (+el.dataset.v || 0)) cnt(el, sum);
+      }); });
     }
     start({ box: box, path: location.pathname, best: best, keys: [['copied', 'codes_copied'], ['worked', 'codes_worked'], ['posted', 'codes_posted'], ['visits', 'codes_visits']] });
   }
@@ -216,6 +223,8 @@
       var items = sbcItems(w);
       topOf(items, 'sview_', function (b) { if (b) setWide(box, 'topv', '<b>' + esc(b.it.name) + '</b><small>Viewed ' + b.v.toLocaleString() + (b.v === 1 ? ' time' : ' times') + '</small>', b.it.img, true); });
       topOf(items, 'sdone_', function (b) { if (b) setWide(box, 'topd', '<b>' + esc(b.it.name) + '</b><small>Completed ' + b.v.toLocaleString() + (b.v === 1 ? ' time' : ' times') + '</small>', b.it.img, true); });
+      var left = items.length, sum = 0;
+      items.forEach(function (it) { req('get', '!madfutshop_sbc_up_' + it.id, function (v) { if (v) sum += v; if (--left) return; var el = box.querySelector('[data-k=worked]'); if (el && sum > (+el.dataset.v || 0)) cnt(el, sum); }); });
     }
     start({ box: box, path: location.pathname, best: best, keys: [['views', 'sbc_views'], ['done', 'sbc_done'], ['worked', 'sbc_worked'], ['bundles', 'sbc_bundles']] });
     sbcView();
