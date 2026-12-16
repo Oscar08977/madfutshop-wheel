@@ -188,6 +188,14 @@ html.mfc-on .mfc-progress .mfc-ln { flex: 1 !important; height: 2px !important; 
 html.mfc-on .mfc-progress .mfc-ln.done { background: var(--mfc-ink) !important; }
 @media (max-width: 400px) { html.mfc-on .mfc-progress .mfc-st span { display: none !important; } html.mfc-on .mfc-progress .mfc-st.on span { display: inline !important; } }
 
+/* numbered steps */
+html.mfc-on .mfc-num { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 24px !important; height: 24px !important; margin: 0 9px 0 0 !important; border-radius: 50% !important; background: linear-gradient(135deg, #ffd76a, #ff8a3c) !important; color: #1a1300 !important; -webkit-text-fill-color: #1a1300 !important; font: 800 13px/1 "Clash Display", system-ui, sans-serif !important; font-style: normal !important; vertical-align: middle !important; flex: none !important; box-shadow: 0 0 0 3px rgba(255,190,80,.16) !important; transition: background .3s, box-shadow .3s, transform .3s !important; position: relative; top: -1px; }
+html.mfc-on .mfc-num.ok { background: #16a34a !important; color: #fff !important; -webkit-text-fill-color: #fff !important; box-shadow: 0 0 0 3px rgba(22,163,74,.18) !important; }
+html.mfc-on .mfc-num.next { animation: mfcNum 1.6s ease-in-out infinite !important; }
+@keyframes mfcNum { 0%,100% { box-shadow: 0 0 0 3px rgba(255,190,80,.25), 0 0 14px rgba(255,170,60,.55); transform: scale(1); } 50% { box-shadow: 0 0 0 7px rgba(255,190,80,0), 0 0 22px rgba(255,170,60,.8); transform: scale(1.1); } }
+html.mfc-on .ec-cart .mfc-next-in { border-color: #ffd76a !important; box-shadow: 0 0 0 3px rgba(255,215,106,.18), 0 0 18px -4px rgba(255,190,80,.55) !important; }
+@media (prefers-reduced-motion: reduce) { html.mfc-on .mfc-num.next { animation: none !important; } }
+
 /* trust row under the steps */
 html.mfc-on .mfc-trust-top { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 4px 16px !important; margin: -12px 0 20px !important; padding: 0 4px !important; font: 600 12.5px/1.3 "Clash Display", system-ui, sans-serif !important; color: rgba(255,255,255,.62) !important; letter-spacing: 0 !important; }
 html.mfc-on .mfc-trust-top span { display: inline-flex !important; align-items: center !important; gap: 5px !important; white-space: nowrap !important; color: inherit !important; }
@@ -364,6 +372,42 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
       return (i ? '<span class="mfc-ln' + (n <= idx ? ' done' : '') + '"></span>' : '') + '<span class="mfc-st ' + cls + '"><i>' + (n < idx ? '✓' : n) + '</i><span>' + l + '</span></span>';
     }).join('');
   }
+
+  /* numbered steps: 1 email, 2 Instagram/Discord, 3 agree box. The next one to do pulses and its box glows; done ones turn into a tick */
+  var NUMS = [[/^Email for order updates$/i, 'text'], [/^Instagram or Discord username$/i, 'text'], [/^I agree to the\b/i, 'checkbox']];
+  function deepest(root, re) {
+    var hit = null;
+    $$('label, div, span, p, legend, h3, h4', root).forEach(function (x) {
+      if (x.closest('.mfc-num')) return;
+      var tx = (x.textContent || '').replace(/^\s*[1-3✓]\s*/, '').trim();
+      if (!re.test(tx)) return;
+      if (!hit || hit.contains(x)) hit = x;
+    });
+    return hit;
+  }
+  function inputFor(el, kind) {
+    var p = el, i = 0, inp = null;
+    if (kind === 'checkbox') { for (; p && i < 5 && !inp; i++, p = p.parentElement) inp = p.querySelector('input[type=checkbox]'); return inp; }
+    var all = $$('input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea');
+    for (var k = 0; k < all.length; k++) if (el.compareDocumentPosition(all[k]) & Node.DOCUMENT_POSITION_FOLLOWING) return all[k];
+    return null;
+  }
+  function numbers(cart) {
+    var nextSet = false;
+    NUMS.forEach(function (d, i) {
+      var el = deepest(cart, d[0]); if (!el) return;
+      var b = el.querySelector(':scope > .mfc-num');
+      if (!b) { b = document.createElement('i'); b.className = 'mfc-num'; b.setAttribute('aria-hidden', 'true'); el.insertBefore(b, el.firstChild); el.classList.add('mfc-numd'); }
+      var inp = inputFor(el, d[1]), v = inp ? (d[1] === 'checkbox' ? inp.checked : String(inp.value || '').trim()) : false;
+      var done = d[1] === 'checkbox' ? !!v : (i === 0 ? /.+@.+\..+/.test(v) : v.length > 1);
+      var isNext = !done && !nextSet; if (isNext) nextSet = true;
+      var txt = done ? '✓' : String(i + 1); if (b.textContent !== txt) b.textContent = txt;
+      b.classList.toggle('ok', done); b.classList.toggle('next', isNext);
+      if (inp) inp.classList.toggle('mfc-next-in', isNext && d[1] !== 'checkbox');
+    });
+  }
+  document.addEventListener('input', function (e) { if (H.classList.contains('mfc-on') && e.target.closest && e.target.closest('.ec-cart')) { var c = e.target.closest('.ec-cart'); try { numbers(c); } catch (x) {} } }, true);
+  document.addEventListener('change', function (e) { if (H.classList.contains('mfc-on') && e.target.closest && e.target.closest('.ec-cart')) { var c = e.target.closest('.ec-cart'); try { numbers(c); } catch (x) {} } }, true);
 
   /* trust strip: one slim row right under the Cart / Details / Delivery / Payment steps */
   function trust(cart) {
@@ -603,7 +647,7 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
     if (!on || !cart) { H.classList.remove('mfc-cart'); if (bar) bar.classList.remove('on'); return; }
     if (mo) mo.disconnect();
     try {
-      cleanText(cart); var foot = $('.ec-footer'); if (foot) cleanText(foot); progress(cart); trust(cart); fields(cart); tidy(cart); express(cart); expand(cart); addon(cart); sticky(cart); delivery(cart);
+      cleanText(cart); var foot = $('.ec-footer'); if (foot) cleanText(foot); progress(cart); trust(cart); fields(cart); try { numbers(cart); } catch (e) {} tidy(cart); express(cart); expand(cart); addon(cart); sticky(cart); delivery(cart);
     } catch (e) { if (window.console) console.warn('[mfc]', e); }
     if (mo) mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
