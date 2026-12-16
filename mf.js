@@ -3602,6 +3602,8 @@ try {
       box.querySelector('.mfdz-chips').innerHTML = o.vals.map(function (v, i) { var a = dAmt(v); return '<em role="button" tabindex="0" data-i="' + i + '"' + (o.cur && v === o.cur ? ' class="on"' : '') + '>' + dEsc(a) + '</em>'; }).join('');
       if (!box.dataset.ck) { box.dataset.ck = '1'; box.addEventListener('click', function (e) { var em = e.target.closest('em[data-i]'); if (!em) return; dOptPick(+em.dataset.i); setTimeout(function () { dOptSync(card); }, 150); }); }
     }
+    var BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+    function dKill(el) { (el.tagName === 'IMG' ? [el] : [].slice.call(el.querySelectorAll('img'))).forEach(function (im) { if (im.dataset.mfsrc || im.closest('.mfdz-card,.mfdz-hero')) return; im.dataset.mfsrc = im.getAttribute('src') || ''; im.removeAttribute('srcset'); im.setAttribute('src', BLANK); }); }
     function descArt() {
       var d = document.querySelector('.ec-store__product-page .product-details__product-description');
       if (!d) return;
@@ -3610,7 +3612,7 @@ try {
       var gi = document.querySelector('img.details-gallery__photoswipe-index-0') || document.querySelector('.details-gallery__picture');
       var og = document.querySelector('meta[property="og:image"]');
       var pimg = gi ? (gi.currentSrc || gi.src) : (og && og.content) || LOGO;
-      if (d.dataset.mfdzId && d.dataset.mfdzId !== id) { d.querySelectorAll('.mfdz-hero,.mfdz-card').forEach(function (e) { e.remove(); }); d.querySelectorAll('[data-mfdz]').forEach(function (e) { delete e.dataset.mfdz; e.style.display = ''; }); }
+      if (d.dataset.mfdzId && d.dataset.mfdzId !== id) { d.querySelectorAll('.mfdz-hero,.mfdz-card').forEach(function (e) { e.remove(); }); d.querySelectorAll('[data-mfdz]').forEach(function (e) { delete e.dataset.mfdz; e.style.display = ''; }); d.querySelectorAll('img[data-mfsrc]').forEach(function (im) { im.setAttribute('src', im.dataset.mfsrc); delete im.dataset.mfsrc; }); }
       d.dataset.mfdzId = id;
       /* top banner */
       var first = d.querySelector('img');
@@ -3621,6 +3623,7 @@ try {
         h.innerHTML = '<i class="mfdz-au"></i><div class="mfdz-ht"><span class="mfdz-k">MadFut 27 · Digital item</span><h3>' + dEsc(title) + '</h3><p>Delivered in-game, fast and safe. Everything you need to know is below.</p><div class="mfdz-ch"><span>⚡ Same-day delivery</span><span>🔒 100% safe</span><span>★ 43,500+ orders</span></div></div>' + dGlow(pimg, 'mfg-lg');
         first.style.display = 'none';
         first.parentNode.insertBefore(h, first);
+        dKill(first);
       }
       /* accordion panels */
       d.querySelectorAll('details').forEach(function (dt) {
@@ -3660,7 +3663,7 @@ try {
         c.innerHTML = html + dFoot();
         [].slice.call(dt.childNodes).forEach(function (ch) {
           if (ch.nodeType === 3) { if (!ch.textContent.trim()) return; var w = document.createElement('span'); ch.parentNode.insertBefore(w, ch); w.appendChild(ch); ch = w; }
-          if (ch.nodeType === 1 && ch.tagName !== 'SUMMARY' && !ch.classList.contains('mfdz-card')) { ch.dataset.mfdz = '1'; ch.style.display = 'none'; }
+          if (ch.nodeType === 1 && ch.tagName !== 'SUMMARY' && !ch.classList.contains('mfdz-card')) { ch.dataset.mfdz = '1'; ch.style.display = 'none'; dKill(ch); }
         });
         var sm = dt.querySelector('summary');
         dt.insertBefore(c, sm ? sm.nextSibling : dt.firstChild);
