@@ -1,0 +1,191 @@
+/**
+ * MadFutShop Pack Stats
+ * Receives pack-opening events from madfutshop.com/packs and keeps live totals.
+ * Tabs: Totals (live numbers), Daily (per-day), Top Players (most packed), Log (every pack).
+ * Events sent from the hidden preview link are marked TEST in the Log and go into separate test totals (doGet?test=1).
+ */
+var SH = SpreadsheetApp.getActiveSpreadsheet();
+var P = PropertiesService.getScriptProperties();
+var SHARDS = 16;
+// MadFut Store Exclusives: id -> [name, limit]. Must match SHOP in packs.js.
+var EXL = {
+  year: ['Whole Shop For A Year', 1], pick91: ['Free 91+ Of Your Choice', 10], ubt: ['Unlimited Bot Trades', 12],
+  upk: ['Unlimited Packs', 12], cr10: ['£10 Store Credit', 25], bt25: ['25 Free Bot Trades', 80],
+  bt5: ['5 Free Bot Trades', 100], d25: ['25% Discount', 20], d10: ['10% Discount', 50]
+};
+
+function doGet(e) {
+  var pf = e && e.parameter && e.parameter.test ? 't_' : '';
+  var c = CacheService.getScriptCache(), k = 'tot' + pf, hit = c.get(k);
+  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+  var out = JSON.stringify(totals_(pf));
+  c.put(k, out, 4);
+  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(20000); } catch (err) { return json_({ ok: false }); }
+  try {
+    var d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (d.t === 'open') open_(d);
+    else if (d.t === 'add') add_(d);
+    return json_({ ok: true });
+  } catch (err) {
+    return json_({ ok: false, err: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function open_(d) {
+  var cards = (d.cards || []).slice(0, 9).filter(function (c) {
+    return c && typeof c[0] === 'string' && c[1] >= 40 && c[1] <= 99;
+  });
+  if (!cards.length) return;
+  var value = 0, walk = 0, sp = 0, pr = 0, best = null;
+  cards.forEach(function (c) {
+    var price = Math.min(Math.max(+c[3] || 0, 0), 7);
+    value += price;
+    if (c[1] >= 91) walk++;
+    if (c[2] === 'sp') sp++;
+    if (c[2] === 'pr') pr++;
+    var score = c[1] + (c[2] === 'sp' ? 20 : c[2] === 'pr' ? 10 : 0);
+    if (!best || score > best.score) best = { n: c[0], r: c[1], s: c[4] || '', score: score };
+  });
+  var now = new Date();
+  var test = !!d.test;
+  if (d.ex && d.ex.id && EXL[d.ex.id]) ex_(d.ex, test, now, d.pack || '');
+  log_().appendRow([now, test ? 'TEST' : 'LIVE', d.pack || '', cards.length, round_(value),
+    best ? best.n + ' ' + best.r : '', cards.map(function (c) { return c[0] + ' ' + c[1]; }).join(', ')]);
+  var pf = test ? 't_' : '';
+  inc_(pf + 'packs', 1); inc_(pf + 'cards', cards.length); inc_(pf + 'value', value);
+  inc_(pf + 'walkouts', walk); inc_(pf + 'untradeables', sp); inc_(pf + 'promos', pr);
+
+  var bestEver = JSON.parse(P.getProperty(pf + 'best') || 'null');
+  if (best && (!bestEver || best.score > bestEver.score)) {
+    P.setProperty(pf + 'best', JSON.stringify({ n: best.n, r: best.r, s: best.s, score: best.score, at: now.toISOString() }));
+  }
+
+  var top = JSON.parse(P.getProperty(pf + 'top') || 'null');
+  var byShard = {};
+  cards.forEach(function (c) {
+    var k = c[0] + '|' + c[1] + '|' + (c[4] || 'Gold');
+    var sh = shard_(k);
+    (byShard[sh] = byShard[sh] || []).push(k);
+  });
+  Object.keys(byShard).forEach(function (sh) {
+    var m = JSON.parse(P.getProperty(pf + 'pc' + sh) || '{}');
+    byShard[sh].forEach(function (k) {
+      m[k] = (m[k] || 0) + 1;
+      if (!top || m[k] > top.c) top = { k: k, c: m[k] };
+    });
+    P.setProperty(pf + 'pc' + sh, JSON.stringify(m));
+  });
+  P.setProperty(pf + 'top', JSON.stringify(top));
+  CacheService.getScriptCache().remove('tot' + pf);
+  if (test) return;
+
+  daily_(now, cards.length, value);
+  writeTotals_();
+  var n = +P.getProperty('packs') || 0;
+  if (n % 25 === 1) writeTopPlayers_();
+}
+
+function ex_(x, test, now, pack) {
+  var pf = test ? 't_' : '', k = pf + 'ex_' + x.id, n = +P.getProperty(k) || 0, lim = EXL[x.id][1];
+  var ok = n < lim;
+  if (ok) P.setProperty(k, String(n + 1));
+  exTab_().appendRow([now, test ? 'TEST' : 'LIVE', EXL[x.id][0], String(x.code || '').slice(0, 40), pack,
+    ok ? (n + 1) + ' of ' + lim : 'OVER LIMIT (not valid)', '']);
+}
+function exTab_() { return tab_('Exclusives', ['Time', 'Mode', 'Exclusive', 'Claim code', 'Pack', 'Number', 'Claimed?']); }
+
+function add_(d) {
+  var pf = d.test ? 't_' : '';
+  var n = Math.min(Math.max(+d.n || 0, 0), 9);
+  var v = Math.min(Math.max(+d.v || 0, 0), 60);
+  if (!n) return;
+  inc_(pf + 'added', n); inc_(pf + 'addedValue', v);
+  CacheService.getScriptCache().remove('tot' + pf);
+  if (!d.test) writeTotals_();
+}
+
+function totals_(pf) {
+  pf = pf || '';
+  var top = JSON.parse(P.getProperty(pf + 'top') || 'null');
+  var best = JSON.parse(P.getProperty(pf + 'best') || 'null');
+  var tp = top ? top.k.split('|') : null;
+  return {
+    packs: +P.getProperty(pf + 'packs') || 0,
+    cards: +P.getProperty(pf + 'cards') || 0,
+    value: round_(+P.getProperty(pf + 'value') || 0),
+    walkouts: +P.getProperty(pf + 'walkouts') || 0,
+    untradeables: +P.getProperty(pf + 'untradeables') || 0,
+    promos: +P.getProperty(pf + 'promos') || 0,
+    added: +P.getProperty(pf + 'added') || 0,
+    top: tp ? { n: tp[0], r: +tp[1], s: tp[2], c: top.c } : null,
+    best: best ? { n: best.n, r: best.r, s: best.s } : null,
+    ex: Object.keys(EXL).reduce(function (o, id) { o[id] = +P.getProperty(pf + 'ex_' + id) || 0; return o; }, {}),
+    updated: new Date().toISOString()
+  };
+}
+
+function writeTotals_() {
+  var t = totals_();
+  var s = tab_('Totals', ['Stat', 'Value']);
+  var rows = [
+    ['Packs opened', t.packs], ['Cards pulled', t.cards], ['Value pulled (shop price, £)', t.value],
+    ['Walkouts (91+)', t.walkouts], ['Untradeables packed', t.untradeables], ['Promos packed', t.promos],
+    ['Cards added to basket', t.added], ['Value added to basket (£)', round_(+P.getProperty('addedValue') || 0)],
+    ['Most packed player', t.top ? t.top.n + ' ' + t.top.r + ' (' + t.top.s + ') x' + t.top.c : ''],
+    ['Best pull ever', t.best ? t.best.n + ' ' + t.best.r + ' (' + t.best.s + ')' : ''],
+    ['Store Exclusives packed', Object.keys(EXL).map(function (id) { return EXL[id][0] + ' ' + (t.ex[id] || 0) + '/' + EXL[id][1]; }).join(' · ')],
+    ['Last updated', new Date()]
+  ];
+  s.getRange(2, 1, rows.length, 2).setValues(rows);
+}
+
+function writeTopPlayers_() {
+  var all = [];
+  for (var i = 0; i < SHARDS; i++) {
+    var m = JSON.parse(P.getProperty('pc' + i) || '{}');
+    Object.keys(m).forEach(function (k) { var p = k.split('|'); all.push([p[0], +p[1], p[2], m[k]]); });
+  }
+  all.sort(function (a, b) { return b[3] - a[3]; });
+  var s = tab_('Top Players', ['Player', 'Rating', 'Card type', 'Times packed']);
+  s.getRange(2, 1, Math.max(s.getLastRow() - 1, 1), 4).clearContent();
+  var top = all.slice(0, 100);
+  if (top.length) s.getRange(2, 1, top.length, 4).setValues(top);
+}
+
+function daily_(now, cards, value) {
+  var s = tab_('Daily', ['Date', 'Packs', 'Cards', 'Value (£)']);
+  var day = Utilities.formatDate(now, 'Europe/London', 'yyyy-MM-dd');
+  var last = s.getLastRow();
+  if (last > 1 && String(s.getRange(last, 1).getDisplayValue()) === day) {
+    var r = s.getRange(last, 2, 1, 3).getValues()[0];
+    s.getRange(last, 2, 1, 3).setValues([[r[0] + 1, r[1] + cards, round_(r[2] + value)]]);
+  } else {
+    s.appendRow([day, 1, cards, round_(value)]);
+  }
+}
+
+function log_() { return tab_('Log', ['Time', 'Mode', 'Pack', 'Cards', 'Value (£)', 'Best card', 'All cards']); }
+function tab_(name, head) {
+  var s = SH.getSheetByName(name);
+  if (!s) { s = SH.insertSheet(name); s.appendRow(head); s.setFrozenRows(1); s.getRange(1, 1, 1, head.length).setFontWeight('bold'); }
+  return s;
+}
+function inc_(k, v) { P.setProperty(k, String((+P.getProperty(k) || 0) + v)); }
+function shard_(k) { var h = 0; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return h % SHARDS; }
+function round_(n) { return Math.round(n * 100) / 100; }
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+
+/** Run once from the editor to create the tabs (also triggers Google's permission screen). */
+function setup() {
+  tab_('Totals', ['Stat', 'Value']); tab_('Daily', ['Date', 'Packs', 'Cards', 'Value (£)']);
+  tab_('Top Players', ['Player', 'Rating', 'Card type', 'Times packed']); log_(); exTab_();
+  var s1 = SH.getSheetByName('Sheet1'); if (s1 && SH.getSheets().length > 1) SH.deleteSheet(s1);
+  writeTotals_();
+}
