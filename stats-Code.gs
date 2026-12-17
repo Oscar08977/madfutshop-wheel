@@ -148,7 +148,7 @@ function process_(pf, from, to) {
     var got = C.getAll(keys.slice(j, j + 100));
     Object.keys(got).forEach(function (k) { try { batches.push(JSON.parse(got[k])); } catch (x) {} });
   }
-  var st = state_(), T = st[pf + 'T'] || emptyT_(), bests = st[pf + 'bests'] || [], bestEver = st[pf + 'best'] || null;
+  var st = state_(), T = st[pf + 'T'] || emptyT_(), bests = st[pf + 'bests'] || [], bestEver = st[pf + 'best'] || null, feed = st[pf + 'feed'] || [];
   var pt = tab_(test ? 'Players (test)' : 'Players', PH), pv = rows_(pt, PH.length), pmap = {};
   pv.forEach(function (r, ix) { pmap[r[0]] = ix; });
   var ct = tab_(test ? 'Cards (test)' : 'Cards', ['Player', 'Rating', 'Card type', 'Times packed']), cv = rows_(ct, 4), cmap = {};
@@ -190,6 +190,7 @@ function process_(pf, from, to) {
         bests.sort(function (a, c) { return c.score - a.score || (a.at < c.at ? 1 : -1); }); bests = bests.slice(0, 15);
         if (!bestEver || best.score > bestEver.score) bestEver = { n: best.n, r: best.r, s: best.s, score: best.score, at: new Date(x.at).toISOString() };
         if (x.x) confirm.push({ code: x.x, pid: pid, pack: x.k });
+        if (best.r >= 89 || sp || (best.s !== 'Gold' && best.r >= 87)) feed.push([best.n, best.r, best.s, new Date(x.at).toISOString(), name || '']);   // live pull feed
         var r = player(pid, name);
         if (r) {
           if (String(r[11]) !== wk) { r[11] = wk; r[12] = 0; }
@@ -241,10 +242,11 @@ function process_(pf, from, to) {
   // ---- snapshots
   var exc = JSON.parse(P.getProperty(pf + 'exc') || '{}');
   var top = cv.length ? cv.reduce(function (a, r) { return !a || r[3] > a[3] ? r : a; }, null) : null;
+  feed.sort(function (a, c) { return a[3] < c[3] ? 1 : -1; }); feed = feed.slice(0, 12);
   var tot = {
     packs: T.packs, cards: T.cards, value: round_(T.value), walkouts: T.walkouts, untradeables: T.untradeables, promos: T.promos, added: T.added,
     top: top ? { n: top[0], r: +top[1], s: top[2], c: top[3] } : null, best: bestEver ? { n: bestEver.n, r: bestEver.r, s: bestEver.s } : null,
-    ex: Object.keys(EXL).reduce(function (o, id) { o[id] = +exc[id] || 0; return o; }, {}), updated: now.toISOString()
+    ex: Object.keys(EXL).reduce(function (o, id) { o[id] = +exc[id] || 0; return o; }, {}), feed: feed, updated: now.toISOString()
   };
   var cl = cv.slice().sort(function (a, b) { return b[3] - a[3] || b[1] - a[1]; });
   var list = { top: cl.slice(0, 20).map(function (r) { return [r[0], +r[1], r[2], r[3]]; }), best: bests.map(function (b) { return [b.n, b.r, b.s, b.c || 1, b.at || '']; }), updated: now.toISOString() };
@@ -252,7 +254,7 @@ function process_(pf, from, to) {
   var put = {}; put[pf + 's_tot'] = JSON.stringify(tot); put[pf + 's_list'] = JSON.stringify(list); put[pf + 's_lb'] = JSON.stringify(lb.lb);
   Object.keys(lb.me).forEach(function (sh) { var js = JSON.stringify(lb.me[sh]); if (js.length < 99000) put[pf + 'me' + sh] = js; });
   putMany_(put, TTL);
-  saveState_(pf, { T: T, bests: bests, best: bestEver, s_tot: tot, s_list: list, s_lb: lb.lb });
+  saveState_(pf, { T: T, bests: bests, best: bestEver, feed: feed, s_tot: tot, s_list: list, s_lb: lb.lb });
   if (!test) { writeTotals_(tot, T, lb.lb); writeTopPlayers_(cl); }
 }
 
