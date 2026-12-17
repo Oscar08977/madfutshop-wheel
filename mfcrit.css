@@ -963,3 +963,5 @@ html.mf-zout body::before,html.mf-zout body::after{opacity:0}
 #mfm .mfm-foot .mfm-cur{display:none!important}
 /* v1.9: spin-the-wheel side button removed (wheel is in the menu and header) */
 #mfs-btn{display:none!important}
+/* v2.0: dark text on the filter "Show items" button */
+html .ec-filters .form-control__button.form-control__button,html .ec-filters .form-control__button.form-control__button *,html .filters-sticky-bar .form-control__button.form-control__button,html .filters-sticky-bar .form-control__button.form-control__button *{color:#1a1300!important;-webkit-text-fill-color:#1a1300!important}
