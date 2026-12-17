@@ -31,9 +31,18 @@
   var SOON = [
     { id: 'squad-foundations', name: "Squad Foundations", cat: 'live', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b9f40da/sbc/badges/squadFoundations.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b9f40da/sbc/badges/squadFoundations.png'], soon: true },
     { id: 'otw-upgrade', name: "Ones To Watch Upgrade", cat: 'live', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b9f40da/sbc/badges/otwUpgrade.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b9f40da/sbc/badges/otwUpgrade.png'], soon: true },
-    { id: 'lpf', name: "LPF", cat: 'leagues', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/rossiGroup.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/rossiGroup.png'], soon: true },
   ];
   var EXTRA = [
+    { id: 'lpf', name: "LPF (Rossi)", tag: 'New', cat: 'leagues', added: '2026-12-17',
+      card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/rossiGroup.png',
+      images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/rossiGroup.png'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@43b72e3/sbc/lpf/g' + n + '.jpg'; })),
+      groupNames: ["Argentinos Jrs", "Atletico Aldosivi", "Atletico Gimnasia", "Atletico Tucuman", "Banfield", "Barracas Central", "Belgrano", "Boca Juniors", "Central Cordoba", "Defensa", "Dep. Riestra", "Estudiantes", "Estudiantes", "Gimnasia", "Huracan", "Ind. Rivadavia", "Independiente", "Instituto", "Lanus", "Newell's", "Platense", "Racing Club", "River Plate", "Rosario Central", "San Lorenzo", "Sarmiento", "Talleres", "Tigre", "Union", "Velez Sarsfield"],
+      credit: 'u/tm4p29 on r/MADFUT' },
+    { id: 'jensen-potm', name: "Jensen POTM", rating: 86, tag: 'New', cat: 'standard', added: '2026-12-17',
+      card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/ligaFGroup.png',
+      images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/ligaFGroup.png'].concat([1,2,3,4,5].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@43b72e3/sbc/jensen/g' + n + '.jpg'; })),
+      groupNames: ["Squad 1", "Squad 2", "Squad 3", "Squad 4", "Squad 5"],
+      credit: 'u/tm4p29 on r/MADFUT' },
     { id: 'totw-upgrade', name: "TOTW Upgrade", tag: 'New', cat: 'live', added: '2026-12-17',
       card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b9f40da/sbc/badges/totwUpgrade.png',
       images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b9f40da/sbc/badges/totwUpgrade.png'].concat([1,2,3].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@662c43e/sbc/totw/g' + n + '.jpg'; })),
