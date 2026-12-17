@@ -961,3 +961,5 @@ html.mf-zdone body::after{animation:none;background-size:100% 100%,auto}
 html.mf-zout body::before,html.mf-zout body::after{opacity:0}
 /* v1.8 menu: no currency pill in the menu footer (it is in the header) */
 #mfm .mfm-foot .mfm-cur{display:none!important}
+/* v1.9: spin-the-wheel side button removed (wheel is in the menu and header) */
+#mfs-btn{display:none!important}
