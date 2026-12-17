@@ -50,7 +50,7 @@
     kids.forEach(function (k) {
       if (k.tagName === 'H1' && first && !card) { return; }
       if (k.tagName === 'HR') { card = null; return; }
-      if (k.tagName === 'H2' && card && card.querySelector('h2')) card = null;
+      if (k.tagName === 'H2' && card && (card.querySelector('h2') || !isAbout())) card = null;
       if (!card) { newCard(first ? 'mfab-hero' : ''); }
       card.appendChild(k);
       if (k.tagName === 'H2' || k.tagName === 'P' || k.tagName === 'UL') {}
