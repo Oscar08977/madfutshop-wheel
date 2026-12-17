@@ -6,7 +6,7 @@
    Each time it records which part was missing (madfutshop_st_hd_*) so the cause can be pinned down. */
 (function () {
   if (window.__mfHeal) return; window.__mfHeal = 1;
-  var D = document.documentElement, KEY = 'mf_heal_t', GAP = 10 * 60 * 1000, API = 'https://countapi.mileshilliard.com/api/v1/hit/madfutshop_st_';
+  var D = document.documentElement, KEY = 'mf_heal_t', GAP = 90 * 1000, API = 'https://countapi.mileshilliard.com/api/v1/hit/madfutshop_st_';
   var ROW = '.ins-tile--category-products';
   function home() { return location.pathname === '/' || location.pathname === ''; }
   /* countapi drops requests sent at the same time, so hits go one after another */
@@ -25,12 +25,24 @@
   function scoped(t) { return t.id && [].some.call(t.querySelectorAll('style'), function (s) { return s.textContent.indexOf('#' + t.id) >= 0; }); }
   /* what is different about the broken row: one counter per finding */
   function report(t) {
+    if (window.__mfHdRep) return; window.__mfHdRep = 1;
     var c = t.querySelector('.ins-tile__product-item a'), f = {
       id: /^tile-category-products/.test(t.id || ''), cardcls: !!t.querySelector('.ins-tile__product-card'), tilestyle: scoped(t),
       home: D.classList.contains('mf-home'), wait: D.classList.contains('mf-wait'), zin: D.classList.contains('mf-zin'),
       p2: !!document.getElementById('mfp2-css'), fg: !!getComputedStyle(t).getPropertyValue('--fg-color').trim(),
       wide: t.offsetWidth > innerWidth + 4, ready: document.readyState === 'complete', link: !!(c && c.classList.contains('ins-tile__product-card'))
     };
+    /* is our card style loaded at all? a hidden test row answers it */
+    try {
+      var pr = document.createElement('section'); pr.id = 'tile-category-products-mfprobe'; pr.className = 'ins-tile ins-tile--category-products';
+      pr.style.cssText = 'position:absolute;left:-9999px;top:0;width:200px;height:50px;visibility:hidden';
+      pr.innerHTML = '<a class="ins-tile__product-link ins-tile__product-card">x</a>'; document.body.appendChild(pr);
+      f.ourcss = getComputedStyle(pr.firstChild).backgroundImage !== 'none';
+      f.tilebg = getComputedStyle(t).backgroundColor !== 'rgba(0, 0, 0, 0)';
+      f.inmain = !!t.closest('.ins-tiles--main');
+      f.afterheal = (function () { try { return Date.now() - (+sessionStorage.getItem(KEY) || 0) < 120000; } catch (e) { return false; } })();
+      pr.remove();
+    } catch (e) {}
     count('hd_seen'); Object.keys(f).forEach(function (k) { count('hd_' + k + '_' + (f[k] ? 1 : 0)); });
   }
   /* the row's own Ecwid styles live in a <style> inside it; if that went missing, take it from the page's original HTML */
