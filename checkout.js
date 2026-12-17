@@ -165,8 +165,8 @@ html.mfc-on .ec-cart .ec-cart-step--empty .ec-cart-step__body, html.mfc-on .ec-c
 html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__title { font-size: 13px !important; color: var(--mfc-mut) !important; }
 
 /* sticky total bar (phones, cart page) */
-.mfc-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147482000; display: none; align-items: center; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--mfc-line); box-shadow: 0 -10px 30px -20px rgba(26,16,51,.35); font-family: "Clash Display", system-ui, sans-serif; transform: translateY(110%); transition: transform .38s cubic-bezier(.2,.8,.2,1); will-change: transform; }
-.mfc-sticky.on { transform: none; }
+.mfc-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147482000; display: none; align-items: center; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--mfc-line); box-shadow: 0 -10px 30px -20px rgba(26,16,51,.35); font-family: "Clash Display", system-ui, sans-serif; transform: translateY(12px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s linear .35s; will-change: opacity, transform; }
+.mfc-sticky.on { transform: none; opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .35s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s; }
 html.mfq-help #mfq { bottom: calc(16px + env(safe-area-inset-bottom)) !important; transition: transform .38s cubic-bezier(.2,.8,.2,1) !important; will-change: transform; }
 html.mfq-help.mfc-bar-on #mfq { transform: translateY(-72px) !important; }
 html.mfq-help.mfq-is-open #mfq { transform: none !important; }
@@ -585,8 +585,13 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
     if (!bar) return;
     var y = window.scrollY, was = bar.classList.contains('on');
     var show = H.classList.contains('mfc-cart') && !visible && (was ? y > 60 : y > 160);
-    if (show !== was) { bar.classList.toggle('on', show); H.classList.toggle('mfc-bar-on', show); }
+    clearTimeout(hideT);
+    if (show === was) return;
+    if (show) { bar.classList.add('on'); H.classList.add('mfc-bar-on'); }
+    /* hide after a short pause, so a quick scroll past the real buttons does not make it flicker */
+    else hideT = setTimeout(function () { bar.classList.remove('on'); H.classList.remove('mfc-bar-on'); }, 180);
   }
+  var hideT = 0;
   window.addEventListener('scroll', paint, { passive: true });
 
 

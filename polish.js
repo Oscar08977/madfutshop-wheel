@@ -27,6 +27,12 @@
     /* product page */
     '#ecwid_body .product-details__product-description .mfdz-hero{display:none!important}',
     'html.mf-satc-on body{padding-bottom:96px!important}',
+    /* SBC page on phones: the chat keeps the same 'Need help?' pill as every other page, not the old edge tab */
+    '@media (max-width:1024px){html.mfsx-pg.mfq-help #mfq{inset:auto 16px var(--mfq-tab-bottom,16px) auto!important}' +
+    'html.mfsx-pg.mfq-help #mfq .mfq-launch{width:auto;height:44px;border-radius:999px;padding:2px;animation:mfqGlow 3.2s ease-in-out infinite}' +
+    'html.mfsx-pg.mfq-help #mfq .mfq-launch-in{border-radius:999px}html.mfsx-pg.mfq-help #mfq .mfq-launch:hover{transform:translateY(-2px)}}',
+    /* info pages (How This Works etc.): no rubber-band over-scroll past the header and footer */
+    'html.mfinfo-pg,html.mfinfo-pg body,html:has(#mfi-bg),html:has(#mfi-bg) body{overscroll-behavior-y:none}',
     /* 404 */
     'html.mf-404 body{background:#0f0b24!important}',
     '#mf404{max-width:560px;margin:40px auto 60px;padding:30px 22px;border-radius:26px;text-align:center;border:1px solid rgba(255,255,255,.08);background:linear-gradient(165deg,rgba(40,31,96,.6),rgba(17,13,44,.85));box-shadow:0 30px 60px -30px rgba(0,0,0,.9);font-family:system-ui,sans-serif}',
