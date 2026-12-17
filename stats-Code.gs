@@ -1,289 +1,525 @@
 /**
- * MadFutShop Pack Stats
- * Receives pack-opening events from madfutshop.com/packs and keeps live totals.
- * Tabs: Totals (live numbers), Daily (per-day), Top Players (most packed), Log (every pack).
- * Events sent from the hidden preview link are marked TEST in the Log and go into separate test totals (doGet?test=1).
+ * MadFutShop Pack Stats v6 (launch-ready)
+ * Backend for madfutshop.com/packs. Tabs: Totals, Daily, Top Players, Log, Exclusives, Pulls, Players, Cards, State.
+ *
+ * How it works
+ *  - The page sends pack events in batches (one request per ~10 packs or every 15 s). Each batch is parked in the
+ *    script cache in a few milliseconds, then folded into the sheet at most once every 45 s ("flush").
+ *  - Stats, leaderboards and lists are served from ready-made snapshots, so a visitor request never reads the whole sheet.
+ *  - Store Exclusives are decided HERE, not on the phone: the page asks for "tickets" (one per pack); the server rolls
+ *    each ticket, enforces the global limits and returns a signed claim code. Codes that weren't issued here are fake.
+ *    A ticket's prize is reserved for 90 min; if that pack is never opened, the prize goes back into the pool.
+ *  - Cards added to the basket get a signed pull code (MFP-XXXXXX). Check codes from an order with ?v=CODE1,CODE2.
+ *  - Events from the preview link are TEST and go to separate "(test)" tabs and counters.
  */
 var SH = SpreadsheetApp.getActiveSpreadsheet();
 var P = PropertiesService.getScriptProperties();
-var SHARDS = 16;
-// MadFut Store Exclusives: id -> [name, limit]. Must match SHOP in packs.js.
+var C = CacheService.getScriptCache();
+// MadFut Store Exclusives: id -> [name, limit, chance per pack]. Must match SHOP in packs.js.
 var EXL = {
-  year: ['Whole Shop For A Year', 1], pick91: ['Free 91+ Of Your Choice', 10], ubt: ['Unlimited Bot Trades', 12],
-  upk: ['Unlimited Packs', 12], cr10: ['£10 Store Credit', 25], bt25: ['25 Free Bot Trades', 80],
-  bt5: ['5 Free Bot Trades', 100], d25: ['25% Discount', 20], d10: ['10% Discount', 50]
+  year: ['Whole Shop For A Year', 1, 1 / 100000], pick91: ['Free 91+ Of Your Choice', 10, 1 / 8000],
+  ubt: ['Unlimited Bot Trades', 12, 1 / 5000], upk: ['Unlimited Packs', 12, 1 / 5000],
+  cr10: ['£10 Store Credit', 25, 1 / 2500], bt25: ['25 Free Bot Trades', 80, 1 / 1500],
+  d25: ['25% Discount', 20, 1 / 1200], bt5: ['5 Free Bot Trades', 100, 1 / 600], d10: ['10% Discount', 50, 1 / 400]
 };
+var DISC = 0.2;
+var TTL = 21600;              // cache lifetime (max 6 h)
+var FLUSH_MS = 45000;         // fold queued events into the sheet at most this often
+var EXPIRE_MS = 90 * 60000;   // unopened Exclusive tickets go back into the pool after this
+var TK_HOUR = 900, TK_DAY = 6000;   // max packs (tickets) per player per hour / day
+var PSH = 256;                // "me" rank shards in cache
+var LBS = { today: 9, week: 12, day: 10, spent: 3, walk: 4, best: 6, ex: 5 };  // player row column per board
+var PH = ['Player ID', 'Name', 'Packs', 'Spent (£)', 'Walkouts', 'Exclusives', 'Best score', 'Best pull', 'Day', 'Packs that day', 'Record day', 'Week', 'Packs that week', 'First seen', 'Last seen'];
 
+// ---------------------------------------------------------------- web endpoints
 function doGet(e) {
-  var pf = e && e.parameter && e.parameter.test ? 't_' : '';
-  if (e && e.parameter && e.parameter.lb) {
-    var bc = CacheService.getScriptCache(), bk = 'lb' + pf, bh = bc.get(bk), base = bh ? JSON.parse(bh) : null;
-    if (!base) { base = lb_(pf); bc.put(bk, JSON.stringify(base), 15); }
-    var me = e.parameter.pid ? meOf_(pf, String(e.parameter.pid).slice(0, 24)) : null;
-    base.me = me;
-    return ContentService.createTextOutput(JSON.stringify(base)).setMimeType(ContentService.MimeType.JSON);
+  var q = (e && e.parameter) || {}, pf = q.test ? 't_' : '';
+  try {
+    if (q.tk) return json_(tickets_(q, pf));
+    if (q.sg) return json_(sign_(q, pf));
+    if (q.v) return verifyPage_(String(q.v));
+    if (q.lb) {
+      var lb = JSON.parse(snap_(pf, 'lb') || 'null') || emptyLb_();
+      lb.me = q.pid ? me_(pf, cleanPid_(q.pid)) : null;
+      return json_(lb);
+    }
+    if (q.list) return text_(snap_(pf, 'list') || '{"top":[],"best":[]}');
+    return text_(snap_(pf, 'tot') || JSON.stringify(emptyTot_(pf)));
+  } catch (err) {
+    return json_({ ok: false, err: String(err) });
   }
-  if (e && e.parameter && e.parameter.list) {
-    var lc = CacheService.getScriptCache(), lk = 'list' + pf, lh = lc.get(lk);
-    if (lh) return ContentService.createTextOutput(lh).setMimeType(ContentService.MimeType.JSON);
-    var lo = JSON.stringify(lists_(pf));
-    lc.put(lk, lo, 20);
-    return ContentService.createTextOutput(lo).setMimeType(ContentService.MimeType.JSON);
-  }
-  var c = CacheService.getScriptCache(), k = 'tot' + pf, hit = c.get(k);
-  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
-  var out = JSON.stringify(totals_(pf));
-  c.put(k, out, 4);
-  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
 }
 
 function doPost(e) {
+  var d;
+  try { d = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (x) { return json_({ ok: false }); }
+  var pf = d.test ? 't_' : '', b = batch_(d), ok = true;
+  if (b) ok = enqueue_(pf, b);
+  try { maybeFlush_(pf); } catch (x) { console.error(x); }
+  return json_({ ok: ok });
+}
+
+// ---------------------------------------------------------------- queue
+/** Normalise a batch (or a single event from an older page) into {p, n, e:[...]}. Never trusts Exclusives sent by the page. */
+function batch_(d) {
+  var pid = cleanPid_(d.p || d.pid), name = String(d.n || d.name || '').slice(0, 24), ev = [];
+  var list = d.t === 'b' ? (d.e || []) : [d];
+  list.slice(0, 40).forEach(function (x) {
+    if (!x) return;
+    var at = Math.min(+x.at || Date.now(), Date.now());
+    if (x.t === 'o' || x.t === 'open') {
+      var cards = (x.c || x.cards || []).slice(0, 9).filter(function (c) { return c && typeof c[0] === 'string' && c[1] >= 40 && c[1] <= 99; })
+        .map(function (c) { return [String(c[0]).slice(0, 40), +c[1], c[2] === 'sp' || c[2] === 'pr' ? c[2] : 'g', Math.min(Math.max(+c[3] || 0, 0), 7), String(c[4] || 'Gold').slice(0, 24)]; });
+      if (cards.length) ev.push({ t: 'o', at: at, k: String(x.k || x.pack || '').slice(0, 30), c: cards, x: x.x ? String(x.x).slice(0, 40) : '' });
+    } else if (x.t === 'a' || x.t === 'add') {
+      ev.push({ t: 'a', at: at, n: Math.min(Math.max(+x.n || 0, 0), 9), v: Math.min(Math.max(+x.v || 0, 0), 60) });
+    } else if (x.t === 'n' || x.t === 'name') {
+      ev.push({ t: 'n', at: at });
+    }
+  });
+  return ev.length ? { p: pid, n: name, e: ev } : null;
+}
+
+function enqueue_(pf, b) {
+  var s = JSON.stringify(b);
+  if (s.length > 95000) return false;
   var lock = LockService.getScriptLock();
-  try { lock.waitLock(20000); } catch (err) { return json_({ ok: false }); }
+  if (!lock.tryLock(5000)) return false;
   try {
-    var d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    if (d.t === 'open') open_(d);
-    else if (d.t === 'add') add_(d);
-    else if (d.t === 'name') player_(d, function (r) {});
-    return json_({ ok: true });
-  } catch (err) {
-    return json_({ ok: false, err: String(err) });
-  } finally {
-    lock.releaseLock();
-  }
+    var i = (+C.get(pf + 'qi') || 0) + 1;
+    C.put(pf + 'q' + i, s, TTL);
+    C.put(pf + 'qi', String(i), TTL);
+    return true;
+  } finally { lock.releaseLock(); }
 }
 
-function open_(d) {
-  var cards = (d.cards || []).slice(0, 9).filter(function (c) {
-    return c && typeof c[0] === 'string' && c[1] >= 40 && c[1] <= 99;
-  });
-  if (!cards.length) return;
-  var value = 0, walk = 0, sp = 0, pr = 0, best = null;
-  cards.forEach(function (c) {
-    var price = Math.min(Math.max(+c[3] || 0, 0), 7);
-    value += price;
-    if (c[1] >= 91) walk++;
-    if (c[2] === 'sp') sp++;
-    if (c[2] === 'pr') pr++;
-    var score = c[1] + (c[2] === 'sp' ? 20 : c[2] === 'pr' ? 10 : 0);
-    if (!best || score > best.score) best = { n: c[0], r: c[1], s: c[4] || '', score: score };
-  });
-  var now = new Date();
-  var test = !!d.test;
-  if (d.ex && d.ex.id && EXL[d.ex.id]) ex_(d.ex, test, now, d.pack || '');
-  log_().appendRow([now, test ? 'TEST' : 'LIVE', d.pack || '', cards.length, round_(value),
-    best ? best.n + ' ' + best.r : '', cards.map(function (c) { return c[0] + ' ' + c[1]; }).join(', ')]);
-  var pf = test ? 't_' : '';
-  inc_(pf + 'packs', 1); inc_(pf + 'cards', cards.length); inc_(pf + 'value', value);
-  inc_(pf + 'walkouts', walk); inc_(pf + 'untradeables', sp); inc_(pf + 'promos', pr);
+function maybeFlush_(pf) {
+  if (Date.now() - (+C.get(pf + 'ft') || 0) < FLUSH_MS) return;
+  flush_(pf, false);
+}
 
-  if (best) {
-    var bl = JSON.parse(P.getProperty(pf + 'bests') || '[]'), bk = best.n + '|' + best.r + '|' + best.s;
-    var have = bl.filter(function (b) { return b.n + '|' + b.r + '|' + b.s === bk; })[0];
-    if (have) { have.c = (have.c || 1) + 1; }
-    else if (bl.length < 15 || best.score > bl[bl.length - 1].score) bl.push({ n: best.n, r: best.r, s: best.s, score: best.score, at: now.toISOString(), c: 1 });
-    bl.sort(function (a, b) { return b.score - a.score || (a.at < b.at ? 1 : -1); });
-    P.setProperty(pf + 'bests', JSON.stringify(bl.slice(0, 15)));
+/** Fold every queued batch into the sheet, release expired Exclusive tickets, rebuild the snapshots. */
+function flush_(pf, force) {
+  var lock = LockService.getScriptLock(), from, to;
+  if (!lock.tryLock(3000)) return;
+  try {
+    if (C.get(pf + 'fl')) return;
+    if (!force && Date.now() - (+C.get(pf + 'ft') || 0) < FLUSH_MS) return;
+    to = +C.get(pf + 'qi') || 0; from = +C.get(pf + 'qf') || 0;
+    if (to < from) from = 0;                       // queue counter was reset
+    if (to - from > 1500) to = from + 1500;        // cap per run; the rest goes next time
+    C.put(pf + 'fl', '1', 300); C.put(pf + 'ft', String(Date.now()), TTL); C.put(pf + 'qf', String(to), TTL);
+  } finally { lock.releaseLock(); }
+  try { process_(pf, from, to); } finally { C.remove(pf + 'fl'); }
+}
+
+function process_(pf, from, to) {
+  var test = !!pf, now = new Date(), keys = [], batches = [];
+  for (var i = from + 1; i <= to; i++) keys.push(pf + 'q' + i);
+  for (var j = 0; j < keys.length; j += 100) {
+    var got = C.getAll(keys.slice(j, j + 100));
+    Object.keys(got).forEach(function (k) { try { batches.push(JSON.parse(got[k])); } catch (x) {} });
   }
-  var bestEver = JSON.parse(P.getProperty(pf + 'best') || 'null');
-  if (best && (!bestEver || best.score > bestEver.score)) {
-    P.setProperty(pf + 'best', JSON.stringify({ n: best.n, r: best.r, s: best.s, score: best.score, at: now.toISOString() }));
+  var st = state_(), T = st[pf + 'T'] || emptyT_(), bests = st[pf + 'bests'] || [], bestEver = st[pf + 'best'] || null;
+  var pt = tab_(test ? 'Players (test)' : 'Players', PH), pv = rows_(pt, PH.length), pmap = {};
+  pv.forEach(function (r, ix) { pmap[r[0]] = ix; });
+  var ct = tab_(test ? 'Cards (test)' : 'Cards', ['Player', 'Rating', 'Card type', 'Times packed']), cv = rows_(ct, 4), cmap = {};
+  cv.forEach(function (r, ix) { cmap[r[0] + '|' + r[1] + '|' + r[2]] = ix; });
+  var logRows = [], confirm = [], daily = {}, dk = pk_(dayKey_(now)), wk = pk_(weekKey_(now));
+
+  function player(pid, name) {
+    if (!pid) return null;
+    var ix = pmap[pid];
+    if (ix === undefined) {
+      if (!name) return null;
+      pv.push([pid, name, 0, 0, 0, 0, 0, '', '', 0, 0, '', 0, now, now]); ix = pmap[pid] = pv.length - 1;
+    }
+    var r = pv[ix];
+    if (name) r[1] = name;
+    r[14] = now;
+    return r;
   }
 
-  var top = JSON.parse(P.getProperty(pf + 'top') || 'null');
-  var byShard = {};
-  cards.forEach(function (c) {
-    var k = c[0] + '|' + c[1] + '|' + (c[4] || 'Gold');
-    var sh = shard_(k);
-    (byShard[sh] = byShard[sh] || []).push(k);
-  });
-  Object.keys(byShard).forEach(function (sh) {
-    var m = JSON.parse(P.getProperty(pf + 'pc' + sh) || '{}');
-    byShard[sh].forEach(function (k) {
-      m[k] = (m[k] || 0) + 1;
-      if (!top || m[k] > top.c) top = { k: k, c: m[k] };
+  batches.forEach(function (b) {
+    var name = nameOk_(b.n) ? cleanName_(b.n) : '', pid = b.p;
+    (b.e || []).forEach(function (x) {
+      if (x.t === 'o') {
+        var value = 0, walk = 0, sp = 0, pr = 0, best = null;
+        x.c.forEach(function (c) {
+          value += c[3]; if (c[1] >= 91) walk++; if (c[2] === 'sp') sp++; if (c[2] === 'pr') pr++;
+          var score = c[1] + (c[2] === 'sp' ? 20 : c[2] === 'pr' ? 10 : 0);
+          if (!best || score > best.score) best = { n: c[0], r: c[1], s: c[4], score: score };
+          var ck = c[0] + '|' + c[1] + '|' + c[4];
+          if (cmap[ck] === undefined) { cv.push([c[0], c[1], c[4], 0]); cmap[ck] = cv.length - 1; }
+          cv[cmap[ck]][3]++;
+        });
+        T.packs++; T.cards += x.c.length; T.value = round_(T.value + value); T.walkouts += walk; T.untradeables += sp; T.promos += pr;
+        var d = dayKey_(new Date(x.at)); daily[d] = daily[d] || [0, 0, 0]; daily[d][0]++; daily[d][1] += x.c.length; daily[d][2] += value;
+        if (!test || logRows.length < 300) logRows.push([new Date(x.at), test ? 'TEST' : 'LIVE', x.k, x.c.length, round_(value), best.n + ' ' + best.r, x.c.map(function (c) { return c[0] + ' ' + c[1]; }).join(', ')]);
+        var bk = best.n + '|' + best.r + '|' + best.s, have = bests.filter(function (q) { return q.n + '|' + q.r + '|' + q.s === bk; })[0];
+        if (have) have.c = (have.c || 1) + 1;
+        else if (bests.length < 15 || best.score > bests[bests.length - 1].score) bests.push({ n: best.n, r: best.r, s: best.s, score: best.score, at: new Date(x.at).toISOString(), c: 1 });
+        bests.sort(function (a, c) { return c.score - a.score || (a.at < c.at ? 1 : -1); }); bests = bests.slice(0, 15);
+        if (!bestEver || best.score > bestEver.score) bestEver = { n: best.n, r: best.r, s: best.s, score: best.score, at: new Date(x.at).toISOString() };
+        if (x.x) confirm.push({ code: x.x, pid: pid, pack: x.k });
+        var r = player(pid, name);
+        if (r) {
+          if (String(r[11]) !== wk) { r[11] = wk; r[12] = 0; }
+          r[12]++; r[2]++; r[4] += walk; if (x.x) r[5]++;
+          if (best.score > r[6]) { r[6] = best.score; r[7] = best.n + ' ' + best.r + (best.s && best.s !== 'Gold' ? ' (' + best.s + ')' : ''); }
+          if (String(r[8]) !== dk) { r[8] = dk; r[9] = 0; }
+          r[9]++; if (r[9] > r[10]) r[10] = r[9];
+        }
+      } else if (x.t === 'a') {
+        if (!x.n) return;
+        T.added += x.n; T.addedValue = round_(T.addedValue + x.v);
+        var ra = player(pid, name); if (ra) ra[3] = round_(+ra[3] + x.v);
+      } else if (x.t === 'n') {
+        player(pid, name);
+      } else if (x.t === 'g') {
+        T.signed = (T.signed || 0) + 1;
+      }
     });
-    P.setProperty(pf + 'pc' + sh, JSON.stringify(m));
   });
-  P.setProperty(pf + 'top', JSON.stringify(top));
-  CacheService.getScriptCache().remove('tot' + pf);
-  var exN = d.ex && d.ex.id && EXL[d.ex.id] ? 1 : 0;
-  player_(d, function (r) {
-    var day = dayKey_(now), wk = weekKey_(now);
-    if (r[10] !== wk) { r[10] = wk; r[11] = 0; }
-    r[11]++;
-    r[1]++; r[3] += walk; r[4] += exN;
-    if (best && best.score > r[5]) { r[5] = best.score; r[6] = best.n + ' ' + best.r + (best.s && best.s !== 'Gold' ? ' (' + best.s + ')' : ''); }
-    if (r[7] !== day) { r[7] = day; r[8] = 0; }
-    r[8]++; if (r[8] > r[9]) r[9] = r[8];
-  });
-  if (test) return;
 
-  daily_(now, cards.length, value);
-  writeTotals_();
-  var n = +P.getProperty('packs') || 0;
-  if (n % 25 === 1) writeTopPlayers_();
-}
+  // pull codes signed since the last flush
+  var pulls = JSON.parse(C.get(pf + 'pulls') || '[]');
+  if (pulls.length) { C.remove(pf + 'pulls'); }
+  // Store Exclusives: confirm opened tickets, release expired ones
+  var exUpd = exSettle_(pf, confirm);
 
-function ex_(x, test, now, pack) {
-  var pf = test ? 't_' : '', k = pf + 'ex_' + x.id, n = +P.getProperty(k) || 0, lim = EXL[x.id][1];
-  var ok = n < lim;
-  if (ok) P.setProperty(k, String(n + 1));
-  exTab_().appendRow([now, test ? 'TEST' : 'LIVE', EXL[x.id][0], String(x.code || '').slice(0, 40), pack,
-    ok ? (n + 1) + ' of ' + lim : 'OVER LIMIT (not valid)', '']);
-}
-function exTab_() { return tab_('Exclusives', ['Time', 'Mode', 'Exclusive', 'Claim code', 'Pack', 'Number', 'Claimed?']); }
-
-function add_(d) {
-  var pf = d.test ? 't_' : '';
-  var n = Math.min(Math.max(+d.n || 0, 0), 9);
-  var v = Math.min(Math.max(+d.v || 0, 0), 60);
-  if (!n) return;
-  inc_(pf + 'added', n); inc_(pf + 'addedValue', v);
-  player_(d, function (r) { r[2] = round_(r[2] + v); });
-  CacheService.getScriptCache().remove('tot' + pf);
-  if (!d.test) writeTotals_();
-}
-
-function totals_(pf) {
-  pf = pf || '';
-  var top = JSON.parse(P.getProperty(pf + 'top') || 'null');
-  var best = JSON.parse(P.getProperty(pf + 'best') || 'null');
-  var tp = top ? top.k.split('|') : null;
-  return {
-    packs: +P.getProperty(pf + 'packs') || 0,
-    cards: +P.getProperty(pf + 'cards') || 0,
-    value: round_(+P.getProperty(pf + 'value') || 0),
-    walkouts: +P.getProperty(pf + 'walkouts') || 0,
-    untradeables: +P.getProperty(pf + 'untradeables') || 0,
-    promos: +P.getProperty(pf + 'promos') || 0,
-    added: +P.getProperty(pf + 'added') || 0,
-    top: tp ? { n: tp[0], r: +tp[1], s: tp[2], c: top.c } : null,
-    best: best ? { n: best.n, r: best.r, s: best.s } : null,
-    ex: Object.keys(EXL).reduce(function (o, id) { o[id] = +P.getProperty(pf + 'ex_' + id) || 0; return o; }, {}),
-    updated: new Date().toISOString()
-  };
-}
-
-function lists_(pf) {
-  var all = [];
-  for (var i = 0; i < SHARDS; i++) {
-    var m = JSON.parse(P.getProperty(pf + 'pc' + i) || '{}');
-    Object.keys(m).forEach(function (k) { var q = k.split('|'); all.push([q[0], +q[1], q[2], m[k]]); });
+  // ---- write sheet
+  if (pv.length) pt.getRange(2, 1, pv.length, PH.length).setValues(pv);
+  if (cv.length) ct.getRange(2, 1, cv.length, 4).setValues(cv);
+  if (logRows.length) {
+    var lt = log_();
+    lt.getRange(lt.getLastRow() + 1, 1, logRows.length, 7).setValues(logRows);
+    if (lt.getLastRow() > 150000) lt.deleteRows(2, 50000);
   }
-  all.sort(function (a, b) { return b[3] - a[3] || b[1] - a[1]; });
-  var bl = JSON.parse(P.getProperty(pf + 'bests') || '[]');
-  if (!bl.length) { var b1 = JSON.parse(P.getProperty(pf + 'best') || 'null'); if (b1) bl = [b1]; }
-  return { top: all.slice(0, 20), best: bl.map(function (b) { return [b.n, b.r, b.s, b.c || 1, b.at || '']; }), updated: new Date().toISOString() };
+  if (pulls.length) { var pl = tab_(test ? 'Pulls (test)' : 'Pulls', ['Time', 'Pull code', 'Card', 'Price paid (£)', 'Player ID']); pl.getRange(pl.getLastRow() + 1, 1, pulls.length, 5).setValues(pulls.map(function (p) { return [new Date(p[0]), p[1], p[2], p[3], p[4]]; })); }
+  if (exUpd.length) {
+    var xt = exTab_();
+    exUpd.forEach(function (u) {
+      var f = xt.createTextFinder(u.code).matchEntireCell(true).findNext();
+      if (f) { var row = f.getRow(); xt.getRange(row, 8).setValue(u.status); if (u.pack) xt.getRange(row, 5).setValue(u.pack); if (u.number) xt.getRange(row, 6).setValue(u.number); }
+    });
+  }
+  if (!test) Object.keys(daily).forEach(function (d) { daily_(d, daily[d]); });
+
+  // ---- snapshots
+  var exc = JSON.parse(P.getProperty(pf + 'exc') || '{}');
+  var top = cv.length ? cv.reduce(function (a, r) { return !a || r[3] > a[3] ? r : a; }, null) : null;
+  var tot = {
+    packs: T.packs, cards: T.cards, value: round_(T.value), walkouts: T.walkouts, untradeables: T.untradeables, promos: T.promos, added: T.added,
+    top: top ? { n: top[0], r: +top[1], s: top[2], c: top[3] } : null, best: bestEver ? { n: bestEver.n, r: bestEver.r, s: bestEver.s } : null,
+    ex: Object.keys(EXL).reduce(function (o, id) { o[id] = +exc[id] || 0; return o; }, {}), updated: now.toISOString()
+  };
+  var cl = cv.slice().sort(function (a, b) { return b[3] - a[3] || b[1] - a[1]; });
+  var list = { top: cl.slice(0, 20).map(function (r) { return [r[0], +r[1], r[2], r[3]]; }), best: bests.map(function (b) { return [b.n, b.r, b.s, b.c || 1, b.at || '']; }), updated: now.toISOString() };
+  var lb = boards_(pv, dk, wk, pf);
+  var put = {}; put[pf + 's_tot'] = JSON.stringify(tot); put[pf + 's_list'] = JSON.stringify(list); put[pf + 's_lb'] = JSON.stringify(lb.lb);
+  Object.keys(lb.me).forEach(function (sh) { var js = JSON.stringify(lb.me[sh]); if (js.length < 99000) put[pf + 'me' + sh] = js; });
+  putMany_(put, TTL);
+  saveState_(pf, { T: T, bests: bests, best: bestEver, s_tot: tot, s_list: list, s_lb: lb.lb });
+  if (!test) { writeTotals_(tot, T, lb.lb); writeTopPlayers_(cl); }
 }
 
-var PSH = 32;
-function weekKey_(now) { var u = +Utilities.formatDate(now, 'Europe/London', 'u'); return Utilities.formatDate(new Date(now.getTime() - (u - 1) * 86400000), 'Europe/London', 'yyyy-MM-dd'); }
-function dayKey_(now) { return Utilities.formatDate(now, 'Europe/London', 'yyyy-MM-dd'); }
-function cleanName_(n) { n = String(n || '').replace(/[^A-Za-z0-9 _.@\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20); return n.replace(/@/g, '').length >= 2 ? n : ''; }
-// player record: [name, packs, addedValue, walkouts, exclusives, bestScore, bestLabel, day, dayPacks, maxDayPacks, week, weekPacks]
-function player_(d, fn) {
-  var pid = String(d.pid || '').replace(/[^a-z0-9]/gi, '').slice(0, 24), name = cleanName_(d.name);
-  if (!pid || !name) return;
-  var pf = d.test ? 't_' : '', k = pf + 'pl' + shard32_(pid), m = JSON.parse(P.getProperty(k) || '{}');
-  var r = m[pid] || [name, 0, 0, 0, 0, 0, '', '', 0, 0, '', 0];
-  if (r.length < 12) { r[10] = ''; r[11] = 0; }
-  r[0] = name; fn(r); m[pid] = r;
-  P.setProperty(k, JSON.stringify(m));
-  CacheService.getScriptCache().remove('lb' + pf);
-}
-function shard32_(k) { var h = 0; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return h % PSH; }
-function allPlayers_(pf) {
-  var out = [];
-  for (var i = 0; i < PSH; i++) { var m = JSON.parse(P.getProperty(pf + 'pl' + i) || '{}'); Object.keys(m).forEach(function (id) { out.push([id].concat(m[id])); }); }
-  return out;
-}
-var LBS = { today: 9, week: 12, day: 10, spent: 3, walk: 4, best: 6, ex: 5 };
-function cur_(pf, p, b) { var now = new Date(); return b === 'today' ? (p[8] === dayKey_(now) ? p[9] : 0) : b === 'week' ? (p[11] === weekKey_(now) ? p[12] : 0) : p[LBS[b]]; }
-function lb_(pf) {
-  var all = allPlayers_(pf), res = { players: all.length, updated: new Date().toISOString() };
-  var now = new Date(), wk = weekKey_(now), dk = dayKey_(now);
-  all.forEach(function (p) { if (p[8] !== dk) p[9] = 0; if (p[11] !== wk) p[12] = 0; });
+/** Leaderboards (top 10 per board) plus each named player's own rank, sharded for the cache. */
+function boards_(pv, dk, wk, pf) {
+  var res = { players: pv.length, updated: new Date().toISOString() }, me = {};
+  var cur = pv.map(function (r) {
+    var x = r.slice();
+    if (String(x[8]) !== dk) x[9] = 0;
+    if (String(x[11]) !== wk) x[12] = 0;
+    return x;
+  });
+  var sorted = {};
   Object.keys(LBS).forEach(function (b) {
     var i = LBS[b];
-    res[b] = all.filter(function (p) { return p[i] > 0; }).sort(function (a, c) { return c[i] - a[i] || c[2] - a[2]; }).slice(0, 10)
-      .map(function (p) { return [p[1], b === 'best' ? p[7] : p[i], p[0].slice(-6)]; });
+    var list = cur.filter(function (p) { return +p[i] > 0; }).sort(function (a, c) { return c[i] - a[i] || c[2] - a[2]; });
+    res[b] = list.slice(0, 10).map(function (p) { return [p[1], b === 'best' ? p[7] : +p[i], String(p[0]).slice(-6)]; });
+    sorted[b] = list.map(function (p) { return +p[i]; });   // descending
   });
-  return res;
+  cur.forEach(function (p) {
+    var m = { name: p[1], tag: String(p[0]).slice(-6) };
+    Object.keys(LBS).forEach(function (b) {
+      var v = +p[LBS[b]];
+      m[b] = [b === 'best' ? p[7] : v, v > 0 ? 1 + countAbove_(sorted[b], v) : 0];
+    });
+    var sh = shard_(String(p[0]), PSH);
+    (me[sh] = me[sh] || {})[p[0]] = m;
+  });
+  return { lb: res, me: me };
 }
-function meOf_(pf, pid) {
-  pid = pid.replace(/[^a-z0-9]/gi, '');
-  var m = JSON.parse(P.getProperty(pf + 'pl' + shard32_(pid)) || '{}'), r = m[pid];
-  if (!r) return null;
-  var all = allPlayers_(pf), me = { name: r[0], tag: pid.slice(-6) }, now = new Date(), wk = weekKey_(now), dk = dayKey_(now);
-  all.forEach(function (p) { if (p[8] !== dk) p[9] = 0; if (p[11] !== wk) p[12] = 0; });
-  r = r.slice(); if (r[7] !== dk) r[8] = 0; if (r[10] !== wk) r[11] = 0;
-  Object.keys(LBS).forEach(function (b) {
-    var i = LBS[b] - 1, v = r[i];
-    me[b] = [b === 'best' ? r[6] : v, v > 0 ? 1 + all.filter(function (p) { return p[i + 1] > v; }).length : 0];
-  });
-  return me;
+function countAbove_(desc, v) { var lo = 0, hi = desc.length; while (lo < hi) { var mid = (lo + hi) >> 1; if (desc[mid] > v) lo = mid + 1; else hi = mid; } return lo; }
+function me_(pf, pid) {
+  if (!pid) return null;
+  var m = JSON.parse(C.get(pf + 'me' + shard_(pid, PSH)) || '{}');
+  return m[pid] || null;
 }
 
-function lbTop_(b) { try { var x = lb_('')[b] || []; return x.slice(0, 3).map(function (p, i) { return '#' + (i + 1) + ' ' + p[0] + ' (' + p[1] + ' packs)'; }).join('   '); } catch (e) { return ''; } }
+// ---------------------------------------------------------------- Store Exclusives
+/** One ticket per pack. The server rolls the Exclusive chance for each ticket and enforces the global limits. */
+function tickets_(q, pf) {
+  var pid = cleanPid_(q.pid);
+  if (!pid) return { tk: [] };
+  var n = Math.min(Math.max(+q.n || 10, 1), 12), now = new Date();
+  var kh = pf + 'rh' + pid + Math.floor(now.getTime() / 3600000), kd = pf + 'rd' + pid + dayKey_(now);
+  var got = C.getAll([kh, kd]), h = +got[kh] || 0, d = +got[kd] || 0;
+  if (h + n > TK_HOUR || d + n > TK_DAY) return { tk: [], slow: 1 };
+  var put = {}; put[kh] = String(h + n); put[kd] = String(d + n); C.putAll(put, TTL);
+  var out = [], ids = Object.keys(EXL);
+  for (var i = 0; i < n; i++) {
+    var x = null;
+    if (q.force && pf && i === 0) x = issue_(pf, pid, q.force === 'year' ? 'year' : ids[1 + Math.floor(Math.random() * (ids.length - 1))], d + n, true);
+    else {
+      var r = Math.random();
+      for (var k = 0; k < ids.length; k++) { if ((r -= EXL[ids[k]][2]) <= 0) { x = issue_(pf, pid, ids[k], d + n, false); break; } }
+    }
+    out.push(x || 0);
+  }
+  return { tk: out };
+}
 
-function writeTotals_() {
-  var t = totals_();
+function issue_(pf, pid, id, reqs, forced) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(8000)) return null;
+  try {
+    var exc = JSON.parse(P.getProperty(pf + 'exc') || '{}'), n = +exc[id] || 0, lim = EXL[id][1];
+    if (n >= lim) return null;                     // sold out: this pack simply doesn't get it
+    var t = Date.now(), code = exCode_(pf, id, n + 1, pid, t);
+    P.setProperty('R|' + pf + code, JSON.stringify({ i: id, t: t, p: pid }));   // reservation, one small entry each
+    exc[id] = n + 1; P.setProperty(pf + 'exc', JSON.stringify(exc));
+    exTab_().appendRow([new Date(t), pf ? 'TEST' : 'LIVE', EXL[id][0], code, '', (n + 1) + ' of ' + lim, '', 'Reserved, pack not opened yet', pid, reqs + (forced ? ' (forced)' : '')]);
+    return { id: id, code: code, no: n + 1, lim: lim };
+  } finally { lock.releaseLock(); }
+}
+
+/** Mark opened tickets as packed; put tickets that were never opened back into the pool. */
+function exSettle_(pf, confirm) {
+  var upd = [], lock = LockService.getScriptLock();
+  if (!lock.tryLock(8000)) return upd;
+  try {
+    var all = P.getProperties(), pre = 'R|' + pf, now = Date.now(), exc = null;
+    Object.keys(all).forEach(function (k) {
+      if (k.indexOf(pre) !== 0 || (pf === '' && k.indexOf('R|t_') === 0)) return;
+      var r; try { r = JSON.parse(all[k]); } catch (x) { P.deleteProperty(k); return; }
+      var code = k.slice(pre.length);
+      var hit = confirm.filter(function (c) { return c.code === code && (!c.pid || c.pid === r.p); })[0];
+      if (hit) { upd.push({ code: code, status: 'PACKED ✓ valid', pack: hit.pack }); P.deleteProperty(k); return; }
+      if (now - r.t > EXPIRE_MS) {
+        exc = exc || JSON.parse(all[pf + 'exc'] || '{}'); exc[r.i] = Math.max(0, (+exc[r.i] || 0) - 1);
+        upd.push({ code: code, status: 'Expired, pack never opened (back in the pool)', number: 'not valid' }); P.deleteProperty(k);
+      }
+    });
+    if (exc) P.setProperty(pf + 'exc', JSON.stringify(exc));
+  } finally { lock.releaseLock(); }
+  return upd;
+}
+
+function exCode_(pf, id, no, pid, t) {
+  var sig = sig_([pf, id, no, pid, t].join('|'));
+  return 'MFX-' + (pf ? 'TEST-' : '') + id.toUpperCase() + '-' + ('00' + no).slice(-3) + '-' + sig;
+}
+
+// ---------------------------------------------------------------- basket pull codes
+/** Price check + signed code for each card added to the basket. c = JSON [[label, rating, type, setId, price], ...] */
+function sign_(q, pf) {
+  var pid = cleanPid_(q.pid), list;
+  try { list = JSON.parse(q.c || '[]').slice(0, 9); } catch (x) { return { ok: false }; }
+  if (!pid || !list.length) return { ok: false };
+  var kd = pf + 'sd' + pid + dayKey_(new Date()), used = +C.get(kd) || 0;
+  var packs = +C.get(pf + 'rd' + pid + dayKey_(new Date())) || 0;
+  if (used + list.length > packs * 9 + 18) return { ok: false, slow: 1 };
+  C.put(kd, String(used + list.length), TTL);
+  var out = [], rows = [], t = Date.now();
+  list.forEach(function (c) {
+    var label = String(c[0] || '').slice(0, 80), r = +c[1], exp = price_(r, String(c[2] || ''), String(c[3] || ''));
+    if (!label || !(r >= 40 && r <= 99) || Math.abs(exp - (+c[4] || 0)) > 0.001) { out.push(0); return; }
+    var paid = Math.round(exp * (1 - DISC) * 100) / 100, code = 'MFP-' + sig_([pf, label, paid, pid, t, out.length].join('|'));
+    out.push({ code: code, price: paid });
+    rows.push([t, code, label, paid, pid]);
+  });
+  if (rows.length) {
+    var lock = LockService.getScriptLock();
+    if (!lock.tryLock(5000)) return { ok: false };
+    try { var p = JSON.parse(C.get(pf + 'pulls') || '[]'); C.put(pf + 'pulls', JSON.stringify(p.concat(rows).slice(-400)), TTL); }
+    finally { lock.releaseLock(); }
+    enqueue_(pf, { p: pid, n: '', e: [{ t: 'g', at: t }] });
+  }
+  return { ok: true, c: out };
+}
+/** Shop price of a pulled card (same rules as priceOf in packs.js). */
+function price_(r, ty, set) {
+  if (ty === 'sp') return 7;
+  if (ty === 'pr') return set === 'icons' || set === 'futicon' ? 2 : (set === 'hero' || set === 'otw' || r >= 88) ? 1 : 0.35;
+  if (r < 65) return 0.05; if (r < 75) return 0.075; if (r >= 91) return 7; if (r >= 85) return 0.35; return 0.2;
+}
+
+// ---------------------------------------------------------------- code checker (?v=CODE1,CODE2)
+function verifyPage_(v) {
+  try { flush_('', false); } catch (x) {}
+  var pend = JSON.parse(C.get('pulls') || '[]');
+  var codes = v.split(/[\s,;]+/).map(function (c) { return c.trim().toUpperCase(); }).filter(String).slice(0, 30);
+  var rows = codes.map(function (c) {
+    if (/^MFX-/.test(c)) {
+      var f = SH.getSheetByName('Exclusives') && SH.getSheetByName('Exclusives').createTextFinder(c).matchEntireCell(true).findNext();
+      if (!f) return [c, '✗ Not a real code', 'This Store Exclusive code was never issued. Don\'t honour it.'];
+      var r = f.getSheet().getRange(f.getRow(), 1, 1, 10).getValues()[0];
+      if (r[1] === 'TEST') return [c, '✗ Test code', 'Made with the preview tools. Not a real prize.'];
+      var ok = String(r[7]).indexOf('PACKED') === 0;
+      return [c, ok ? '✓ Valid' : '⚠ ' + r[7], r[2] + ' · #' + r[5] + ' · ' + fmtT_(r[0]) + (r[6] ? ' · Claimed: ' + r[6] : ' · not claimed yet')];
+    }
+    if (/^MFP-/.test(c)) {
+      var pp = pend.filter(function (x) { return x[1] === c; })[0];
+      if (pp) return [c, '✓ Real pull', pp[2] + ' · should cost £' + pp[3] + ' · ' + fmtT_(pp[0])];
+      var t = SH.getSheetByName('Pulls'), g = t && t.createTextFinder(c).matchEntireCell(true).findNext();
+      if (!g) return [c, '✗ Not found', 'No card was pulled with this code. Check the order before sending.'];
+      var p = t.getRange(g.getRow(), 1, 1, 5).getValues()[0];
+      return [c, '✓ Real pull', p[2] + ' · should cost £' + p[3] + ' · ' + fmtT_(p[0])];
+    }
+    return [c, '?', 'Codes start with MFX- (Store Exclusive) or MFP- (pulled card).'];
+  });
+  var h = '<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:15px system-ui;margin:20px;background:#0b0720;color:#fff}td{padding:10px;border-bottom:1px solid #333;vertical-align:top}b{font-family:monospace}</style>'
+    + '<h2>MadFutShop code check</h2><table>' + rows.map(function (r) { return '<tr><td><b>' + esc_(r[0]) + '</b></td><td>' + esc_(r[1]) + '</td><td>' + esc_(r[2]) + '</td></tr>'; }).join('') + '</table>';
+  return HtmlService.createHtmlOutput(h).setTitle('Code check');
+}
+
+// ---------------------------------------------------------------- names
+var BAD_SUB = ['fuck', 'fuk', 'shit', 'cunt', 'bitch', 'nigg', 'niga', 'faggot', 'retard', 'whore', 'slut', 'pussy', 'penis', 'vagina', 'porn', 'hitler', 'wank', 'twat', 'bastard', 'bollock', 'tranny', 'motherf', 'asshole', 'dildo', 'jizz', 'pedo', 'paedo', 'molest', 'rapist', 'nazi', 'kkk', 'cock', 'dick'];
+var BAD_TOK = ['ass', 'fag', 'cum', 'anal', 'sex', 'rape', 'paki', 'chink', 'spic', 'kike', 'nonce', 'tit', 'tits', 'coon', 'gay', 'homo'];
+var IMP = ['madfutshop', 'madfutstore', 'madfutofficial', 'officialmadfut', 'madfutteam', 'madfutsupport', 'futcentral', 'fc27central', 'futtheory', 'admin', 'moderator', 'official', 'staff', 'support', 'claude', 'anthropic', 'ecwid', 'owner'];
+function nameOk_(n) {
+  n = cleanName_(n); if (!n) return false;
+  var low = n.toLowerCase(), lt = low.replace(/[0@]/g, 'o').replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/[5$]/g, 's').replace(/7/g, 't').replace(/8/g, 'b');
+  var flat = lt.replace(/[^a-z]/g, ''), squash = flat.replace(/(.)\1+/g, '$1');
+  if (BAD_SUB.some(function (w) { return flat.indexOf(w) >= 0 || squash.indexOf(w) >= 0; })) return false;
+  if (IMP.some(function (w) { return flat.indexOf(w) >= 0; })) return false;
+  var toks = low.split(/[^a-z0-9@$!|]+/).filter(function (t) { return /[a-z]/.test(t); }).map(function (t) { return t.replace(/[0@]/g, 'o').replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/[5$]/g, 's').replace(/7/g, 't').replace(/8/g, 'b').replace(/[^a-z]/g, ''); });
+  if (toks.some(function (t) { return BAD_TOK.indexOf(t) >= 0 || t === 'mod' || t === 'mods'; })) return false;
+  return true;
+}
+function cleanName_(n) { n = String(n || '').replace(/[^A-Za-z0-9 _.@\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20); return n.replace(/@/g, '').length >= 2 ? n : ''; }
+function cleanPid_(p) { return String(p || '').replace(/[^a-z0-9]/gi, '').slice(0, 24); }
+
+// ---------------------------------------------------------------- sheet helpers
+function state_() {
+  var s = tab_('State', ['Key', 'Value (JSON)']), v = rows_(s, 2), o = {};
+  v.forEach(function (r) { try { o[r[0]] = JSON.parse(r[1]); } catch (x) {} });
+  return o;
+}
+function saveState_(pf, obj) {
+  var s = tab_('State', ['Key', 'Value (JSON)']), v = rows_(s, 2), idx = {};
+  v.forEach(function (r, i) { idx[r[0]] = i; });
+  Object.keys(obj).forEach(function (k) {
+    var key = pf + k, val = JSON.stringify(obj[k]);
+    if (idx[key] === undefined) { v.push([key, val]); idx[key] = v.length - 1; } else v[idx[key]][1] = val;
+  });
+  s.getRange(2, 1, v.length, 2).setValues(v);
+}
+function snap_(pf, k) {
+  var key = pf + 's_' + k, hit = C.get(key);
+  if (hit) return hit;
+  var st = state_()[key];
+  if (!st) return null;
+  var s = JSON.stringify(st); C.put(key, s, 600);
+  return s;
+}
+function putMany_(o, ttl) {
+  var ks = Object.keys(o), chunk = {}, size = 0, n = 0;
+  ks.forEach(function (k, i) {
+    chunk[k] = o[k]; size += o[k].length; n++;
+    if (n >= 20 || size > 400000 || i === ks.length - 1) { try { C.putAll(chunk, ttl); } catch (x) { console.error('cache', x); } chunk = {}; size = 0; n = 0; }
+  });
+}
+function rows_(s, w) { var n = s.getLastRow() - 1; return n > 0 ? s.getRange(2, 1, n, w).getValues() : []; }
+function emptyT_() { return { packs: 0, cards: 0, value: 0, walkouts: 0, untradeables: 0, promos: 0, added: 0, addedValue: 0, signed: 0 }; }
+function emptyTot_(pf) { var exc = JSON.parse(P.getProperty((pf || '') + 'exc') || '{}'); var t = emptyT_(); t.top = null; t.best = null; t.ex = exc; t.updated = new Date().toISOString(); return t; }
+function emptyLb_() { var o = { players: 0, updated: new Date().toISOString() }; Object.keys(LBS).forEach(function (b) { o[b] = []; }); return o; }
+
+function writeTotals_(t, T, lb) {
   var s = tab_('Totals', ['Stat', 'Value']);
+  var top3 = function (b) { return (lb[b] || []).slice(0, 3).map(function (p, i) { return '#' + (i + 1) + ' ' + p[0] + ' (' + p[1] + ' packs)'; }).join('   '); };
   var rows = [
     ['Packs opened', t.packs], ['Cards pulled', t.cards], ['Value pulled (shop price, £)', t.value],
     ['Walkouts (91+)', t.walkouts], ['Untradeables packed', t.untradeables], ['Promos packed', t.promos],
-    ['Cards added to basket', t.added], ['Value added to basket (£)', round_(+P.getProperty('addedValue') || 0)],
+    ['Cards added to basket', t.added], ['Value added to basket (£)', round_(T.addedValue || 0)],
     ['Most packed player', t.top ? t.top.n + ' ' + t.top.r + ' (' + t.top.s + ') x' + t.top.c : ''],
     ['Best pull ever', t.best ? t.best.n + ' ' + t.best.r + ' (' + t.best.s + ')' : ''],
     ['Store Exclusives packed', Object.keys(EXL).map(function (id) { return EXL[id][0] + ' ' + (t.ex[id] || 0) + '/' + EXL[id][1]; }).join(' · ')],
-    ['Shout-out: most packs today', lbTop_('today')],
-    ['Shout-out: most packs this week', lbTop_('week')],
+    ['Shout-out: most packs today', top3('today')], ['Shout-out: most packs this week', top3('week')],
     ['Last updated', new Date()]
   ];
   s.getRange(2, 1, rows.length, 2).setValues(rows);
 }
-
-function writeTopPlayers_() {
-  var all = [];
-  for (var i = 0; i < SHARDS; i++) {
-    var m = JSON.parse(P.getProperty('pc' + i) || '{}');
-    Object.keys(m).forEach(function (k) { var p = k.split('|'); all.push([p[0], +p[1], p[2], m[k]]); });
-  }
-  all.sort(function (a, b) { return b[3] - a[3]; });
+function writeTopPlayers_(cl) {
   var s = tab_('Top Players', ['Player', 'Rating', 'Card type', 'Times packed']);
-  s.getRange(2, 1, Math.max(s.getLastRow() - 1, 1), 4).clearContent();
-  var top = all.slice(0, 100);
+  if (s.getLastRow() > 1) s.getRange(2, 1, s.getLastRow() - 1, 4).clearContent();
+  var top = cl.slice(0, 100).map(function (r) { return [r[0], r[1], r[2], r[3]]; });
   if (top.length) s.getRange(2, 1, top.length, 4).setValues(top);
 }
-
-function daily_(now, cards, value) {
-  var s = tab_('Daily', ['Date', 'Packs', 'Cards', 'Value (£)']);
-  var day = Utilities.formatDate(now, 'Europe/London', 'yyyy-MM-dd');
-  var last = s.getLastRow();
-  if (last > 1 && String(s.getRange(last, 1).getDisplayValue()) === day) {
-    var r = s.getRange(last, 2, 1, 3).getValues()[0];
-    s.getRange(last, 2, 1, 3).setValues([[r[0] + 1, r[1] + cards, round_(r[2] + value)]]);
-  } else {
-    s.appendRow([day, 1, cards, round_(value)]);
-  }
+function daily_(day, d) {
+  var s = tab_('Daily', ['Date', 'Packs', 'Cards', 'Value (£)']), last = s.getLastRow();
+  var f = last > 1 ? s.getRange(2, 1, last - 1, 1).getDisplayValues().map(function (r) { return r[0]; }).lastIndexOf(day) : -1;
+  if (f >= 0) { var rg = s.getRange(f + 2, 2, 1, 3), r = rg.getValues()[0]; rg.setValues([[r[0] + d[0], r[1] + d[1], round_(r[2] + d[2])]]); }
+  else s.appendRow([day, d[0], d[1], round_(d[2])]);
 }
-
 function log_() { return tab_('Log', ['Time', 'Mode', 'Pack', 'Cards', 'Value (£)', 'Best card', 'All cards']); }
+function exTab_() {
+  var s = tab_('Exclusives', ['Time', 'Mode', 'Exclusive', 'Claim code', 'Pack', 'Number', 'Claimed?', 'Status', 'Player ID', 'Packs requested today']);
+  if (s.getRange(1, 8).getValue() !== 'Status') s.getRange(1, 8, 1, 3).setValues([['Status', 'Player ID', 'Packs requested today']]).setFontWeight('bold');
+  return s;
+}
 function tab_(name, head) {
   var s = SH.getSheetByName(name);
   if (!s) { s = SH.insertSheet(name); s.appendRow(head); s.setFrozenRows(1); s.getRange(1, 1, 1, head.length).setFontWeight('bold'); }
   return s;
 }
-function inc_(k, v) { P.setProperty(k, String((+P.getProperty(k) || 0) + v)); }
-function shard_(k) { var h = 0; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return h % SHARDS; }
+function sig_(msg) {
+  var key = P.getProperty('hsec');
+  if (!key) { key = Utilities.getUuid() + Utilities.getUuid(); P.setProperty('hsec', key); }
+  var b = Utilities.computeHmacSha256Signature(msg, key), a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', o = '';
+  for (var i = 0; i < 6; i++) o += a[(b[i] + 256) % 32];
+  return o;
+}
+function weekKey_(now) { var u = +Utilities.formatDate(now, 'Europe/London', 'u'); return Utilities.formatDate(new Date(now.getTime() - (u - 1) * 86400000), 'Europe/London', 'yyyy-MM-dd'); }
+function pk_(k) { return k.replace(/-/g, ''); }   // 20261217: stays a plain number in the sheet
+function dayKey_(now) { return Utilities.formatDate(now, 'Europe/London', 'yyyy-MM-dd'); }
+function fmtT_(d) { try { return Utilities.formatDate(new Date(d), 'Europe/London', 'd MMM HH:mm'); } catch (x) { return ''; } }
+function shard_(k, n) { var h = 0; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return h % n; }
 function round_(n) { return Math.round(n * 100) / 100; }
+function esc_(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function text_(s) { return ContentService.createTextOutput(s).setMimeType(ContentService.MimeType.JSON); }
 
-/** Run once from the editor to create the tabs (also triggers Google's permission screen). */
-function setup() {
-  tab_('Totals', ['Stat', 'Value']); tab_('Daily', ['Date', 'Packs', 'Cards', 'Value (£)']);
-  tab_('Top Players', ['Player', 'Rating', 'Card type', 'Times packed']); log_(); exTab_();
-  var s1 = SH.getSheetByName('Sheet1'); if (s1 && SH.getSheets().length > 1) SH.deleteSheet(s1);
-  writeTotals_();
+// ---------------------------------------------------------------- one-off setup / migration
+/** Run once from the editor after deploying v6: moves the old counters into the new tabs, then rebuilds snapshots. */
+function migrateV6() {
+  ['', 't_'].forEach(function (pf) {
+    var st = state_();
+    if (!st[pf + 'T']) {
+      var g = function (k) { return +P.getProperty(pf + k) || 0; };
+      var T = { packs: g('packs'), cards: g('cards'), value: round_(g('value')), walkouts: g('walkouts'), untradeables: g('untradeables'), promos: g('promos'), added: g('added'), addedValue: round_(g('addedValue')), signed: 0 };
+      var bests = JSON.parse(P.getProperty(pf + 'bests') || '[]'), best = JSON.parse(P.getProperty(pf + 'best') || 'null');
+      saveState_(pf, { T: T, bests: bests, best: best });
+      // card counts
+      var ct = tab_(pf ? 'Cards (test)' : 'Cards', ['Player', 'Rating', 'Card type', 'Times packed']), rows = [];
+      if (ct.getLastRow() < 2) {
+        for (var i = 0; i < 16; i++) { var m = JSON.parse(P.getProperty(pf + 'pc' + i) || '{}'); Object.keys(m).forEach(function (k) { var q = k.split('|'); rows.push([q[0], +q[1], q[2], m[k]]); }); }
+        if (rows.length) ct.getRange(2, 1, rows.length, 4).setValues(rows);
+      }
+      // players
+      var pt = tab_(pf ? 'Players (test)' : 'Players', PH), pr = [];
+      if (pt.getLastRow() < 2) {
+        for (var j = 0; j < 32; j++) { var pm = JSON.parse(P.getProperty(pf + 'pl' + j) || '{}'); Object.keys(pm).forEach(function (id) { var r = pm[id]; pr.push([id, r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10] || '', r[11] || 0, new Date(), new Date()]); }); }
+        if (pr.length) pt.getRange(2, 1, pr.length, PH.length).setValues(pr);
+      }
+      // exclusive counts
+      if (!P.getProperty(pf + 'exc')) { var exc = {}; Object.keys(EXL).forEach(function (id) { exc[id] = +P.getProperty(pf + 'ex_' + id) || 0; }); P.setProperty(pf + 'exc', JSON.stringify(exc)); }
+    }
+    C.remove(pf + 'ft');
+    flush_(pf, true);
+  });
+  exTab_();
+  return 'ok';
 }
