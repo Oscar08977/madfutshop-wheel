@@ -32,7 +32,7 @@
     'html.mfsx-pg.mfq-help #mfq .mfq-launch{width:auto;height:44px;border-radius:999px;padding:2px;animation:mfqGlow 3.2s ease-in-out infinite}' +
     'html.mfsx-pg.mfq-help #mfq .mfq-launch-in{border-radius:999px}html.mfsx-pg.mfq-help #mfq .mfq-launch:hover{transform:translateY(-2px)}}',
     /* info pages (How This Works etc.): no rubber-band over-scroll past the header and footer */
-    'html.mfinfo-pg,html.mfinfo-pg body,html:has(#mfi-bg),html:has(#mfi-bg) body{overscroll-behavior-y:none}',
+    'html.mfinfo-pg,html.mfinfo-pg body{overscroll-behavior-y:none}',
     /* 404 */
     'html.mf-404 body{background:#0f0b24!important}',
     '#mf404{max-width:560px;margin:40px auto 60px;padding:30px 22px;border-radius:26px;text-align:center;border:1px solid rgba(255,255,255,.08);background:linear-gradient(165deg,rgba(40,31,96,.6),rgba(17,13,44,.85));box-shadow:0 30px 60px -30px rgba(0,0,0,.9);font-family:system-ui,sans-serif}',
@@ -54,8 +54,10 @@
       if (!box || items.length <= MAX || !url) return;
       for (var i = 0; i < items.length; i++) items[i].classList.toggle('mfva-hide', i >= MAX);
       /* the "View all" tile is drawn with CSS after the last product, so Ecwid's row updates cannot overwrite it */
-      box.classList.add('mfva-on'); box.setAttribute('data-va', items.length + ' products');
-      var w = items[0].getBoundingClientRect().width; if (w) box.style.setProperty('--va-w', w + 'px');
+      /* write only when something changed: re-setting the same values every tick re-styles the page for nothing */
+      if (!box.classList.contains('mfva-on')) box.classList.add('mfva-on');
+      var va = items.length + ' products'; if (box.getAttribute('data-va') !== va) box.setAttribute('data-va', va);
+      var w = Math.round(items[0].getBoundingClientRect().width), ws = w + 'px'; if (w && box.style.getPropertyValue('--va-w') !== ws) box.style.setProperty('--va-w', ws);
       if (!box.__mfva) {
         box.__mfva = url;
         box.addEventListener('click', function (e) {

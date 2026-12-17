@@ -1369,8 +1369,9 @@
         RV._po = PO;
         addEventListener('scroll', function () { var y = scrollY, d = y - FAB.y; FAB.y = y;
           if (innerWidth > 768) return;
-          if (d > 6 && y > 240) de.classList.add('mf-fab-off'); else if (d < -6) de.classList.remove('mf-fab-off');
-          clearTimeout(FAB.t); FAB.t = setTimeout(function () { de.classList.remove('mf-fab-off'); }, 1100); }, { passive: true });
+          var off = de.classList.contains('mf-fab-off');
+          if (d > 6 && y > 240) { if (!off) de.classList.add('mf-fab-off'); } else if (d < -6 && off) de.classList.remove('mf-fab-off');
+          clearTimeout(FAB.t); FAB.t = setTimeout(function () { if (de.classList.contains('mf-fab-off')) de.classList.remove('mf-fab-off'); }, 1100); }, { passive: true });
       }
       var tiles = document.querySelectorAll('.ins-tile:not([data-mfrv])');
       for (var i = 0; i < tiles.length; i++) { var t = tiles[i]; t.setAttribute('data-mfrv', '1');
@@ -1574,12 +1575,13 @@
     function srchPos() {
       /* sits inside the header (not floating), so the header never jumps: next to the menu icon on phones, before the bag/account icons on bigger screens */
       if (!SB) return;
-      if (document.documentElement.classList.contains('mfc-on')) { SB.classList.remove('on'); return; }
+      if (document.documentElement.classList.contains('mfc-on')) { if (SB.classList.contains('on')) SB.classList.remove('on'); return; }
       var mob = innerWidth <= 768, host = document.querySelector(mob ? '.ins-header__left' : '.ins-header__icons');
-      if (!host) { SB.classList.remove('on'); return; }
+      if (!host) { if (SB.classList.contains('on')) SB.classList.remove('on'); return; }
       if (mob) { var bg = host.querySelector('.ins-header__icon--burger'); if (SB.parentNode !== host || (bg && SB.previousElementSibling !== bg)) host.insertBefore(SB, bg ? bg.nextSibling : null); }
       else if (SB.parentNode !== host || host.firstElementChild !== SB) host.insertBefore(SB, host.firstChild);
-      SB.style.left = ''; SB.style.top = ''; SB.classList.add('st', 'on'); SB.classList.remove('off');
+      if (SB.style.left) SB.style.left = ''; if (SB.style.top) SB.style.top = '';
+      if (!SB.classList.contains('st')) SB.classList.add('st'); if (!SB.classList.contains('on')) SB.classList.add('on'); if (SB.classList.contains('off')) SB.classList.remove('off');
     }
     function srch() {
       if (!SB) { SB = document.createElement('button'); SB.type = 'button'; SB.id = 'mf-srch'; SB.setAttribute('aria-label', 'Search products');
@@ -1588,7 +1590,7 @@
           setTimeout(function () { var i = document.querySelector('.ec-store__search-page input[type=search], .ec-store__search-page input, .ec-search input'); if (i) i.focus(); }, 900); });
         document.body.appendChild(SB);
         var q = 0; var f = function () { if (q) return; q = requestAnimationFrame(function () { q = 0; srchPos(); }); };
-        addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); }
+        addEventListener('resize', f); }
       srchPos();
     }
     function a11y() { var mq = document.getElementById('mfh-mq'); if (mq && !mq._p3) { mq._p3 = 1; mq.setAttribute('role', 'img'); for (var i = 0; i < mq.children.length; i++) mq.children[i].setAttribute('aria-hidden', 'true'); } }
@@ -1782,7 +1784,7 @@
       var de = document.documentElement, cp = document.querySelector('.ec-store__category-page');
       var d = cp && cp.querySelector('.grid__description');
       var nmEl = cp && cp.querySelector('.page-title__name');
-      if (!d || !nmEl) { de.classList.remove('mfcat-hh'); return; }
+      if (!d || !nmEl) { de.classList.toggle('mfcat-hh', false); return; }
       var name = nmEl.textContent.trim(), id = (cp.className.match(/category-page--(\d+)/) || [])[1] || name;
       var pics = [].slice.call(cp.querySelectorAll('.grid-product__image, .grid-category__image')).map(function (w) { return w.querySelector('img'); }).filter(Boolean).map(function (i) { return i.currentSrc || i.src; }).filter(function (u) { return /^https?:/.test(u || ''); });
       var uniq = []; pics.forEach(function (p) { if (uniq.indexOf(p) < 0) uniq.push(p); }); pics = uniq.slice(0, 3);

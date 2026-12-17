@@ -103,12 +103,15 @@ function mfqInit() {
     document.documentElement.classList.toggle('mfq-tabs', tabs);
     liftTabs();
   }
+  /* lifts the chat button above a sticky bar; writes to the page only when the height changes (a write on every scroll event re-styles the whole page) */
+  var liftH = -1, liftQ = 0;
   function liftTabs() {
+    liftQ = 0;
     var bar = document.querySelector('.InApp_sticky-add-to-cart.is-visible, .mfc-sticky.on'), h = 16;
     if (bar) { var r = bar.getBoundingClientRect(); if (r.height && r.top < window.innerHeight) h = Math.round(window.innerHeight - r.top) + 12; }
-    document.documentElement.style.setProperty('--mfq-tab-bottom', h + 'px');
+    if (h !== liftH) { liftH = h; document.documentElement.style.setProperty('--mfq-tab-bottom', h + 'px'); }
   }
-  window.addEventListener('scroll', liftTabs, { passive: true }); setInterval(liftTabs, 1500);
+  window.addEventListener('scroll', function () { if (!liftQ) liftQ = requestAnimationFrame(liftTabs); }, { passive: true }); setInterval(liftTabs, 1500);
   (function hookEcwid(n) {
     if (window.Ecwid && Ecwid.OnPageLoaded && Ecwid.OnPageLoaded.add) { Ecwid.OnPageLoaded.add(function (pg) { pageType = (pg && pg.type) || ''; applyMode(); }); }
     else if (n < 40) setTimeout(function () { hookEcwid(n + 1); }, 250);

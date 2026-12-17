@@ -663,7 +663,7 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
     if (!ready) return;
     var on = isCheckout(), cart = $('.ec-cart');
     H.classList.toggle('mfc-on', on && !!cart);
-    if (!on || !cart) { H.classList.remove('mfc-cart'); if (bar) bar.classList.remove('on'); return; }
+    if (!on || !cart) { H.classList.toggle('mfc-cart', false); if (bar) bar.classList.toggle('on', false); return; }
     if (mo) mo.disconnect();
     try {
       cleanText(cart); var foot = $('.ec-footer'); if (foot) cleanText(foot); progress(cart); trust(cart); fields(cart); try { numbers(cart); } catch (e) {} tidy(cart); express(cart); expand(cart); addon(cart); sticky(cart); delivery(cart);

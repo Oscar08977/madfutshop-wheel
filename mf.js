@@ -111,12 +111,15 @@ function mfqInit() {
     document.documentElement.classList.toggle('mfq-tabs', tabs);
     liftTabs();
   }
+  /* lifts the chat button above a sticky bar; writes to the page only when the height changes (a write on every scroll event re-styles the whole page) */
+  var liftH = -1, liftQ = 0;
   function liftTabs() {
+    liftQ = 0;
     var bar = document.querySelector('.InApp_sticky-add-to-cart.is-visible, .mfc-sticky.on'), h = 16;
     if (bar) { var r = bar.getBoundingClientRect(); if (r.height && r.top < window.innerHeight) h = Math.round(window.innerHeight - r.top) + 12; }
-    document.documentElement.style.setProperty('--mfq-tab-bottom', h + 'px');
+    if (h !== liftH) { liftH = h; document.documentElement.style.setProperty('--mfq-tab-bottom', h + 'px'); }
   }
-  window.addEventListener('scroll', liftTabs, { passive: true }); setInterval(liftTabs, 1500);
+  window.addEventListener('scroll', function () { if (!liftQ) liftQ = requestAnimationFrame(liftTabs); }, { passive: true }); setInterval(liftTabs, 1500);
   (function hookEcwid(n) {
     if (window.Ecwid && Ecwid.OnPageLoaded && Ecwid.OnPageLoaded.add) { Ecwid.OnPageLoaded.add(function (pg) { pageType = (pg && pg.type) || ''; applyMode(); }); }
     else if (n < 40) setTimeout(function () { hookEcwid(n + 1); }, 250);
@@ -889,7 +892,7 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
     if (!ready) return;
     var on = isCheckout(), cart = $('.ec-cart');
     H.classList.toggle('mfc-on', on && !!cart);
-    if (!on || !cart) { H.classList.remove('mfc-cart'); if (bar) bar.classList.remove('on'); return; }
+    if (!on || !cart) { H.classList.toggle('mfc-cart', false); if (bar) bar.classList.toggle('on', false); return; }
     if (mo) mo.disconnect();
     try {
       cleanText(cart); var foot = $('.ec-footer'); if (foot) cleanText(foot); progress(cart); trust(cart); fields(cart); try { numbers(cart); } catch (e) {} tidy(cart); express(cart); expand(cart); addon(cart); sticky(cart); delivery(cart);
@@ -3173,8 +3176,9 @@ try {
         RV._po = PO;
         addEventListener('scroll', function () { var y = scrollY, d = y - FAB.y; FAB.y = y;
           if (innerWidth > 768) return;
-          if (d > 6 && y > 240) de.classList.add('mf-fab-off'); else if (d < -6) de.classList.remove('mf-fab-off');
-          clearTimeout(FAB.t); FAB.t = setTimeout(function () { de.classList.remove('mf-fab-off'); }, 1100); }, { passive: true });
+          var off = de.classList.contains('mf-fab-off');
+          if (d > 6 && y > 240) { if (!off) de.classList.add('mf-fab-off'); } else if (d < -6 && off) de.classList.remove('mf-fab-off');
+          clearTimeout(FAB.t); FAB.t = setTimeout(function () { if (de.classList.contains('mf-fab-off')) de.classList.remove('mf-fab-off'); }, 1100); }, { passive: true });
       }
       var tiles = document.querySelectorAll('.ins-tile:not([data-mfrv])');
       for (var i = 0; i < tiles.length; i++) { var t = tiles[i]; t.setAttribute('data-mfrv', '1');
@@ -3378,12 +3382,13 @@ try {
     function srchPos() {
       /* sits inside the header (not floating), so the header never jumps: next to the menu icon on phones, before the bag/account icons on bigger screens */
       if (!SB) return;
-      if (document.documentElement.classList.contains('mfc-on')) { SB.classList.remove('on'); return; }
+      if (document.documentElement.classList.contains('mfc-on')) { if (SB.classList.contains('on')) SB.classList.remove('on'); return; }
       var mob = innerWidth <= 768, host = document.querySelector(mob ? '.ins-header__left' : '.ins-header__icons');
-      if (!host) { SB.classList.remove('on'); return; }
+      if (!host) { if (SB.classList.contains('on')) SB.classList.remove('on'); return; }
       if (mob) { var bg = host.querySelector('.ins-header__icon--burger'); if (SB.parentNode !== host || (bg && SB.previousElementSibling !== bg)) host.insertBefore(SB, bg ? bg.nextSibling : null); }
       else if (SB.parentNode !== host || host.firstElementChild !== SB) host.insertBefore(SB, host.firstChild);
-      SB.style.left = ''; SB.style.top = ''; SB.classList.add('st', 'on'); SB.classList.remove('off');
+      if (SB.style.left) SB.style.left = ''; if (SB.style.top) SB.style.top = '';
+      if (!SB.classList.contains('st')) SB.classList.add('st'); if (!SB.classList.contains('on')) SB.classList.add('on'); if (SB.classList.contains('off')) SB.classList.remove('off');
     }
     function srch() {
       if (!SB) { SB = document.createElement('button'); SB.type = 'button'; SB.id = 'mf-srch'; SB.setAttribute('aria-label', 'Search products');
@@ -3392,7 +3397,7 @@ try {
           setTimeout(function () { var i = document.querySelector('.ec-store__search-page input[type=search], .ec-store__search-page input, .ec-search input'); if (i) i.focus(); }, 900); });
         document.body.appendChild(SB);
         var q = 0; var f = function () { if (q) return; q = requestAnimationFrame(function () { q = 0; srchPos(); }); };
-        addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); }
+        addEventListener('resize', f); }
       srchPos();
     }
     function a11y() { var mq = document.getElementById('mfh-mq'); if (mq && !mq._p3) { mq._p3 = 1; mq.setAttribute('role', 'img'); for (var i = 0; i < mq.children.length; i++) mq.children[i].setAttribute('aria-hidden', 'true'); } }
@@ -3586,7 +3591,7 @@ try {
       var de = document.documentElement, cp = document.querySelector('.ec-store__category-page');
       var d = cp && cp.querySelector('.grid__description');
       var nmEl = cp && cp.querySelector('.page-title__name');
-      if (!d || !nmEl) { de.classList.remove('mfcat-hh'); return; }
+      if (!d || !nmEl) { de.classList.toggle('mfcat-hh', false); return; }
       var name = nmEl.textContent.trim(), id = (cp.className.match(/category-page--(\d+)/) || [])[1] || name;
       var pics = [].slice.call(cp.querySelectorAll('.grid-product__image, .grid-category__image')).map(function (w) { return w.querySelector('img'); }).filter(Boolean).map(function (i) { return i.currentSrc || i.src; }).filter(function (u) { return /^https?:/.test(u || ''); });
       var uniq = []; pics.forEach(function (p) { if (uniq.indexOf(p) < 0) uniq.push(p); }); pics = uniq.slice(0, 3);
@@ -4154,11 +4159,11 @@ try {
   function tick() {
     if (!document.body) return;
     var p = location.pathname.toLowerCase();
-    if (/^\/packs\/?$/.test(p)) { set(location.pathname + location.search); H.classList.remove('mf-bkp'); return; }
-    if (/order-confirmation/.test(p)) { clear(); H.classList.remove('mf-bkp'); return; }
+    if (/^\/packs\/?$/.test(p)) { set(location.pathname + location.search); H.classList.toggle('mf-bkp', false); return; }
+    if (/order-confirmation/.test(p)) { clear(); H.classList.toggle('mf-bkp', false); return; }
     var cart = /^\/products\/(cart|checkout)/.test(p);
     /* only straight from the pack opener: visiting any other page first means they are shopping normally */
-    if (!cart) { clear(); H.classList.remove('mf-bkp'); return; }
+    if (!cart) { clear(); H.classList.toggle('mf-bkp', false); return; }
     var on = get();
     if (on) ensure(on);
     H.classList.toggle('mf-bkp', !!on);
@@ -4810,7 +4815,7 @@ try {
     'html.mfsx-pg.mfq-help #mfq .mfq-launch{width:auto;height:44px;border-radius:999px;padding:2px;animation:mfqGlow 3.2s ease-in-out infinite}' +
     'html.mfsx-pg.mfq-help #mfq .mfq-launch-in{border-radius:999px}html.mfsx-pg.mfq-help #mfq .mfq-launch:hover{transform:translateY(-2px)}}',
     /* info pages (How This Works etc.): no rubber-band over-scroll past the header and footer */
-    'html.mfinfo-pg,html.mfinfo-pg body,html:has(#mfi-bg),html:has(#mfi-bg) body{overscroll-behavior-y:none}',
+    'html.mfinfo-pg,html.mfinfo-pg body{overscroll-behavior-y:none}',
     /* 404 */
     'html.mf-404 body{background:#0f0b24!important}',
     '#mf404{max-width:560px;margin:40px auto 60px;padding:30px 22px;border-radius:26px;text-align:center;border:1px solid rgba(255,255,255,.08);background:linear-gradient(165deg,rgba(40,31,96,.6),rgba(17,13,44,.85));box-shadow:0 30px 60px -30px rgba(0,0,0,.9);font-family:system-ui,sans-serif}',
@@ -4832,8 +4837,10 @@ try {
       if (!box || items.length <= MAX || !url) return;
       for (var i = 0; i < items.length; i++) items[i].classList.toggle('mfva-hide', i >= MAX);
       /* the "View all" tile is drawn with CSS after the last product, so Ecwid's row updates cannot overwrite it */
-      box.classList.add('mfva-on'); box.setAttribute('data-va', items.length + ' products');
-      var w = items[0].getBoundingClientRect().width; if (w) box.style.setProperty('--va-w', w + 'px');
+      /* write only when something changed: re-setting the same values every tick re-styles the page for nothing */
+      if (!box.classList.contains('mfva-on')) box.classList.add('mfva-on');
+      var va = items.length + ' products'; if (box.getAttribute('data-va') !== va) box.setAttribute('data-va', va);
+      var w = Math.round(items[0].getBoundingClientRect().width), ws = w + 'px'; if (w && box.style.getPropertyValue('--va-w') !== ws) box.style.setProperty('--va-w', ws);
       if (!box.__mfva) {
         box.__mfva = url;
         box.addEventListener('click', function (e) {

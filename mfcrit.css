@@ -1,5 +1,100 @@
 /* MadFutShop critical CSS v1.6 - the styles the site scripts inject, loaded up front so the old Ecwid look never flashes.
    Built from the live injected <style> tags (ids below). The scripts still inject them too; same rules, same order. */
+/* v2.4: rules that only the old mfs.css carried (Mini-Games page etc.), so mfs.css can leave the head */
+.grid-product--id-883341349,.grid-product--id-883338380,.grid-product--id-883338381,.grid-product--id-883338382,.grid-product--id-883341351,.grid-product--id-883341904,.grid-product--id-883341352,.grid-product--id-883341821,.grid-product--id-883341975,.grid-product--id-883338437,.grid-product--id-883341978,.grid-product--id-883338442,.grid-product--id-883338444{display:none!important}
+html.mf-rv .ins-tile.mfrv:not(.mfrv-in){opacity:0;transform:translateY(28px)}
+html.mf-rv .ins-tile.mfrv{transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+html.mf-rv .mfrv-in .ins-tile__product-card{animation:mfCardIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+img.mfimg-on{transition:opacity .6s ease}
+html.mfac-pg ,html.mfac-pg body,html.mfac-pg #ec-instantsite{background:#0f0b24!important}
+html.mfac-pg #tile-product-details{position:relative!important;background:radial-gradient(60% 50% at 10% 0%,rgba(138,92,255,.28),transparent 70%),radial-gradient(50% 45% at 100% 60%,rgba(255,138,60,.14),transparent 70%),#0f0b24!important;overflow:hidden}
+html.mfac-pg #tile-product-details>:not(#mfac-fall){position:relative;z-index:1}
+html.mfac-pg .ecwid-productBrowser{background:transparent!important}
+#mfac-fall{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#mfac-fall .f{position:absolute;top:-140px;display:flex;flex-direction:column;align-items:center;will-change:transform}
+#mfac-fall .f i{width:44%;height:var(--tl);margin-bottom:-6px;border-radius:999px;background:linear-gradient(180deg,transparent,var(--tc));filter:blur(3px);opacity:.75}
+#mfac-fall .f img{display:block;width:auto;filter:drop-shadow(0 0 8px var(--tc)) drop-shadow(0 4px 8px rgba(0,0,0,.45));animation:mfacSpin var(--sd) linear infinite}
+@keyframes mfacFall{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),var(--dy),0)}}
+@keyframes mfacSpin{from{transform:rotate(var(--r0))}to{transform:rotate(var(--r1))}}
+html.mfac-pg .ec-store__account-page {color:#fff!important;font-family:"Clash Display",sans-serif}
+html.mfac-pg .ec-store__account-page .ec-cart{gap:24px}
+html.mfac-pg .ec-store__account-page .ec-cart__sidebar-inner,html.mfac-pg .ec-store__account-page .ec-cart__body-inner,html.mfac-pg .ec-store__account-page .ec-cart__body>div:first-child{background:linear-gradient(170deg,rgba(32,25,78,.82),rgba(17,13,44,.88))!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:26px!important;padding:30px 28px!important;box-shadow:0 24px 50px -24px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.mfac-pg .ec-store__account-page .ec-cart__body{border:0!important}
+html.mfac-pg .ec-store__account-page .ec-cart__sidebar{border:0!important}
+html.mfac-pg .ec-store__account-page .ec-cart__sidebar::after,html.mfac-pg .ec-store__account-page .ec-cart__body::before{display:none!important}
+html.mfac-pg .ec-store__account-page h1,html.mfac-pg .ec-store__account-page h2,html.mfac-pg .ec-store__account-page h3,html.mfac-pg .ec-store__account-page .ec-header-h1,html.mfac-pg .ec-store__account-page .ec-header-h2,html.mfac-pg .ec-store__account-page .ec-header-h3,html.mfac-pg .ec-store__account-page .ec-header-h4,html.mfac-pg .ec-store__account-page .ec-header-h5,html.mfac-pg .ec-store__account-page .ec-header-h6,html.mfac-pg .ec-store__account-page .ec-cart-step__title{color:#fff!important}
+html.mfac-pg .ec-store__account-page p,html.mfac-pg .ec-store__account-page .ec-cart-step__text,html.mfac-pg .ec-store__account-page .ec-text-muted,html.mfac-pg .ec-store__account-page .ec-cart-step__text *,html.mfac-pg .ec-store__account-page .ec-cart__message,html.mfac-pg .ec-store__account-page span,html.mfac-pg .ec-store__account-page li,html.mfac-pg .ec-store__account-page label{color:rgba(255,255,255,.72)!important}
+html.mfac-pg .ec-store__account-page a,html.mfac-pg .ec-store__account-page .ec-link,html.mfac-pg .ec-store__account-page a span{color:#ffd76a!important;text-decoration:none!important}
+html.mfac-pg .ec-store__account-page a:hover{color:#ffb547!important}
+html.mfac-pg .ec-store__account-page b,html.mfac-pg .ec-store__account-page strong{color:#fff!important}
+html.mfac-pg .ec-store__account-page .ec-cart-step__icon svg,html.mfac-pg .ec-store__account-page .ec-cart-step__icon *{color:#ffb547!important;stroke:#ffb547!important}
+html.mfac-pg .ec-store__account-page .ec-cart-step{border-color:rgba(255,255,255,.1)!important}
+html.mfac-pg .ec-store__account-page input.form-control__text,html.mfac-pg .ec-store__account-page input[type=email],html.mfac-pg .ec-store__account-page input[type=text]{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;border-radius:14px!important}
+html.mfac-pg .ec-store__account-page .form-control,html.mfac-pg .ec-store__account-page .form-control__text{background:transparent!important;border-color:rgba(255,255,255,.16)!important}
+html.mfac-pg .ec-store__account-page .form-control__placeholder,html.mfac-pg .ec-store__account-page .form-control__placeholder-inner{color:rgba(255,255,255,.45)!important}
+html.mfac-pg .ec-store__account-page input:focus{border-color:#ffb547!important;box-shadow:0 0 0 3px rgba(255,181,71,.25)!important}
+html.mfac-pg .ec-store__account-page .form-control--button .form-control__button,html.mfac-pg .ec-store__account-page button.form-control__button{background:linear-gradient(135deg,#ffd76a,#ff8a3c)!important;border:0!important;border-radius:14px!important;box-shadow:0 10px 26px -10px rgba(255,138,60,.85)!important}
+html.mfac-pg .ec-store__account-page .form-control__button-text,html.mfac-pg .ec-store__account-page .form-control__button *{color:#1a1300!important;font-weight:700!important}
+html.mfac-pg .ec-store__account-page iframe{border-radius:12px}
+html.mfac-pg .ec-store__account-page .ec-vertical-line{display:none!important}
+html.mfac-pg .ec-store__account-page .ec-cart__body-inner *:not(a):not(a *):not(button):not(button *):not(input),html.mfac-pg .ec-store__account-page .ec-cart__sidebar-inner *:not(a):not(a *):not(button):not(button *):not(input){color:rgba(255,255,255,.75)!important}
+html.mfac-pg .ec-store__account-page .ec-cart__body-inner h1,html.mfac-pg .ec-store__account-page .ec-cart__body-inner h2,html.mfac-pg .ec-store__account-page .ec-cart__body-inner h3,html.mfac-pg .ec-store__account-page .ec-cart__body-inner [class*=title],html.mfac-pg .ec-store__account-page .ec-cart__body-inner [class*=header-h],html.mfac-pg .ec-store__account-page .ec-cart__body-inner b,html.mfac-pg .ec-store__account-page .ec-cart__body-inner strong,html.mfac-pg .ec-store__account-page .ec-cart__sidebar-inner h1,html.mfac-pg .ec-store__account-page .ec-cart__sidebar-inner h2,html.mfac-pg .ec-store__account-page .ec-cart__sidebar-inner h3,html.mfac-pg .ec-store__account-page .ec-cart__sidebar-inner [class*=title],html.mfac-pg .ec-store__account-page .ec-cart__sidebar-inner [class*=header-h],html.mfac-pg .ec-store__account-page .ec-cart__sidebar-inner b,html.mfac-pg .ec-store__account-page .ec-cart__sidebar-inner strong{color:#fff!important}
+html.mfac-pg .ec-store__account-page .ec-cart__body-inner .form-control__button-text,html.mfac-pg .ec-store__account-page .ec-cart__body-inner button *{color:#1a1300!important}
+html.mfac-pg .ec-footer a,html.mfac-pg .ec-footer__link{color:#fff!important}
+html.mfac-pg .ec-footer__row{gap:12px}
+html.mfac-pg .ec-footer__cell a,html.mfac-pg .ec-footer__link{display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:12px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff!important;text-decoration:none!important;transition:background .2s,border-color .2s}
+html.mfac-pg .ec-footer__cell a:hover,html.mfac-pg .ec-footer__link:hover{background:rgba(255,181,71,.12);border-color:rgba(255,181,71,.45)}
+html.mfac-pg .ec-footer svg,html.mfac-pg .ec-footer svg *{color:#ffd76a!important;stroke:#ffd76a!important}
+#mfac{max-width:1168px;margin:0 auto;padding:40px 24px 8px;color:#fff;font-family:"Clash Display",sans-serif}
+#mfac .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px}
+#mfac h2{margin:0;font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.05;color:#fff}
+#mfac h2 em{font-style:normal;background:linear-gradient(100deg,#ffd76a,#ff8a3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+#mfac .hd p{margin:6px 0 0;font-size:14.5px;color:rgba(255,255,255,.6)}
+#mfac .nt{flex:0 0 auto;font-size:12px;color:rgba(255,255,255,.45)}
+#mfac .g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#mfac .s{--c:#ffd76a;position:relative;display:flex;flex-direction:column;gap:4px;padding:18px 18px 16px;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(170deg,rgba(32,25,78,.85),rgba(17,13,44,.9));border:1px solid rgba(255,255,255,.1);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;cursor:pointer}
+#mfac .s::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 70% at 0% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%);pointer-events:none}
+#mfac .s:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 34px -12px var(--c)}
+#mfac .s .k{position:relative;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+#mfac .s .v{position:relative;font-size:28px;font-weight:700;line-height:1.1;margin-top:6px}
+#mfac .s .v small{font-size:15px;color:rgba(255,255,255,.55);font-weight:600}
+#mfac .s .d{position:relative;font-size:13px;color:rgba(255,255,255,.6)}
+#mfac .s .bar{position:relative;height:6px;border-radius:999px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
+#mfac .s .bar i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:linear-gradient(90deg,var(--c),#ff8a3c)}
+#mfac .s .go{position:relative;margin-top:10px;font-size:13px;font-weight:600;color:var(--c)}
+#mfac .s:nth-child(2){--c:#c77dff}
+#mfac .s:nth-child(3){--c:#5ee7a0}
+#mfac .s:nth-child(4){--c:#5ab8ff}
+#mfac .s.rdy .v{background:linear-gradient(100deg,#ffd76a,#ff8a3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (max-width:980px){#mfac .g{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){#mfac{padding:26px 14px 4px}}
+@media (max-width:640px){#mfac .hd{flex-direction:column;align-items:flex-start}}
+@media (max-width:640px){#mfac .g{gap:10px}}
+@media (max-width:640px){#mfac .s{padding:14px 13px 12px;border-radius:18px}}
+@media (max-width:640px){#mfac .s .k{font-size:10.5px}}
+@media (max-width:640px){#mfac .s .v{font-size:22px}}
+@media (max-width:640px){#mfac .s .d{font-size:11.5px}}
+@media (max-width:640px){html.mfac-pg .ec-store__account-page .ec-cart__sidebar-inner,html.mfac-pg .ec-store__account-page .ec-cart__body-inner,html.mfac-pg .ec-store__account-page .ec-cart__body>div:first-child{padding:22px 18px!important;border-radius:20px!important}}
+#mfac .s{-webkit-tap-highlight-color:transparent}
+#mfac .s .v small{white-space:nowrap}
+@media (max-width:640px){#mfac .s[data-s=spin] .v small{display:block;font-size:11.5px;margin-top:2px}}
+@media (max-width:640px){#mfac .s .v small{font-size:12px}}
+@media (max-width:640px){#mfac .s:hover{transform:none}}
+@media (max-width:640px){html.mfac-pg .ec-store__account-page input,html.mfac-pg .ec-store__account-page input.form-control__text{font-size:16px!important}}
+@media (max-width:640px){html.mfac-pg .ec-store__account-page .ec-footer__row{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:0 4px;width:100%!important;max-width:none!important;margin:0!important}}
+@media (max-width:640px){html.mfac-pg .ec-store__account-page .ec-footer__cell{width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;flex:none!important}}
+@media (max-width:640px){html.mfac-pg .ec-footer__cell a,html.mfac-pg .ec-footer__link{box-sizing:border-box;width:100%!important;max-width:none!important;flex-direction:row!important;justify-content:center;gap:8px!important;padding:12px 8px!important;font-size:13px;white-space:nowrap;word-break:normal!important}}
+@media (max-width:640px){html.mfac-pg .ec-footer__link *{white-space:nowrap;word-break:normal!important}}
+@media (max-width:640px){html.mfac-pg #tile-product-details{padding-bottom:calc(16px + env(safe-area-inset-bottom))}}
+@media (max-width:360px){#mfac .g{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#mfac-fall{display:none}}
+@media (prefers-reduced-motion:reduce){#mfac .s{transition:none}}
+html.mf-home .ins-tile--cover{background:radial-gradient(38% 55% at 10% 70%,rgba(210,32,58,.3),transparent 70%),radial-gradient(35% 50% at 90% 25%,rgba(46,98,230,.28),transparent 70%),#0f0b24!important}
+html.mf-home .ins-tile--cover>*:not(#mfh){visibility:hidden!important}
+#mfsh,#mfwy,#mfsx,.mfgift,.mfcta-ic{animation:mfBootIn .45s ease-out both}
+@keyframes mfBootIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#mfsh,#mfwy,#mfsx,.mfgift{animation:none!important}}
+
 /* ==== load guard: while <html> has mf-wait (set in the Ecwid head code, removed as soon as the new sections exist, or after 5s),
    hide the original Ecwid sections the scripts rebuild, so the old look never shows. Space is kept, so nothing jumps. ==== */
 html.mf-wait.mf-home .ins-tile--cta>*:not(#mfsh):not(style),

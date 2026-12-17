@@ -32,11 +32,11 @@
   function tick() {
     if (!document.body) return;
     var p = location.pathname.toLowerCase();
-    if (/^\/packs\/?$/.test(p)) { set(location.pathname + location.search); H.classList.remove('mf-bkp'); return; }
-    if (/order-confirmation/.test(p)) { clear(); H.classList.remove('mf-bkp'); return; }
+    if (/^\/packs\/?$/.test(p)) { set(location.pathname + location.search); H.classList.toggle('mf-bkp', false); return; }
+    if (/order-confirmation/.test(p)) { clear(); H.classList.toggle('mf-bkp', false); return; }
     var cart = /^\/products\/(cart|checkout)/.test(p);
     /* only straight from the pack opener: visiting any other page first means they are shopping normally */
-    if (!cart) { clear(); H.classList.remove('mf-bkp'); return; }
+    if (!cart) { clear(); H.classList.toggle('mf-bkp', false); return; }
     var on = get();
     if (on) ensure(on);
     H.classList.toggle('mf-bkp', !!on);
