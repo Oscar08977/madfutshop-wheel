@@ -12,8 +12,8 @@
   var CSS = [
     /* view all tile, drawn after the 8th product */
     "html body [id^=tile-category-products] .ins-tile__product-item.mfva-hide{display:none!important}",
-    "html body .mfva-on{cursor:default}",
-    "html body .mfva-on::after{content:'→' '\\A' 'View all' '\\A' attr(data-va);white-space:pre;flex:none;align-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;width:var(--va-w,170px);min-height:260px;margin-left:var(--mfva-gap,12px);padding:16px 10px;border-radius:22px;cursor:pointer;" +
+    "html body .mfva-on{cursor:default;scroll-snap-type:x proximity!important}",
+    "html body .mfva-on::after{content:'→' '\\A' 'View all' '\\A' attr(data-va);white-space:pre;flex:none;align-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;width:var(--va-w,170px);min-height:260px;padding:16px 10px;border-radius:22px;cursor:pointer;" +
       "background:radial-gradient(70% 50% at 50% 30%,rgba(255,215,106,.22),transparent 70%),linear-gradient(165deg,rgba(40,31,96,.75),rgba(17,13,44,.9));border:1px solid rgba(255,215,106,.4);color:#fff;font:800 17px/1.5 'Clash Display',system-ui,sans-serif}",
     /* bold buy now on home rows */
     '[id^=tile-category-products] .ins-tile__product-item .ins-control__button,[id^=tile-category-products] .ins-tile__product-item .ins-control__text{font-family:"Clash Display",system-ui,sans-serif!important;font-weight:700!important}',
