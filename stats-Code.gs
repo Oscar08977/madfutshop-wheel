@@ -1,5 +1,5 @@
 /**
- * MadFutShop Pack Stats v6 (launch-ready)
+ * MadFutShop Pack Stats v7 (paid orders + pack deals)
  * Backend for madfutshop.com/packs. Tabs: Totals, Daily, Top Players, Log, Exclusives, Pulls, Players, Cards, State.
  *
  * How it works
@@ -10,6 +10,9 @@
  *    each ticket, enforces the global limits and returns a signed claim code. Codes that weren't issued here are fake.
  *    A ticket's prize is reserved for 90 min; if that pack is never opened, the prize goes back into the pool.
  *  - Cards added to the basket get a signed pull code (MFP-XXXXXX). Check codes from an order with ?v=CODE1,CODE2.
+ *  - v7: syncOrders (every 5 min) reads PAID Ecwid orders, matches the MFP- codes on each item to the player who pulled
+ *    them and fills Top spenders + Cards bought (weekly). Pack deals (?deal=1) are single-use 15-minute Ecwid coupons.
+ *    Needs Script Property ECWID_TOKEN (Ecwid custom app: read_orders, read_catalog, *_discount_coupons).
  *  - Events from the preview link are TEST and go to separate "(test)" tabs and counters.
  */
 var SH = SpreadsheetApp.getActiveSpreadsheet();
@@ -28,8 +31,11 @@ var FLUSH_MS = 45000;         // fold queued events into the sheet at most this 
 var EXPIRE_MS = 90 * 60000;   // unopened Exclusive tickets go back into the pool after this
 var TK_HOUR = 900, TK_DAY = 6000;   // max packs (tickets) per player per hour / day
 var PSH = 256;                // "me" rank shards in cache
-var LBS = { today: 9, week: 12, day: 10, spent: 3, walk: 4, best: 6, ex: 5 };  // player row column per board
-var PH = ['Player ID', 'Name', 'Packs', 'Spent (£)', 'Walkouts', 'Exclusives', 'Best score', 'Best pull', 'Day', 'Packs that day', 'Record day', 'Week', 'Packs that week', 'First seen', 'Last seen'];
+var LBS = { today: 9, week: 12, day: 10, spent: 3, bought: 17, walk: 4, best: 6, ex: 5 };  // player row column per board
+var PH = ['Player ID', 'Name', 'Packs', 'Spent (£)', 'Walkouts', 'Exclusives', 'Best score', 'Best pull', 'Day', 'Packs that day', 'Record day', 'Week', 'Packs that week', 'First seen', 'Last seen', 'Cards bought', 'Bought week', 'Bought this week'];
+var API = 'https://app.ecwid.com/api/v3/71178600/';
+var CARD_PIDS = [883647060, 883610726, 883585928, 883593665, 883587678, 883618566, 883612277];   // pulled-card products (never a deal)
+var DEAL_EVERY = 5, DEAL_DAY = 6, DEAL_MIN = 15, DEAL_HOUR_ALL = 1500;
 
 // ---------------------------------------------------------------- web endpoints
 function doGet(e) {
@@ -37,6 +43,7 @@ function doGet(e) {
   try {
     if (q.tk) return json_(tickets_(q, pf));
     if (q.sg) return json_(sign_(q, pf));
+    if (q.deal) return json_(deal_(q, pf));
     if (q.v) return verifyPage_(String(q.v));
     if (q.lb) {
       var lb = JSON.parse(snap_(pf, 'lb') || 'null') || emptyLb_();
@@ -132,7 +139,7 @@ function process_(pf, from, to) {
     var ix = pmap[pid];
     if (ix === undefined) {
       if (!name) return null;
-      pv.push([pid, name, 0, 0, 0, 0, 0, '', '', 0, 0, '', 0, now, now]); ix = pmap[pid] = pv.length - 1;
+      pv.push([pid, name, 0, 0, 0, 0, 0, '', '', 0, 0, '', 0, now, now, 0, '', 0]); ix = pmap[pid] = pv.length - 1;
     }
     var r = pv[ix];
     if (name) r[1] = name;
@@ -173,7 +180,7 @@ function process_(pf, from, to) {
       } else if (x.t === 'a') {
         if (!x.n) return;
         T.added += x.n; T.addedValue = round_(T.addedValue + x.v);
-        var ra = player(pid, name); if (ra) ra[3] = round_(+ra[3] + x.v);
+        player(pid, name);
       } else if (x.t === 'n') {
         player(pid, name);
       } else if (x.t === 'g') {
@@ -187,6 +194,10 @@ function process_(pf, from, to) {
   if (pulls.length) { C.remove(pf + 'pulls'); }
   // Store Exclusives: confirm opened tickets, release expired ones
   var exUpd = exSettle_(pf, confirm);
+
+  // paid orders (from syncOrders) -> Spent, Cards bought, Bought this week
+  var buy = buyers_(test);
+  pv.forEach(function (r) { var b = buy[r[0]]; r[3] = b ? b.v : 0; r[15] = b ? b.n : 0; r[16] = b ? b.wk : ''; r[17] = b ? b.wn : 0; });
 
   // ---- write sheet
   if (pv.length) pt.getRange(2, 1, pv.length, PH.length).setValues(pv);
@@ -231,6 +242,7 @@ function boards_(pv, dk, wk, pf) {
     var x = r.slice();
     if (String(x[8]) !== dk) x[9] = 0;
     if (String(x[11]) !== wk) x[12] = 0;
+    if (String(x[16]) !== wk) x[17] = 0;
     return x;
   });
   var sorted = {};
@@ -383,6 +395,169 @@ function verifyPage_(v) {
   var h = '<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:15px system-ui;margin:20px;background:#0b0720;color:#fff}td{padding:10px;border-bottom:1px solid #333;vertical-align:top}b{font-family:monospace}</style>'
     + '<h2>MadFutShop code check</h2><table>' + rows.map(function (r) { return '<tr><td><b>' + esc_(r[0]) + '</b></td><td>' + esc_(r[1]) + '</td><td>' + esc_(r[2]) + '</td></tr>'; }).join('') + '</table>';
   return HtmlService.createHtmlOutput(h).setTitle('Code check');
+}
+
+// ---------------------------------------------------------------- Ecwid: paid orders, bestsellers, pack deals
+function ecwid_(method, path, body) {
+  var tok = P.getProperty('ECWID_TOKEN');
+  if (!tok) return { ok: false, code: 'no token' };
+  var o = { method: method, headers: { Authorization: 'Bearer ' + tok }, muteHttpExceptions: true };
+  if (body) { o.contentType = 'application/json'; o.payload = JSON.stringify(body); }
+  var r = UrlFetchApp.fetch(API + path, o), c = r.getResponseCode(), d = null;
+  try { d = JSON.parse(r.getContentText()); } catch (x) {}
+  return { ok: c >= 200 && c < 300, code: c, data: d };
+}
+function ecTime_(d) { return Utilities.formatDate(d, 'UTC', "yyyy-MM-dd HH:mm:ss '+0000'"); }
+
+/** Pull code -> [prefix, player id, price]. Reads both Pulls tabs plus codes still waiting in the cache. */
+function codeMap_() {
+  var m = {};
+  ['', 't_'].forEach(function (pf) {
+    var t = SH.getSheetByName(pf ? 'Pulls (test)' : 'Pulls');
+    if (t) rows_(t, 5).forEach(function (r) { if (r[1]) m[r[1]] = [pf, String(r[4]), +r[3] || 0]; });
+    JSON.parse(C.get(pf + 'pulls') || '[]').forEach(function (r) { m[r[1]] = [pf, String(r[4]), +r[3] || 0]; });
+  });
+  return m;
+}
+function ordTab_() { return tab_('Orders', ['Order', 'Time', 'Status', 'Player ID', 'Mode', 'Cards', 'Value (£)', 'Pull codes', 'Week']); }
+
+/** Per player, from the Orders tab: {v: £ spent (paid), n: cards bought, wk: this week key, wn: cards bought this week}. */
+function buyers_(test) {
+  var t = SH.getSheetByName('Orders'), o = {}, wk = pk_(weekKey_(new Date()));
+  if (!t) return o;
+  rows_(t, 9).forEach(function (r) {
+    if (r[2] !== 'PAID' || (r[4] === 'TEST') !== test) return;
+    var b = o[r[3]] = o[r[3]] || { v: 0, n: 0, wk: wk, wn: 0 };
+    b.v = round_(b.v + (+r[6] || 0)); b.n += +r[5] || 0;
+    if (String(r[8]) === wk) b.wn += +r[5] || 0;
+  });
+  return o;
+}
+
+/** Runs every 5 minutes (trigger made by setupV7). Reads orders changed since last run, credits the pulls in them. */
+function syncOrders() {
+  if (!P.getProperty('ECWID_TOKEN')) return 'no token';
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return 'busy';
+  var out = '', changed = 0;
+  try {
+    var start = Math.floor(Date.now() / 1000), since = +P.getProperty('ord_since') || start - 30 * 86400, orders = [], off = 0, r;
+    do {
+      r = ecwid_('get', 'orders?updatedFrom=' + (since - 300) + '&limit=100&offset=' + off);
+      if (!r.ok) return 'orders error ' + r.code;
+      orders = orders.concat(r.data.items || []); off += 100;
+    } while ((r.data.total || 0) > off && off < 3000);
+    var codes = codeMap_(), ot = ordTab_(), ov = rows_(ot, 9), oix = {};
+    ov.forEach(function (x, i) { oix[String(x[0])] = i; });
+    orders.forEach(function (o) {
+      var paid = o.paymentStatus === 'PAID' || o.paymentStatus === 'PARTIALLY_REFUNDED', found = {};
+      (o.items || []).forEach(function (it) {
+        var txt = (it.name || '') + ' ' + (it.selectedOptions || []).map(function (s) { return s.value || ''; }).join(' ');
+        var m = txt.match(/MFP-[A-Z2-9]{6}/g) || [], q = m.length === 1 ? Math.max(1, +it.quantity || 1) : 1;
+        m.forEach(function (c) {
+          var h = codes[c]; if (!h) return;
+          var k = h[0] + '|' + h[1], f = found[k] = found[k] || { pf: h[0], pid: h[1], n: 0, v: 0, c: [] };
+          if (f.c.indexOf(c) >= 0) return;   // same code twice in one order counts once
+          f.n += q; f.v += h[2] * q; f.c.push(c);
+        });
+      });
+      var when = new Date((o.createTimestamp || start) * 1000);
+      Object.keys(found).forEach(function (k) {
+        var f = found[k], key = String(o.id || o.orderNumber) + '|' + f.pid;
+        var row = [key, when, paid ? 'PAID' : String(o.paymentStatus || ''), f.pid, f.pf ? 'TEST' : 'LIVE', f.n, round_(f.v), f.c.join(' '), pk_(weekKey_(when))];
+        if (oix[key] === undefined) { ov.push(row); oix[key] = ov.length - 1; } else ov[oix[key]] = row;
+        changed++;
+      });
+    });
+    if (ov.length) ot.getRange(2, 1, ov.length, 9).setValues(ov);
+    P.setProperty('ord_since', String(start));
+    out = orders.length + ' orders checked, ' + changed + ' with pulled cards';
+    try { if (Date.now() - (+P.getProperty('best_t') || 0) > 3600000) out += ' · ' + refreshBest_(); } catch (x) { out += ' · bestsellers: ' + x; }
+  } finally { lock.releaseLock(); }
+  try { cleanupDeals_(); } catch (x) { console.error(x); }
+  if (changed) ['', 't_'].forEach(function (pf) { C.remove(pf + 'ft'); flush_(pf, true); });
+  return out;
+}
+
+/** Bestsellers (last 30 days of paid orders, pulled-card products left out), cached in a property for pack deals. */
+function refreshBest_() {
+  var from = Math.floor(Date.now() / 1000) - 30 * 86400, cnt = {}, off = 0, r;
+  do {
+    r = ecwid_('get', 'orders?paymentStatus=PAID&createdFrom=' + from + '&limit=100&offset=' + off);
+    if (!r.ok) break;
+    (r.data.items || []).forEach(function (o) { (o.items || []).forEach(function (it) { if (CARD_PIDS.indexOf(+it.productId) < 0) cnt[it.productId] = (cnt[it.productId] || 0) + (+it.quantity || 1); }); });
+    off += 100;
+  } while ((r.data.total || 0) > off && off < 600);
+  var ids = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 20), list = [];
+  if (ids.length) { var p = ecwid_('get', 'products?productId=' + ids.join(',') + '&limit=100'); if (p.ok) list = p.data.items || []; list.sort(function (a, b) { return (cnt[b.id] || 0) - (cnt[a.id] || 0); }); }
+  var ok = function (x) { return x && x.enabled !== false && (x.inStock !== false || x.unlimited) && +x.price >= 0.5 && CARD_PIDS.indexOf(+x.id) < 0; };
+  list = list.filter(ok);
+  if (list.length < 4) {
+    var f = ecwid_('get', 'products?enabled=true&inStock=true&sortBy=DEFINED_BY_STORE_OWNER&limit=40');
+    if (f.ok) (f.data.items || []).filter(ok).forEach(function (x) { if (list.length < 12 && !list.some(function (y) { return y.id === x.id; })) list.push(x); });
+  }
+  var best = list.slice(0, 12).map(function (x) { return { id: x.id, n: String(x.name || '').slice(0, 80), p: +x.price, img: x.thumbnailUrl || x.imageUrl || x.smallThumbnailUrl || '', u: x.url || '' }; });
+  if (best.length) P.setProperty('best', JSON.stringify(best));
+  P.setProperty('best_t', String(Date.now()));
+  return best.length + ' deal products';
+}
+
+/** Every 5th pack: one single-use coupon, 15 minutes, on a bestseller (5-45% off) or a pair of them. */
+function deal_(q, pf) {
+  var pid = cleanPid_(q.pid);
+  if (!pid || !P.getProperty('ECWID_TOKEN')) return { ok: false };
+  var now = new Date(), day = dayKey_(now), kd = pf + 'dl' + pid + day, kh = 'dlh' + Math.floor(now.getTime() / 3600000);
+  var got = C.getAll([kd, kh, pf + 'rd' + pid + day]), used = +got[kd] || 0, hour = +got[kh] || 0, packs = +got[pf + 'rd' + pid + day] || 0;
+  if (used >= (pf ? 30 : DEAL_DAY) || hour >= DEAL_HOUR_ALL) return { ok: false, wait: 1 };
+  if (!pf && packs < (used + 1) * DEAL_EVERY) return { ok: false, wait: 1 };
+  var L = JSON.parse(P.getProperty('best') || '[]');
+  if (!L.length) { try { refreshBest_(); L = JSON.parse(P.getProperty('best') || '[]'); } catch (x) {} }
+  if (!L.length) return { ok: false };
+  var pick = function () { return L[Math.floor(Math.random() * L.length)]; };
+  var a = pick(), items = [a], pct, bundle = L.length > 1 && Math.random() < 0.3;
+  if (bundle) { var b; do { b = pick(); } while (b.id === a.id); items.push(b); pct = [15, 20, 20, 25, 25, 30][Math.floor(Math.random() * 6)]; }
+  else { var W = [22, 20, 16, 13, 10, 8, 5, 4, 2], x = Math.random() * 100, i = 0; while (i < 8 && (x -= W[i]) > 0) i++; pct = 5 * (i + 1); }
+  var code = 'MFD' + (pf ? 'T' : '') + '-' + sig_([pf, pid, now.getTime(), Math.random()].join('|')), exp = new Date(now.getTime() + DEAL_MIN * 60000);
+  var full = round_(items.reduce(function (s, x) { return s + x.p; }, 0));
+  var body = { name: (pf ? 'TEST ' : '') + 'Pack deal ' + pct + '% off ' + items.map(function (x) { return x.n; }).join(' + ').slice(0, 60), code: code, discountType: 'PERCENT', status: 'ACTIVE', discount: pct,
+    launchDate: ecTime_(new Date(now.getTime() - 120000)), expirationDate: ecTime_(new Date(exp.getTime() + 60000)), usesLimit: 'SINGLE', applicationLimit: 'UNLIMITED', catalogLimit: { products: items.map(function (x) { return x.id; }), categories: [] } };
+  if (bundle) body.totalLimit = full;
+  var r = ecwid_('post', 'discount_coupons', body);
+  if (!r.ok) return { ok: false, err: r.code };
+  var put = {}; put[kd] = String(used + 1); put[kh] = String(hour + 1); C.putAll(put, TTL);
+  var lock = LockService.getScriptLock();
+  if (lock.tryLock(5000)) {
+    try { var dl = JSON.parse(C.get('dl') || '[]'); dl.push([r.data.id, exp.getTime() + 60000]); C.put('dl', JSON.stringify(dl.slice(-3000)), TTL); } finally { lock.releaseLock(); }
+  }
+  tab_('Deals', ['Time', 'Mode', 'Code', 'Deal', 'Products', 'Full price (£)', 'Expires', 'Player ID']).appendRow([now, pf ? 'TEST' : 'LIVE', code, pct + '% off' + (bundle ? ' (pair)' : ''), items.map(function (x) { return x.n; }).join(' + '), full, exp, pid]);
+  return { ok: true, code: code, pct: pct, pair: bundle, exp: exp.getTime(), items: items.map(function (x) { return { id: x.id, n: x.n, p: x.p, np: round_(x.p * (1 - pct / 100)), img: x.img, u: x.u }; }) };
+}
+
+/** Deletes pack-deal coupons once they've expired, so the coupon list stays clean. Used coupons stay on their orders. */
+function cleanupDeals_() {
+  var tok = P.getProperty('ECWID_TOKEN'), lock = LockService.getScriptLock();
+  if (!tok || !lock.tryLock(5000)) return;
+  var dl, due, keep;
+  try {
+    dl = JSON.parse(C.get('dl') || '[]'); var now = Date.now() - 600000;
+    due = dl.filter(function (d) { return d[1] < now; }).slice(0, 150);
+    keep = dl.filter(function (d) { return due.indexOf(d) < 0; });
+    C.put('dl', JSON.stringify(keep), TTL);
+  } finally { lock.releaseLock(); }
+  if (!due.length) return;
+  // expired coupons can't be used anyway; this only keeps the coupon list tidy, so failures are simply dropped
+  UrlFetchApp.fetchAll(due.map(function (d) { return { url: API + 'discount_coupons/' + d[0], method: 'delete', headers: { Authorization: 'Bearer ' + tok }, muteHttpExceptions: true }; }));
+}
+
+/** Run once from the editor after deploying v7: adds the new columns, the 5-minute order check and a first sync. */
+function setupV7() {
+  ['Players', 'Players (test)'].forEach(function (n) { var s = SH.getSheetByName(n); if (s) s.getRange(1, 1, 1, PH.length).setValues([PH]).setFontWeight('bold'); });
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'syncOrders') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('syncOrders').timeBased().everyMinutes(5).create();
+  ordTab_();
+  var r = syncOrders();
+  ['', 't_'].forEach(function (pf) { C.remove(pf + 'ft'); flush_(pf, true); });
+  return r + ' · deal products: ' + (JSON.parse(P.getProperty('best') || '[]').map(function (x) { return x.n + ' £' + x.p; }).join(', '));
 }
 
 // ---------------------------------------------------------------- names
