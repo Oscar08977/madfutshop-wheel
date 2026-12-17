@@ -41,7 +41,7 @@
     '#mf404 .g a.p{grid-column:1/-1;background:linear-gradient(135deg,#ffd76a,#ff8a3c);border:0;color:#1a1300!important}'
   ].join('');
 
-  function css() { if (document.getElementById('mfpol-css')) return; var s = document.createElement('style'); s.id = 'mfpol-css'; s.textContent = CSS; document.head.appendChild(s); }
+  function css() { if (document.getElementById('mfpolish-css')) return; var s = document.createElement('style'); s.id = 'mfpolish-css'; s.textContent = CSS; document.head.appendChild(s); }
 
   function rows() {
     [].forEach.call(document.querySelectorAll('[id^=tile-category-products]'), function (t) {
