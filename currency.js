@@ -18,6 +18,7 @@
   var cur = LS(KC) || 'GBP', rates = null, fmt = null;
   try { var rc = JSON.parse(LS(KR) || 'null'); if (rc && Date.now() - rc.at < DAY / 2 && rc.r) rates = rc.r; } catch (e) {}
   var byCode = {}; LIST.forEach(function (c) { byCode[c[0]] = c; });
+  try { (JSON.parse(LS('mfm_curs') || '[]') || []).forEach(function (c) { if (c && c[0] && !byCode[c[0]]) byCode[c[0]] = [c[0], c[1] || '', c[2] || c[0]]; }); } catch (e) {}
   if (!byCode[cur]) cur = 'GBP';
 
   function getRates(cb) {
@@ -98,7 +99,9 @@
       if (!modal) {
         modal = document.createElement('div'); modal.className = 'InApp_currency_converter_modal'; modal.setAttribute('data-mfcur-skip', '');
         modal.style.cssText = 'display:none';
-        modal.innerHTML = '<button type="button" class="InApp_currency_converter_modal_close"></button>' + LIST.map(function (c) {
+        var all = LIST.slice(), seen = {}; all.forEach(function (c) { seen[c[0]] = 1; });
+        try { (JSON.parse(LS('mfm_curs') || '[]') || []).forEach(function (c) { if (c && c[0] && !seen[c[0]]) { seen[c[0]] = 1; all.push([c[0], c[1] || '', c[2] || c[0]]); byCode[c[0]] = all[all.length - 1]; } }); } catch (e) {}
+        modal.innerHTML = '<button type="button" class="InApp_currency_converter_modal_close"></button>' + all.map(function (c) {
           return '<button type="button" class="InApp_currency_converter_modal_btn" data-c="' + c[0] + '"><span class="fflag fflag-' + c[1] + '"></span><span class="InApp_currency_converter_modal_btn_label">' + c[2] + '</span><span class="InApp_currency_converter_modal_btn_code">(' + c[0] + ')</span></button>';
         }).join('');
         modal.addEventListener('click', function (e) {
