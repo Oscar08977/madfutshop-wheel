@@ -1,6 +1,7 @@
 /* MadFutShop on-demand piece mfpages.js: aboutpg.js (loaded by lazy.js) */
 /* ==== aboutpg.js ==== */
 try {
+(window.__mfRun || function (n, f) { f(); })('aboutpg.js', function () {
 (function (setInterval) {
 /* MadFutShop info pages v2 (/products/pages/*: About Us, Terms, Privacy, Delivery & Payment, Returns)
    Dark design like the rest of the store: gradient title, compact policy pills, the intro as a hero card,
@@ -92,4 +93,5 @@ try {
 })();
 
 })(window.__mfSI || setInterval);
+});
 } catch (e) { if (window.console) console.error("mf aboutpg.js", e); }

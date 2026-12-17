@@ -1,6 +1,7 @@
 /* MadFutShop on-demand piece mfcodes.js: stats.js, votes.js, codesdeal.js (loaded by lazy.js) */
 /* ==== stats.js ==== */
 try {
+(window.__mfRun || function (n, f) { f(); })('stats.js', function () {
 (function (setInterval) {
 /* MadFutShop all-time stats v1 - Codes page (/MadFutCodes) and SBC page (/sbcsolutions)
    Same look as the pack opener's "Our Statistics". Counts never reset.
@@ -299,9 +300,11 @@ try {
 })();
 
 })(window.__mfSI || setInterval);
+});
 } catch (e) { if (window.console) console.error("mf stats.js", e); }
 /* ==== votes.js ==== */
 try {
+(window.__mfRun || function (n, f) { f(); })('votes.js', function () {
 (function (setInterval) {
 /* MadFutShop codes page - "Worked for you?" votes v2
    Primary counter: countapi.mileshilliard.com (fast). Old counter (abacus) is still read and written
@@ -390,9 +393,11 @@ try {
 })();
 
 })(window.__mfSI || setInterval);
+});
 } catch (e) { if (window.console) console.error("mf votes.js", e); }
 /* ==== codesdeal.js ==== */
 try {
+(window.__mfRun || function (n, f) { f(); })('codesdeal.js', function () {
 (function (setInterval) {
 /* MadFutShop codes page deal card v1 (/MadFutCodes)
    A store discount code shown like one of the pack codes, second in the codes grid: copy XMAS10 and paste it at checkout
@@ -433,10 +438,26 @@ try {
     c.querySelector('.mfdeal-code').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); copy(DEAL.code, this); });
     return c;
   }
+  /* codes people can use right now come first: "Coming Soon" cards go to the end of the grid,
+     and the all-time stats box moves from the top of the page to below all the codes */
+  function soon(c) { var b = c.querySelector('[data-c]'); return !!b && /^\s*coming soon\s*$/i.test(b.getAttribute('data-c') || ''); }
+  function order(g) {
+    var cards = [].filter.call(g.children, function (c) { return c.classList.contains('mfc-card') && !c.classList.contains('mfdeal'); });
+    var seenReady = false, needs = false;
+    for (var i = cards.length - 1; i >= 0; i--) { if (!soon(cards[i])) seenReady = true; else if (seenReady) { needs = true; break; } }
+    if (needs) cards.filter(soon).forEach(function (c) { g.appendChild(c); });
+    var st = document.querySelector('#mfc .mfst'), cta = g.parentNode.querySelector('.mfc-cta');
+    if (st) {
+      if (cta && st.nextElementSibling !== cta) cta.parentNode.insertBefore(st, cta);
+      else if (!cta && st.parentNode !== g.parentNode) g.parentNode.appendChild(st);
+      if (!st.classList.contains('mfst-below')) st.classList.add('mfst-below');
+    }
+  }
   function tick() {
     if (!/^\/madfutcodes/i.test(location.pathname)) return;
     var g = document.querySelector('#mfc .mfc-grid'); if (!g || !g.querySelector('.mfc-card:not(.mfdeal)')) return;
     if (!document.getElementById('mfdeal-css')) { var s = document.createElement('style'); s.id = 'mfdeal-css'; s.textContent = CSS; document.head.appendChild(s); }
+    order(g);
     var d = g.querySelector('.mfdeal');
     var first = g.querySelector('.mfc-card:not(.mfdeal)');
     if (!d) { d = card(); first.parentNode.insertBefore(d, first.nextSibling); d.classList.add('on'); }
@@ -446,4 +467,5 @@ try {
 })();
 
 })(window.__mfSI || setInterval);
+});
 } catch (e) { if (window.console) console.error("mf codesdeal.js", e); }

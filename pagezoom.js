@@ -120,7 +120,7 @@
       D.style.setProperty('--mfzf', now.toFixed(1) + '%');
       D.classList.add('mf-zdone');
       setTimeout(function () { D.classList.add('mf-zout'); setTimeout(function () { D.classList.remove('mf-zin', 'mf-zdone', 'mf-zout'); }, 380); }, 460);
-      if (pkey(p) === 'search') setTimeout(function () { var i = document.querySelector('.ec-store__search-page input[type=search], .ec-store__search-page input, .ec-search input'); if (i) i.focus(); }, 300);
+      if (pkey(p) === 'search') setTimeout(function () { var i = document.querySelector('#mfsr input') || document.querySelector('.ec-store__search-page input[type=search], .ec-store__search-page input, .ec-search input'); if (i) i.focus(); }, 300);
     }, 60);
   }
 })();

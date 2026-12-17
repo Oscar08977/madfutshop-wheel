@@ -15,6 +15,20 @@
     return si(function () { if (document.hidden || Date.now() - last < 220) return; fn.apply(this, a); }, ms);
   };
 })();
+/* Wait for Ecwid: Instant Site builds the page on its server, then its own script "hydrates" it in the browser.
+   This bundle runs before that script, so any section a module changed early no longer matched what Ecwid expected,
+   and Ecwid "repaired" it (the cause of rows going blank now and then). Modules that change Ecwid's sections now
+   start only once Ecwid has mounted the page (usually a fraction of a second; at most 4 seconds). */
+(function () {
+  if (window.__mfRun) return;
+  var q = [], done = false, t0 = Date.now();
+  function ready() { var r = document.getElementById('ec-instantsite-website'); return !r || !!r.__vue_app__; }
+  function run(name, fn) { try { fn(); } catch (e) { if (window.console) console.error('mf ' + name, e); } }
+  function flush() { if (done) return; done = true; window.__mfReadyAt = Date.now() - t0; q.splice(0).forEach(function (x) { run(x[0], x[1]); }); }
+  window.__mfRun = function (name, fn) { if (done) run(name, fn); else q.push([name, fn]); };
+  (function wait() { if (ready() || Date.now() - t0 > 4000) flush(); else setTimeout(wait, 15); })();
+})();
+
 /* ==== lazy.js ==== */
 try {
 (function (setInterval) {
@@ -49,13 +63,16 @@ try {
 
 /* ==== wheel.js ==== */
 try {
+(window.__mfRun || function (n, f) { f(); })('wheel.js', function () {
 (function (setInterval) {
 !function(){if(!window.__mfSpin){window.__mfSpin=1;var e,t,n,r,a,o={sheetUrl:"https://script.google.com/macros/s/AKfycbyJ6BtRSmq3P8CGmbfz_PUno5hvdr2FpzJpK2P-Ox2E-OwHIYddDWczLWhDpcnk4SvR/exec",discordUrl:"",shopUrl:"/",prizeHours:24,minSpend:25,streakLength:5,streakBoost:3,igFollow:"@madfut.apps",freeProducts:{0:883210022,1:883206518,2:883211048,3:883206527,4:883211050,5:883210040,6:883211051,7:883211052},retiredProducts:[883211028,883206511,883211029,883211030,883206512]},i={coin:"https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@bb74662/wheel/p1.webp",ubt:"https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@bb74662/wheel/p2.jpg",ucards:"https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@bb74662/wheel/p3.jpg",ucoins:"https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@bb74662/wheel/p4.jpg",ucoll:"https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@bb74662/wheel/p5.jpg",ultm:"https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@bb74662/wheel/p6.jpg",upacks:"https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@bb74662/wheel/p7.jpg",utokens:"https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@bb74662/wheel/p8.jpg",uuntr:"https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@bb74662/wheel/p9.jpg"},s=[{label:"UNLIMITED BOT TRADES",short:"BOT TRADES",img:"ubt",chance:1,type:"item",code:"U-BOTTRADES"},{label:"UNLIMITED CARDS",short:"CARDS",img:"ucards",chance:1,type:"item",code:"U-CARDS"},{label:"UNLIMITED COINS",short:"COINS",img:"ucoins",chance:1,type:"item",code:"U-COINS"},{label:"UNLIMITED COLLECTIONS",short:"COLLECTIONS",img:"ucoll",chance:1,type:"item",code:"U-COLLECTIONS"},{label:"UNLIMITED LTM POINTS",short:"LTM POINTS",img:"ultm",chance:1,type:"item",code:"U-LTMPOINTS"},{label:"UNLIMITED PACKS",short:"PACKS",img:"upacks",chance:1,type:"item",code:"U-PACKS"},{label:"UNLIMITED ULTIMATE TOKENS",short:"TOKENS",img:"utokens",chance:1,type:"item",code:"U-TOKENS"},{label:"UNLIMITED UNTRADEABLE CARDS",short:"UNTRADEABLES",img:"uuntr",chance:1,type:"item",code:"U-UNTRADEABLES"}],f="mfSpinV4",c="#CA8A04",A="#0A1C2E",p="#068EEF",d=s.length,l=360/d,x=0,m=0,u={"":c,rare:"#ff3d8b",jackpot:p},w=864e5,g=null,P=0,j=null,v="#mfs-btn{position:fixed;left:16px;bottom:16px;z-index:2147483000;width:58px;height:58px;border-radius:16px;border:2px solid "+c+";background:"+A+";box-shadow:0 10px 24px -8px rgba(0,0,0,.6);cursor:pointer;font-size:28px;line-height:1;display:flex;align-items:center;justify-content:center;transition:transform .2s;padding:0}#mfs-btn:hover{transform:scale(1.08)}#mfs-btn.ready{animation:mfs-wob 2.6s ease-in-out infinite}#mfs-btn .dot{position:absolute;top:-6px;right:-6px;background:#e11d2e;color:#fff;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:99px;border:2px solid "+A+"}@keyframes mfs-wob{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-12deg)}88%{transform:rotate(10deg)}92%{transform:rotate(-6deg)}96%{transform:rotate(3deg)}}html.mfs-lock,html.mfs-lock body{overflow:hidden!important}#mfs-ov{position:fixed;inset:0;z-index:2147483001;background:rgba(3,8,15,.78);display:none;align-items:center;justify-content:center;padding:16px;font-family:'Clash Display',Helvetica,system-ui,sans-serif}#mfs-ov.open{display:flex;animation:mfs-in .25s ease}@keyframes mfs-in{from{opacity:0}}#mfs-card{position:relative;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:760px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px),radial-gradient(120% 90% at 20% 0%,#1d2a14 0%,#0b0b0d 55%,#050506 100%);border:2px solid "+c+";border-radius:22px;color:#fff;display:flex;gap:28px;align-items:center;padding:30px 32px;box-shadow:0 30px 80px -20px rgba(0,0,0,.85),inset 0 0 60px rgba(202,138,4,.12);box-sizing:border-box}#mfs-x{position:absolute;top:10px;right:12px;background:none;border:0;color:#fff;opacity:.75;font-size:30px;cursor:pointer;line-height:1;z-index:4;width:44px;height:44px}#mfs-x:hover{opacity:1}#mfs-wrap{position:relative;flex:0 0 auto;width:min(330px,80vw);aspect-ratio:1}#mfs-wheel{width:100%;height:100%;transition:transform 5.2s cubic-bezier(.12,.75,.12,1);filter:drop-shadow(0 12px 28px rgba(0,0,0,.7))}#mfs-ptr{position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:34px solid #ffd43b;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6));z-index:2}#mfs-side{flex:1;min-width:0;position:relative}#mfs-side h2{font-size:36px;line-height:1.02;margin:0 0 6px;font-weight:700;color:#fff;letter-spacing:-.5px;text-transform:uppercase;font-style:italic}#mfs-side h2 span{color:#ffd43b}#mfs-side p{margin:0 0 16px;font-size:15px;line-height:1.45;color:#c9c9c0}.mfs-streak{display:flex;align-items:center;gap:8px;margin-bottom:14px;font:600 11px system-ui,sans-serif;color:#9a9a90;letter-spacing:.3px}.mfs-streak b{display:flex;gap:4px}.mfs-streak i{width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);display:block;box-sizing:border-box}.mfs-streak i.on{background:#22c55e;border-color:#22c55e}.mfs-streak i.gold{border-color:#ffd43b}.mfs-streak i.gold.on{background:#ffd43b}.mfs-go{display:block;width:100%;border:0;border-radius:10px;background:linear-gradient(180deg,#ffd43b,#CA8A04);color:#111;font-weight:800;font-size:19px;line-height:1;font-family:inherit;font-style:italic;letter-spacing:.5px;padding:18px;cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.7),inset 0 -3px 0 rgba(0,0,0,.2);text-decoration:none;text-align:center;box-sizing:border-box}.mfs-go:disabled{opacity:.55;cursor:default}.mfs-rev{display:flex;align-items:center;gap:16px;margin-bottom:10px}.mfs-art{position:relative;flex:0 0 auto;width:104px;height:120px;display:flex;align-items:center;justify-content:center}.mfs-art:before{content:'';position:absolute;inset:-34px;border-radius:50%;background:repeating-conic-gradient(var(--c) 0 9deg,transparent 9deg 24deg);opacity:.55;animation:mfs-spin 7s linear infinite;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}.mfs-art svg{position:relative;height:120px;width:auto;filter:drop-shadow(0 0 14px var(--c));animation:mfs-pop .6s cubic-bezier(.2,1.6,.4,1)}@keyframes mfs-spin{to{transform:rotate(360deg)}}@keyframes mfs-pop{from{transform:scale(.3) rotate(-8deg);opacity:0}}.mfs-won{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:#ffd43b;margin-bottom:4px;font-weight:600}.mfs-prize{font-size:26px;font-weight:800;line-height:1.05;font-style:italic}.mfs-prize.jackpot{color:#5fc0ff;text-shadow:0 0 18px rgba(6,142,239,.8)}.mfs-prize.rare{color:#ff7ab0}.mfs-exp{font:600 14px system-ui,sans-serif;color:#ffb4b4;margin:0 0 10px}.mfs-exp b{color:#ff6b6b;font-variant-numeric:tabular-nums}.mfs-code{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1.5px dashed rgba(255,212,59,.6);border-radius:10px;padding:7px 7px 7px 12px;margin-bottom:6px}.mfs-code b{flex:1;font-size:18px;letter-spacing:1.5px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;text-align:left}.mfs-code small{display:block;font:600 11px system-ui,sans-serif;color:#aaa;letter-spacing:.5px}.mfs-code button{border:0;background:#fff;color:#111;font:700 12px system-ui,sans-serif;padding:10px 12px;border-radius:7px;cursor:pointer}#mfs-side p.mfs-how{font:13px/1.5 system-ui,sans-serif;color:#9a9a90;margin:4px 0 14px}#mfs-side p.mfs-how b{color:#ffb4b4;font-variant-numeric:tabular-nums;font-weight:600}.mfs-big{font:700 40px/1 ui-monospace,Menlo,Consolas,monospace;color:#ffd43b;margin:0 0 18px;font-variant-numeric:tabular-nums}.mfs-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font:13px system-ui,sans-serif;color:#9a9a90}.mfs-foot b{font-variant-numeric:tabular-nums;font-weight:600;color:#cfcfc6}.mfs-extra{background:none;border:1px solid rgba(255,61,139,.55);color:#ff9cc4;border-radius:99px;font:600 12px system-ui,sans-serif;padding:7px 12px;cursor:pointer}.mfs-ig{display:none;margin-top:10px}.mfs-ig.show{display:block}.mfs-ig b{display:block;font-size:15px;margin-bottom:8px}.mfs-ig form{display:flex;gap:8px}.mfs-ig input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;border-radius:8px;padding:10px 12px;font:16px system-ui,sans-serif;outline:none}.mfs-ig input:focus{border-color:#ff3d8b}.mfs-ig button{border:0;border-radius:8px;background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);color:#fff;font:700 14px system-ui,sans-serif;padding:0 14px;cursor:pointer;white-space:nowrap}.mfs-ig button:disabled{opacity:.6}.mfs-ig em{display:block;font:12px system-ui,sans-serif;color:#ff8f8f;margin-top:6px;font-style:normal}.mfs-ig em:empty{display:none}.mfs-ig small{display:block;font:11px system-ui,sans-serif;color:#8a8a80;margin-top:6px}.mfs-odds{background:none;border:0;color:#8a8a80;text-decoration:underline;font:12px system-ui,sans-serif;cursor:pointer;padding:2px 0}.mfs-tbl{margin-top:6px;font:13px/1.6 system-ui,sans-serif;color:#d4d4cf;display:none;text-align:left}.mfs-tbl.show{display:block}.mfs-tbl div{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08)}.mfs-feed{display:none;margin-top:12px;font:12px system-ui,sans-serif;color:#8a8a80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mfs-c{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:mfs-fall linear forwards;pointer-events:none;z-index:3}@keyframes mfs-fall{to{transform:translateY(780px) rotate(720deg);opacity:.2}}#mfs-small{margin:6px 0 14px!important;font:12px/1.4 system-ui,sans-serif!important;color:#888!important;opacity:1!important}#mfs-cartnote{margin:0 0 16px;border:2px solid #22c55e;border-radius:12px;background:rgba(34,197,94,.08);padding:10px 12px;font-family:inherit}.mfs-cn-row{display:flex;align-items:center;gap:12px;padding:6px 0}.mfs-cn-row+.mfs-cn-row{border-top:1px solid rgba(34,197,94,.25)}#mfs-cartnote .mfs-cn-free{flex:0 0 auto!important;display:inline-block!important;background:#16a34a!important;color:#fff!important;font:800 12px/1 system-ui,sans-serif!important;letter-spacing:1px!important;padding:6px 8px!important;border-radius:6px!important;opacity:1!important;visibility:visible!important}.mfs-cn-row b{display:block;font-size:15px}.mfs-cn-row small{display:block;font-size:12px;opacity:.8;margin-top:2px}.mfs-cn-row code{font-weight:700}@media(max-width:720px){#mfs-ov{padding:10px;align-items:center}#mfs-card{flex-direction:column;gap:12px;padding:20px 16px 16px;text-align:center;max-width:400px;max-height:calc(100dvh - 20px);border-radius:18px}#mfs-wrap{width:min(230px,60vw,34dvh)}#mfs-ptr{top:-8px;border-left-width:12px;border-right-width:12px;border-top-width:24px}#mfs-side{width:100%;flex:none}#mfs-side h2{font-size:26px;margin-bottom:6px}#mfs-side p{font-size:14px;margin-bottom:12px}.mfs-streak{justify-content:center;margin-bottom:8px}.mfs-foot:only-of-type{justify-content:center}#mfs-side>.mfs-foot:first-of-type{justify-content:center}.mfs-foot{font-size:12px}.mfs-go{font-size:16px;padding:14px}.mfs-rev{justify-content:center;text-align:left;gap:12px;margin-bottom:8px}.mfs-art{width:62px;height:72px}.mfs-art:before{inset:-18px}.mfs-art svg{height:72px}.mfs-won{font-size:11px;letter-spacing:1.5px}.mfs-prize{font-size:20px}.mfs-exp{font-size:13px;margin-bottom:8px}.mfs-code{padding:6px 6px 6px 12px;margin-bottom:6px}.mfs-code b{font-size:15px}.mfs-code small{font-size:10px}#mfs-side p.mfs-how{font-size:12px;margin:4px 0 10px}.mfs-ig{padding:9px;margin-bottom:10px}.mfs-ig b{font-size:13px;margin-bottom:6px}.mfs-ig input{padding:9px 10px}.mfs-ig button{font-size:12px;padding:0 10px}.mfs-tbl{font-size:12px}}@media(max-width:720px) and (max-height:700px){#mfs-wrap{width:min(200px,55vw,30dvh)}#mfs-side h2{font-size:22px}}";"loading"===document.readyState?document.addEventListener("DOMContentLoaded",Q):Q()}function b(e){return(e=e||new Date).getFullYear()+"-"+(e.getMonth()+1)+"-"+e.getDate()}function H(e){try{localStorage.setItem(f,JSON.stringify(e))}catch(e){}try{e.last&&(document.cookie="mfsLast="+e.last+";path=/;max-age=259200;SameSite=Lax")}catch(e){}}function y(){var e,t=function(){try{return JSON.parse(localStorage.getItem(f))||{}}catch(e){return{}}}();return t.wins=t.wins||[],t.last||t.day!==b()||t.wins.forEach(function(e){e.t>(t.last||0)&&(t.last=e.t)}),t.last=Math.max(t.last||0,(e=document.cookie.match(/(?:^|; )mfsLast=(\d+)/))?+e[1]:0),k(t)||(t.bonus=0,t.ig=""),t.wins=t.wins.filter(function(e){return e.t+36e5*o.prizeHours>Date.now()&&s[e.i]&&s[e.i].code===e.c}),t.igUsed=t.igUsed||{},t}function k(e){return!!e.last&&Date.now()-e.last<w}function R(e){return e.last+w-Date.now()}function h(e){return!k(e)||1===e.bonus}function V(e){return k(e)?e.streak||1:e.last&&Date.now()-e.last<2*w?(e.streak||0)%o.streakLength+1:1}function L(e){return String(e).replace(/[&<>"']/g,function(e){return"&#"+e.charCodeAt(0)+";"})}function z(e){e<0&&(e=0);var t=Math.floor(e/1e3),n=Math.floor(t/3600),r=Math.floor(t%3600/60),a=t%60;return(n<10?"0":"")+n+":"+(r<10?"0":"")+r+":"+(a<10?"0":"")+a}function q(e){if(o.sheetUrl)try{fetch(o.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(e)})}catch(e){}if(o.discordUrl)try{fetch(o.discordUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:"\ud83c\udfa1 "+(e.ig?"@"+e.ig+" ":"")+e.event+": "+(e.prize||"")+(e.code?" ("+e.code+")":"")})})}catch(e){}}function B(e,t){if(!o.sheetUrl)return t(null);var n=Object.keys(e).map(function(t){return t+"="+encodeURIComponent(e[t])}).join("&");fetch(o.sheetUrl+(o.sheetUrl.indexOf("?")>-1?"&":"?")+n).then(function(e){return e.json()}).then(t,function(){t(null)})}function K(e,t){return'<svg viewBox="0 0 '+t+" "+t+'" width="'+t+'" height="'+t+'" xmlns="http://www.w3.org/2000/svg"><image href="'+i[e.img]+'" width="'+t+'" height="'+t+'" clip-path="url(#mfsR)"/></svg>'}function C(e){var t=(e*l-l/2-90)*Math.PI/180,n=(e*l+l/2-90)*Math.PI/180,r=190,a=s[e],o="jackpot"===a.rarity,i=o?"url(#mfsJ)":e%2?"url(#mfsG)":"url(#mfsD)",f=!o&&e%2?"#1a1200":"#fff",c=("coin"===a.img||a.img,a.short.split(" ")),A=a.short,p="";a.short.length>14&&c.length>1&&(A=c.slice(0,Math.ceil(c.length/2)).join(" "),p=c.slice(Math.ceil(c.length/2)).join(" "));var d='<text x="200" y="'+(p?30:40)+'" text-anchor="middle" fill="'+f+'" font-weight="800" font-style="italic" font-size="12.5" font-family="Clash Display,Helvetica,Arial,sans-serif">'+L(A)+"</text>"+(p?'<text x="200" y="44" text-anchor="middle" fill="'+f+'" font-weight="800" font-style="italic" font-size="12.5" font-family="Clash Display,Helvetica,Arial,sans-serif">'+L(p)+"</text>":"");return'<path d="M200 200 L'+(200+r*Math.cos(t))+" "+(200+r*Math.sin(t))+" A"+r+" "+r+" 0 0 1 "+(200+r*Math.cos(n))+" "+(200+r*Math.sin(n))+'Z" fill="'+i+'" stroke="#ffd43b" stroke-width="2"/><g transform="rotate('+e*l+' 200 200)">'+(o?'<circle cx="200" cy="98" r="40" fill="url(#mfsGl)"/>':"")+'<svg x="171" y="69" width="58" height="58" overflow="visible">'+K(a,58).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")+"</svg>"+d+"</g>"}function S(e){return s.map(function(t){return t.chance*(e&&t.rarity?o.streakBoost:1)})}function O(e){var n,r,i,f=V(e),c=1===e.bonus&&k(e);t.innerHTML="<h2>"+(c?"Bonus <span>Spin!</span>":"Christmas <span>Spin!</span>")+'</h2><p class="mfs-sub">'+(c?"Thanks @"+L(e.ig)+", good luck!":"Every spin wins a free Unlimited item. One spin every 24 hours.")+'</p><button class="mfs-go" id="mfs-spin" type="button">'+(c?"SPIN AGAIN":"SPIN NOW")+'</button><div class="mfs-foot"><button class="mfs-odds" type="button">See odds</button></div>'+(n=f>=o.streakLength,r=S(n),i=r.reduce(function(e,t){return e+t},0),'<div class="mfs-tbl">'+s.map(function(e,t){return"<div><span>"+e.label+"</span><span>"+Math.round(r[t]/i*1e3)/10+"%</span></div>"}).join("")+'</div><div class="mfs-feed" id="mfs-feed"></div>'),t.querySelector("#mfs-spin").onclick=X,function(){clearInterval(a);var e=document.getElementById("mfs-feed");if(!e)return;function t(t){if(t&&t.length){var n=0;r(),a=setInterval(r,4e3)}else e.style.display="none";function r(){var r,a=t[n++%t.length];e.innerHTML="\ud83c\udfc6 "+(a.ig?"@"+L((r=a.ig,(r=String(r)).length<=3?r[0]+"**":r.slice(0,2)+"***"+r.slice(-1))):"Someone")+" won "+L(a.prize),e.style.display="block"}}if(g)return t(g);B({action:"recent"},function(e){t(g=e&&e.wins||[])})}()}function D(e,n){var a=e.wins[e.wins.length-1],i=s[a.i],f=i.rarity||"",c=0===e.bonus&&k(e);t.innerHTML='<div class="mfs-rev"><div class="mfs-art" style="--c:'+u[f]+'">'+K(i,120)+'</div><div><div class="mfs-won">'+(n?"jackpot"===f?"\ud83d\udea8 Jackpot!":"You won":"Your prize")+'</div><div class="mfs-prize '+f+'">'+i.label+'</div></div></div><p class="mfs-how">Added free to your next order \xb7 expires in <b id="mfs-cd">'+z(a.t+36e5*o.prizeHours-Date.now())+'</b></p><a class="mfs-go" href="'+o.shopUrl+'">SHOP NOW</a><div class="mfs-foot"><span>Next spin in <b id="mfs-nx">'+z(R(e))+"</b></span>"+(c?'<button class="mfs-extra" type="button">\ud83c\udf81 Extra spin</button>':"")+"</div>"+(c?'<div class="mfs-ig"><form><input name="ig" placeholder="Your Instagram @" autocomplete="off" autocapitalize="off" maxlength="31"><button type="submit">GO</button></form><em></em><small>Follow '+o.igFollow+" for your prizes to count</small></div>":"");var A=t.querySelector(".mfs-extra");A&&(A.onclick=function(){t.querySelector(".mfs-ig").classList.add("show"),A.remove(),t.querySelector(".mfs-ig input").focus()});var p=t.querySelector(".mfs-ig form");p&&(p.onsubmit=function(e){e.preventDefault();var n=p.ig.value.trim().replace(/^@/,"").toLowerCase(),r=t.querySelector(".mfs-ig em");if(/^[a-z0-9._]{2,30}$/.test(n)){var a=y();a.igUsed[n]&&Date.now()-a.igUsed[n]<w?r.textContent="That Instagram already got its extra spin today.":(p.querySelector("button").disabled=!0,r.textContent="Checking\u2026",B({action:"check",ig:n},function(e){if(e&&e.usedToday)return r.textContent="That Instagram already got its extra spin today.",void(p.querySelector("button").disabled=!1);(a=y()).ig=n,a.bonus=1,a.igUsed[n]=Date.now(),H(a),q({event:"ig_bonus",ig:n,prize:a.wins.map(function(e){return s[e.i].label}).join(", "),code:""}),T(),O(a)}))}else r.textContent="That doesn't look like an Instagram handle."}),clearInterval(r),r=setInterval(function(){var e=document.getElementById("mfs-cd"),t=document.getElementById("mfs-nx");e&&(e.textContent=z(a.t+36e5*o.prizeHours-Date.now())),t&&(t.textContent=z(R(y())))},1e3)}function X(){var n=y();if(!m&&h(n)){m=1;var r=t.querySelector("#mfs-spin");r.disabled=!0,r.textContent="SPINNING...";var a=1===n.bonus&&k(n);a||(n.streak=V(n),n.last=Date.now(),n.day=b(),n.bonus=0,n.ig="");for(var i=S(n.streak>=o.streakLength),f=i.reduce(function(e,t){return e+t},0),A=Math.random()*f,u=0;u<d&&!((A-=i[u])<0);u++);u>=d&&(u=0);var w=(Math.random()-.5)*l*.7;x+=2520+(((360-u*l+w)%360+360)%360-x%360+360)%360,e.querySelector("#mfs-wheel").style.transform="rotate("+x+"deg)",n.wins.push({i:u,c:s[u].code,t:Date.now()}),a&&(n.bonus=2),H(n),T(),q({event:a?"bonus_spin":"spin",ig:n.ig||"",prize:s[u].label,code:s[u].code,streak:n.streak}),setTimeout(function(){m=0,D(y(),1);var t=s[u].rarity;!function(t){for(var n=e.querySelector("#mfs-card"),r=[c,"#fff",p,"#ff3d8b","#ffd43b"],a=0;a<t;a++){var o=document.createElement("i");o.className="mfs-c",o.style.left=100*Math.random()+"%",o.style.background=r[a%r.length],o.style.animationDuration=1.6+1.8*Math.random()+"s",o.style.animationDelay=.5*Math.random()+"s",n.appendChild(o),setTimeout(o.remove.bind(o),4200)}}("jackpot"===t?150:t?100:60)},5400)}}function I(){e.classList.add("open"),document.documentElement.classList.add("mfs-lock");var n=y();if(h(n))return O(n);if(!n.wins.length)return function(e){t.innerHTML='<h2>See you <span>soon!</span></h2><p class="mfs-sub">Your next free spin unlocks in</p><div class="mfs-big" id="mfs-nx">'+z(R(e))+'</div><a class="mfs-go" href="'+o.shopUrl+'">SHOP NOW</a>',clearInterval(r),r=setInterval(function(){var e=y(),t=document.getElementById("mfs-nx");if(h(e))return clearInterval(r),T(),O(e);t&&(t.textContent=z(R(e)))},1e3)}(n);D(n,0);var a=e.querySelector("#mfs-wheel");a.style.transition="none",x=((360-n.wins[n.wins.length-1].i*l)%360+360)%360,a.style.transform="rotate("+x+"deg)",a.getBoundingClientRect(),a.style.transition=""}function E(){m||(e.classList.remove("open"),document.documentElement.classList.remove("mfs-lock"),clearInterval(r),clearInterval(a))}function T(){var e=h(y());n.classList.toggle("ready",e),n.innerHTML="\ud83c\udf81"+(e?'<span class="dot">1</span>':""),n.setAttribute("aria-label",e?"Free spin available":"Your spin prize")}function J(){var e=document.getElementById("mfs-cartnote");e&&e.remove();var t=y().wins.filter(function(e){return"item"===s[e.i].type&&!o.freeProducts[e.i]});if(t.length){var n=document.querySelector(".ec-cart__products, .ec-cart, .ec-store__content-wrapper, .ec-store");if(n){var r=document.createElement("div");r.id="mfs-cartnote",r.innerHTML=t.map(function(e){return'<div class="mfs-cn-row"><span class="mfs-cn-free">FREE</span><div><b>'+s[e.i].label+"</b><small>Spin the Wheel prize \xb7 code <code>"+e.c+'</code> \xb7 expires in <span data-exp="'+(e.t+36e5*o.prizeHours)+'">'+z(e.t+36e5*o.prizeHours-Date.now())+"</span></small></div></div>"}).join(""),n.insertBefore(r,n.firstChild)}}}function Z(){var e=document.getElementById("mfs-small");if(j){var t,n=o.minSpend-j.spend;if(t=n>0?"Spend \xa3"+n.toFixed(2).replace(/\.00$/,"")+" more to get your free "+j.labels.join(" + ")+". ":"",t+="Free Spin the Wheel items are only added to orders of \xa3"+o.minSpend+" or more (not counting the free item).",!e||e.textContent!==t||!document.body.contains(e)){e&&e.remove();var r=document.querySelector(".ec-cart__products");if(r&&r.parentNode){var a=document.createElement("p");a.id="mfs-small",a.textContent=t,r.parentNode.insertBefore(a,r.nextSibling)}}}else e&&e.remove()}function W(){!P&&window.Ecwid&&Ecwid.Cart&&Ecwid.Cart.get&&(P=1,Ecwid.Cart.get(function(e){var t,n=e&&e.items||[],r=(t={},(o.retiredProducts||[]).forEach(function(e){t[e]=-1}),Object.keys(o.freeProducts).forEach(function(e){t[o.freeProducts[e]]=+e+1}),t),a={},i=y();i.wins.forEach(function(e){var t=o.freeProducts[e.i];t&&(a[t]=1)});var f=0;n.forEach(function(e){e.product&&r[e.product.id]||(f+=(+e.product.price||0)*(+e.quantity||1))});var c=f>=o.minSpend,A=i.wins.filter(function(e){return o.freeProducts[e.i]}).map(function(e){return s[e.i].label});j=A.length?{spend:f,labels:A}:null,Z();var p=[],d={};n.forEach(function(e,t){var n=e.product&&e.product.id;r[n]&&(!c||!a[n]||d[n]||e.quantity>1?p.push(t):d[n]=1)});var l=c?Object.keys(a).filter(function(e){return!d[e]}):[];function x(){P=0}function m(){if(!l.length)return x();Ecwid.Cart.addProduct({id:+l.shift(),quantity:1,callback:function(){m()}})}p.length?Ecwid.Cart.removeProducts?Ecwid.Cart.removeProducts(p,function(){m()}):(p.reverse().forEach(function(e){Ecwid.Cart.removeProduct(e)}),setTimeout(m,600)):m(),setTimeout(x,4e3)}))}function N(){if(!window.Ecwid||!Ecwid.OnPageLoaded)return setTimeout(N,500);Ecwid.OnPageLoaded.add(function(e){var t=String(e&&e.type||"");/CART|CHECKOUT/.test(t)&&(W(),function(){var e=y().wins;if(e.length&&window.Ecwid&&Ecwid.Cart&&Ecwid.Cart.setOrderComments){var t=y(),n="Spin prize: "+e.map(function(e){return s[e.i].label+" ("+e.c+")"}).join(", ")+(t.ig?" | IG: @"+t.ig:"");Ecwid.Cart.get(function(e){var t=e&&e.orderComments||"";-1===t.indexOf("Spin prize:")&&Ecwid.Cart.setOrderComments(t?t+"\n"+n:n)})}}(),setTimeout(J,300))}),Ecwid.OnCartChanged&&Ecwid.OnCartChanged.add(function(){setTimeout(W,300)}),setTimeout(W,1500),setInterval(function(){j&&!document.getElementById("mfs-small")&&Z(),document.querySelectorAll("#mfs-cartnote [data-exp]").forEach(function(e){e.textContent=z(+e.getAttribute("data-exp")-Date.now())})},1e3)}function Q(){if(!document.getElementById("mfs-btn")){var r=document.createElement("style");r.textContent=v,document.head.appendChild(r),(n=document.createElement("button")).id="mfs-btn",n.type="button",n.onclick=I,(e=document.createElement("div")).id="mfs-ov",e.innerHTML='<div id="mfs-card" role="dialog" aria-modal="true" aria-label="Christmas Spin"><button id="mfs-x" type="button" aria-label="Close">\xd7</button><div id="mfs-wrap"><div id="mfs-ptr"></div>'+function(){for(var e='<svg id="mfs-wheel" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mfsJ" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd0ff"/><stop offset="1" stop-color="#0457a8"/></linearGradient><linearGradient id="mfsG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset=".55" stop-color="#e0a40c"/><stop offset="1" stop-color="#a86a00"/></linearGradient><linearGradient id="mfsD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0c0c0f"/></linearGradient><clipPath id="mfsR" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".16" ry=".16"/></clipPath><radialGradient id="mfsGl"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="199" fill="#ffd43b"/><circle cx="200" cy="200" r="195" fill="#111"/>',t=0;t<d;t++)e+=C(t);for(t=0;t<d;t++){var n=(t*l-l/2-90)*Math.PI/180;e+='<circle cx="'+(200+191*Math.cos(n))+'" cy="'+(200+191*Math.sin(n))+'" r="5" fill="#fff" stroke="#a86a00"/>'}return e+'<circle cx="200" cy="200" r="36" fill="#ffd43b"/><image href="'+i.coin+'" x="168" y="168" width="64" height="64"/></svg>'}()+'</div><div id="mfs-side"></div></div>',document.body.appendChild(n),document.body.appendChild(e),t=e.querySelector("#mfs-side"),e.querySelector("#mfs-x").onclick=E,e.addEventListener("click",function(n){if(n.target===e&&E(),n.target.classList.contains("mfs-odds")){var r=t.querySelector(".mfs-tbl");r&&r.classList.toggle("show")}}),document.addEventListener("keydown",function(e){"Escape"===e.key&&E()}),T(),setInterval(T,6e4),N(),window.MFSpin={open:I,cfg:o,prizes:s,reset:function(){localStorage.removeItem(f),T()}}}}}();
 })(window.__mfSI || setInterval);
+});
 } catch (e) { if (window.console) console.error("mf wheel.js", e); }
 
 /* ==== chat.js ==== */
 try {
+(window.__mfRun || function (n, f) { f(); })('chat.js', function () {
 (function (setInterval) {
 /* MadFutShop live support chat widget v1.6 (replaces Chatway)
    Load with: <script src="https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@<commit>/chat.js" defer></script> */
@@ -275,10 +292,12 @@ if (document.body) mfqInit(); else document.addEventListener('DOMContentLoaded',
 })();
 
 })(window.__mfSI || setInterval);
+});
 } catch (e) { if (window.console) console.error("mf chat.js", e); }
 
 /* ==== checkout.js ==== */
 try {
+(window.__mfRun || function (n, f) { f(); })('checkout.js', function () {
 (function (setInterval) {
 /* MadFutShop checkout upgrade v1 (light premium) - LIVE
    Cart + checkout restyle, clearer fields, progress bar, trust strip,
@@ -974,10 +993,12 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
 })();
 
 })(window.__mfSI || setInterval);
+});
 } catch (e) { if (window.console) console.error("mf checkout.js", e); }
 
 /* ==== menu.js ==== */
 try {
+(window.__mfRun || function (n, f) { f(); })('menu.js', function () {
 (function (setInterval) {
 /* MadFutShop menu + header upgrade v2 (LIVE)
    Turn preview on:  madfutshop.com/?menupreview=1   off: ?menupreview=0
@@ -1459,10 +1480,12 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
 })();
 
 })(window.__mfSI || setInterval);
+});
 } catch (e) { if (window.console) console.error("mf menu.js", e); }
 
 /* ==== hero.js ==== */
 try {
+(window.__mfRun || function (n, f) { f(); })('hero.js', function () {
 (function (setInterval) {
 /* MadFutShop homepage hero v4 (LIVE) + quick links
    Preview on: madfutshop.com/?heropreview=1   off: ?heropreview=0
@@ -1769,10 +1792,12 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
 })();
 
 })(window.__mfSI || setInterval);
+});
 } catch (e) { if (window.console) console.error("mf hero.js", e); }
 
 /* ==== sbc.js ==== */
 try {
+(window.__mfRun || function (n, f) { f(); })('sbc.js', function () {
 (function (setInterval) {
 /* MadFutShop SBC page upgrade v1
    Runs on /sbcsolutions only. Reads the SBC list from the page's own "ADD NEW SBCs HERE" script,
@@ -3423,9 +3448,11 @@ try {
 })();
 
 })(window.__mfSI || setInterval);
+});
 } catch (e) { if (window.console) console.error("mf sbc.js", e); }
 /* ==== packsback.js ==== */
 try {
+(window.__mfRun || function (n, f) { f(); })('packsback.js', function () {
 (function (setInterval) {
 /* MadFutShop "Back to opening packs" v1
    If a visitor goes from /packs straight to the cart or checkout (no other page in between),
@@ -3474,9 +3501,11 @@ try {
 })();
 
 })(window.__mfSI || setInterval);
+});
 } catch (e) { if (window.console) console.error("mf packsback.js", e); }
 /* ==== heal.js ==== */
 try {
+(window.__mfRun || function (n, f) { f(); })('heal.js', function () {
 (function (setInterval) {
 /* MadFutShop home self-check v2
    Now and then a home product row shows unstyled: black title, white card, squashed layout. v1 only looked for 18 s after
@@ -3589,9 +3618,11 @@ try {
 })();
 
 })(window.__mfSI || setInterval);
+});
 } catch (e) { if (window.console) console.error("mf heal.js", e); }
 /* ==== reveal.js ==== */
 try {
+(window.__mfRun || function (n, f) { f(); })('reveal.js', function () {
 (function (setInterval) {
 /* MadFutShop home scroll reveal v2: same feel as the "Why we're #1" section.
    Each section's title, then its row/content, fades in and slides up 22px as it comes on screen (0.7s).
@@ -3639,9 +3670,11 @@ try {
 })();
 
 })(window.__mfSI || setInterval);
+});
 } catch (e) { if (window.console) console.error("mf reveal.js", e); }
 /* ==== minicart.js ==== */
 try {
+(window.__mfRun || function (n, f) { f(); })('minicart.js', function () {
 (function (setInterval) {
 /* MadFutShop instant mini-cart.
    Outside the store (home, codes, SBC, info pages) tapping the bag reloads the whole site to show the cart, which takes
@@ -3777,6 +3810,7 @@ try {
 })();
 
 })(window.__mfSI || setInterval);
+});
 } catch (e) { if (window.console) console.error("mf minicart.js", e); }
 /* ==== pagezoom.js ==== */
 try {
@@ -3902,7 +3936,7 @@ try {
       D.style.setProperty('--mfzf', now.toFixed(1) + '%');
       D.classList.add('mf-zdone');
       setTimeout(function () { D.classList.add('mf-zout'); setTimeout(function () { D.classList.remove('mf-zin', 'mf-zdone', 'mf-zout'); }, 380); }, 460);
-      if (pkey(p) === 'search') setTimeout(function () { var i = document.querySelector('.ec-store__search-page input[type=search], .ec-store__search-page input, .ec-search input'); if (i) i.focus(); }, 300);
+      if (pkey(p) === 'search') setTimeout(function () { var i = document.querySelector('#mfsr input') || document.querySelector('.ec-store__search-page input[type=search], .ec-store__search-page input, .ec-search input'); if (i) i.focus(); }, 300);
     }, 60);
   }
 })();
@@ -3911,6 +3945,7 @@ try {
 
 /* ==== prodlinks.js ==== */
 try {
+(window.__mfRun || function (n, f) { f(); })('prodlinks.js', function () {
 (function (setInterval) {
 /* MadFutShop product page shortcuts v1
    At the bottom of every product page, above the store shortcuts, the same three glowing links as the home page:
@@ -3940,10 +3975,12 @@ try {
 })();
 
 })(window.__mfSI || setInterval);
+});
 } catch (e) { if (window.console) console.error("mf prodlinks.js", e); }
 
 /* ==== polish.js ==== */
 try {
+(window.__mfRun || function (n, f) { f(); })('polish.js', function () {
 (function (setInterval) {
 /* MadFutShop store polish v1
    - Home product rows: show the first 8 products, then a "View all" card that opens the row's category.
@@ -3988,7 +4025,28 @@ try {
     '#mf404 p{margin:0 0 20px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.68)}',
     '#mf404 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
     '#mf404 .g a{display:block;padding:13px 10px;border-radius:16px;text-decoration:none!important;font:700 14px/1.2 "Clash Display",system-ui,sans-serif;color:#fff!important;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}',
-    '#mf404 .g a.p{grid-column:1/-1;background:linear-gradient(135deg,#ffd76a,#ff8a3c);border:0;color:#1a1300!important}'
+    '#mf404 .g a.p{grid-column:1/-1;background:linear-gradient(135deg,#ffd76a,#ff8a3c);border:0;color:#1a1300!important}',
+    /* phone search: our own search bar at the top of the results (Ecwid's only search field is inside its filter pop-up) */
+    '#mfsr{display:none;max-width:1200px;margin:0 auto;padding:6px 20px 0;box-sizing:border-box}html.mfst-search #mfsr{display:block}',
+    '#mfsr form{position:relative;display:flex;align-items:center;height:52px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}',
+    '#mfsr form:focus-within{border-color:#ffd76a;box-shadow:0 0 0 3px rgba(255,215,106,.18)}',
+    '#mfsr svg{position:absolute;left:16px;width:20px;height:20px;stroke:#ffd76a;fill:none;stroke-width:2.2;stroke-linecap:round;pointer-events:none}',
+    '#mfsr input{flex:1;min-width:0;height:100%;border:0;background:transparent;padding:0 44px 0 48px;color:#fff;font:500 16px "Clash Display",system-ui,sans-serif;outline:none;-webkit-appearance:none;appearance:none}',
+    '#mfsr input::placeholder{color:rgba(255,255,255,.5)}#mfsr input::-webkit-search-cancel-button{display:none}',
+    '#mfsr .x{position:absolute;right:8px;width:34px;height:34px;border:0;border-radius:10px;background:rgba(255,255,255,.08);color:#fff;font-size:18px;line-height:1;cursor:pointer;display:none}#mfsr.has .x{display:block}',
+    /* pack-opener pull cards and spin-wheel prizes are not sold on their own: keep them out of search and category grids */
+    'html.mfst-pg .grid-product.mfsr-hide{display:none!important}',
+    /* iPad / tablets: 3 product cards per row on the home rows instead of 2 huge ones */
+    '@media (min-width:640px) and (max-width:1023px){html body [id^=tile-category-products] .ins-tile__product-item{max-width:32.19%!important}}',
+    /* readability: nothing under 12px */
+    '#mfsh .nw{font-size:12px!important}#mfsh .mt{font-size:12.5px!important}#mfwy small{font-size:12px!important}',
+    'html body .ins-tile--footer .ins-tile__link{font-size:12.5px!important}html body #tile-call-to-action-AufYQz .ins-control__text,html body #tile-call-to-action-CVnYZx .ins-control__text{font-size:13px!important}',
+    '#mfq .mfq-livetxt,#mfq .mfq-foot{font-size:12px!important}#mfq .mfq-sl,#mfq .mfq-tag{font-size:12px!important}#mfm .mfm-h{font-size:12.5px!important}#mfm .mfm-tag{font-size:12px!important}',
+    /* a main heading for search engines and screen readers (the home page had none); visually hidden */
+    '.mf-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}',
+    /* real product ratings were drawn near-black on the dark cards (looked like empty stars): gold stars, readable count */
+    'html body .ins-tile__product-review,html body .grid-product__review,html body .ins-tile__product-review [class*=star-rating__item],html body .grid-product__review [class*=star-rating__item]{color:#ffd76a!important}html body .ins-tile__product-review .star-rating__item--background,html body .grid-product__review .star-rating__item--background{opacity:.25!important}',
+    'html body .ins-tile__product-review *:not(svg):not(path):not([class*=star-rating]),html body .grid-product__review *:not(svg):not(path):not([class*=star-rating]){color:rgba(255,255,255,.72)!important}',
   ].join('');
 
   function css() { if (document.getElementById('mfpolish-css')) return; var s = document.createElement('style'); s.id = 'mfpolish-css'; s.textContent = CSS; document.head.appendChild(s); }
@@ -4039,15 +4097,106 @@ try {
       '<div class="g"><a class="p" href="/">Go to the home page</a><a href="/packs">Open free packs</a><a href="/MadFutCodes">Daily codes</a><a href="/products">Shop the store</a><a href="/products/search">Search products</a></div>';
     box.style.display = 'none'; box.parentNode.insertBefore(c, box);
   }
+
+  /* ---------- phone search: results first, filters behind "Refine by" ----------
+     Ecwid opens its filter pop-up by itself when the search page loads on phones, hiding the results.
+     Close it once on arrival (only in the first moments, so a visitor who opens "Refine by" keeps it open),
+     put a real search bar above the results, and hide items that are not for sale on their own. */
+  var SR = { path: '', t0: 0, closed: false, timer: 0 };
+  function srQuery() { try { return new URLSearchParams(location.search).get('keyword') || ''; } catch (e) { return ''; } }
+  function srGo(v) { try { if (window.Ecwid && Ecwid.openPage) Ecwid.openPage('search', v ? { keyword: v } : {}); } catch (e) {} }
+  function srBar() {
+    var bar = document.getElementById('mfsr');
+    var pb = document.querySelector('.ecwid-productBrowser'); if (!pb) return;
+    /* place it inside the store section, just above Ecwid's own product browser (outside the part Ecwid redraws) */
+    var host = pb; while (host.parentElement && !/ins-tile|ec-instantsite/.test(host.parentElement.className) && host.parentElement !== document.body) host = host.parentElement;
+    if (!bar) {
+      bar = document.createElement('div'); bar.id = 'mfsr';
+      bar.innerHTML = '<form role="search" action="/products/search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>' +
+        '<input type="search" name="keyword" enterkeyhint="search" autocomplete="off" placeholder="Search coins, packs, bot trades…" aria-label="Search products"><button type="button" class="x" aria-label="Clear search">\u00d7</button></form>';
+      var inp = bar.querySelector('input'), f = bar.querySelector('form');
+      inp.addEventListener('input', function () {
+        bar.classList.toggle('has', !!inp.value);
+        clearTimeout(SR.timer); var v = inp.value.trim();
+        SR.timer = setTimeout(function () { if (v !== srQuery()) srGo(v); }, 450);
+      });
+      f.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(SR.timer); srGo(inp.value.trim()); inp.blur(); });
+      bar.querySelector('.x').addEventListener('click', function () { inp.value = ''; bar.classList.remove('has'); srGo(''); inp.focus(); });
+    }
+    if (bar.nextElementSibling !== host || bar.parentNode !== host.parentNode) host.parentNode.insertBefore(bar, host);
+    var q = srQuery(), inp2 = bar.querySelector('input');
+    if (document.activeElement !== inp2 && inp2.value !== q) { inp2.value = q; bar.classList.toggle('has', !!q); }
+  }
+  function search() {
+    if (!document.documentElement.classList.contains('mfst-search') && !/^\/products\/search/.test(location.pathname)) { SR.path = ''; return; }
+    if (SR.path !== location.pathname) { SR.path = location.pathname; SR.t0 = Date.now(); SR.closed = false; }
+    srBar();
+    /* close the filter pop-up that opened by itself on arrival */
+    if (!SR.closed && Date.now() - SR.t0 < 4000) {
+      var open = document.querySelector('.ec-filters--opened');
+      if (open) {
+        var b = [].filter.call(open.querySelectorAll('button'), function (x) { return /show items/i.test(x.textContent) && x.offsetHeight; })[0];
+        if (b) { b.click(); SR.closed = true; }
+      }
+    }
+    [].forEach.call(document.querySelectorAll('.grid-product:not(.mfsr-ok)'), function (g) {
+      var t = g.querySelector('.grid-product__title-inner, .grid-product__title'); if (!t) return;
+      g.classList.add('mfsr-ok');
+      if (/^\s*(Pack Pull Card|FREE Spin Prize)/i.test(t.textContent)) g.classList.add('mfsr-hide');
+    });
+  }
+
+  /* ---------- accessibility + SEO: one main heading on the home page, and every image described ----------
+     Product images get the product's name; decorative images (icons, falling items, art) get an empty
+     description so screen readers skip them. */
+  function a11y() {
+    var home = location.pathname === '/' || location.pathname === '';
+    if (home && !document.querySelector('h1')) {
+      var cover = document.querySelector('.ins-tile--cover');
+      if (cover && !document.getElementById('mf-h1')) {
+        var h = document.createElement('h1'); h.id = 'mf-h1'; h.className = 'mf-sr-only';
+        h.textContent = 'MadFutShop \u2013 MadFut 27 coins, packs, bot trades and LTM points, delivered same day';
+        cover.insertBefore(h, cover.firstChild);
+      }
+    }
+    [].forEach.call(document.querySelectorAll('img:not([data-mfalt])'), function (i) {
+      if (i.hasAttribute('alt') && i.getAttribute('alt').trim()) { i.setAttribute('data-mfalt', ''); return; }
+      var card = i.closest('.ins-tile__product-item, .grid-product, .ins-tile__product-card');
+      var name = '';
+      if (card) { var t = card.querySelector('.ins-tile__product-name, .grid-product__title-inner, .grid-product__title, [class*=product-card-title]'); name = t ? t.textContent.trim() : ''; }
+      else if (i.closest('.ins-tile--cover')) name = i.closest('#mfh') ? '' : 'MadFutShop';
+      else { var cat = i.closest('[id^=tile-category-collection] a, .grid-category'); if (cat) name = (cat.textContent || '').trim().split('\n')[0]; }
+      if (!card && !name) { i.setAttribute('alt', ''); i.setAttribute('aria-hidden', 'true'); i.setAttribute('data-mfalt', ''); return; }
+      if (card && !name) return;   /* card not filled in yet: try again on the next pass */
+      i.setAttribute('alt', name.replace(/\s+/g, ' ').slice(0, 120)); i.setAttribute('data-mfalt', '');
+    });
+  }
+
+  /* cart: Ecwid's "8 items" counts product lines, the bag badge counts quantity (9). Show the quantity in both places. */
+  function cartCount() {
+    var el = document.querySelector('.ec-cart-item-sum--items .form-control__select-text'); if (!el || !window.Ecwid || !Ecwid.Cart) return;
+    Ecwid.Cart.get(function (c) {
+      var n = (c && c.productsQuantity) || 0; if (!n) return;
+      var t = n + (n === 1 ? ' item' : ' items');
+      if (el.textContent.trim() !== t) el.textContent = t;
+    });
+  }
   function tick() {
     css();
     try { rows(); } catch (e) {}
     try { reviews(); } catch (e) {}
     try { product(); } catch (e) {}
     try { notFound(); } catch (e) {}
+    try { search(); } catch (e) {}
+    try { a11y(); } catch (e) {}
+    try { cartCount(); } catch (e) {}
   }
   setInterval(tick, 800); tick();
+  /* react quickly when the visitor arrives on the search page, so the pop-up never really shows */
+  var srFast = setInterval(function () { if (SR.path && Date.now() - SR.t0 < 4000) { try { search(); } catch (e) {} } }, 120);
+  addEventListener('popstate', function () { setTimeout(tick, 60); });
 })();
 
 })(window.__mfSI || setInterval);
+});
 } catch (e) { if (window.console) console.error("mf polish.js", e); }
