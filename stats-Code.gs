@@ -109,7 +109,9 @@ function open_(d) {
   CacheService.getScriptCache().remove('tot' + pf);
   var exN = d.ex && d.ex.id && EXL[d.ex.id] ? 1 : 0;
   player_(d, function (r) {
-    var day = Utilities.formatDate(now, 'Europe/London', 'yyyy-MM-dd');
+    var day = dayKey_(now), wk = weekKey_(now);
+    if (r[10] !== wk) { r[10] = wk; r[11] = 0; }
+    r[11]++;
     r[1]++; r[3] += walk; r[4] += exN;
     if (best && best.score > r[5]) { r[5] = best.score; r[6] = best.n + ' ' + best.r + (best.s && best.s !== 'Gold' ? ' (' + best.s + ')' : ''); }
     if (r[7] !== day) { r[7] = day; r[8] = 0; }
@@ -176,13 +178,16 @@ function lists_(pf) {
 }
 
 var PSH = 32;
-function cleanName_(n) { n = String(n || '').replace(/[^A-Za-z0-9 _.\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16); return n.length >= 2 ? n : ''; }
-// player record: [name, packs, addedValue, walkouts, exclusives, bestScore, bestLabel, day, dayPacks, maxDayPacks]
+function weekKey_(now) { var u = +Utilities.formatDate(now, 'Europe/London', 'u'); return Utilities.formatDate(new Date(now.getTime() - (u - 1) * 86400000), 'Europe/London', 'yyyy-MM-dd'); }
+function dayKey_(now) { return Utilities.formatDate(now, 'Europe/London', 'yyyy-MM-dd'); }
+function cleanName_(n) { n = String(n || '').replace(/[^A-Za-z0-9 _.@\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20); return n.replace(/@/g, '').length >= 2 ? n : ''; }
+// player record: [name, packs, addedValue, walkouts, exclusives, bestScore, bestLabel, day, dayPacks, maxDayPacks, week, weekPacks]
 function player_(d, fn) {
   var pid = String(d.pid || '').replace(/[^a-z0-9]/gi, '').slice(0, 24), name = cleanName_(d.name);
   if (!pid || !name) return;
   var pf = d.test ? 't_' : '', k = pf + 'pl' + shard32_(pid), m = JSON.parse(P.getProperty(k) || '{}');
-  var r = m[pid] || [name, 0, 0, 0, 0, 0, '', '', 0, 0];
+  var r = m[pid] || [name, 0, 0, 0, 0, 0, '', '', 0, 0, '', 0];
+  if (r.length < 12) { r[10] = ''; r[11] = 0; }
   r[0] = name; fn(r); m[pid] = r;
   P.setProperty(k, JSON.stringify(m));
   CacheService.getScriptCache().remove('lb' + pf);
@@ -193,9 +198,12 @@ function allPlayers_(pf) {
   for (var i = 0; i < PSH; i++) { var m = JSON.parse(P.getProperty(pf + 'pl' + i) || '{}'); Object.keys(m).forEach(function (id) { out.push([id].concat(m[id])); }); }
   return out;
 }
-var LBS = { day: 10, spent: 3, walk: 4, best: 6, ex: 5 };
+var LBS = { today: 9, week: 12, day: 10, spent: 3, walk: 4, best: 6, ex: 5 };
+function cur_(pf, p, b) { var now = new Date(); return b === 'today' ? (p[8] === dayKey_(now) ? p[9] : 0) : b === 'week' ? (p[11] === weekKey_(now) ? p[12] : 0) : p[LBS[b]]; }
 function lb_(pf) {
   var all = allPlayers_(pf), res = { players: all.length, updated: new Date().toISOString() };
+  var now = new Date(), wk = weekKey_(now), dk = dayKey_(now);
+  all.forEach(function (p) { if (p[8] !== dk) p[9] = 0; if (p[11] !== wk) p[12] = 0; });
   Object.keys(LBS).forEach(function (b) {
     var i = LBS[b];
     res[b] = all.filter(function (p) { return p[i] > 0; }).sort(function (a, c) { return c[i] - a[i] || c[2] - a[2]; }).slice(0, 10)
@@ -207,13 +215,17 @@ function meOf_(pf, pid) {
   pid = pid.replace(/[^a-z0-9]/gi, '');
   var m = JSON.parse(P.getProperty(pf + 'pl' + shard32_(pid)) || '{}'), r = m[pid];
   if (!r) return null;
-  var all = allPlayers_(pf), me = { name: r[0], tag: pid.slice(-6) };
+  var all = allPlayers_(pf), me = { name: r[0], tag: pid.slice(-6) }, now = new Date(), wk = weekKey_(now), dk = dayKey_(now);
+  all.forEach(function (p) { if (p[8] !== dk) p[9] = 0; if (p[11] !== wk) p[12] = 0; });
+  r = r.slice(); if (r[7] !== dk) r[8] = 0; if (r[10] !== wk) r[11] = 0;
   Object.keys(LBS).forEach(function (b) {
     var i = LBS[b] - 1, v = r[i];
     me[b] = [b === 'best' ? r[6] : v, v > 0 ? 1 + all.filter(function (p) { return p[i + 1] > v; }).length : 0];
   });
   return me;
 }
+
+function lbTop_(b) { try { var x = lb_('')[b] || []; return x.slice(0, 3).map(function (p, i) { return '#' + (i + 1) + ' ' + p[0] + ' (' + p[1] + ' packs)'; }).join('   '); } catch (e) { return ''; } }
 
 function writeTotals_() {
   var t = totals_();
@@ -225,6 +237,8 @@ function writeTotals_() {
     ['Most packed player', t.top ? t.top.n + ' ' + t.top.r + ' (' + t.top.s + ') x' + t.top.c : ''],
     ['Best pull ever', t.best ? t.best.n + ' ' + t.best.r + ' (' + t.best.s + ')' : ''],
     ['Store Exclusives packed', Object.keys(EXL).map(function (id) { return EXL[id][0] + ' ' + (t.ex[id] || 0) + '/' + EXL[id][1]; }).join(' · ')],
+    ['Shout-out: most packs today', lbTop_('today')],
+    ['Shout-out: most packs this week', lbTop_('week')],
     ['Last updated', new Date()]
   ];
   s.getRange(2, 1, rows.length, 2).setValues(rows);
