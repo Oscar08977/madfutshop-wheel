@@ -41,7 +41,7 @@
   }
   function doNode(n) {
     if (n.nodeType === 3) {
-      var p = n.parentNode; if (!p || SKIP[p.nodeName] || (p.closest && p.closest('[data-mfcur-skip],[contenteditable=""],[contenteditable="true"]'))) return;
+      var p = n.parentNode; if (!p || SKIP[p.nodeName] || (p.closest && p.closest('[data-mfcur-skip],[contenteditable=""],[contenteditable="true"],[class*="title"],[class*="product-name"],[class*="__name"],h1,h2,h3'))) return;
       var v = n.nodeValue; if (v === n.__mfSet || v.indexOf('£') < 0) return;
       n.__mfOrig = v; var nv = conv(v); n.__mfSet = nv; n.nodeValue = nv; touched.add(n);
     } else if (n.nodeType === 1 && !SKIP[n.nodeName]) {
