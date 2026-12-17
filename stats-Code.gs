@@ -40,6 +40,7 @@ var DEAL_EVERY = 5, DEAL_DAY = 6, DEAL_MIN = 15, DEAL_HOUR_ALL = 1500;
 // ---------------------------------------------------------------- web endpoints
 function doGet(e) {
   var q = (e && e.parameter) || {}, pf = q.test ? 't_' : '';
+  if (q.hq) return hqGet_(q);   // MadFutShop HQ add-on (hq-code.gs, other chat)
   try {
     if (q.tk) return json_(tickets_(q, pf));
     if (q.sg) return json_(sign_(q, pf));
@@ -60,6 +61,7 @@ function doGet(e) {
 function doPost(e) {
   var d;
   try { d = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (x) { return json_({ ok: false }); }
+  if (d.hq) return hqPost_(d);   // MadFutShop HQ add-on (hq-code.gs, other chat)
   var pf = d.test ? 't_' : '', b = batch_(d), ok = true;
   if (b) ok = enqueue_(pf, b);
   try { maybeFlush_(pf); } catch (x) { console.error(x); }
