@@ -4881,12 +4881,12 @@ try {
       var items = t.querySelectorAll('.ins-tile__product-item');
       var url = ROWS[t.id.replace('tile-category-products-', '')];
       var box = items.length && items[0].parentNode;
-      if (!box || items.length <= MAX || !url) return;
+      if (!box || items.length < MAX || !url) return;   /* rows now hold exactly 8 hand-picked products, so 8 still gets the tile */
       for (var i = 0; i < items.length; i++) items[i].classList.toggle('mfva-hide', i >= MAX);
       /* the "View all" tile is drawn with CSS after the last product, so Ecwid's row updates cannot overwrite it */
       /* write only when something changed: re-setting the same values every tick re-styles the page for nothing */
       if (!box.classList.contains('mfva-on')) box.classList.add('mfva-on');
-      var va = items.length + ' products'; if (box.getAttribute('data-va') !== va) box.setAttribute('data-va', va);
+      var va = items.length > MAX ? items.length + ' products' : 'Full range'; if (box.getAttribute('data-va') !== va) box.setAttribute('data-va', va);
       var w = Math.round(items[0].getBoundingClientRect().width), ws = w + 'px'; if (w && box.style.getPropertyValue('--va-w') !== ws) box.style.setProperty('--va-w', ws);
       if (!box.__mfva) {
         box.__mfva = url;
