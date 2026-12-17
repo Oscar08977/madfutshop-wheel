@@ -402,7 +402,15 @@
     var x = cur, k = 'mfsbc_v_' + x.id, was = ls(k) || '', nv = was === v ? '' : v; ls(k, nv || null);
     if (nv === 'up' && !ls('mfsbc_c_' + x.id)) {
       ls('mfsbc_c_' + x.id, '1'); ls('mfsbc_n_' + x.id, String(votes(x.id) + 1));
-      req(API + 'hit/madfutshop_sbc_up_' + x.id, function (val) { if (val !== null && val > votes(x.id)) ls('mfsbc_n_' + x.id, String(val)); if (V) foot(); paint(); });
+      /* the counter drops hits sent at the same moment (the stats tally fires on this tap too), so the like goes out
+         a moment later and is retried once if it gets lost */
+      var lid = x.id, tryLike = function (left) {
+        req(API + 'hit/madfutshop_sbc_up_' + lid, function (val) {
+          if (val === null) { if (left > 0) setTimeout(function () { tryLike(left - 1); }, 1500); return; }
+          if (val > votes(lid)) ls('mfsbc_n_' + lid, String(val)); if (V) foot(); paint();
+        });
+      };
+      setTimeout(function () { tryLike(1); }, 900);
     }
     foot(); paint();
   }

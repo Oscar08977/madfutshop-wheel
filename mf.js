@@ -363,6 +363,8 @@ html.mfc-on .ec-cart .ec-cart-item__count, html.mfc-on .ec-cart .ec-cart-item__c
 html.mfc-on .ec-cart .ec-cart-item__control-inner { color: #b8b3cc !important; }
 html.mfc-on .ec-cart .ec-cart-item__pills .ec-pill, html.mfc-on .ec-cart .ec-cart-item__pills > * { background: var(--mfc-bg) !important; border-radius: 8px !important; font-size: 12px !important; }
 
+/* phones/tablets: Ecwid pulls the checkout steps up 10px, so they ran into the Order Total card */
+html.mfc-on .ec-size:not(.ec-size--s) .ec-store .ec-cart .ec-cart__steps { margin-top: 14px !important; border-top: 0 !important; }
 /* summary */
 html.mfc-on .ec-cart .ec-cart__summary { width: 100%; border-collapse: separate !important; padding: 6px 16px !important; margin-bottom: 0 !important; }
 html.mfc-on .ec-cart .ec-cart-summary__row td { padding-top: 10px !important; padding-bottom: 10px !important; }
