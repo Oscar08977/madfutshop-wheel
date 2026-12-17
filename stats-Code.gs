@@ -16,6 +16,13 @@ var EXL = {
 
 function doGet(e) {
   var pf = e && e.parameter && e.parameter.test ? 't_' : '';
+  if (e && e.parameter && e.parameter.list) {
+    var lc = CacheService.getScriptCache(), lk = 'list' + pf, lh = lc.get(lk);
+    if (lh) return ContentService.createTextOutput(lh).setMimeType(ContentService.MimeType.JSON);
+    var lo = JSON.stringify(lists_(pf));
+    lc.put(lk, lo, 20);
+    return ContentService.createTextOutput(lo).setMimeType(ContentService.MimeType.JSON);
+  }
   var c = CacheService.getScriptCache(), k = 'tot' + pf, hit = c.get(k);
   if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
   var out = JSON.stringify(totals_(pf));
@@ -62,6 +69,14 @@ function open_(d) {
   inc_(pf + 'packs', 1); inc_(pf + 'cards', cards.length); inc_(pf + 'value', value);
   inc_(pf + 'walkouts', walk); inc_(pf + 'untradeables', sp); inc_(pf + 'promos', pr);
 
+  if (best) {
+    var bl = JSON.parse(P.getProperty(pf + 'bests') || '[]'), bk = best.n + '|' + best.r + '|' + best.s;
+    var have = bl.filter(function (b) { return b.n + '|' + b.r + '|' + b.s === bk; })[0];
+    if (have) { have.c = (have.c || 1) + 1; }
+    else if (bl.length < 15 || best.score > bl[bl.length - 1].score) bl.push({ n: best.n, r: best.r, s: best.s, score: best.score, at: now.toISOString(), c: 1 });
+    bl.sort(function (a, b) { return b.score - a.score || (a.at < b.at ? 1 : -1); });
+    P.setProperty(pf + 'bests', JSON.stringify(bl.slice(0, 15)));
+  }
   var bestEver = JSON.parse(P.getProperty(pf + 'best') || 'null');
   if (best && (!bestEver || best.score > bestEver.score)) {
     P.setProperty(pf + 'best', JSON.stringify({ n: best.n, r: best.r, s: best.s, score: best.score, at: now.toISOString() }));
@@ -129,6 +144,18 @@ function totals_(pf) {
     ex: Object.keys(EXL).reduce(function (o, id) { o[id] = +P.getProperty(pf + 'ex_' + id) || 0; return o; }, {}),
     updated: new Date().toISOString()
   };
+}
+
+function lists_(pf) {
+  var all = [];
+  for (var i = 0; i < SHARDS; i++) {
+    var m = JSON.parse(P.getProperty(pf + 'pc' + i) || '{}');
+    Object.keys(m).forEach(function (k) { var q = k.split('|'); all.push([q[0], +q[1], q[2], m[k]]); });
+  }
+  all.sort(function (a, b) { return b[3] - a[3] || b[1] - a[1]; });
+  var bl = JSON.parse(P.getProperty(pf + 'bests') || '[]');
+  if (!bl.length) { var b1 = JSON.parse(P.getProperty(pf + 'best') || 'null'); if (b1) bl = [b1]; }
+  return { top: all.slice(0, 20), best: bl.map(function (b) { return [b.n, b.r, b.s, b.c || 1, b.at || '']; }), updated: new Date().toISOString() };
 }
 
 function writeTotals_() {
