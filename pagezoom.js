@@ -35,8 +35,8 @@
   function remove(fade) {
     clearInterval(watch); var z = el; el = null; bar = null; if (!z) return;
     if (!fade) { z.remove(); return; }
-    var b = z.querySelector('i b'); if (b) b.style.width = '100%';
-    setTimeout(function () { z.classList.add('out'); setTimeout(function () { z.remove(); }, 320); }, 180);
+    var b = z.querySelector('i b'); if (b) { b.style.transition = 'width .32s cubic-bezier(.3,.8,.3,1)'; b.style.width = '100%'; }
+    setTimeout(function () { z.classList.add('out'); setTimeout(function () { z.remove(); }, 320); }, 420);
   }
   function play(from, dest0) {
     css(); remove(false); t0 = Date.now(); dest = dest0; kind = from.id === 'mf-bkp' ? 's' : 'z';
@@ -111,8 +111,15 @@
       if (!ready() && Date.now() - a0 < 6000) return;
       clearInterval(iv);
       if (arr) learn(p, Date.now() - arr.t);
+      /* where the line is now (same curve as the head screen), then fill it to the end before fading */
+      var w0 = parseFloat(D.style.getPropertyValue('--mfzw')) || 10, tt = parseFloat(D.style.getPropertyValue('--mfzt')) || 1800,
+        kk = Math.min((Date.now() - a0) / tt, 1), now = w0 + (92 - w0) * (1 - Math.pow(1 - kk, 2.2));
+      if (!document.getElementById('mf-zend-css')) { var cs = document.createElement('style'); cs.id = 'mf-zend-css';
+        cs.textContent = '@keyframes mfzEnd{from{background-size:var(--mfzf,60%) 100%,auto}to{background-size:100% 100%,auto}}html.mf-zdone body::after{animation:mfzEnd .36s cubic-bezier(.3,.8,.3,1) forwards!important}';
+        document.head.appendChild(cs); }
+      D.style.setProperty('--mfzf', now.toFixed(1) + '%');
       D.classList.add('mf-zdone');
-      setTimeout(function () { D.classList.add('mf-zout'); setTimeout(function () { D.classList.remove('mf-zin', 'mf-zdone', 'mf-zout'); }, 380); }, 200);
+      setTimeout(function () { D.classList.add('mf-zout'); setTimeout(function () { D.classList.remove('mf-zin', 'mf-zdone', 'mf-zout'); }, 380); }, 460);
       if (pkey(p) === 'search') setTimeout(function () { var i = document.querySelector('.ec-store__search-page input[type=search], .ec-store__search-page input, .ec-search input'); if (i) i.focus(); }, 300);
     }, 60);
   }
