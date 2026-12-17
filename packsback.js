@@ -1,5 +1,5 @@
 /* MadFutShop "Back to opening packs" v1
-   If a visitor opened packs on /packs in this browser session and then goes to the cart or checkout,
+   If a visitor goes from /packs straight to the cart or checkout (no other page in between),
    the "Need help?" pill is swapped for a button that takes them straight back to the pack opener. */
 (function () {
   if (window.__mfBkp) return; window.__mfBkp = 1;
@@ -34,7 +34,10 @@
     var p = location.pathname.toLowerCase();
     if (/^\/packs\/?$/.test(p)) { set(location.pathname + location.search); H.classList.remove('mf-bkp'); return; }
     if (/order-confirmation/.test(p)) { clear(); H.classList.remove('mf-bkp'); return; }
-    var on = /^\/products\/(cart|checkout)/.test(p) && get();
+    var cart = /^\/products\/(cart|checkout)/.test(p);
+    /* only straight from the pack opener: visiting any other page first means they are shopping normally */
+    if (!cart) { clear(); H.classList.remove('mf-bkp'); return; }
+    var on = get();
     if (on) ensure(on);
     H.classList.toggle('mf-bkp', !!on);
   }
