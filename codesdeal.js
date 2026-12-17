@@ -19,6 +19,7 @@
     '#mfc .mfdeal .mfdeal-code.ok{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.8)}',
     '#mfc .mfdeal .mfdeal-code.ok i{background:#4ade80}',
     '#mfc .mfdeal .mfdeal-note{margin:10px 0 0;font-size:12px;color:rgba(255,255,255,.55);text-align:center}',
+    '@media (max-width:600px){#mfc .mfdeal .mfdeal-tag{font-size:9.5px;letter-spacing:.1em;padding:5px 9px;white-space:nowrap}#mfc .mfdeal .mfdeal-big{font-size:38px}#mfc .mfdeal .mfdeal-line{font-size:12px}#mfc .mfdeal .mfdeal-code{padding:9px 8px;gap:6px;font-size:15px;letter-spacing:.06em}#mfc .mfdeal .mfdeal-code i{padding:6px 8px;font-size:10.5px}#mfc .mfdeal .mfdeal-shop{font-size:11.5px;padding:10px 8px}}',
     '#mfc .mfdeal .mfdeal-shop{display:block;margin:12px 0 0;padding:11px 12px;border-radius:999px;text-align:center;text-decoration:none!important;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff!important;font:700 13px/1 "Clash Display",system-ui,sans-serif}'
   ].join('');
   function copy(t, b) {
