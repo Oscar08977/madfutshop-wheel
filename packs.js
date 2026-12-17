@@ -714,7 +714,7 @@ button.mfp-cpb .cpb-i{font-size:20px;line-height:1;filter:drop-shadow(0 0 6px rg
 .mfp .card.fr .c-fimg.hs{left:23%;width:64%;top:calc(var(--line) - 64% * var(--ar));-webkit-mask-image:linear-gradient(#000 92%,transparent 100%);mask-image:linear-gradient(#000 92%,transparent 100%)}\
 .mfp .card.fr .c-name{top:calc(var(--line) + .5%);left:8%;right:8%;font-size:calc(var(--cw)*.105);text-transform:none;z-index:1}\
 .mfp .card.fr .c-s6{position:absolute;left:7%;right:7%;top:calc(var(--line) + 9%);display:grid;grid-template-columns:repeat(6,1fr);z-index:1;text-align:center}\
-.mfp .card.fr .c-s6 span{display:grid;justify-items:center;gap:1px}\
+.mfp .card.fr .c-s6 span{display:grid;justify-items:center;gap:1px}.c-s6 .c-s6n{grid-column:1/-1;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:calc(var(--cw)*.06);opacity:.9}\
 .mfp .card.fr .c-s6 i{font-style:normal;font-weight:700;font-size:calc(var(--cw)*.054);line-height:1.1;opacity:.92}\
 .mfp .card.fr .c-s6 b{font-weight:800;font-size:calc(var(--cw)*.094);line-height:1.05}\
 .mfp .card.fr .c-top,.mfp .card.fr .c-name,.mfp .card.fr .c-s6{text-shadow:0 2px 6px rgba(0,0,0,.7)}\
@@ -954,7 +954,7 @@ var cdnDown=0;function statGet(qs,o){var direct=function(){return fetch(CFG.STAT
 var statBusy=0;function loadStats(){if(!CFG.STATS||document.visibilityState==='hidden')return;if(statBusy&&Date.now()-statBusy<12000)return;statBusy=Date.now();var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort()},10000);statGet((LIVE?'':'test=1&')+'_='+Date.now(),{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){return r.json()}).then(function(d){clearTimeout(to);statBusy=0;if(d&&typeof d.packs==='number'){STATS=d;statAt=Date.now();renderStats(true);updAgo()}}).catch(function(){clearTimeout(to);statBusy=0})}
 function bumpStats(cards){if(!STATS)STATS={packs:0,cards:0,value:0,walkouts:0,untradeables:0,promos:0,added:0};STATS.packs++;cards.forEach(function(c){if(c.shop){STATS.ex=STATS.ex||{};STATS.ex[c.shop.id]=(+STATS.ex[c.shop.id]||0)+1}});cards.forEach(function(c){if(!c.p)return;STATS.cards++;STATS.value+=priceOf(c);if(c.p[1]>=91)STATS.walkouts++;if(c.sp)STATS.untradeables++;if(c.promo)STATS.promos++});renderStats(false)}
 function cnt(el,to,money){if(!el)return;var from=+(el.dataset.v||0);el.dataset.v=to;if(from===to){el.textContent=money?'£'+Math.round(to).toLocaleString():to.toLocaleString();return}var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1200),v=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=money?'£'+Math.round(v).toLocaleString():Math.round(v).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)}
-var VER='4.15',statAt=0;
+var VER='4.16',statAt=0;
 function osIcon(k){var fr=function(f,c){return '<i class="fr'+(c?' '+c:'')+'" style="background-image:url('+BASE+f+')"></i>'};
  if(k==='packs')return '<div class="os-i os-pk">'+PACKS.filter(function(pk){return pk.img}).map(function(pk,i){return '<span'+(i===2?' class="on"':'')+' style="background-image:url('+BASE+pk.img+')"></span>'}).join('')+'</div>';
  if(k==='cards')return '<div class="os-i os-fan">'+fr('card-goldr.webp')+fr('card-goldr.webp')+fr('card-goldr.webp')+'</div>';
@@ -1011,7 +1011,7 @@ function faceImg(f){if(!f)return '';var n=f[0]==='n';if(!n){var pt=(CREST[f.slic
 function faceHead(f){if(!f)return '';if(f[0]==='n')return faceImg(f);var b=FBOX[f.slice(1)];if(!b)return '';var px=b[2]===1?0:b[0]/(1-b[2])*100,py=b[3]===1?0:b[1]/(1-b[3])*100;return '<i class="c-fbx" style="background-image:url('+FACEURL+'faces/'+f+'.png);background-size:'+(100/b[2]).toFixed(2)+'% auto;background-position:'+px.toFixed(2)+'% '+py.toFixed(2)+'%"></i>'}
 function cardHTML(c,w){
  var fst=c.set||(c.p&&!c.shop?SETS[0]:null);
- if(fst&&fst.frame){var p=c.p,fk=fst.id==='gold'?(p[8]?'n'+p[8]:''):p[6];c={p:p,set:fst};L=p[2]==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'];var frm=c.set.frame;if(c.set.id==='gold'&&p[1]<75)frm=p[1]<65?'card-bronze.webp':'card-silver.webp';return '<div class="card fr s-'+c.set.id+'" style="--cw:'+w+'px;--ar:'+(c.set.ar||.82)+';background-image:url('+BASE+frm+')">'+faceImg(fk)+'<div class="c-top"><b class="c-rt">'+p[1]+'</b><span class="c-pos">'+esc(p[2])+'</span><span class="c-fl">'+(p[9]?'<img class="c-fli" src="https://mf-data.b-cdn.net/27/Badges/Nations/nation_large_'+p[9]+'.png" alt="" loading="lazy" referrerpolicy="no-referrer">':p[4]!=null&&NAT[p[4]]?NAT[p[4]][1]:'')+'</span></div><div class="c-name">'+esc(lastName(p[0]))+'</div><div class="c-s6">'+(p[5]||[]).map(function(v,i){return '<span><i>'+L[i]+'</i><b>'+v+'</b></span>'}).join('')+'</div><div class="c-wm">madfutshop.com</div></div>'}
+ if(fst&&fst.frame){var p=c.p,fk=fst.id==='gold'?(p[8]?'n'+p[8]:''):p[6];c={p:p,set:fst};L=p[2]==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'];var frm=c.set.frame;if(c.set.id==='gold'&&p[1]<75)frm=p[1]<65?'card-bronze.webp':'card-silver.webp';return '<div class="card fr s-'+c.set.id+'" style="--cw:'+w+'px;--ar:'+(c.set.ar||.82)+';background-image:url('+BASE+frm+')">'+faceImg(fk)+'<div class="c-top"><b class="c-rt">'+p[1]+'</b><span class="c-pos">'+esc(p[2])+'</span><span class="c-fl">'+(p[9]?'<img class="c-fli" src="https://mf-data.b-cdn.net/27/Badges/Nations/nation_large_'+p[9]+'.png" alt="" loading="lazy" referrerpolicy="no-referrer">':p[4]!=null&&NAT[p[4]]?NAT[p[4]][1]:'')+'</span></div><div class="c-name">'+esc(lastName(p[0]))+'</div><div class="c-s6">'+(p[5]&&p[5].length?p[5].map(function(v,i){return '<span><i>'+L[i]+'</i><b>'+v+'</b></span>'}).join(''):'<span class="c-s6n">'+esc(c.set.name)+'</span>')+'</div><div class="c-wm">madfutshop.com</div></div>'}
 
  if(c.shop)return xcHTML(c.shop,w);
  var p=c.p,r=p[1],pos=p[2],t=tierOf(r),L=pos==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY'],face=r>=FACE,sc=t.cls==='gold'?'#6b4e0a':t.cls==='rare'?'#5a3e00':'#fff';
@@ -1253,7 +1253,7 @@ function glowUp(c,col){
 function walkout(c,col,L){
  stage.classList.remove('dark');stage.classList.add('hot');setGlow(col);
  sc.innerHTML='<div class="wo"></div>';var wo=sc.querySelector('.wo');
- var steps=c.shop?[['big','STORE<br>EXCLUSIVE',''],['sub',esc(c.shop.rar)+' · '+(c.shop.lim===1?'1 OF 1':'ONLY '+c.shop.lim),''],['big',esc(c.shop.big),'']]:[['flag',NAT[c.p[4]][1],esc(NAT[c.p[4]][0])],['big',esc(c.p[2]),'Position'],c.p[3]?['big',esc(c.p[3]),'Club']:['big',esc(c.set.name),c.sp?'Untradeable':'Card type']];
+ var steps=c.shop?[['big','STORE<br>EXCLUSIVE',''],['sub',esc(c.shop.rar)+' · '+(c.shop.lim===1?'1 OF 1':'ONLY '+c.shop.lim),''],['big',esc(c.shop.big),'']]:(NAT[c.p[4]]?[['flag',NAT[c.p[4]][1],esc(NAT[c.p[4]][0])]]:[]).concat([['big',esc(c.p[2]),'Position'],c.p[3]?['big',esc(c.p[3]),'Club']:['big',esc(c.set.name),c.sp?'Untradeable':'Card type']]);
  var i=0;
  function next(){if(i>=steps.length||skip){flash();return Promise.resolve()}var s=steps[i++];
   wo.innerHTML='<i class="streak"></i><div class="'+s[0]+' slam">'+s[1]+'</div>'+(s[2]?'<div class="sub slam" style="animation-delay:.12s">'+s[2]+'</div>':'');
