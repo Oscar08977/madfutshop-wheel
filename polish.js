@@ -10,14 +10,11 @@
   /* home row -> category it shows (matched by its products) */
   var ROWS = { bXWrrN: '/products/Madfut-Bundles-c158077046', U4UHrx: '/products/Madfut-Bundles-c158077046', oASWkL: '/products/Madfut-Bundles-c158077046', EWbHp9: '/products/MadFut-LTM-Points-c207426918', rJZrej: '/products/Madfut-27-Bot-Trades-c162414845', v4ZYzN: '/products/MadFut-Season-Passes-c157174016' };
   var CSS = [
-    /* view all card */
-    'html body [id^=tile-category-products] .ins-tile__product-item.mfva-hide{display:none!important}',
-    'html body .mfva{flex:none;display:flex!important;align-items:stretch;box-sizing:border-box;min-height:100%}',
-    '.mfva a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:100%;padding:18px 12px;border-radius:22px;text-decoration:none!important;',
-    'background:linear-gradient(165deg,rgba(40,31,96,.7),rgba(17,13,44,.85));border:1px solid rgba(255,215,106,.35);box-shadow:0 18px 40px -24px rgba(0,0,0,.8);color:#fff!important;text-align:center}',
-    '.mfva i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:24px;line-height:1;color:#1a1300;background:linear-gradient(135deg,#ffd76a,#ff8a3c);box-shadow:0 10px 24px -10px rgba(255,138,60,.9)}',
-    '.mfva b{font:800 17px/1.15 "Clash Display",system-ui,sans-serif;color:#fff}',
-    '.mfva small{font-size:12px;color:rgba(255,255,255,.6)}',
+    /* view all tile, drawn after the 8th product */
+    "html body [id^=tile-category-products] .ins-tile__product-item.mfva-hide{display:none!important}",
+    "html body .mfva-on{cursor:default}",
+    "html body .mfva-on::after{content:'→' '\\A' 'View all' '\\A' attr(data-va);white-space:pre;flex:none;align-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;width:var(--va-w,170px);min-height:260px;margin-left:var(--mfva-gap,12px);padding:16px 10px;border-radius:22px;cursor:pointer;" +
+      "background:radial-gradient(70% 50% at 50% 30%,rgba(255,215,106,.22),transparent 70%),linear-gradient(165deg,rgba(40,31,96,.75),rgba(17,13,44,.9));border:1px solid rgba(255,215,106,.4);color:#fff;font:800 17px/1.5 'Clash Display',system-ui,sans-serif}",
     /* bold buy now on home rows */
     '[id^=tile-category-products] .ins-tile__product-item .ins-control__button,[id^=tile-category-products] .ins-tile__product-item .ins-control__text{font-family:"Clash Display",system-ui,sans-serif!important;font-weight:700!important}',
     /* empty ratings */
@@ -45,18 +42,22 @@
 
   function rows() {
     [].forEach.call(document.querySelectorAll('[id^=tile-category-products]'), function (t) {
-      var items = t.querySelectorAll('.ins-tile__product-item:not(.mfva)');
+      var items = t.querySelectorAll('.ins-tile__product-item');
       var url = ROWS[t.id.replace('tile-category-products-', '')];
-      if (items.length <= MAX || !url) return;
+      var box = items.length && items[0].parentNode;
+      if (!box || items.length <= MAX || !url) return;
       for (var i = 0; i < items.length; i++) items[i].classList.toggle('mfva-hide', i >= MAX);
-      var last = items[MAX - 1], box = last.parentNode;
-      var va = box.querySelector('.mfva');
-      if (!va) {
-        va = document.createElement('div'); va.className = 'mfva ins-tile__item';
-        va.innerHTML = '<a href="' + url + '"><i>→</i><b>View all</b><small>' + items.length + ' products</small></a>';
+      /* the "View all" tile is drawn with CSS after the last product, so Ecwid's row updates cannot overwrite it */
+      box.classList.add('mfva-on'); box.setAttribute('data-va', items.length + ' products');
+      var w = items[0].getBoundingClientRect().width; if (w) box.style.setProperty('--va-w', w + 'px');
+      if (!box.__mfva) {
+        box.__mfva = url;
+        box.addEventListener('click', function (e) {
+          if (e.target !== box) return;
+          var last = box.querySelectorAll('.ins-tile__product-item:not(.mfva-hide)'); last = last[last.length - 1];
+          if (last && e.clientX > last.getBoundingClientRect().right) location.href = box.__mfva;
+        });
       }
-      if (va.previousElementSibling !== last) box.insertBefore(va, last.nextSibling);
-      va.style.width = last.getBoundingClientRect().width ? last.getBoundingClientRect().width + 'px' : '';
     });
   }
   function reviews() {
