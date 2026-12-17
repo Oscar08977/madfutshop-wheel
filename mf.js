@@ -4540,6 +4540,7 @@ try {
     while ((n = w.nextNode())) if (/over 500\+ positive reviews from happy customers worldwide/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/over 500\+ positive reviews from happy customers worldwide/, '43,500+ orders delivered to happy customers worldwide');
   }
   function links() {
+    [].forEach.call(document.querySelectorAll('.ec-store .ec-page-title h1, .ec-store .ec-page-body h1'), function (h) { if (/Private Policy/.test(h.textContent)) h.textContent = h.textContent.replace('Private Policy', 'Privacy Policy'); });
     [].forEach.call(document.querySelectorAll('.ec-store .ec-page-links a'), function (a) {
       if (/^\s*Private Policy\s*$/.test(a.textContent)) a.textContent = 'Privacy Policy';
       var hp = ''; try { hp = new URL(a.href, location.href).pathname; } catch (e) {} a.classList.toggle('mfab-on', hp.replace(/\/$/, '') === location.pathname.replace(/\/$/, ''));
