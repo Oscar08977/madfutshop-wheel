@@ -101,8 +101,18 @@ function enqueue_(pf, b) {
 }
 
 function maybeFlush_(pf) {
-  if (Date.now() - (+C.get(pf + 'ft') || 0) < FLUSH_MS) return;
+  // the 1-minute timer (flushAll) does this; a visitor only steps in if the timer hasn't run for 3 minutes
+  if (Date.now() - (+C.get(pf + 'ft') || 0) < 180000) return;
   flush_(pf, false);
+}
+/** Runs every minute (trigger made by setupV72): saves queued pack results and rebuilds the stats, so visitors never wait for it. */
+function flushAll() { ['', 't_'].forEach(function (pf) { try { flush_(pf, true); } catch (x) { console.error(x); } }); }
+/** Run once from the editor: adds the 1-minute save timer (keeps the 5-minute order check). */
+function setupV72() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'flushAll') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('flushAll').timeBased().everyMinutes(1).create();
+  flushAll();
+  return ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); }).join(', ');
 }
 
 /** Fold every queued batch into the sheet, release expired Exclusive tickets, rebuild the snapshots. */
@@ -458,7 +468,8 @@ function syncOrders() {
           var h = codes[c]; if (!h) return;
           var k = h[0] + '|' + h[1], f = found[k] = found[k] || { pf: h[0], pid: h[1], n: 0, v: 0, c: [] };
           if (f.c.indexOf(c) >= 0) return;   // same code twice in one order counts once
-          f.n += q; f.v += h[2] * q; f.c.push(c);
+          if (h[2] >= 0.15) f.n += q;   // Cards bought: gold (75+) and better only, bronze/silver don't count
+          f.v += h[2] * q; f.c.push(c);
         });
       });
       var when = new Date((o.createTimestamp || start) * 1000);
