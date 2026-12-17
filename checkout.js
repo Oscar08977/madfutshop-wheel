@@ -170,6 +170,20 @@ html.mfc-on .ec-cart .ec-cart-step--done .ec-cart-step__title { font-size: 13px 
 html.mfq-help #mfq { bottom: calc(16px + env(safe-area-inset-bottom)) !important; transition: transform .38s cubic-bezier(.2,.8,.2,1) !important; will-change: transform; }
 html.mfq-help.mfc-bar-on #mfq { transform: translateY(-72px) !important; }
 html.mfq-help.mfq-is-open #mfq { transform: none !important; }
+/* "Next steps" list under the cart: compact cards with an icon each */
+html.mfc-on .ec-cart-next__header { display: flex !important; align-items: center; gap: 10px; margin: 30px 0 12px !important; font: 700 12px/1 "Clash Display", system-ui, sans-serif !important; letter-spacing: .16em !important; text-transform: uppercase; color: #ffd76a !important; -webkit-text-fill-color: #ffd76a; }
+html.mfc-on .ec-cart-next__header::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,215,106,.4), transparent); }
+html.mfc-on .ec-cart-step--empty { position: relative; margin: 0 0 8px !important; padding: 13px 14px 13px 60px !important; border: 1px solid rgba(255,255,255,.08) !important; border-radius: 16px; background: linear-gradient(165deg, rgba(40,31,96,.5), rgba(17,13,44,.7)) !important; }
+html.mfc-on .ec-cart-step--empty::before { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-size: 16px; line-height: 1; background: rgba(255,215,106,.1); border: 1px solid rgba(255,215,106,.3); content: "•"; }
+html.mfc-on .ec-cart-step--address::before { content: "👤"; }
+html.mfc-on .ec-cart-step--delivery::before { content: "⚡"; }
+html.mfc-on .ec-cart-step--payment::before { content: "💳"; }
+html.mfc-on .ec-cart-step--order-confirmation::before { content: "✅"; }
+html.mfc-on .ec-cart-step--empty::after { display: none !important; }
+html.mfc-on .ec-cart-step--empty .ec-cart-step__anchor { display: none !important; }
+html.mfc-on .ec-cart-step--empty .ec-cart-step__wrap, html.mfc-on .ec-cart-step--empty .ec-cart-step__wrap > div { padding: 0 !important; margin: 0 !important; border: 0 !important; min-height: 0 !important; }
+html.mfc-on .ec-cart-step--empty .ec-cart-step__title { margin: 0 !important; font: 700 15px/1.25 "Clash Display", system-ui, sans-serif !important; color: #fff !important; -webkit-text-fill-color: #fff; }
+html.mfc-on .ec-cart-step--empty .ec-cart-step__body, html.mfc-on .ec-cart-step--empty .ec-cart-step__section { margin: 3px 0 0 !important; padding: 0 !important; font-size: 12.5px !important; line-height: 1.4 !important; color: rgba(255,255,255,.55) !important; -webkit-text-fill-color: rgba(255,255,255,.55); }
 
 .mfc-sticky .mfc-sl { flex: 1; min-width: 0; }
 .mfc-sticky small { display: block; font-size: 11px; font-weight: 600; color: var(--mfc-mut); text-transform: uppercase; letter-spacing: .06em; }

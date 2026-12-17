@@ -195,6 +195,7 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
 
   /* three glowing shortcuts under the strip: Daily Codes, SBC Solutions, Spin the Wheel */
   var QPIC = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@7ff3632/menu/';
+  window.__mfQuick = function (t) { return quick(t); };
   function quick(t) {
     if (document.getElementById('mfh-ql')) return;
     if (!document.getElementById('mfh-ql-css')) {
