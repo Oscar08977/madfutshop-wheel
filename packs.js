@@ -155,6 +155,9 @@ var CSS='\
 .mfp .os-tap:hover,.mfp .os-tap:focus-visible{border-color:rgba(255,214,90,.55);transform:translateY(-2px)}\
 .mfp .os-tap:active{transform:scale(.98)}\
 .mfp .os-more{position:absolute;right:16px;bottom:12px;font:600 12px/1 var(--fd);color:#ffd65a;letter-spacing:.02em;opacity:.9}\
+.mfp .os.os-tap{padding-bottom:40px}\
+.mfp .os.os-tap .os-more{right:14px;bottom:13px;z-index:2}\
+@media(max-width:760px){.mfp .os.os-tap{padding-bottom:36px}.mfp .os.os-tap .os-more{right:12px;bottom:12px}}\
 #mfp-sm .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px 12px}\
 #mfp-sm .li{position:relative;display:grid;justify-items:center;gap:4px;text-align:center;padding:12px 6px 12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}\
 #mfp-sm .li1{background:radial-gradient(100% 60% at 50% 0,rgba(255,214,90,.25),transparent 70%),rgba(255,255,255,.05);border-color:rgba(255,214,90,.6);box-shadow:0 0 30px -8px rgba(255,214,90,.6)}\
@@ -409,6 +412,31 @@ button.mfp-cpb .cpb-i{font-size:20px;line-height:1;filter:drop-shadow(0 0 6px rg
 #mfp-lbs .lbf{display:flex;gap:8px;width:100%;margin:0}\
 #mfp-lbs .lbf input{flex:1;min-width:0;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;padding:0 14px;font:500 16px/1 var(--fd)}\
 #mfp-lbs .lbf .open{padding:0 22px;min-height:46px;font-size:15px}\
+#mfp-lbs .lbpod{gap:6px;padding-top:22px}\
+#mfp-lbs .pd{gap:4px}\
+#mfp-lbs .pd-av{width:48px;height:48px;font-size:16px}\
+#mfp-lbs .pd1 .pd-av{width:62px;height:62px;font-size:20px}\
+#mfp-lbs .pd1 .pd-av::before{top:-20px;font-size:17px}\
+#mfp-lbs .pd-av i{width:19px;height:19px;font-size:11px;bottom:-6px}\
+#mfp-lbs .pd-n{font-size:13px;margin-top:5px}\
+#mfp-lbs .pd-v{font-size:14px}\
+#mfp-lbs .pd-base{height:24px}\
+#mfp-lbs .pd1 .pd-base{height:38px}\
+#mfp-lbs .pd3 .pd-base{height:14px}\
+#mfp-lbs .pdg .pd-av{background:rgba(255,255,255,.05);box-shadow:0 0 0 2px rgba(255,255,255,.18);color:rgba(255,255,255,.35)}\
+#mfp-lbs .pdg .pd-av::before{opacity:.35}\
+#mfp-lbs .pdg .pd-av b{font:700 18px/1 var(--fd)}\
+#mfp-lbs .pdg .pd-av i{background:rgba(255,255,255,.25);color:#fff}\
+#mfp-lbs .pdg .pd-n{color:rgba(255,255,255,.4);font-weight:600}\
+#mfp-lbs .pdg .pd-base{opacity:.45}\
+#mfp-lbs .lbl li{padding:8px 4px;grid-template-columns:24px 30px 1fr auto;gap:10px}\
+#mfp-lbs .lb-av{width:30px;height:30px;font-size:11px}\
+#mfp-lbs .lbn{font-size:14.5px}\
+#mfp-lbs .lbv{font-size:14.5px}\
+#mfp-lbs li.lbghost .lb-avg{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.15);color:rgba(255,255,255,.3)}\
+#mfp-lbs li.lbghost .lbn{color:rgba(255,255,255,.32);font-weight:500}\
+#mfp-lbs li.lbghost .lbv{color:rgba(255,255,255,.2)}\
+#mfp-lbs .lbx{gap:10px}\
 #mfp-lbs.mfp-sheet.on .lbw>*{animation:shIn .5s cubic-bezier(.2,1,.3,1) both}\
 .mfp .lbshout{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:linear-gradient(120deg,rgba(255,45,135,.22),rgba(124,58,237,.22),rgba(34,228,255,.16));border:1px solid rgba(255,255,255,.14);position:relative;overflow:hidden}\
 .mfp .lbshout::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);animation:mfpHowSheen 4s ease-in-out infinite}\
@@ -846,7 +874,7 @@ var STATS=null;
 var statBusy=0;function loadStats(){if(!CFG.STATS||document.visibilityState==='hidden')return;if(statBusy&&Date.now()-statBusy<12000)return;statBusy=Date.now();var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort()},10000);fetch(CFG.STATS+(LIVE?'?':'?test=1&')+'_='+Date.now(),{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){return r.json()}).then(function(d){clearTimeout(to);statBusy=0;if(d&&typeof d.packs==='number'){STATS=d;statAt=Date.now();renderStats(true);updAgo()}}).catch(function(){clearTimeout(to);statBusy=0})}
 function bumpStats(cards){if(!STATS)STATS={packs:0,cards:0,value:0,walkouts:0,untradeables:0,promos:0,added:0};STATS.packs++;cards.forEach(function(c){if(c.shop){STATS.ex=STATS.ex||{};STATS.ex[c.shop.id]=(+STATS.ex[c.shop.id]||0)+1}});cards.forEach(function(c){if(!c.p)return;STATS.cards++;STATS.value+=priceOf(c);if(c.p[1]>=91)STATS.walkouts++;if(c.sp)STATS.untradeables++;if(c.promo)STATS.promos++});renderStats(false)}
 function cnt(el,to,money){if(!el)return;var from=+(el.dataset.v||0);el.dataset.v=to;if(from===to){el.textContent=money?'£'+Math.round(to).toLocaleString():to.toLocaleString();return}var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1200),v=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=money?'£'+Math.round(v).toLocaleString():Math.round(v).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)}
-var VER='4.9.1',statAt=0;
+var VER='4.9.2',statAt=0;
 function osIcon(k){var fr=function(f,c){return '<i class="fr'+(c?' '+c:'')+'" style="background-image:url('+BASE+f+')"></i>'};
  if(k==='packs')return '<div class="os-i os-pk">'+PACKS.filter(function(pk){return pk.img}).map(function(pk,i){return '<span'+(i===2?' class="on"':'')+' style="background-image:url('+BASE+pk.img+')"></span>'}).join('')+'</div>';
  if(k==='cards')return '<div class="os-i os-fan">'+fr('card-goldr.webp')+fr('card-goldr.webp')+fr('card-goldr.webp')+'</div>';
@@ -1208,9 +1236,8 @@ function lbRender(){var r=document.querySelector('.mfp .lbw');if(!r)return;var b
  r.querySelector('.lbd-t').textContent=b[3];var rs=lbReset();r.querySelector('.lbd-r').textContent=rs;r.querySelector('.lbd-r').style.display=rs?'':'none';
  var L=LB&&LB[lbCur]||[],mt=LB&&LB.me&&LB.me.tag,unit=lbCur==='spent'||lbCur==='best'?'':b[4];
  var pod=r.querySelector('.lbpod'),ol=r.querySelector('.lbl');
- if(!L.length){pod.innerHTML='<div class="lbempty"><b>'+(LB?'No one here yet':'Loading\u2026')+'</b>'+(LB?'<span>Open a pack and take the #1 spot.</span>':'')+'</div>';ol.innerHTML=''}
- else{var ord=[1,0,2];pod.innerHTML=ord.map(function(k){var x=L[k];if(!x)return '<div class="pd pd'+(k+1)+' pdx"></div>';var mine=x[2]===mt;return '<div class="pd pd'+(k+1)+(mine?' pdme':'')+'"><div class="pd-av" style="--h:'+lbHue(x[0])+'">'+lbIni(x[0])+'<i>'+(k+1)+'</i></div><b class="pd-n">'+esc(x[0])+'</b><span class="pd-v">'+lbVal(lbCur,x[1])+(unit?' <small>'+unit+'</small>':'')+'</span><div class="pd-base"></div></div>'}).join('');
-  ol.innerHTML=L.slice(3).map(function(x,i){var mine=x[2]===mt;return '<li class="'+(mine?'lbmine':'')+'" style="animation-delay:'+(i*.04)+'s"><span class="lbr">'+(i+4)+'</span><span class="lb-av" style="--h:'+lbHue(x[0])+'">'+lbIni(x[0])+'</span><b class="lbn">'+esc(x[0])+(mine?' <em>YOU</em>':'')+'</b><span class="lbv">'+lbVal(lbCur,x[1])+'</span></li>'}).join('')}
+ {var ord=[1,0,2];pod.innerHTML=ord.map(function(k){var x=L[k];if(!x)return '<div class="pd pd'+(k+1)+' pdg"><div class="pd-av"><b>?</b><i>'+(k+1)+'</i></div><b class="pd-n">Up for grabs</b><span class="pd-v">&nbsp;</span><div class="pd-base"></div></div>';var mine=x[2]===mt;return '<div class="pd pd'+(k+1)+(mine?' pdme':'')+'"><div class="pd-av" style="--h:'+lbHue(x[0])+'">'+lbIni(x[0])+'<i>'+(k+1)+'</i></div><b class="pd-n">'+esc(x[0])+'</b><span class="pd-v">'+lbVal(lbCur,x[1])+(unit?' <small>'+unit+'</small>':'')+'</span><div class="pd-base"></div></div>'}).join('');
+  var rest=L.slice(3);while(rest.length<7)rest.push(null);ol.innerHTML=rest.map(function(x,i){if(!x)return '<li class="lbghost" style="animation-delay:'+(i*.04)+'s"><span class="lbr">'+(i+4)+'</span><span class="lb-av lb-avg">?</span><b class="lbn">Up for grabs</b><span class="lbv">\u2014</span></li>';var mine=x[2]===mt;return '<li class="'+(mine?'lbmine':'')+'" style="animation-delay:'+(i*.04)+'s"><span class="lbr">'+(i+4)+'</span><span class="lb-av" style="--h:'+lbHue(x[0])+'">'+lbIni(x[0])+'</span><b class="lbn">'+esc(x[0])+(mine?' <em>YOU</em>':'')+'</b><span class="lbv">'+lbVal(lbCur,x[1])+'</span></li>'}).join('')}
  var f=r.querySelector('.lbfoot'),m=LB&&LB.me&&LB.me[lbCur];
  if(me.name){f.innerHTML='<span class="lb-av lb-av-me" style="--h:'+lbHue(me.name)+'">'+lbIni(me.name)+'</span><div class="lbf-t"><b>'+esc(me.name)+'</b><button class="lbch">Change name</button></div><div class="lbf-r">'+(m&&m[1]?'<b>#'+m[1]+'</b><span>'+lbVal(lbCur,m[0])+(unit?' '+unit:'')+'</span>':'<span class="lbf-n">Not ranked yet</span>')+'</div>'}
  else{f.innerHTML='<form class="lbf"><input maxlength="20" autocapitalize="off" autocorrect="off" placeholder="Your @ handle to join" aria-label="Your leaderboard name or social handle"><button class="open">Join</button></form>'}
