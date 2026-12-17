@@ -290,7 +290,7 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
     if (pend) return; pend = true;
     setTimeout(function () {
       pend = false;
-      if (!(location.pathname === '/' || location.pathname === '' || window.MFH_FORCE)) { var oq = document.getElementById('mfh-ql'); if (oq) oq.remove(); var ot = document.getElementById('mfh-top'); if (ot) ot.remove(); document.documentElement.classList.remove('mfh-top-on'); return; }
+      if (!(location.pathname === '/' || location.pathname === '' || window.MFH_FORCE)) { var oq = document.getElementById('mfh-ql'); if (oq && !oq.classList.contains('pl')) oq.remove(); var ot = document.getElementById('mfh-top'); if (ot) ot.remove(); document.documentElement.classList.remove('mfh-top-on'); return; }
       var tile = document.querySelector('.ins-tile--cover');
       if (tile && !tile.querySelector('#mfh')) build(tile);
       else if (tile && tile.nextElementSibling && !tile.nextElementSibling.querySelector('#mfh-mq')) marquee(tile);
