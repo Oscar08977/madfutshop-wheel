@@ -4528,6 +4528,11 @@ try {
     }
     b.appendChild(wrap);
   }
+  /* outdated wording in the page text */
+  function words() {
+    var w = document.createTreeWalker(document.querySelector('.ec-store .ec-page-body') || document.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) if (/over 500\+ positive reviews from happy customers worldwide/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/over 500\+ positive reviews from happy customers worldwide/, '43,500+ orders delivered to happy customers worldwide');
+  }
   function links() {
     [].forEach.call(document.querySelectorAll('.ec-store .ec-page-links a'), function (a) {
       if (/^\s*Private Policy\s*$/.test(a.textContent)) a.textContent = 'Privacy Policy';
@@ -4540,7 +4545,7 @@ try {
     if (!o) return;
     if (!document.getElementById('mfab-css')) { var s = document.createElement('style'); s.id = 'mfab-css'; s.textContent = CSS; document.head.appendChild(s); }
     D.classList.remove('mf-light');
-    try { build(); links(); } catch (e) {}
+    try { build(); links(); words(); } catch (e) {}
   }
   setInterval(tick, 250); tick();
 })();
