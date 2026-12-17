@@ -1106,6 +1106,7 @@ html.mfm-open #mfm-bg { opacity: 1; pointer-events: auto; }
 .mfm-cur .fflag { width: 20px !important; height: 14px !important; border-radius: 3px; flex: 0 0 20px !important; }
 .mfm-cur svg { opacity: .6; }
 #mfm .mfm-cur { background: rgba(255,255,255,.08); border-color: var(--mfm-line); color: var(--mfm-txt); height: 42px; }
+#mfm .mfm-foot .mfm-cur { display: none !important; }
 html.mfm-on .InApp_currency_converter_header_new { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; opacity: 0 !important; pointer-events: none !important; }
 html.mfm-on .ins-header__icons { display: flex !important; align-items: center !important; gap: 6px; }
 html.mfm-on .ins-header__right { display: flex !important; align-items: center !important; gap: 10px; }
