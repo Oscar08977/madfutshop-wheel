@@ -102,11 +102,20 @@ function enqueue_(pf, b) {
 
 function maybeFlush_(pf) {
   // the 1-minute timer (flushAll) does this; a visitor only steps in if the timer hasn't run for 3 minutes
-  if (Date.now() - (+C.get(pf + 'ft') || 0) < 180000) return;
+  if (Date.now() - (+C.get(pf + 'ft') || 0) < 120000 || (+C.get(pf + 'qi') || 0) <= (+C.get(pf + 'qf') || 0)) return;
   flush_(pf, false);
 }
 /** Runs every minute (trigger made by setupV72): saves queued pack results and rebuilds the stats, so visitors never wait for it. */
-function flushAll() { ['', 't_'].forEach(function (pf) { try { flush_(pf, true); } catch (x) { console.error(x); } }); }
+function flushAll() {
+  // Google gives free accounts ~90 min/day of timer time, so skip quickly when nothing is waiting
+  ['', 't_'].forEach(function (pf) {
+    try {
+      var g = C.getAll([pf + 'qi', pf + 'qf', pf + 'ft']), idle = (+g[pf + 'qi'] || 0) <= (+g[pf + 'qf'] || 0);
+      if (idle && Date.now() - (+g[pf + 'ft'] || 0) < 600000) return;   // still rebuild every 10 min to release expired tickets
+      flush_(pf, true);
+    } catch (x) { console.error(x); }
+  });
+}
 /** Run once from the editor: adds the 1-minute save timer (keeps the 5-minute order check). */
 function setupV72() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'flushAll') ScriptApp.deleteTrigger(t); });
