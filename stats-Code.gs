@@ -414,8 +414,8 @@ function codeMap_() {
   var m = {};
   ['', 't_'].forEach(function (pf) {
     var t = SH.getSheetByName(pf ? 'Pulls (test)' : 'Pulls');
-    if (t) rows_(t, 5).forEach(function (r) { if (r[1]) m[r[1]] = [pf, String(r[4]), +r[3] || 0]; });
-    JSON.parse(C.get(pf + 'pulls') || '[]').forEach(function (r) { m[r[1]] = [pf, String(r[4]), +r[3] || 0]; });
+    if (t) rows_(t, 5).forEach(function (r) { if (r[1]) m[r[1]] = [pf, String(r[4]), +r[3] || 0, String(r[2])]; });
+    JSON.parse(C.get(pf + 'pulls') || '[]').forEach(function (r) { m[r[1]] = [pf, String(r[4]), +r[3] || 0, String(r[2])]; });
   });
   return m;
 }
@@ -470,13 +470,42 @@ function syncOrders() {
       });
     });
     if (ov.length) ot.getRange(2, 1, ov.length, 9).setValues(ov);
+    var flagged = checkCards_(orders, codes);
     P.setProperty('ord_since', String(start));
-    out = orders.length + ' orders checked, ' + changed + ' with pulled cards';
+    out = orders.length + ' orders checked, ' + changed + ' with pulled cards, ' + flagged + ' card(s) flagged';
     try { if (Date.now() - (+P.getProperty('best_t') || 0) > 3600000) out += ' · ' + refreshBest_(); } catch (x) { out += ' · bestsellers: ' + x; }
   } finally { lock.releaseLock(); }
   try { cleanupDeals_(); } catch (x) { console.error(x); }
   if (changed) ['', 't_'].forEach(function (pf) { C.remove(pf + 'ft'); flush_(pf, true); });
   return out;
+}
+
+/** Checks every pulled card in an order against the server's pull records, so fake or edited cards get flagged.
+ *  Tab "Card checks": one row per card. Anything not ✓ needs a look before you deliver. */
+function checkCards_(orders, codes) {
+  var t = tab_('Card checks', ['Order', 'Time', 'Payment', 'Card in order', 'Pull code', 'Paid (£)', 'Result']), v = rows_(t, 7), ix = {}, used = {}, bad = 0;
+  v.forEach(function (r, i) { ix[r[0] + '|' + r[4] + '|' + r[3]] = i; if (r[4] && String(r[6]).indexOf('✓') === 0) used[r[4]] = used[r[4]] || String(r[0]); });
+  orders.forEach(function (o) {
+    var oid = String(o.orderNumber || o.id), when = new Date((o.createTimestamp || 0) * 1000);
+    (o.items || []).forEach(function (it) {
+      if (CARD_PIDS.indexOf(+it.productId) < 0) return;
+      var opt = (it.selectedOptions || []).map(function (x) { return x.value || ''; }).join(' ').trim() || String(it.name || '');
+      var m = opt.match(/MFP-[A-Z2-9]{6}/), code = m ? m[0] : '', h = code ? codes[code] : null, label = opt.split(' \u00b7 ')[0].trim(), price = +it.price || 0, q = +it.quantity || 1, res;
+      if (!code) res = '✗ No pull code: not pulled from a pack';
+      else if (!h) res = '✗ Fake code: never issued';
+      else if (h[0]) res = '✗ Test code from the preview, not a real pull';
+      else if (h[3] && h[3] !== label) res = '✗ Card was changed: code is for ' + h[3];
+      else if (Math.abs(price - h[2]) > 0.005) res = '✗ Wrong price: paid £' + price + ', should be £' + h[2];
+      else if (q > 1) res = '✗ Quantity ' + q + ': one code = one card';
+      else if (used[code] && used[code] !== oid) res = '✗ Code already used in order ' + used[code];
+      else { res = '✓ OK'; used[code] = oid; }
+      if (res.indexOf('✓') !== 0) bad++;
+      var row = [oid, when, String(o.paymentStatus || ''), opt.slice(0, 120), code, price, res], k = oid + '|' + code + '|' + row[3];
+      if (ix[k] === undefined) { v.push(row); ix[k] = v.length - 1; } else v[ix[k]] = row;
+    });
+  });
+  if (v.length) t.getRange(2, 1, v.length, 7).setValues(v);
+  return bad;
 }
 
 /** Bestsellers (last 30 days of paid orders, pulled-card products left out), cached in a property for pack deals. */
@@ -508,8 +537,8 @@ function deal_(q, pf) {
   if (!pid || !P.getProperty('ECWID_TOKEN')) return { ok: false };
   var now = new Date(), day = dayKey_(now), kd = pf + 'dl' + pid + day, kh = 'dlh' + Math.floor(now.getTime() / 3600000);
   var got = C.getAll([kd, kh, pf + 'rd' + pid + day]), used = +got[kd] || 0, hour = +got[kh] || 0, packs = +got[pf + 'rd' + pid + day] || 0;
-  if (used >= (pf ? 30 : DEAL_DAY) || hour >= DEAL_HOUR_ALL) return { ok: false, wait: 1 };
-  if (!pf && packs < (used + 1) * DEAL_EVERY) return { ok: false, wait: 1 };
+  if (used >= DEAL_DAY || hour >= DEAL_HOUR_ALL) return { ok: false, wait: 1 };
+  if (packs < (used + 1) * DEAL_EVERY) return { ok: false, wait: 1 };   // same rules in preview: test coupons are real coupons
   var L = JSON.parse(P.getProperty('best') || '[]');
   if (!L.length) { try { refreshBest_(); L = JSON.parse(P.getProperty('best') || '[]'); } catch (x) {} }
   if (!L.length) return { ok: false };
