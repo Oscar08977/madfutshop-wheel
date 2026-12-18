@@ -251,6 +251,29 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     P + '.tnum{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:700 13px/1 "Clash Display",system-ui,sans-serif;font-style:normal;background:linear-gradient(135deg,#22d3ee,#a855f7);color:#fff;box-shadow:0 4px 14px -4px rgba(34,211,238,.6)}',
 
     P + '.tnum .bi{width:15px;height:15px;display:grid}',
+    /* compact list: cards collapsed by default, tap to expand */
+    P + '.grid > .card.evx-cp:not(.evx-x) .pick,' + P + '.grid > .card.evx-cp:not(.evx-x) .evx-add,' + P + '.grid > .card.evx-cp:not(.evx-x) .acts,' + P + '.grid > .card.evx-cp:not(.evx-x) .gains,' + P + '.grid > .card.evx-cp:not(.evx-x) .meta,' + P + '.grid > .card.evx-cp:not(.evx-x) .why,' + P + '.grid > .card.evx-cp:not(.evx-x) .more{display:none!important}',
+    P + '.grid > .card.evx-cp .top{cursor:pointer}',
+    P + '.grid > .card.evx-cp:not(.evx-x) .top{margin-bottom:10px!important}',
+    P + '.evx-sum{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:8px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));color:#fff;cursor:pointer;text-align:left;font:inherit;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s}',
+    P + '.evx-sum:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2)}',
+    P + '.evx-sum:active{transform:scale(.985)}',
+    P + '.evx-sum .sf{flex:none;width:42px;height:42px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,var(--tc,#f5c542)44,rgba(0,0,0,.25));border:1px solid var(--tc,#f5c542)66}',
+    P + '.evx-sum .sf img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}',
+    P + '.evx-sum .sf b{font:700 16px/1 "Clash Display",system-ui,sans-serif;color:var(--tc,#f5c542)}',
+    P + '.evx-sum .sn{flex:1;min-width:0;display:grid;gap:4px}',
+    P + '.evx-sum .sn > b{font:600 15px/1.1 "Clash Display",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    P + '.evx-sum .so{display:flex;align-items:center;gap:6px;font:700 13px/1 "Barlow Condensed","Clash Display",system-ui,sans-serif;color:rgba(255,255,255,.65);letter-spacing:.02em}',
+    P + '.evx-sum .so .o1,' + P + '.evx-sum .so .o2{padding:3px 7px;border-radius:7px;font-size:14px;color:#fff;background:rgba(255,255,255,.1)}',
+    P + '.evx-sum .so .o2{background:linear-gradient(135deg,#0d9488,#22d3ee);box-shadow:0 0 10px rgba(34,211,238,.35)}',
+    P + '.evx-sum .so .ar{color:#67e8f9}',
+    P + '.evx-sum .sg2{flex:none;padding:5px 9px;border-radius:999px;font:700 13px/1 "Clash Display",system-ui,sans-serif;color:#67e8f9;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.3)}',
+    P + '.evx-sum .sc{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.07)}',
+    P + '.evx-sum .sc i{width:17px;height:17px;display:grid;transition:transform .3s}',
+    P + '.grid > .card.evx-x .evx-sum{margin-bottom:14px}',
+    P + '.grid > .card.evx-x .evx-sum .sc i{transform:rotate(180deg)}',
+    P + '.grid > .card.evx-x .pick,' + P + '.grid > .card.evx-x .evx-add,' + P + '.grid > .card.evx-x .acts{animation:evxDrop .35s ease both}',
+    '@media(max-width:380px){' + P + '.evx-sum .sg2{display:none}}',
     '@media(prefers-reduced-motion:reduce){#mfe.evx-on *,.evx *{animation:none!important;transition:none!important}' + P + '.evx-rv{opacity:1;transform:none}.evx:not(.go) .evx-b .evc,.evx:not(.go) .evx-halo{opacity:1}}'
   ].join('\n');
   var S = document.currentScript, BASE = S && S.src ? S.src.replace(/[^/]*$/, '') : 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@main/';
@@ -451,6 +474,15 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
       b.insertAdjacentHTML('afterbegin', '<i class="bk" style="--gl:' + k[1] + '">' + BIG[k[0]](nid()) + '</i>');
     });
     var src = card.querySelector('.more .src'); if (src && !src.dataset.evx) { src.dataset.evx = 1; src.innerHTML = '<span>' + esc(stripEmoji(src.textContent).replace(/[↗]/g, '').trim()) + '</span><i class="bi">' + ICON.out + '</i>'; }
+    if (!card.querySelector('.evx-sum')) {
+      var top = card.querySelector('.top'), id = faceId(e), tc = TCOL[tierOf(e.b[0])] || '#f5c542', gain = e.b[0] - e.a[0];
+      card.classList.add('evx-cp');
+      if (top) top.insertAdjacentHTML('afterend', '<button type="button" class="evx-sum" aria-expanded="false" style="--tc:' + tc + '">' +
+        '<span class="sf">' + (id ? '<img src="' + FACE + id + '.png" alt="" loading="lazy" decoding="async">' : '<b>' + esc((e.p || '?').charAt(0)) + '</b>') + '</span>' +
+        '<span class="sn"><b>' + esc(e.p || '') + (e.pos ? ' · ' + esc(e.pos) : '') + '</b><span class="so"><span class="o1">' + e.a[0] + '</span><span class="ar">→</span><span class="o2">' + e.b[0] + '</span></span></span>' +
+        (gain > 0 ? '<span class="sg2">+' + gain + ' OVR</span>' : '') +
+        '<span class="sc"><i>' + ICON.chev + '</i></span></button>');
+    }
     if (!card.dataset.evxw) { card.dataset.evxw = 1; card.classList.add('evx-rv'); watch(card); }
   }
   var SCI = [['jump|boost|biggest', 'rocket', 'rgba(34,211,238,.45)'], ['final|highest', 'crown', 'rgba(255,204,77,.5)'], ['quick|fast|points', 'bolt', 'rgba(168,85,247,.5)'], ['thumb|liked', 'thumb', 'rgba(43,255,136,.4)']];
@@ -507,6 +539,19 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     var det = card.querySelector('.acts .evx-det'); if (det && /less/i.test(det.textContent) !== open) det.click();
     if (!open) { var r = card.getBoundingClientRect(); if (r.top < 0) scrollBy({ top: r.top - 90, behavior: RM ? 'auto' : 'smooth' }); }
   }, true);
+  document.addEventListener('click', function (ev) {
+    if (!ev.target.closest) return;
+    var hit = ev.target.closest('#mfe .grid > .card.evx-cp .evx-sum, #mfe .grid > .card.evx-cp .top');
+    if (!hit || ev.target.closest('.up, button:not(.evx-sum), a')) return;
+    var card = hit.closest('.card'), open = !card.classList.contains('evx-x');
+    card.classList.toggle('evx-x', open);
+    var sb = card.querySelector('.evx-sum'); if (sb) sb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      var x = card.querySelector('.evx'); if (x) { sizePair(x); requestAnimationFrame(function () { sizePair(x); }); }
+    } else {
+      var r = card.getBoundingClientRect(); if (r.top < 0) scrollBy({ top: r.top - 90, behavior: RM ? 'auto' : 'smooth' });
+    }
+  });
   addEventListener('resize', function () { [].forEach.call(document.querySelectorAll('#mfe .evx'), sizePair); });
   if (!boot()) { var tries = 0, iv = setInterval(function () { if (boot() || ++tries > 120) clearInterval(iv); }, 250); }
   /* SPA navigation: Ecwid swaps pages without reload */
