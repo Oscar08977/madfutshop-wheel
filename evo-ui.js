@@ -111,6 +111,9 @@ var FLAG={"Albania":"🇦🇱","Algeria":"🇩🇿","Angola":"🇦🇴","Argenti
     P + '.card:not(.evx-open) .gains,' + P + '.card:not(.evx-open) .meta,' + P + '.card:not(.evx-open) .why,' + P + '.card:not(.evx-open) .more{display:none!important}',
     P + '.card.evx-open .gains,' + P + '.card.evx-open .meta,' + P + '.card.evx-open .why{animation:evxDrop .35s ease both}',
     P + '.acts .ab.evx-det{display:none!important}',
+    P + '.acts .ab{white-space:nowrap}',
+    P + '.grid{align-items:start!important}',
+    '@media(max-width:480px){' + P + '.acts .ab:not(.evx-more) span{display:none}' + P + '.acts .ab:not(.evx-more){width:44px;padding:0!important}' + P + '.acts .ab:not(.evx-more) .bi{width:19px;height:19px}}',
     P + '.acts .evx-more{justify-content:space-between!important;flex-direction:row!important;background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(168,85,247,.16))!important;border-color:rgba(103,232,249,.32)!important}',
     P + '.card.evx-open .acts .evx-more .bi{transform:rotate(180deg)}',
     '@media(max-width:420px){' + P + '.acts .ab{padding:0 12px;font-size:13px}}',
@@ -312,7 +315,7 @@ var FLAG={"Albania":"🇦🇱","Algeria":"🇩🇿","Angola":"🇦🇴","Argenti
     if (/details|less|more/i.test(label)) { ic = ICON.chev; cls = 'evx-det' + (/less/i.test(label) ? ' open' : ''); }
     else if (/done|undo/i.test(label)) { ic = ICON.check; cls = /^done|undo|✓/i.test(label) || b.classList.contains('on') ? 'did' : ''; }
     else if (/share|copied|link/i.test(label)) ic = ICON.link;
-    b.innerHTML = (ic ? '<i class="bi">' + ic + '</i>' : '') + '<span>' + esc(label) + '</span>';
+    b.innerHTML = (ic ? '<i class="bi">' + ic + '</i>' : '') + '<span>' + esc(label) + '</span>'; b.setAttribute('aria-label', label); b.title = label;
     b.classList.remove('open', 'did', 'evx-det'); if (cls) cls.split(' ').forEach(function (c) { b.classList.add(c); }); b.dataset.evx = b.textContent.trim();
   }
   function enhanceCard(card) {
