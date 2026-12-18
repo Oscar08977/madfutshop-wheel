@@ -2034,7 +2034,7 @@ try {
     o.price = Math.round(o.cards * PER_CARD * 100) / 100;
     o.order = i;
     o.endsT = o.ends ? new Date(o.ends + 'T23:59:59').getTime() : 0;
-    o.isNew = /new/i.test(o.tag || '') || (o.added && (Date.now() - new Date(o.added).getTime()) < 4 * 864e5);
+    o.isNew = o.added ? (Date.now() - new Date(o.added + 'T00:00:00').getTime()) < 3 * 864e5 : /new/i.test(o.tag || ''); /* NEW for 3 days after 'added', then off automatically */
     return o;
   }
   function left(t) {
