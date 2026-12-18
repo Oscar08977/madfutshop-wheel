@@ -24,7 +24,7 @@
   var q = [], done = false, t0 = Date.now();
   function ready() { var r = document.getElementById('ec-instantsite-website'); return !r || !!r.__vue_app__; }
   function run(name, fn) { try { fn(); } catch (e) { if (window.console) console.error('mf ' + name, e); } }
-  function flush() { if (done) return; done = true; window.__mfReadyAt = Date.now() - t0; q.splice(0).forEach(function (x) { run(x[0], x[1]); }); }
+  function flush() { if (done) return; done = true; window.__mfReadyAt = Date.now() - t0; q.splice(0).forEach(function (x) { run(x[0], x[1]); }); window.__mfFlushAt = Date.now(); }
   window.__mfRun = function (name, fn) { if (done) run(name, fn); else q.push([name, fn]); };
   (function wait() { if (ready() || Date.now() - t0 > 4000) flush(); else setTimeout(wait, 15); })();
 })();
@@ -1852,8 +1852,8 @@ try {
   ];
   var EXTRA = [
     { id: 'bernd-schuster', name: "Bernd Schuster", rating: 95, tag: 'New', cat: 'madfut', added: '2026-12-18',
-      card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@8eaa886/sbc/badges/schuster.webp',
-      images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@8eaa886/sbc/badges/schuster.webp'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@969760e/sbc/schuster/g' + n + '.jpg'; })),
+      card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@774e8ea/sbc/badges/schuster2.webp',
+      images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@774e8ea/sbc/badges/schuster2.webp'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@969760e/sbc/schuster/g' + n + '.jpg'; })),
       groupNames: ["Squad 1", "Squad 2", "Squad 3", "Squad 4", "Squad 5", "Squad 6", "Squad 7", "Squad 8", "Squad 9", "Squad 10", "Squad 11", "Squad 12", "Squad 13"],
       credit: 'u/tm4p29 on r/MADFUT' },
     { id: 'lpf', name: "LPF (Rossi)", tag: 'New', cat: 'leagues', added: '2026-12-17',
@@ -3944,16 +3944,22 @@ try {
     clearInterval(watch);
     if (el) try { sessionStorage.setItem(KEY, JSON.stringify({ t: t0, k: kind, e: expected(dest), w: bar ? Math.round(parseFloat(bar.style.width) || 10) : 10 })); } catch (e) {}
   });
-  addEventListener('pageshow', function (e) { if (e.persisted) { remove(false); D.classList.remove('mf-zin', 'mf-zout'); } });
+  addEventListener('pageshow', function (e) { if (e.persisted) { remove(false); D.classList.add('mf-up'); D.classList.remove('mf-zin', 'mf-zout'); } });
   addEventListener('popstate', function () { setTimeout(function () { remove(true); }, 350); });
 
+  /* first load: mfcrit.css covers the page from the very first paint (html without .mf-up), so the plain Ecwid page
+     is never seen. Hand that cover to the arriving screen below, which lifts it once the site code has redrawn the page. */
+  if (!D.classList.contains('mf-up')) D.classList.add('mf-zin');
   /* arriving: the head script already put up the screen (html.mf-zin). Finish it once this page is ready. */
   var arr = null; try { arr = JSON.parse(sessionStorage.getItem(KEY) || 'null'); sessionStorage.removeItem(KEY); } catch (e) {}
   if (D.classList.contains('mf-zin') || (arr && Date.now() - arr.t < 8000)) {
     var a0 = Date.now(), p = location.pathname;
     var ready = function () {
       if (D.classList.contains('mf-wait')) return false;
-      if (/^\/products/.test(p)) return !!document.querySelector('.ec-store .ec-page-title, .ec-store .ec-cart, .ec-store .ec-store__search-page, .ec-store .grid__products, .ec-store .product-details');
+      /* the site code must have run its first pass over the page (and had a moment to draw) */
+      var fl = window.__mfFlushAt; if (!fl || Date.now() - fl < 350) return false;
+      if (/-p\d+/.test(p) && !document.getElementById('mfg') && !D.classList.contains('mfg-skip') && Date.now() - fl < 1500) return false;
+      if (/^\/products/.test(p)) return !!document.querySelector('.ec-store .ec-page-title, .ec-store .ec-cart, .ec-store .ec-store__search-page, .ec-store .grid__products, .ec-store .product-details') || Date.now() - fl > 1500;
       return Date.now() - a0 > 250;
     };
     var iv = setInterval(function () {
@@ -3968,7 +3974,7 @@ try {
         document.head.appendChild(cs); }
       D.style.setProperty('--mfzf', now.toFixed(1) + '%');
       D.classList.add('mf-zdone');
-      setTimeout(function () { D.classList.add('mf-zout'); setTimeout(function () { D.classList.remove('mf-zin', 'mf-zdone', 'mf-zout'); }, 380); }, 460);
+      setTimeout(function () { D.classList.add('mf-zout'); setTimeout(function () { D.classList.add('mf-up'); D.classList.remove('mf-zin', 'mf-zdone', 'mf-zout'); }, 380); }, 460);
       if (pkey(p) === 'search') setTimeout(function () { var i = document.querySelector('#mfsr input') || document.querySelector('.ec-store__search-page input[type=search], .ec-store__search-page input, .ec-search input'); if (i) i.focus(); }, 300);
     }, 60);
   }

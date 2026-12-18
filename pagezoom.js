@@ -95,16 +95,22 @@
     clearInterval(watch);
     if (el) try { sessionStorage.setItem(KEY, JSON.stringify({ t: t0, k: kind, e: expected(dest), w: bar ? Math.round(parseFloat(bar.style.width) || 10) : 10 })); } catch (e) {}
   });
-  addEventListener('pageshow', function (e) { if (e.persisted) { remove(false); D.classList.remove('mf-zin', 'mf-zout'); } });
+  addEventListener('pageshow', function (e) { if (e.persisted) { remove(false); D.classList.add('mf-up'); D.classList.remove('mf-zin', 'mf-zout'); } });
   addEventListener('popstate', function () { setTimeout(function () { remove(true); }, 350); });
 
+  /* first load: mfcrit.css covers the page from the very first paint (html without .mf-up), so the plain Ecwid page
+     is never seen. Hand that cover to the arriving screen below, which lifts it once the site code has redrawn the page. */
+  if (!D.classList.contains('mf-up')) D.classList.add('mf-zin');
   /* arriving: the head script already put up the screen (html.mf-zin). Finish it once this page is ready. */
   var arr = null; try { arr = JSON.parse(sessionStorage.getItem(KEY) || 'null'); sessionStorage.removeItem(KEY); } catch (e) {}
   if (D.classList.contains('mf-zin') || (arr && Date.now() - arr.t < 8000)) {
     var a0 = Date.now(), p = location.pathname;
     var ready = function () {
       if (D.classList.contains('mf-wait')) return false;
-      if (/^\/products/.test(p)) return !!document.querySelector('.ec-store .ec-page-title, .ec-store .ec-cart, .ec-store .ec-store__search-page, .ec-store .grid__products, .ec-store .product-details');
+      /* the site code must have run its first pass over the page (and had a moment to draw) */
+      var fl = window.__mfFlushAt; if (!fl || Date.now() - fl < 350) return false;
+      if (/-p\d+/.test(p) && !document.getElementById('mfg') && !D.classList.contains('mfg-skip') && Date.now() - fl < 1500) return false;
+      if (/^\/products/.test(p)) return !!document.querySelector('.ec-store .ec-page-title, .ec-store .ec-cart, .ec-store .ec-store__search-page, .ec-store .grid__products, .ec-store .product-details') || Date.now() - fl > 1500;
       return Date.now() - a0 > 250;
     };
     var iv = setInterval(function () {
@@ -119,7 +125,7 @@
         document.head.appendChild(cs); }
       D.style.setProperty('--mfzf', now.toFixed(1) + '%');
       D.classList.add('mf-zdone');
-      setTimeout(function () { D.classList.add('mf-zout'); setTimeout(function () { D.classList.remove('mf-zin', 'mf-zdone', 'mf-zout'); }, 380); }, 460);
+      setTimeout(function () { D.classList.add('mf-zout'); setTimeout(function () { D.classList.add('mf-up'); D.classList.remove('mf-zin', 'mf-zdone', 'mf-zout'); }, 380); }, 460);
       if (pkey(p) === 'search') setTimeout(function () { var i = document.querySelector('#mfsr input') || document.querySelector('.ec-store__search-page input[type=search], .ec-store__search-page input, .ec-search input'); if (i) i.focus(); }, 300);
     }, 60);
   }

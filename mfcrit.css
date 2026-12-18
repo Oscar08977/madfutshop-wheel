@@ -1086,3 +1086,13 @@ html.mf-zout::after{opacity:0}
 @keyframes mfzDep2{from{transform:scaleX(.9)}to{transform:scaleX(.98)}}
 #mf-zoom.out i b{animation:none!important;transform:scaleX(1)!important;transition:transform .3s cubic-bezier(.3,.8,.3,1)!important}
 @media (prefers-reduced-motion:reduce){html.mf-zin::after,#mf-zoom i b{animation:none!important;transform:scaleX(.6)}}
+
+/* v2.5 first load: the loading screen covers the page from the very first paint until the site code has redrawn it
+   (pagezoom.js lifts it and sets html.mf-up), so the plain Ecwid page is never seen. If the code never arrives, it
+   lifts by itself after 6 seconds. */
+html:not(.mf-up):not(.mf-zin) body::before{content:"";position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:url(https://d2gt4h1eeousrn.cloudfront.net/71178600/header-fcHJMd/FZ7qI6m-600x600.webp) center/92px 92px no-repeat,radial-gradient(60% 45% at 50% 40%,rgba(138,92,255,.35),transparent 70%),radial-gradient(50% 40% at 80% 90%,rgba(255,138,60,.14),transparent 70%),#0f0b24;animation:mfCovOff .35s ease 6s forwards}
+html:not(.mf-up):not(.mf-zin) body::after{content:"";position:fixed;left:50%;top:calc(50% + 66px);width:120px;height:4px;margin-left:-60px;border-radius:4px;z-index:2147483647;pointer-events:none;background:rgba(255,255,255,.12);animation:mfCovOff .35s ease 6s forwards}
+html:not(.mf-up):not(.mf-zin)::after{content:"";position:fixed;left:50%;top:calc(50% + 66px);width:120px;height:4px;margin-left:-60px;border-radius:4px;z-index:2147483647;pointer-events:none;background:linear-gradient(90deg,#ffd76a,#ff8a3c);transform-origin:0 50%;transform:scaleX(.1);animation:mfzFill2 1800ms cubic-bezier(.25,.7,.35,1) forwards,mfCovOff .35s ease 6s forwards;will-change:transform}
+@keyframes mfCovOff{to{opacity:0;visibility:hidden}}
+/* v2.5 no second picture when hovering or tapping a product card (it showed the old artwork) */
+.grid-product__picture-additional,.ins-tile__product-image--additional,[class*="picture-additional"]{display:none!important}

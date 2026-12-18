@@ -34,8 +34,8 @@
   ];
   var EXTRA = [
     { id: 'bernd-schuster', name: "Bernd Schuster", rating: 95, tag: 'New', cat: 'madfut', added: '2026-12-18',
-      card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@8eaa886/sbc/badges/schuster.webp',
-      images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@8eaa886/sbc/badges/schuster.webp'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@969760e/sbc/schuster/g' + n + '.jpg'; })),
+      card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@774e8ea/sbc/badges/schuster2.webp',
+      images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@774e8ea/sbc/badges/schuster2.webp'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@969760e/sbc/schuster/g' + n + '.jpg'; })),
       groupNames: ["Squad 1", "Squad 2", "Squad 3", "Squad 4", "Squad 5", "Squad 6", "Squad 7", "Squad 8", "Squad 9", "Squad 10", "Squad 11", "Squad 12", "Squad 13"],
       credit: 'u/tm4p29 on r/MADFUT' },
     { id: 'lpf', name: "LPF (Rossi)", tag: 'New', cat: 'leagues', added: '2026-12-17',

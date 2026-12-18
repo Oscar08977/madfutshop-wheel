@@ -27,7 +27,7 @@ PRE = r"""/* Scroll-friendly timers: the modules' repeating checks skip their tu
   var q = [], done = false, t0 = Date.now();
   function ready() { var r = document.getElementById('ec-instantsite-website'); return !r || !!r.__vue_app__; }
   function run(name, fn) { try { fn(); } catch (e) { if (window.console) console.error('mf ' + name, e); } }
-  function flush() { if (done) return; done = true; window.__mfReadyAt = Date.now() - t0; q.splice(0).forEach(function (x) { run(x[0], x[1]); }); }
+  function flush() { if (done) return; done = true; window.__mfReadyAt = Date.now() - t0; q.splice(0).forEach(function (x) { run(x[0], x[1]); }); window.__mfFlushAt = Date.now(); }
   window.__mfRun = function (name, fn) { if (done) run(name, fn); else q.push([name, fn]); };
   (function wait() { if (ready() || Date.now() - t0 > 4000) flush(); else setTimeout(wait, 15); })();
 })();
