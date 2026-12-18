@@ -251,7 +251,9 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     P + '.tnum{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:700 13px/1 "Clash Display",system-ui,sans-serif;font-style:normal;background:linear-gradient(135deg,#22d3ee,#a855f7);color:#fff;box-shadow:0 4px 14px -4px rgba(34,211,238,.6)}',
 
     P + '.tnum .bi{width:15px;height:15px;display:grid}',
-    /* compact list: cards collapsed by default, tap to expand */
+    '@media(prefers-reduced-motion:reduce){#mfe.evx-on *,.evx *{animation:none!important;transition:none!important}' + P + '.evx-rv{opacity:1;transform:none}.evx:not(.go) .evx-b .evc,.evx:not(.go) .evx-halo{opacity:1}}'
+  ].join('\n');
+  var CPCSS = [
     P + '.grid > .card.evx-cp:not(.evx-x) .pick,' + P + '.grid > .card.evx-cp:not(.evx-x) .evx-add,' + P + '.grid > .card.evx-cp:not(.evx-x) .acts,' + P + '.grid > .card.evx-cp:not(.evx-x) .gains,' + P + '.grid > .card.evx-cp:not(.evx-x) .meta,' + P + '.grid > .card.evx-cp:not(.evx-x) .why,' + P + '.grid > .card.evx-cp:not(.evx-x) .more{display:none!important}',
     P + '.grid > .card.evx-cp .top{cursor:pointer}',
     P + '.grid > .card.evx-cp:not(.evx-x) .top{margin-bottom:10px!important}',
@@ -273,8 +275,7 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     P + '.grid > .card.evx-x .evx-sum{margin-bottom:14px}',
     P + '.grid > .card.evx-x .evx-sum .sc i{transform:rotate(180deg)}',
     P + '.grid > .card.evx-x .pick,' + P + '.grid > .card.evx-x .evx-add,' + P + '.grid > .card.evx-x .acts{animation:evxDrop .35s ease both}',
-    '@media(max-width:380px){' + P + '.evx-sum .sg2{display:none}}',
-    '@media(prefers-reduced-motion:reduce){#mfe.evx-on *,.evx *{animation:none!important;transition:none!important}' + P + '.evx-rv{opacity:1;transform:none}.evx:not(.go) .evx-b .evc,.evx:not(.go) .evx-halo{opacity:1}}'
+    '@media(max-width:380px){' + P + '.evx-sum .sg2{display:none}}'
   ].join('\n');
   var S = document.currentScript, BASE = S && S.src ? S.src.replace(/[^/]*$/, '') : 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@main/';
   var FACE = 'https://trivela.b-cdn.net/27/normalFacesBig/';
@@ -518,7 +519,7 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
   /* ---------- run ---------- */
   var pend = 0;
   function run() {
-    pend = 0; var root = document.getElementById('mfe'); if (!root) return; css(); root.classList.add('evx-on');
+    pend = 0; var root = document.getElementById('mfe'); if (!root) return; css(); cpcss(); root.classList.add('evx-on');
     [].forEach.call(root.querySelectorAll('.grid > .card'), enhanceCard); enhanceStats(root);
   }
   function soon() { if (!pend) pend = requestAnimationFrame(run); }
@@ -527,6 +528,7 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap'; document.head.appendChild(l);
     var s = document.createElement('style'); s.id = 'evx-css'; s.textContent = CSS; document.head.appendChild(s);
   }
+  function cpcss() { if (document.getElementById('evx-cp-css')) return; var s = document.createElement('style'); s.id = 'evx-cp-css'; s.textContent = CPCSS; document.head.appendChild(s); }
   var mo = new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var t = ms[i].target; t = t.nodeType === 1 ? t : t.parentNode; if (!t || !t.closest || !t.closest('.evx,[data-cnt],.bf')) return soon(); } });
   function boot() {
     var root = document.getElementById('mfe'); if (!root) return false;
