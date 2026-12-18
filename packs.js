@@ -738,7 +738,7 @@ button.mfp-cpb .cpb-i{font-size:20px;line-height:1;filter:drop-shadow(0 0 6px rg
 .mfp .card.fr{--line:63%}\
 .mfp .card.fr.s-potm{--line:61%}.mfp .card.fr.s-potm .c-s6{left:12%;right:12%;top:calc(var(--line) + 10%)}.mfp .card.fr.s-potm .c-s6 b{font-size:calc(var(--cw)*.082)}.mfp .card.fr.s-potm .c-s6 i{font-size:calc(var(--cw)*.05)}.mfp .card.fr.s-potm .c-name{font-size:calc(var(--cw)*.1);top:calc(var(--line) + 1%)}.mfp .card.fr.s-icons{--line:62%}.mfp .card.fr.s-totw,.mfp .card.fr.s-rb,.mfp .card.fr.s-fcpro{--line:64%}\
 .mfp .card.fr .c-top{left:9.5%;top:14%;z-index:1;justify-items:center;line-height:.95}\
-.mfp .card.fr.s-potm .c-top{top:15.5%;left:13.5%}\
+.mfp .card.fr.s-potm .c-top{top:15.5%;left:13.5%}.mfp .card.fr.s-ts .c-top{left:14%;top:15.5%}\
 .mfp .card.fr .c-top{gap:0}.mfp .card.fr .c-rt{font-size:calc(var(--cw)*.2);letter-spacing:-.02em;line-height:.82}\
 .mfp .card.fr .c-pos{font-size:calc(var(--cw)*.082);font-weight:700;margin-top:1px}\
 .mfp .card.fr .c-fl{font-size:calc(var(--cw)*.085);margin-top:calc(var(--cw)*.012);line-height:1}\
@@ -986,7 +986,7 @@ var cdnDown=0;function statGet(qs,o){var direct=function(){return fetch(CFG.STAT
 var statBusy=0;function loadStats(){if(!CFG.STATS||document.visibilityState==='hidden')return;if(statBusy&&Date.now()-statBusy<12000)return;statBusy=Date.now();var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort()},10000);statGet((LIVE?'':'test=1&')+'_='+Date.now(),{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){return r.json()}).then(function(d){clearTimeout(to);statBusy=0;if(d&&typeof d.packs==='number'){STATS=d;statAt=Date.now();renderStats(true);updAgo()}}).catch(function(){clearTimeout(to);statBusy=0})}
 function bumpStats(cards){if(!STATS)STATS={packs:0,cards:0,value:0,walkouts:0,untradeables:0,promos:0,added:0};STATS.packs++;cards.forEach(function(c){if(c.shop){STATS.ex=STATS.ex||{};STATS.ex[c.shop.id]=(+STATS.ex[c.shop.id]||0)+1}});cards.forEach(function(c){if(!c.p)return;STATS.cards++;STATS.value+=priceOf(c);if(c.p[1]>=91)STATS.walkouts++;if(c.sp)STATS.untradeables++;if(c.promo)STATS.promos++});renderStats(false)}
 function cnt(el,to,money){if(!el)return;var from=+(el.dataset.v||0);el.dataset.v=to;if(from===to){el.textContent=money?'£'+Math.round(to).toLocaleString():to.toLocaleString();return}var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1200),v=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=money?'£'+Math.round(v).toLocaleString():Math.round(v).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)}
-var VER='4.26',statAt=0;
+var VER='4.27',statAt=0;
 function osIcon(k){var fr=function(f,c){return '<i class="fr'+(c?' '+c:'')+'" style="background-image:url('+BASE+f+')"></i>'};
  if(k==='packs')return '<div class="os-i os-pk">'+PACKS.filter(function(pk){return pk.img}).map(function(pk,i){return '<span'+(i===2?' class="on"':'')+' style="background-image:url('+BASE+pk.img+')"></span>'}).join('')+'</div>';
  if(k==='cards')return '<div class="os-i os-fan">'+fr('card-goldr.webp')+fr('card-goldr.webp')+fr('card-goldr.webp')+'</div>';
