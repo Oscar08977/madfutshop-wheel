@@ -125,16 +125,18 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     P + '.tags .evx-tg .ti svg{width:100%;height:100%}',
 
     /* evo pick add-on */
-    P + '.evx-add{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 14px;padding:10px 10px 10px 10px;border-radius:16px;border:1px dashed rgba(255,204,77,.45);background:linear-gradient(135deg,rgba(255,204,77,.1),rgba(168,85,247,.08));font-family:"Clash Display",system-ui,sans-serif}',
-    P + '.evx-add .ea-f{width:44px;height:44px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#3a2a7a,#140d33);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}',
+    P + '.evx-add{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 14px;padding:8px 8px 8px 12px;border-radius:14px;border:1px solid rgba(255,204,77,.22);background:linear-gradient(135deg,rgba(255,204,77,.07),rgba(168,85,247,.05));font-family:"Clash Display",system-ui,sans-serif}',
+    P + '.evx-add .ea-f{width:38px;height:38px;display:grid;place-items:center;position:relative}',
+    P + '.evx-add .ea-f::before{content:"";position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,204,77,.5),transparent);animation:evxGlow 3s ease-in-out infinite}',
+    P + '.evx-add .ea-f svg{position:relative;width:100%;height:100%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));animation:evxBob 3s ease-in-out infinite}',
     P + '.evx-add .ea-f img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}',
     P + '.evx-add .ea-t{display:grid;gap:3px;min-width:0}',
-    P + '.evx-add .ea-t b{font-weight:600;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    P + '.evx-add .ea-t b{font-weight:600;font-size:13.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     P + '.evx-add .ea-t span{font-size:12px;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     P + '.evx-add .ea-t s{opacity:.7}',
     P + '.evx-add .ea-t em{font-style:normal;font-weight:700;color:#ffd76a}',
     P + '.evx-add .ea-t i{font-style:normal;font-weight:700;font-size:10.5px;color:#1a1300;background:linear-gradient(135deg,#ffd76a,#ff8a3c);padding:2px 6px;border-radius:999px;margin-left:2px}',
-    P + '.evx-add .ea-b{height:40px;padding:0 16px;border:0;border-radius:12px;background:linear-gradient(135deg,#ffd76a,#ff8a3c);color:#1a1300;font:700 14px/1 "Clash Display",system-ui,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 8px 20px -8px rgba(255,170,30,.7);transition:transform .15s}',
+    P + '.evx-add .ea-b{height:36px;padding:0 14px;border:0;border-radius:12px;background:linear-gradient(135deg,#ffd76a,#ff8a3c);color:#1a1300;font:700 14px/1 "Clash Display",system-ui,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 8px 20px -8px rgba(255,170,30,.7);transition:transform .15s}',
     P + '.evx-add .ea-b:active{transform:scale(.95)}',
     P + '.evx-add.in{border-style:solid;border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.08)}',
     P + '.evx-add.in .ea-b{background:rgba(74,222,128,.2);color:#86efac;box-shadow:none;cursor:default}',
@@ -343,34 +345,30 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
   }
   function sizePair(x) { var w = x.clientWidth || x.parentNode.clientWidth || 300; var cw = Math.max(96, Math.min(168, Math.floor((w - 64) / 2))); x.style.setProperty('--cw', cw + 'px'); }
 
-  /* ---------- evo pick add-on: the base player at 20% off, via the pack "pick" products ---------- */
-  var PIDP = { '0.05': 883647060, '0.075': 883610726, '0.2': 883585928, '0.35': 883593665, '1': 883618566, '2': 883612277, '7': 883587678 };
-  var DISC = .2;
-  function basePrice(e) {
-    var r = e.a[0];
-    if (promoOf(e)) return r >= 88 ? 1 : .35;
-    if (r < 65) return .05; if (r < 75) return .075; if (r <= 84) return .2; if (r <= 90) return .35; return 7;
-  }
+  /* ---------- evo deal add-on: a hidden discounted coin bundle matched to the evo ---------- */
+  var DEALS = {
+    Bronze: { id: 884045088, name: '100K Coins', full: 10, now: 8 },
+    Silver: { id: 884045090, name: '250K Coins', full: 14, now: 11.9 },
+    Gold: { id: 884054253, name: '1M Coins', full: 22, now: 17.6 },
+    Promo: { id: 884037456, name: '2.5M Coins', full: 25, now: 21.25 }
+  };
+  function dealOf(e) { if (e.t === 'Promo' || promoOf(e)) return DEALS.Promo; return DEALS[e.tier] || (e.a[0] < 65 ? DEALS.Bronze : e.a[0] < 75 ? DEALS.Silver : DEALS.Gold); }
   function gbp(n) { return '\u00a3' + n.toFixed(2); }
+  var COIN = function () { var i = nid(); return '<svg viewBox="0 0 64 64">' + G(i) + '<ellipse cx="32" cy="40" rx="22" ry="8" fill="#a86400"/><rect x="10" y="28" width="44" height="12" fill="#c98a12"/><ellipse cx="32" cy="28" rx="22" ry="8" fill="url(#' + i + ')"/><ellipse cx="32" cy="22" rx="22" ry="8" fill="#a86400"/><rect x="10" y="12" width="44" height="10" fill="#d99a1a"/><ellipse cx="32" cy="12" rx="22" ry="8" fill="url(#' + i + ')"/><text x="32" y="16" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="10" fill="#7a4500">MF</text></svg>'; };
   function addHTML(e) {
-    var full = basePrice(e), now = Math.round(full * (1 - DISC) * 100) / 100, id = faceId(e);
-    return '<div class="evx-add" data-pr="' + full + '"><div class="ea-f">' + (id ? '<img src="' + FACE + id + '.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</div>' +
-      '<div class="ea-t"><b>Get ' + esc(e.p) + ' for this evo</b><span><s>' + gbp(full) + '</s> <em>' + gbp(now) + '</em> <i>-20%</i></span></div>' +
+    var d = dealOf(e), pct = Math.round((1 - d.now / d.full) * 100);
+    return '<div class="evx-add" data-deal="' + d.id + '"><div class="ea-f">' + COIN() + '</div>' +
+      '<div class="ea-t"><b>Evo deal \u00b7 ' + d.name + '</b><span><s>' + gbp(d.full) + '</s> <em>' + gbp(d.now) + '</em> <i>-' + pct + '%</i></span></div>' +
       '<button type="button" class="ea-b">+ Add</button></div>';
   }
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('#mfe .evx-add .ea-b'); if (!b || b.disabled) return;
-    var card = b.closest('.card'), e = card && findEvo(card), row = b.closest('.evx-add'); if (!e) return;
-    var pid = PIDP[row.dataset.pr];
+    var row = b.closest('.evx-add'), pid = +row.dataset.deal;
     if (!window.Ecwid || !Ecwid.Cart || !pid) { b.textContent = 'Try again'; return; }
     b.disabled = true; b.textContent = 'Adding\u2026';
-    var label = e.p + ' ' + e.a[0] + ' ' + e.pos + ' \u00b7 ' + e.n + ' evo pick';
-    try {
-      Ecwid.Cart.addProduct({ id: pid, quantity: 1, options: { 'Player': label }, callback: function (ok) {
-        b.disabled = false;
-        if (ok) { row.classList.add('in'); b.textContent = 'In basket \u2713'; b.disabled = true; } else b.textContent = 'Try again';
-      } });
-    } catch (x) { b.disabled = false; b.textContent = 'Try again'; }
+    var done = function (ok) { b.disabled = false; if (ok) { row.classList.add('in'); b.textContent = 'In basket \u2713'; b.disabled = true; } else b.textContent = 'Try again'; };
+    try { Ecwid.Cart.addProduct({ id: pid, quantity: 1, options: { 'Super Savers': 'No Thanks!' }, callback: function (ok) { if (ok) done(true); else { try { Ecwid.Cart.addProduct({ id: pid, quantity: 1, callback: done }); } catch (x) { done(false); } } } }); }
+    catch (x) { done(false); }
   }, true);
 
   /* ---------- evolve animation ---------- */
