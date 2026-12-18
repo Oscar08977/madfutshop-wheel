@@ -71,7 +71,8 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     '.evc.pr-dfg .fb{right:4%;top:14%}',
     '.evc.pr-fs .fb{right:4.5%;top:13%}',
     '.evc .fb img{display:block;width:100%;height:100%}',
-    '.evc .fb span{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;line-height:1}',
+    '.evc .fb span{position:absolute;left:0;right:0;height:0;display:flex;align-items:center;justify-content:center;line-height:1}',
+    '.evc .fb b{display:block;line-height:1}',
     '.evc .fb b{font:800 calc(var(--cw,130px)*.072)/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}',
     '.evc .fb.on{animation:evxFbGlow 2.6s ease-in-out infinite}',
     '@keyframes evxFbGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(255,255,255,.35))}50%{filter:drop-shadow(0 0 7px rgba(255,255,255,.8))}}',
@@ -296,7 +297,7 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
 
   /* ---------- card render ---------- */
   function fatal(s, hi, from) {
-    var bits = hi.map(function (h) { return h ? 1 : 0; }).join(''), ys = [19, 50, 81];
+    var bits = hi.map(function (h) { return h ? 1 : 0; }).join(''), ys = [19.5, 50, 80.5];
     return '<div class="fb' + (hi.some(Boolean) ? ' on' : '') + '" aria-hidden="true"><img src="' + BASE + 'fatal/fb_' + bits + '.png" alt="" decoding="async">' +
       [1, 2, 3].map(function (i) { return '<span style="top:' + ys[i - 1] + '%"><b' + (from ? ' data-f="' + from[i] + '" data-t="' + s[i] + '"' : '') + '>' + s[i] + '</b></span>'; }).join('') + '</div>';
   }
