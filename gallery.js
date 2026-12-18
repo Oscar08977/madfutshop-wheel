@@ -107,6 +107,8 @@
     if (t && P.v) return [{ t: t, a: (P.x ? 'x' : '') + fmt(P.v), l: UNIT[P.kind] }];
     return [];
   }
+  /* long words like "Unlimited" shrink to fit their tile */
+  function fitAmt(a, n) { var w = { 1: 70, 2: 34, 3: 22.5, 4: 34, 5: 22.5, 6: 22.5 }[n] || 22.5, base = { 1: 12, 2: 8.6, 4: 8.6 }[n] || 6.4, len = String(a).length; var fs = Math.min(base, w / (0.64 * Math.max(1, len))); return fs < base ? ' style="font-size:' + fs.toFixed(2) + 'cqw!important"' : ''; }
   function amtNum(a) { var m = String(a).replace(/,/g, '').match(/(\d+(?:\.\d+)?)\s*([KM])?/i); return m ? parseFloat(m[1]) * (/k/i.test(m[2] || '') ? 1e3 : /m/i.test(m[2] || '') ? 1e6 : 1) : 0; }
 
   /* ---------- slide builders ---------- */
@@ -203,7 +205,7 @@
     }
     if (K === 'potmc') return slide('ft', 'World POTM', head('Straight into <em>your club</em>', 'Needs a backup &amp; restore of your MadFut account.') + '<div class="sc"><div class="lu"><div class="c" style="width:30cqw">' + img(P.img || 'card-potm.webp') + '</div><div class="bar"><i></i></div><span class="stamp" style="top:20cqw">IN YOUR CLUB</span></div></div>');
     if (K === 'deal') {
-      var g = P.items.slice(0, 6).map(function (it, i) { return '<div class="it" style="--dl:' + (i * .12 + .2).toFixed(2) + 's"><div class="ic">' + itemIcon(it.t, it.l) + '</div><b>' + esc(it.a) + '</b><span>' + esc(it.l) + '</span></div>'; }).join('');
+      var g = P.items.slice(0, 6).map(function (it, i) { return '<div class="it" style="--dl:' + (i * .12 + .2).toFixed(2) + 's"><div class="ic">' + itemIcon(it.t, it.l) + '</div><b' + fitAmt(it.a, Math.min(6, P.items.length)) + '>' + esc(it.a) + '</b><span>' + esc(it.l) + '</span></div>'; }).join('');
       return slide('ft', 'In the box', head('Everything in <em>one box</em>', P.items.length ? P.items.length + ' things for one price.' : 'One price, everything in it.') + '<div class="inc n' + Math.max(1, Math.min(6, P.items.length)) + '">' + g + '</div>');
     }
     if (K === 'unl') {
@@ -223,7 +225,7 @@
   function included(P) {
     var it = P.items; if (!it.length || P.kind === 'deal') return '';
     var g = it.map(function (x, i) { var n = amtNum(x.a), pre = /^x/i.test(x.a) ? 'x' : ''; var isN = n && /^[x\d]/i.test(x.a) && !/[KM]$/i.test(x.a.trim());
-      return '<div class="it" style="--dl:' + (i * .12 + .15).toFixed(2) + 's"><div class="ic">' + itemIcon(x.t, x.l) + '</div>' + (isN ? counter(n, pre, '', '') : '<b>' + esc(x.a) + '</b>') + '<span>' + esc(x.l) + '</span></div>'; }).join('');
+      return '<div class="it" style="--dl:' + (i * .12 + .15).toFixed(2) + 's"><div class="ic">' + itemIcon(x.t, x.l) + '</div>' + (isN ? counter(n, pre, '', '').replace('<b ', '<b' + fitAmt(pre + fmt(n), it.length) + ' ') : '<b' + fitAmt(x.a, it.length) + '>' + esc(x.a) + '</b>') + '<span>' + esc(x.l) + '</span></div>'; }).join('');
     return slide('inc', 'What you get', head('What you <em>get</em>', it.length > 1 ? it.length + ' things in this bundle' : 'Added to your MadFut 27 account') + '<div class="inc n' + Math.min(6, it.length) + '">' + g + '</div>');
   }
 
@@ -251,6 +253,11 @@
     else if (P.kind === 'tool') { h = 'Good to <em>know</em>'; L = P.tool === 'ads' ? ['Blocks the ads in MadFut 27', 'Made for ' + plat, 'Help on Discord if you get stuck'] : ['Taps for you, non-stop', 'Get thousands of cards right away', 'Made for ' + plat]; }
     else { h = 'Good to <em>know</em>'; L = [P.short, 'Delivered to your MadFut 27 account', 'Help on Discord, WhatsApp & Instagram']; }
     return slide('chk', 'Good to know', head(h) + '<div class="ck">' + L.map(function (x, i) { return '<div class="r" style="--dl:' + (i * .35 + .3).toFixed(2) + 's"><i>✓</i><span>' + esc(x) + '</span></div>'; }).join('') + '</div>');
+  }
+  function photo(P) {
+    if (!P.photo) return '';
+    return '<div class="s ph0" data-k="photo"><img class="pf" alt="' + esc(P.name) + '" decoding="async" src="' + esc(P.photo) + '">' +
+      '<button type="button" class="hint" aria-label="See more pictures"><span class="tch">Swipe to see more</span><span class="msc">See more</span><i class="cv"><b>›</b><b>›</b><b>›</b></i></button></div>';
   }
   var IC = {
     bag: '<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
@@ -297,9 +304,10 @@
     var sl = [hero(P, R), feature(P, R), included(P), value(P)].filter(Boolean);
     if (sl.length < 3) sl.push(checks(P));
     sl = sl.concat([how(P), speed(), trust()]);
+    var ph = photo(P); if (ph) sl.unshift(ph);
     var el = document.createElement('div'); el.id = 'mfg'; el.setAttribute('data-pid', P.id); el.setAttribute('role', 'region'); el.setAttribute('aria-label', P.name + ' pictures');
     el.style.cssText = '--a1:' + th[0] + ';--a2:' + th[1] + ';--t1:' + rgba(th[0], .32) + ';--t2:' + rgba(th[1], .28) + ';--g:' + rgba(th[0], .22);
-    el.innerHTML = '<div class="wrap"><div class="tr">' + sl.join('') + '</div><button class="nav l" type="button" aria-label="Previous picture">‹</button><button class="nav r" type="button" aria-label="Next picture">›</button></div><div class="dots">' + sl.map(function (_, i) { return '<button type="button" aria-label="Picture ' + (i + 1) + '"></button>'; }).join('') + '</div>';
+    el.innerHTML = '<div class="wrap"><i class="gw"><i></i></i><i class="gr"><i></i></i><div class="tr">' + sl.join('') + '</div><button class="nav l" type="button" aria-label="Previous picture">‹</button><button class="nav r" type="button" aria-label="Next picture">›</button></div><div class="dots">' + sl.map(function (_, i) { return '<button type="button" aria-label="Picture ' + (i + 1) + '"></button>'; }).join('') + '</div>';
     var tr = el.querySelector('.tr'), ss = [].slice.call(tr.children), dots = [].slice.call(el.querySelectorAll('.dots button')), cur = -1;
     function go(i) { tr.scrollTo({ left: i * tr.clientWidth, behavior: 'smooth' }); }
     function act(i) {
@@ -308,6 +316,7 @@
       var s = ss[i]; s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); runCounters(s);
       [].forEach.call(tr.querySelectorAll('svg'), function (g) { if (g.pauseAnimations) { if (s.contains(g)) g.unpauseAnimations(); else g.pauseAnimations(); } });
       dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+      if (i > 0) el.classList.add('seen');
       el.querySelector('.nav.l').disabled = i === 0; el.querySelector('.nav.r').disabled = i === ss.length - 1;
     }
     var raf = 0; tr.addEventListener('scroll', function () { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; act(Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth))); }); }, { passive: true });
@@ -316,6 +325,10 @@
     el.querySelector('.nav.r').addEventListener('click', function () { go(Math.min(ss.length - 1, cur + 1)); });
     tr.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(Math.min(ss.length - 1, cur + 1)); if (e.key === 'ArrowLeft') go(Math.max(0, cur - 1)); });
     tr.tabIndex = 0;
+    var hb = el.querySelector('.hint'); if (hb) hb.addEventListener('click', function () { go(1); });
+    /* one gentle peek at the next picture, so people see there is more */
+    var nud = setTimeout(function () { if (cur === 0 && !el.classList.contains('seen') && tr.isConnected) { tr.scrollTo({ left: tr.clientWidth * .16, behavior: 'smooth' }); setTimeout(function () { if (cur === 0) tr.scrollTo({ left: 0, behavior: 'smooth' }); }, 520); } }, 1800);
+    ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) { tr.addEventListener(ev, function () { clearTimeout(nud); }, { passive: true }); });
     /* stop all motion while the gallery is off screen */
     if (window.IntersectionObserver) { if (G.io) G.io.disconnect(); G.io = new IntersectionObserver(function (en) { en.forEach(function (x) { el.classList.toggle('paused', !x.isIntersecting); }); }); G.io.observe(el); }
     setTimeout(function () { act(0); }, 30);
@@ -339,6 +352,9 @@
     if (P.kind === 'skip') { D.classList.remove('mfg-on'); if (cur) cur.remove(); return; }
     var pe = pg.querySelector('.details-product-price__value'); P.price = pe ? pe.textContent.trim() : '';
     var gi = pg.querySelector('.details-gallery__image img'); P.img = gi ? (gi.currentSrc || gi.src || '') : '';
+    P.photo = '';
+    if (gi) { var best = 0; (gi.getAttribute('srcset') || '').split(',').forEach(function (c) { var m2 = c.trim().split(/\s+/), w = parseFloat(m2[1]) || 1; if (m2[0] && w > best && /^https?:/.test(m2[0])) { best = w; P.photo = m2[0]; } }); if (!P.photo && /^https?:/.test(P.img)) P.photo = P.img; }
+    if (!P.photo && Date.now() - (G.wait || (G.wait = Date.now())) < 1500) return;
     if (!/^https?:/.test(P.img) || !(P.kind === 'sbc' || P.kind === 'potmc')) P.img = '';
     if ((P.kind === 'sbc' || P.kind === 'potmc') && !P.img && Date.now() - (G.wait || (G.wait = Date.now())) < 1500) return;
     P.items = items(P);

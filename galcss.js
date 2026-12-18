@@ -391,6 +391,27 @@ window.__mfGalCss = [
   '#mfg .ck .r i{flex:0 0 auto;width:8.4cqw;height:8.4cqw;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:4.4cqw;font-weight:700;color:#140d2a;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 0 3cqw var(--t1)}',
   '#mfg .s.on .ck .r{animation:mfgUp .6s var(--dl) cubic-bezier(.2,.8,.2,1) both}',
   '#mfg .s.on .ck .r i{animation:mfgPop .5s calc(var(--dl) + .25s) cubic-bezier(.2,.8,.2,1) both}',
+  /* first picture: the product photo, with a nudge to swipe */
+  '#mfg .s.ph0{background:#120e2c}',
+  '#mfg .s.ph0 .pf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
+  '#mfg .hint{position:absolute;left:50%;bottom:5cqw;z-index:6;transform:translateX(-50%);display:inline-flex;align-items:center;gap:1.8cqw;padding:2.2cqw 2.6cqw 2.2cqw 4.2cqw;border:1px solid rgba(255,255,255,.22);border-radius:9cqw;background:rgba(12,9,32,.72);color:#fff;font:600 3.5cqw/1 "Clash Display",system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;cursor:pointer;box-shadow:0 1.5cqw 5cqw rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}',
+  '#mfg .hint .msc{display:none}',
+  '@media (hover:hover) and (pointer:fine){#mfg .hint .tch{display:none}#mfg .hint .msc{display:inline}}',
+  '#mfg .hint .cv{display:inline-flex;font-style:normal}',
+  '#mfg .hint .cv b{font-size:5cqw!important;line-height:1!important;color:#ffd76a!important;opacity:.25;margin-left:-.4cqw}',
+  '#mfg .s.on .hint{animation:mfgUp .6s .5s cubic-bezier(.2,.8,.2,1) both,mfgHint 2.4s 1.2s ease-in-out infinite}',
+  '#mfg .s.on .hint .cv b{animation:mfgChev 1.2s var(--d,0s) ease-in-out infinite}',
+  '#mfg .hint .cv b:nth-child(2){--d:.15s}#mfg .hint .cv b:nth-child(3){--d:.3s}',
+  '@keyframes mfgHint{0%,100%{transform:translateX(-50%)}50%{transform:translateX(calc(-50% + 1.6cqw))}}',
+  '@keyframes mfgChev{0%,100%{opacity:.25}40%{opacity:1}}',
+  '#mfg.seen .hint{display:none}',
+  /* a glow that travels slowly round the edge */
+  '#mfg .gw,#mfg .gr{position:absolute;pointer-events:none;overflow:hidden;z-index:0}',
+  '#mfg .gr{inset:-2px;border-radius:calc(5cqw + 2px);padding:2px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}',
+  '#mfg .gw{inset:-7px;border-radius:calc(5cqw + 7px);filter:blur(7px);opacity:.85}',
+  '#mfg .gw>i,#mfg .gr>i{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;background:conic-gradient(from 0deg,transparent 0 12%,var(--a1) 22%,#fff 25%,var(--a2) 30%,transparent 42% 62%,var(--a2) 72%,var(--a1) 78%,transparent 90%);animation:mfgSpin 9s linear infinite}',
+  '#mfg.paused .gw>i,#mfg.paused .gr>i{animation-play-state:paused}',
+  '#mfg .tr{position:relative;z-index:1}',
   /* nav: dots + arrows */
   '#mfg .dots{display:flex;justify-content:center;gap:1.6cqw;margin-top:3cqw}',
   '#mfg .dots button{width:2.2cqw;height:2.2cqw;min-width:8px;min-height:8px;max-width:11px;max-height:11px;padding:0;border:0;border-radius:6px;background:rgba(255,255,255,.25);cursor:pointer;transition:width .3s,background .3s}',
@@ -403,7 +424,7 @@ window.__mfGalCss = [
   /* the slides that are not on screen do no work at all */
   '#mfg .s:not(.on) *{animation:none!important}',
   '#mfg.paused .s *{animation-play-state:paused!important}',
-  '@media (prefers-reduced-motion:reduce){#mfg .s *{animation-duration:.01s!important;animation-iteration-count:1!important}}',
+  '@media (prefers-reduced-motion:reduce){#mfg .gw>i,#mfg .gr>i{animation:none!important}#mfg .s *{animation-duration:.01s!important;animation-iteration-count:1!important}}',
   /* while the gallery loads, and once it is in, Ecwid's still pictures stay out of sight (free prizes keep them) */
   'html.mfg-ready:not(.mfg-skip) .ec-store__product-page .details-gallery__wrap{opacity:0}',
   /* Ecwid's own gallery stays in the page (for its zoom and for search engines) but out of sight */

@@ -2526,7 +2526,7 @@ try {
       var tx = (b.textContent || '').trim();
       if (!/add to (bag|cart)|buy now|^buy$|get all|claim/i.test(tx) && !b.closest('.details-product-purchase__add-to-bag, .InApp_satc-btn, .grid-product__button, .ins-tile__product-card')) return;
       var host = b.closest('.ins-tile__product-card, .grid-product, .mfsb, #mfsv, .ec-store__product-page') || document;
-      var im = host.querySelector('.details-gallery__image img, .details-gallery__picture, .ins-tile__product-image img, .grid-product__image img, img');
+      var im = host.querySelector('.details-gallery__image img, .details-gallery__picture, .ins-tile__product-image img, .grid-product__image img') || host.querySelector('img:not(#mfg img)');
       if (host === document) im = null;
       lastSrc = im ? (im.currentSrc || im.src) : null; lastRect = im ? im.getBoundingClientRect() : b.getBoundingClientRect();
       var nm = host.querySelector && host.querySelector('.product-details__product-title, .ins-tile__product-name, .grid-product__title-inner, .tt b');
@@ -3146,7 +3146,7 @@ try {
       }
       var p = satcParts();
       if (p.pp) {
-        var nm = p.pp.querySelector('.product-details__product-title'), pr = p.pp.querySelector('.details-product-price__value'), im = p.pp.querySelector('.details-gallery img, .product-details__gallery img, [class*=gallery] img');
+        var nm = p.pp.querySelector('.product-details__product-title'), pr = p.pp.querySelector('.details-product-price__value'), im = p.pp.querySelector('.details-gallery__wrap img') || p.pp.querySelector('.details-gallery img:not(#mfg img), [class*=gallery] img:not(#mfg img)');
         var n = nm ? nm.textContent.trim() : '', pt = pr ? pr.textContent.trim() : '';
         var a = SATC.querySelector('.nm'), b = SATC.querySelector('.pr'), c = SATC.querySelector('.im');
         if (a.textContent !== n) a.textContent = n;
