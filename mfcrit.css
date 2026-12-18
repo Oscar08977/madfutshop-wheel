@@ -1071,4 +1071,4 @@ html.mf-home :is(#tile-call-to-action-AufYQz,#tile-call-to-action-CVnYZx) .ins-t
 .grid-product__label,.ins-tile__product-label,.ins-tile__product-item .ec-label,.ins-tile__product-card .ec-label,.product-details__label,.product-details .details-gallery .ec-label{display:none!important}
 
 /* laptop/desktop: gap between Order Total and promo coupon cards, gold gift icon */
-@media (min-width: 769px) { html.mfc-on .ec-cart .ec-cart__summary { margin-bottom: 12px !important; } html.mfc-on .ec-cart .ec-cart-coupon svg * { fill: currentColor !important; } }
+@media (min-width: 769px) { html.mfc-on.mfc-on.mfc-on body .ec-cart .ec-cart__summary { margin-bottom: 12px !important; } html.mfc-on.mfc-on.mfc-on body .ec-cart .ec-cart-coupon svg * { fill: #ffd76a !important; } }
