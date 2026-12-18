@@ -1,5 +1,5 @@
 /**
- * MadFutShop Pack Stats v7 (paid orders + pack deals)
+ * MadFutShop Pack Stats v7.3 (paid orders + pack deals + pack milestone rewards)
  * Backend for madfutshop.com/packs. Tabs: Totals, Daily, Top Players, Log, Exclusives, Pulls, Players, Cards, State.
  *
  * How it works
@@ -13,6 +13,8 @@
  *  - v7: syncOrders (every 5 min) reads PAID Ecwid orders, matches the MFP- codes on each item to the player who pulled
  *    them and fills Top spenders + Cards bought (weekly). Pack deals (?deal=1) are single-use 15-minute Ecwid coupons.
  *    Needs Script Property ECWID_TOKEN (Ecwid custom app: read_orders, read_catalog, *_discount_coupons).
+ *  - v7.3: every player (named or not) gets a Players row, so lifetime packs count for everyone. Milestone rewards
+ *    (?rw=TIER&pid=) give a single-use Ecwid coupon (min order £10) once a player has opened TIER packs. Tab: Rewards.
  *  - Events from the preview link are TEST and go to separate "(test)" tabs and counters.
  */
 var SH = SpreadsheetApp.getActiveSpreadsheet();
@@ -35,6 +37,9 @@ var LBS = { today: 9, week: 12, day: 10, spent: 3, bought: 17, walk: 4, best: 6,
 var PH = ['Player ID', 'Name', 'Packs', 'Spent (£)', 'Walkouts', 'Exclusives', 'Best score', 'Best pull', 'Day', 'Packs that day', 'Record day', 'Week', 'Packs that week', 'First seen', 'Last seen', 'Cards bought', 'Bought week', 'Bought this week'];
 var API = 'https://app.ecwid.com/api/v3/71178600/';
 var CARD_PIDS = [883647060, 883610726, 883585928, 883593665, 883587678, 883618566, 883612277];   // pulled-card products (never a deal)
+// Pack milestone rewards: packs opened -> [reward, code prefix]. Must match RWD in packs.js.
+var RW = { 50: ['x5 Bot Trades', 'BT5'], 100: ['x20 91+ Packs', 'P91X20'], 250: ['x25 Bot Trades', 'BT25'], 500: ['x200 91+ Packs', 'P91X200'], 1000: ['x50 Bot Trades', 'BT50'] };
+var RW_MIN = 10;   // minimum order (£) for a reward code
 var DEAL_EVERY = 5, DEAL_DAY = 6, DEAL_MIN = 15, DEAL_HOUR_ALL = 1500;
 
 // ---------------------------------------------------------------- web endpoints
@@ -45,6 +50,7 @@ function doGet(e) {
     if (q.tk) return json_(tickets_(q, pf));
     if (q.sg) return json_(sign_(q, pf));
     if (q.deal) return json_(deal_(q, pf));
+    if (q.rw !== undefined) return json_(reward_(q, pf));
     if (q.v) return verifyPage_(String(q.v));
     if (q.lb) {
       var lb = JSON.parse(snap_(pf, 'lb') || 'null') || emptyLb_();
@@ -159,7 +165,6 @@ function process_(pf, from, to) {
     if (!pid) return null;
     var ix = pmap[pid];
     if (ix === undefined) {
-      if (!name) return null;
       pv.push([pid, name, 0, 0, 0, 0, 0, '', '', 0, 0, '', 0, now, now, 0, '', 0]); ix = pmap[pid] = pv.length - 1;
     }
     var r = pv[ix];
@@ -261,7 +266,7 @@ function process_(pf, from, to) {
 /** Leaderboards (top 10 per board) plus each named player's own rank, sharded for the cache. */
 function boards_(pv, dk, wk, pf) {
   var res = { players: pv.length, updated: new Date().toISOString() }, me = {};
-  var cur = pv.map(function (r) {
+  var cur = pv.filter(function (r) { return String(r[1] || ''); }).map(function (r) {
     var x = r.slice();
     if (String(x[8]) !== dk) x[9] = 0;
     if (String(x[11]) !== wk) x[12] = 0;
@@ -584,6 +589,49 @@ function deal_(q, pf) {
   }
   tab_('Deals', ['Time', 'Mode', 'Code', 'Deal', 'Products', 'Full price (£)', 'Expires', 'Player ID']).appendRow([now, pf ? 'TEST' : 'LIVE', code, pct + '% off' + (bundle ? ' (pair)' : ''), items.map(function (x) { return x.n; }).join(' + '), full, exp, pid]);
   return { ok: true, code: code, pct: pct, pair: bundle, exp: exp.getTime(), items: items.map(function (x) { return { id: x.id, n: x.n, p: x.p, np: round_(x.p * (1 - pct / 100)), img: x.img, u: x.u }; }) };
+}
+
+// ---------------------------------------------------------------- pack milestone rewards
+/** Lifetime packs for one player, straight from the Players tab. */
+function packsOf_(pf, pid) {
+  var t = SH.getSheetByName(pf ? 'Players (test)' : 'Players');
+  if (!t || t.getLastRow() < 2) return 0;
+  var f = t.getRange(2, 1, t.getLastRow() - 1, 1).createTextFinder(pid).matchEntireCell(true).findNext();
+  return f ? +t.getRange(f.getRow(), 3).getValue() || 0 : 0;
+}
+function rwTab_(pf) { return tab_(pf ? 'Rewards (test)' : 'Rewards', ['Time', 'Mode', 'Code', 'Reward', 'Milestone', 'Packs then', 'Player ID']); }
+function rwMine_(t, pid) {
+  var got = {};
+  if (t.getLastRow() < 2) return got;
+  t.getRange(2, 7, t.getLastRow() - 1, 1).createTextFinder(pid).matchEntireCell(true).findAll().forEach(function (c) {
+    var r = t.getRange(c.getRow(), 3, 1, 3).getValues()[0]; got[+r[2]] = String(r[0]);
+  });
+  return got;
+}
+/** ?rw=0 -> {packs, got}. ?rw=TIER -> claims that milestone once: a single-use Ecwid coupon, min order RW_MIN. */
+function reward_(q, pf) {
+  var pid = cleanPid_(q.pid), tier = +q.rw || 0;
+  if (!pid) return { ok: false };
+  var t = rwTab_(pf), got = rwMine_(t, pid), packs = packsOf_(pf, pid);
+  if (!tier) return { ok: true, packs: packs, got: got };
+  if (!RW[tier]) return { ok: false, err: 'tier' };
+  if (got[tier]) return { ok: true, packs: packs, got: got, code: got[tier] };
+  if (packs < tier) { try { flush_(pf, true); } catch (x) {} packs = packsOf_(pf, pid); }   // fold in the last few packs
+  if (packs < tier) return { ok: false, packs: packs, need: tier, got: got, wait: 1 };
+  if (!P.getProperty('ECWID_TOKEN')) return { ok: false, err: 'no token' };
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return { ok: false, busy: 1 };
+  try {
+    got = rwMine_(t, pid);
+    if (got[tier]) return { ok: true, packs: packs, got: got, code: got[tier] };
+    var now = new Date(), code = RW[tier][1] + (pf ? 'T' : '') + '-' + sig_(['rw', pf, pid, tier, now.getTime()].join('|'));
+    var r = ecwid_('post', 'discount_coupons', { name: (pf ? 'TEST ' : '') + 'Pack reward: ' + RW[tier][0] + ' (' + tier + ' packs)', code: code, discountType: 'PERCENT', discount: 1, status: 'ACTIVE',
+      launchDate: ecTime_(new Date(now.getTime() - 120000)), usesLimit: 'SINGLE', applicationLimit: 'UNLIMITED', totalLimit: RW_MIN });
+    if (!r.ok) return { ok: false, err: r.code };
+    t.appendRow([now, pf ? 'TEST' : 'LIVE', code, RW[tier][0], tier, packs, pid]);
+    got[tier] = code;
+    return { ok: true, packs: packs, got: got, code: code };
+  } finally { lock.releaseLock(); }
 }
 
 /** Deletes pack-deal coupons once they've expired, so the coupon list stays clean. Used coupons stay on their orders. */
