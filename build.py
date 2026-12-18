@@ -1,7 +1,7 @@
 # MadFutShop bundle builder: python3 build.py build  (writes mf.js + on-demand pieces), python3 build.py check
 import sys
 MODS=['lazy.js','wheel.js','chat.js','checkout.js','menu.js','hero.js','sbc.js','packsback.js','heal.js','reveal.js','minicart.js','pagezoom.js','prodlinks.js','polish.js']
-CHUNKS={'mfcodes.js':['stats.js','votes.js','codesdeal.js'],'mfpages.js':['aboutpg.js']}
+CHUNKS={'mfcodes.js':['stats.js','votes.js','codesdeal.js'],'mfpages.js':['aboutpg.js'],'mfgal.js':['galcss.js','gallery.js']}
 PRE = r"""/* Scroll-friendly timers: the modules' repeating checks skip their turn while the visitor is scrolling or swiping
    (and while the tab is hidden), then carry on as soon as it stops. On phones those checks measured the page in the
    middle of scrolling, which made scrolling stutter. Page-transition timing is left alone. */
