@@ -96,6 +96,11 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     '@keyframes evxCharge{40%{transform:scale(.95) translateX(3px)}70%{transform:scale(1.02) translateX(-2px)}}',
     '@keyframes evxBump{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}',
 
+    /* body font: Clash Display like the hero subtitle */
+    P + '.why,' + P + '.more .blk,' + P + '.more .blk span,' + P + '.tip,' + P + '.tip span:not(.tn),' + P + '.meta .evx-mt,' + P + '.cta p,' + P + '.cta .cs,' + P + '.note,' + P + '.note span,' + P + '.empty,' + P + '.panel .meta span,' + P + '.br .bl,' + P + '.sg .sc .sn,' + P + '.key span,' + P + '.bar .srch,' + P + '.bar .cnt,' + P + '.acts .ab,' + P + '.gains .g,' + P + '.more .src,' + P + '.more .blk .lb,' + P + '.chip,' + P + '.bar .sel{font-family:"Clash Display",system-ui,sans-serif!important}',
+    P + '.why,' + P + '.more .blk,' + P + '.tip span:not(.tn):not(.tnum){font-weight:400!important;letter-spacing:.005em;line-height:1.6!important;color:rgb(197,191,226)!important}',
+    P + '.why{font-size:15px!important}',
+
     /* tags */
     P + '.tags{display:flex;flex-wrap:wrap;gap:6px}',
     P + '.tags .evx-tg{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:999px;font:700 10.5px/1 "Clash Display",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;box-shadow:none;margin:0}',
