@@ -1096,3 +1096,6 @@ html:not(.mf-up):not(.mf-zin)::after{content:"";position:fixed;left:50%;top:calc
 @keyframes mfCovOff{to{opacity:0;visibility:hidden}}
 /* v2.5 no second picture when hovering or tapping a product card (it showed the old artwork) */
 .grid-product__picture-additional,.ins-tile__product-image--additional,[class*="picture-additional"]{display:none!important}
+/* v2.6 loading screen reaches under the iPhone toolbars too (Safari's fixed inset:0 stops above the bottom bar) */
+html:not(.mf-up):not(.mf-zin) body::before,html.mf-zin body::before{top:-50vh!important;bottom:-50vh!important;left:0!important;right:0!important;height:auto!important}
+html:not(.mf-up),html.mf-zin,html:not(.mf-up) body,html.mf-zin body{background-color:#0f0b24!important}
