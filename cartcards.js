@@ -1,4 +1,4 @@
-/* MadFutShop cart cards v4: shows the real card (same design as the pack opener) instead of the plain
+/* MadFutShop cart cards v4.2: shows the real card (same design as the pack opener) instead of the plain
    "Pack Pull Card" picture in the basket and checkout. Reads the "Player" option on each item.
    Each card is drawn inside its own shadow root, so the store's styles can't bend it. Separate from mf.js. */
 (function(){
@@ -53,5 +53,8 @@ function markItems(){[].forEach.call(document.querySelectorAll('.ec-cart-item'),
 function product(){var m=location.pathname.match(/-p(\d+)\/?$/),on=!!(m&&PULL[m[1]]);document.documentElement.classList.toggle('mfcc-pp',on);if(!on)return;css();var box=document.querySelector('.product-details__product-price')||document.querySelector('.product-details__product-title');if(!box||document.querySelector('.mfcc-ppn'))return;var n=document.createElement('div');n.className='mfcc-ppn';n.innerHTML='<b>Pack it to buy it.</b> These cards can only be added from the free pack opener, one for every time you pack them.<a href="/packs">Open free packs</a>';var p=box.closest('.product-details-module')||box;p.insertAdjacentElement('afterend',n)}
 var tm=0;function soon(){clearTimeout(tm);tm=setTimeout(function(){scan();markItems();product();if(document.querySelector('.mfcc-item'))fixQty()},150)}
 function start(){css();soon();try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(e){setInterval(scan,1500)}window.addEventListener('resize',soon)}
+// Page transition hand-over on iPhone: Safari skips "beforeunload", so the next page never got the loading screen and
+// the line froze half way before the new page popped in. "pagehide" always fires, so hand the screen over there too.
+addEventListener('pagehide',function(e){try{var z=document.getElementById('mf-zoom');if(!z||sessionStorage.getItem('mf_zin'))return;var b=z.querySelector('i b'),w=b?Math.round(parseFloat(b.style.width)||10):10;sessionStorage.setItem('mf_zin',JSON.stringify({t:Date.now()-400,k:z.classList.contains('sl')?'s':'z',e:1800,w:w}))}catch(x){}});
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 })();
