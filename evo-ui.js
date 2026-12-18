@@ -24,9 +24,11 @@ var FLAG={"Albania":"🇦🇱","Algeria":"🇩🇿","Angola":"🇦🇴","Argenti
     '@media(max-width:640px){' + P + '.bar .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px -14px 0;padding:2px 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 36px),transparent)}' + P + '.bar .chips::-webkit-scrollbar{display:none}}',
 
     /* card pair */
-    P + '.pick.evx-pk{display:block!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}',
+    P + '.pick.evx-pk{display:block!important;position:relative;overflow:hidden;margin:14px 0!important;padding:0 8px!important;border:0!important;border-radius:20px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 14px 30px -14px rgba(0,0,0,.7)!important;background:radial-gradient(70% 80% at 78% 45%,rgba(34,211,238,.22),transparent 65%),radial-gradient(70% 80% at 22% 45%,var(--pg,rgba(245,197,66,.2)),transparent 65%),linear-gradient(160deg,#2a1a5e,#150e34 55%,#0c0822)!important}',
+    P + '.pick.evx-pk::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);-webkit-mask-image:linear-gradient(transparent,#000 40%,transparent);mask-image:linear-gradient(transparent,#000 40%,transparent);pointer-events:none}',
+    P + '.pick.evx-pk::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.08) 50%,transparent 60%);background-size:250% 100%;animation:evxSheen 7s ease-in-out infinite;pointer-events:none}',
     P + '.pick.evx-pk>:not(.evx){display:none!important}',
-    '.evx{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;justify-items:center;gap:4px;padding:6px 0 18px;position:relative;cursor:default}',
+    '.evx{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;justify-items:center;gap:4px;padding:16px 0 24px;z-index:1;position:relative;cursor:default}',
     '.evx-c{position:relative;display:grid;justify-items:center;gap:8px}',
     '.evx-l{order:-1;font:700 10px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5)}',
     '.evx-b .evx-l{color:#67e8f9}',
@@ -87,13 +89,12 @@ var FLAG={"Albania":"🇦🇱","Algeria":"🇩🇿","Angola":"🇦🇴","Argenti
     P + '.gains .gd{color:#f87171;background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.28)}',
     P + '.gains .gx{color:#e9d5ff;background:rgba(168,85,247,.1);border-color:rgba(168,85,247,.3)}',
     P + '.meta{display:flex;flex-wrap:wrap;gap:6px}',
-    P + '.meta .evx-mt{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);font-size:12.5px;color:rgba(255,255,255,.8);margin:0}',
-    P + '.mi{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(34,211,238,.13);color:#67e8f9;font-style:normal;flex:none}',
-    P + '.mi svg{width:12px;height:12px}',
-    P + '.mi .flg{font-size:13px;line-height:1}',
-    P + '.meta .evx-mt:nth-child(2) .mi{background:rgba(245,197,66,.14);color:#fcd34d}',
-    P + '.meta .evx-mt:nth-child(3) .mi{background:rgba(168,85,247,.16);color:#d8b4fe}',
-    P + '.meta .evx-mt:nth-child(4) .mi{background:rgba(74,222,128,.13);color:#86efac}',
+    P + '.meta .evx-mt{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 7px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);font-size:12.5px;color:rgba(255,255,255,.8);margin:0}',
+    P + '.mi{width:24px;height:24px;position:relative;display:grid;place-items:center;font-style:normal;flex:none}',
+    P + '.mi::before{content:"";position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(closest-side,var(--gl,rgba(255,204,77,.5)),transparent);animation:evxGlow 3s ease-in-out infinite}',
+    P + '.mi svg{width:100%;height:100%;position:relative;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}',
+    P + '.mi .flg{position:relative;font-size:17px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}',
+    P + '.meta .evx-mt:nth-child(2) .mi::before{animation-delay:-.7s}' + P + '.meta .evx-mt:nth-child(3) .mi::before{animation-delay:-1.4s}' + P + '.meta .evx-mt:nth-child(4) .mi::before{animation-delay:-2.1s}',
     P + '.up{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;font-weight:700;cursor:pointer;transition:transform .15s,background .2s;box-shadow:none}',
     P + '.up:active{transform:scale(.9)}',
     P + '.up .upi{width:17px;height:17px;display:grid}',
@@ -105,19 +106,23 @@ var FLAG={"Albania":"🇦🇱","Algeria":"🇩🇿","Angola":"🇦🇴","Argenti
     P + '.acts .ab:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22)}',
     P + '.acts .ab:active{transform:scale(.96)}',
     P + '.acts .ab .bi{width:17px;height:17px;display:inline-grid;transition:transform .3s}',
-    P + '.acts .ab:first-child{flex-direction:row-reverse;justify-content:space-between}',
     P + '.acts .ab.open .bi{transform:rotate(180deg)}',
     P + '.acts .ab.did{background:rgba(74,222,128,.14);border-color:rgba(74,222,128,.42);color:#86efac}',
+    P + '.card:not(.evx-open) .gains,' + P + '.card:not(.evx-open) .meta,' + P + '.card:not(.evx-open) .why,' + P + '.card:not(.evx-open) .more{display:none!important}',
+    P + '.card.evx-open .gains,' + P + '.card.evx-open .meta,' + P + '.card.evx-open .why{animation:evxDrop .35s ease both}',
+    P + '.acts .ab.evx-det{display:none!important}',
+    P + '.acts .evx-more{justify-content:space-between!important;flex-direction:row!important;background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(168,85,247,.16))!important;border-color:rgba(103,232,249,.32)!important}',
+    P + '.card.evx-open .acts .evx-more .bi{transform:rotate(180deg)}',
     '@media(max-width:420px){' + P + '.acts .ab{padding:0 12px;font-size:13px}}',
-    P + '.more{display:grid;gap:10px;animation:evxDrop .35s ease both}',
+    P + '.more{animation:evxDrop .35s ease both}',
+    P + '.more>*+*{margin-top:10px!important}',
     '@keyframes evxDrop{from{opacity:0;transform:translateY(-6px)}}',
-    P + '.more .blk{position:relative;display:grid;gap:5px;padding:13px 14px 13px 52px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin:0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.82)}',
-    P + '.more .blk .bk{position:absolute;left:13px;top:13px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(245,197,66,.14);color:#fcd34d;font-style:normal}',
-    P + '.more .blk .bk svg{width:15px;height:15px}',
-    P + '.more .blk:nth-of-type(2) .bk{background:rgba(34,211,238,.13);color:#67e8f9}',
-    P + '.more .blk:nth-of-type(3) .bk{background:rgba(168,85,247,.16);color:#d8b4fe}',
+    P + '.more .blk{position:relative;display:grid;gap:5px;min-height:54px;padding:13px 14px 13px 52px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin:0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.82)}',
+    P + '.more .blk .bk{position:absolute;left:12px;top:12px;width:28px;height:28px;display:grid;place-items:center;font-style:normal}',
+    P + '.more .blk .bk::before{content:"";position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(closest-side,var(--gl),transparent);animation:evxGlow 3s ease-in-out infinite}',
+    P + '.more .blk .bk svg{width:100%;height:100%;position:relative;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}',
     P + '.more .blk .lb{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:700;margin:0}',
-    P + '.more .src{display:inline-flex;align-items:center;gap:8px;justify-self:start;padding:9px 14px;border-radius:999px;background:rgba(255,69,0,.12);border:1px solid rgba(255,69,0,.35);color:#ffb59c;font-weight:600;font-size:13px;text-decoration:none;transition:background .2s}',
+    P + '.more .src{display:inline-flex;width:max-content;align-items:center;gap:8px;justify-self:start;padding:9px 14px;border-radius:999px;background:rgba(255,69,0,.12);border:1px solid rgba(255,69,0,.35);color:#ffb59c;font-weight:600;font-size:13px;text-decoration:none;transition:background .2s}',
     P + '.more .src:hover{background:rgba(255,69,0,.22)}',
     P + '.more .src .bi{width:14px;height:14px;display:inline-grid}',
 
@@ -195,6 +200,12 @@ var FLAG={"Albania":"🇦🇱","Algeria":"🇩🇿","Angola":"🇦🇴","Argenti
     thumb: function (i) { return '<svg viewBox="0 0 64 64">' + G(i) + '<path d="M10 28h9v26h-9a3 3 0 0 1-3-3V31a3 3 0 0 1 3-3z" fill="url(#' + i + ')" opacity=".7"/><path d="M23 28l9-18c5 0 8 3 7 9l-2 7h13a5 5 0 0 1 5 6l-4 18a6 6 0 0 1-6 4H23z" fill="url(#' + i + ')"/></svg>'; },
     chart: function (i) { return '<svg viewBox="0 0 64 64">' + G(i) + '<rect x="8" y="34" width="10" height="20" rx="3" fill="url(#' + i + ')" opacity=".6"/><rect x="22" y="24" width="10" height="30" rx="3" fill="url(#' + i + ')" opacity=".8"/><rect x="36" y="14" width="10" height="40" rx="3" fill="url(#' + i + ')"/><path d="M8 26l14-10 12 6 20-14" fill="none" stroke="url(#' + i + 'c)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; },
     dna: function (i) { return '<svg viewBox="0 0 64 64">' + G(i) + '<path d="M20 6c0 14 24 18 24 26S20 44 20 58" fill="none" stroke="url(#' + i + ')" stroke-width="5" stroke-linecap="round"/><path d="M44 6c0 14-24 18-24 26s24 12 24 26" fill="none" stroke="url(#' + i + 'c)" stroke-width="5" stroke-linecap="round"/><path d="M24 14h16M22 50h20M26 24h12M26 40h12" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/></svg>'; },
+    target: function (i) { return '<svg viewBox="0 0 64 64">' + G(i) + '<circle cx="32" cy="32" r="26" fill="url(#' + i + ')"/><circle cx="32" cy="32" r="18" fill="#7a2e00"/><circle cx="32" cy="32" r="12" fill="url(#' + i + ')"/><circle cx="32" cy="32" r="5" fill="#7a2e00"/><path d="M34 30L56 8M50 6l6 2 2 6" stroke="url(#' + i + 'c)" stroke-width="5" stroke-linecap="round" fill="none"/></svg>'; },
+    cal: function (i) { return '<svg viewBox="0 0 64 64">' + G(i) + '<rect x="8" y="12" width="48" height="44" rx="9" fill="url(#' + i + 'c)"/><rect x="8" y="12" width="48" height="14" rx="7" fill="url(#' + i + ')"/><rect x="18" y="6" width="6" height="12" rx="3" fill="#fff"/><rect x="40" y="6" width="6" height="12" rx="3" fill="#fff"/><g fill="#083344"><rect x="16" y="32" width="8" height="7" rx="2"/><rect x="28" y="32" width="8" height="7" rx="2"/><rect x="40" y="32" width="8" height="7" rx="2"/><rect x="16" y="43" width="8" height="7" rx="2"/><rect x="28" y="43" width="8" height="7" rx="2"/></g></svg>'; },
+    pitch: function (i) { return '<svg viewBox="0 0 64 64"><defs><linearGradient id="' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bbf7d0"/><stop offset=".5" stop-color="#22c55e"/><stop offset="1" stop-color="#15803d"/></linearGradient></defs><rect x="6" y="10" width="52" height="44" rx="8" fill="url(#' + i + ')"/><g fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".9"><path d="M32 10v44"/><circle cx="32" cy="32" r="8"/><path d="M6 22h8v20H6M58 22h-8v20h8"/></g></svg>'; },
+    info: function (i) { return '<svg viewBox="0 0 64 64">' + G(i) + '<circle cx="32" cy="32" r="26" fill="url(#' + i + 'c)"/><rect x="28" y="28" width="8" height="20" rx="4" fill="#fff"/><circle cx="32" cy="19" r="5" fill="#fff"/></svg>'; },
+    swap: function (i) { return '<svg viewBox="0 0 64 64"><defs><linearGradient id="' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e8ff"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#6b21a8"/></linearGradient></defs><circle cx="32" cy="32" r="26" fill="url(#' + i + ')"/><path d="M18 26h26l-7-7M46 38H20l7 7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'; },
+    check: function (i) { return '<svg viewBox="0 0 64 64"><defs><linearGradient id="' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bbf7d0"/><stop offset=".5" stop-color="#22c55e"/><stop offset="1" stop-color="#15803d"/></linearGradient></defs><circle cx="32" cy="32" r="26" fill="url(#' + i + ')"/><path d="M20 33l8 8 16-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; },
     trophy: function (i) { return '<svg viewBox="0 0 64 64">' + G(i) + '<path d="M18 8h28v14a14 14 0 0 1-28 0z" fill="url(#' + i + ')"/><path d="M18 12H8c0 10 4 14 11 15M46 12h10c0 10-4 14-11 15" fill="none" stroke="url(#' + i + ')" stroke-width="4"/><rect x="28" y="34" width="8" height="12" fill="url(#' + i + ')" opacity=".8"/><rect x="18" y="46" width="28" height="9" rx="3" fill="url(#' + i + ')"/><path d="M32 13l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z" fill="#7a4500"/></svg>'; }
   };
   var L = function (p, extra) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' + (extra || '') + '>' + p + '</svg>'; };
@@ -289,26 +300,26 @@ var FLAG={"Albania":"🇦🇱","Algeria":"🇩🇿","Angola":"🇦🇴","Argenti
   /* ---------- enhancers ---------- */
   function stripEmoji(s) { return s.replace(/^[^\p{L}\p{N}+]+/u, '').trim(); }
   function metaIcon(sp, e) {
-    if (sp.dataset.evx) return; var txt = stripEmoji(sp.textContent), lo = txt.toLowerCase(), ic;
-    if (/points|pts/.test(lo)) ic = ICON.target; else if (/picked|updated|added/.test(lo)) ic = ICON.cal; else if (/^also/.test(lo)) ic = ICON.pos;
-    else if (/evos? done/.test(lo)) ic = ICON.check; else if (/thumb/.test(lo)) ic = ICON.thumb;
-    else if (FLAG[txt]) ic = '<span class="flg">' + FLAG[txt] + '</span>'; else ic = ICON.globe;
-    sp.innerHTML = '<i class="mi">' + ic + '</i><span>' + esc(txt) + '</span>'; sp.dataset.evx = 1; sp.classList.add('evx-mt');
+    if (sp.dataset.evx) return; var txt = stripEmoji(sp.textContent), lo = txt.toLowerCase(), ic, gl = 'rgba(255,204,77,.55)';
+    if (/points|pts/.test(lo)) ic = BIG.target(nid()); else if (/picked|updated|added/.test(lo)) { ic = BIG.cal(nid()); gl = 'rgba(34,211,238,.55)'; } else if (/^also/.test(lo)) { ic = BIG.pitch(nid()); gl = 'rgba(34,197,94,.55)'; }
+    else if (/evos? done/.test(lo)) { ic = BIG.check(nid()); gl = 'rgba(34,197,94,.55)'; } else if (/thumb/.test(lo)) ic = BIG.thumb(nid());
+    else if (FLAG[txt]) { ic = '<span class="flg">' + FLAG[txt] + '</span>'; gl = 'rgba(255,255,255,.35)'; } else { ic = BIG.info(nid()); gl = 'rgba(34,211,238,.55)'; }
+    sp.innerHTML = '<i class="mi" style="--gl:' + gl + '">' + ic + '</i><span>' + esc(txt) + '</span>'; sp.dataset.evx = 1; sp.classList.add('evx-mt');
   }
   function relabel(b) {
     var raw = b.textContent.trim(); if (b.dataset.evx === raw) return;
     var label = stripEmoji(raw).replace(/[▾▴▲▼↗]/g, '').trim(), ic = '', cls = '';
-    if (/details|less|more/i.test(label)) { ic = ICON.chev; cls = /less/i.test(label) ? 'open' : ''; }
+    if (/details|less|more/i.test(label)) { ic = ICON.chev; cls = 'evx-det' + (/less/i.test(label) ? ' open' : ''); }
     else if (/done|undo/i.test(label)) { ic = ICON.check; cls = /^done|undo|✓/i.test(label) || b.classList.contains('on') ? 'did' : ''; }
     else if (/share|copied|link/i.test(label)) ic = ICON.link;
     b.innerHTML = (ic ? '<i class="bi">' + ic + '</i>' : '') + '<span>' + esc(label) + '</span>';
-    b.classList.remove('open', 'did'); if (cls) b.classList.add(cls); b.dataset.evx = b.textContent.trim();
+    b.classList.remove('open', 'did', 'evx-det'); if (cls) cls.split(' ').forEach(function (c) { b.classList.add(c); }); b.dataset.evx = b.textContent.trim();
   }
   function enhanceCard(card) {
     var e = findEvo(card); if (!e || !e.a || !e.b) return;
     var pick = card.querySelector('.pick');
     if (pick && pick.dataset.evx !== e.id) {
-      pick.dataset.evx = e.id; pick.classList.add('evx-pk');
+      pick.dataset.evx = e.id; pick.classList.add('evx-pk'); var pf0 = promoOf(e); pick.style.setProperty('--pg', pf0 ? pf0[4] + '33' : { bronze: 'rgba(224,162,106,.22)', silver: 'rgba(223,231,241,.16)', gold: 'rgba(245,197,66,.2)' }[tierOf(e.a[0])]);
       var old = pick.querySelector('.evx'); if (old) old.remove();
       pick.insertAdjacentHTML('beforeend', pairHTML(e));
       var x = pick.querySelector('.evx'); sizePair(x); watch(x);
@@ -321,11 +332,13 @@ var FLAG={"Albania":"🇦🇱","Algeria":"🇩🇿","Angola":"🇦🇴","Argenti
     });
     [].forEach.call(card.querySelectorAll('.meta > span'), function (s) { metaIcon(s, e); });
     [].forEach.call(card.querySelectorAll('.acts .ab'), relabel);
+    var acts = card.querySelector('.acts');
+    if (acts && !acts.querySelector('.evx-more')) acts.insertAdjacentHTML('afterbegin', '<button type="button" class="ab evx-more"><span>' + (card.classList.contains('evx-open') ? 'Show less' : 'Show more') + '</span><i class="bi">' + ICON.chev + '</i></button>');
     var up = card.querySelector('.up'); if (up) { var f = up.firstElementChild; if (f && !f.classList.contains('upn') && !f.dataset.evx) { f.innerHTML = ICON.thumb; f.dataset.evx = 1; f.classList.add('upi'); } }
     [].forEach.call(card.querySelectorAll('.more .blk'), function (b) {
       if (b.dataset.evx) return; b.dataset.evx = 1; var lb = b.querySelector('.lb'), t = lb ? lb.textContent.toLowerCase() : '';
-      var ic = /fast|how|finish/.test(t) ? ICON.bolt : /know|note|tip/.test(t) ? ICON.info : /alt|other|instead/.test(t) ? ICON.swap : ICON.star;
-      b.insertAdjacentHTML('afterbegin', '<i class="bk">' + ic + '</i>');
+      var k = /fast|how|finish/.test(t) ? ['bolt', 'rgba(255,204,77,.6)'] : /know|note|tip/.test(t) ? ['info', 'rgba(34,211,238,.6)'] : /alt|other|instead/.test(t) ? ['swap', 'rgba(168,85,247,.6)'] : ['crown', 'rgba(255,204,77,.6)'];
+      b.insertAdjacentHTML('afterbegin', '<i class="bk" style="--gl:' + k[1] + '">' + BIG[k[0]](nid()) + '</i>');
     });
     var src = card.querySelector('.more .src'); if (src && !src.dataset.evx) { src.dataset.evx = 1; src.innerHTML = '<span>' + esc(stripEmoji(src.textContent).replace(/[↗]/g, '').trim()) + '</span><i class="bi">' + ICON.out + '</i>'; }
     if (!card.dataset.evxw) { card.dataset.evxw = 1; card.classList.add('evx-rv'); watch(card); }
@@ -377,6 +390,13 @@ var FLAG={"Albania":"🇦🇱","Algeria":"🇩🇿","Angola":"🇦🇴","Argenti
     var root = document.getElementById('mfe'); if (!root) return false;
     run(); mo.observe(root, { childList: true, subtree: true }); return true;
   }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('#mfe .evx-more'); if (!b) return;
+    var card = b.closest('.card'), open = !card.classList.contains('evx-open'); card.classList.toggle('evx-open', open);
+    b.querySelector('span').textContent = open ? 'Show less' : 'Show more';
+    var det = card.querySelector('.acts .evx-det'); if (det && /less/i.test(det.textContent) !== open) det.click();
+    if (!open) { var r = card.getBoundingClientRect(); if (r.top < 0) scrollBy({ top: r.top - 90, behavior: RM ? 'auto' : 'smooth' }); }
+  }, true);
   addEventListener('resize', function () { [].forEach.call(document.querySelectorAll('#mfe .evx'), sizePair); });
   if (!boot()) { var tries = 0, iv = setInterval(function () { if (boot() || ++tries > 120) clearInterval(iv); }, 250); }
   /* SPA navigation: Ecwid swaps pages without reload */
