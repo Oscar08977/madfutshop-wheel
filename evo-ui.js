@@ -112,7 +112,10 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     P + '.up.on,' + P + '.up.liked,' + P + '.up[aria-pressed=true]{background:linear-gradient(135deg,#ffe08a,#f5a524);color:#1a1000;border-color:transparent;box-shadow:0 6px 18px -6px rgba(245,165,36,.7)}',
 
     /* actions + details */
-    P + '.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}',
+    P + '.acts{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:8px}',
+    P + '.acts .ab span{flex:none}',
+    P + '.acts .ab{font-size:13px!important;padding:0 8px!important;gap:5px!important}',
+    P + '.acts .ab .bi{width:15px!important;height:15px!important;flex:none}',
     P + '.acts .ab{height:44px;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 15px;border-radius:13px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;font-weight:600;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}',
     P + '.acts .ab:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22)}',
     P + '.acts .ab:active{transform:scale(.96)}',
@@ -125,7 +128,7 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     P + '.acts .ab{white-space:nowrap}',
     P + '.grid{align-items:start!important}',
     '@media(max-width:480px){' + P + '.acts .ab:not(.evx-more) span{display:none}' + P + '.acts{grid-template-columns:minmax(0,1fr) 46px 46px}' + P + '.acts .ab:not(.evx-more){width:46px;padding:0!important}' + P + '.acts .ab:not(.evx-more) .bi{width:19px;height:19px}}',
-    P + '.acts .evx-more{justify-content:center!important;gap:6px!important;flex-direction:row!important;background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(168,85,247,.16))!important;border-color:rgba(103,232,249,.32)!important}',
+    P + '.acts .evx-more{justify-content:center!important;flex-direction:row!important;background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(168,85,247,.16))!important;border-color:rgba(103,232,249,.32)!important}',
     P + '.card.evx-open .acts .evx-more .bi{transform:rotate(180deg)}',
     '@media(max-width:420px){' + P + '.acts .ab{padding:0 12px;font-size:13px}}',
     P + '.more{animation:evxDrop .35s ease both}',
