@@ -16,7 +16,8 @@
   function fmt(v) { return Math.round(v).toLocaleString('en-GB'); }
   function seed(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
   function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; }
-  function coin(k, s) { return '<i class="cn' + (k === 'ltm' ? ' l' : k === 'token' ? ' t' : '') + '"' + (s ? ' style="--s:' + s + '"' : '') + '><b>' + (k === 'ltm' ? 'L' : 'MF') + '</b></i>'; }
+  /* the real MF coin and LTM coin artwork (cut from the store's own product pictures) */
+  function coin(k, s) { if (k === 'token') return '<i class="cn t"' + (s ? ' style="--s:' + s + '"' : '') + '><b>MF</b></i>'; return '<i class="cn im"' + (s ? ' style="--s:' + s + '"' : '') + '><img alt="" decoding="async" src="' + art(k === 'ltm' ? 'hero/ltm.webp' : 'hero/coin.webp') + '"></i>'; }
 
   /* ---------- what is this product ---------- */
   var CARDS = ['card-totw.webp', 'card-icon2.webp', 'card-goldr.webp', 'card-fs.webp', 'card-bmh.webp', 'card-tsi.webp', 'card-us.webp', 'card-heritage.webp', 'card-ecl.webp', 'card-futicon.webp', 'card-nominee.webp'];
@@ -35,7 +36,7 @@
   };
   function parse(name) {
     var n = name.replace(/^Evo Deal:\s*/i, '').replace(/^MadFut\s*27\s*/i, '').replace(/^MadFut\s+/i, '').trim();
-    var P = { name: name, short: n, kind: 'misc', v: 0, x: false, rating: 0, pct: 0, evo: /^Evo Deal/i.test(name) };
+    var P = { unl: /^Unlimited\s/i.test(n) && !/Bundle/i.test(n), name: name, short: n, kind: 'misc', v: 0, x: false, rating: 0, pct: 0, evo: /^Evo Deal/i.test(name) };
     if (/FREE Spin|Pack Pull/i.test(name)) { P.kind = 'skip'; return P; }
     if (/SBC/i.test(n)) { P.kind = 'sbc'; P.player = n.replace(/\s*SBC.*$/i, '').trim(); return P; }
     var m;
@@ -59,6 +60,7 @@
       P.kind = 'packs';
       if ((m = n.match(/^(\d{2})\+/))) { P.rating = +m[1]; P.v = 0; }
       P.random = /Random/i.test(n);
+      P.creator = /Creator/i.test(n);
     } else if (/Token/i.test(n)) P.sub = 'token';
     else if (/Collection/i.test(n)) P.sub = 'coll';
     else if (/XP/i.test(n)) P.sub = 'xp';
@@ -105,6 +107,7 @@
     if (out.length) return out.slice(0, 6);
     var t = { coins: 'coins', ltm: 'ltm', bot: 'bot', coc: 'coc', packs: 'packs' }[P.kind];
     if (t && P.v) return [{ t: t, a: (P.x ? 'x' : '') + fmt(P.v), l: UNIT[P.kind] }];
+    if (t && P.unl) return [{ t: t, a: 'Unlimited', l: UNIT[P.kind] }];
     return [];
   }
   /* long words like "Unlimited" shrink to fit their tile */
@@ -118,7 +121,7 @@
   function bigText(txt, len) { var fs = Math.min(17, 88 / (0.6 * Math.max(4, len || String(txt).length))); return 'style="--fs:' + fs.toFixed(2) + 'cqw"'; }
   function rain(R, n, kind) {
     var h = '<div class="rain">';
-    for (var i = 0; i < n; i++) h += '<i class="cn' + (kind === 'ltm' ? ' l' : '') + '" style="--x:' + (R() * 92).toFixed(1) + '%;--z:' + (4 + R() * 5).toFixed(1) + 'cqw;--d:' + (2.2 + R() * 2).toFixed(2) + 's;--dl:' + (-R() * 4).toFixed(2) + 's"><b>' + (kind === 'ltm' ? 'L' : 'MF') + '</b></i>';
+    for (var i = 0; i < n; i++) h += coin(kind).replace('class="cn im"', 'class="cn im" style="--x:' + (R() * 92).toFixed(1) + '%;--z:' + (4 + R() * 5).toFixed(1) + 'cqw;--d:' + (2.2 + R() * 2).toFixed(2) + 's;--dl:' + (-R() * 4).toFixed(2) + 's"');
     return h + '</div>';
   }
 
@@ -126,11 +129,13 @@
     var v = '', x = '', price = P.price ? '<span class="pr">' + esc(P.price) + '</span>' : '', K = P.kind;
     var tier = P.v >= 5e6 || (K === 'bot' && P.v >= 1000) || (K === 'coc' && P.v >= 750) ? 3 : P.v >= 5e5 || P.v >= 300 ? 2 : 1;
     if (K === 'coins' || K === 'ltm') {
-      var orb = ''; for (var i = 0; i < 3 + tier; i++) orb += '<i class="cn' + (K === 'ltm' ? ' l' : '') + '" style="--a:' + Math.round(i * 360 / (3 + tier)) + 'deg"><b>' + (K === 'ltm' ? 'L' : 'MF') + '</b></i>';
+      var orb = ''; for (var i = 0; i < 3 + tier; i++) orb += coin(K).replace('class="cn im"', 'class="cn im" style="--a:' + Math.round(i * 360 / (3 + tier)) + 'deg"');
       v = rain(R, 4 + tier * 4, K) + '<div class="hc">' + coin(K).replace('class="cn', 'class="cn big') + '<div class="orb">' + orb + '</div></div>';
     } else if (K === 'bot') {
       var c = CARDS.slice().sort(function () { return R() - .5; });
       v = '<div class="hb"><span class="c c1 sh">' + img(c[0]) + '</span><span class="c c2 sh">' + img(c[1]) + '</span><span class="sw">⇄</span></div>';
+    } else if (K === 'packs' && P.creator) {
+      v = '<div class="hp"><span class="pk p1">' + img('pack-gold.jpg') + '</span><span class="pk p2">' + img('pack-85.jpg') + '</span><span class="pk sh p0">' + img('hero/pack.webp') + '<span class="lb" style="--pf:6.4cqw">BUILD<small>YOUR OWN</small></span></span></div>';
     } else if (K === 'packs') {
       var a = packArt(P), lb = packLabel(P), one = '<span class="pk sh p0">' + img(a) + (lb ? '<span class="lb">' + lb + '</span>' : '') + '</span>';
       v = '<div class="hp">' + (P.v > 1 || P.rating || P.pct ? '<span class="pk p1">' + img(a) + '</span><span class="pk p2">' + img(a) + '</span>' : '') + one + '</div>';
@@ -163,8 +168,10 @@
     else if (K === 'unl') x = '<b class="num" style="--fs:24cqw">∞</b><span class="u">Unlimited bundle</span>';
     else if (K === 'tool') x = '<b class="num" ' + bigText(P.short) + '>' + esc(P.short.replace(/^(iOS|Android)\s+/, '')) + '</b><span class="u">' + esc(/^iOS/.test(P.short) ? 'For iPhone & iPad' : 'For Android') + '</span>';
     else if (K === 'misc' && P.pct) x = counter(P.pct, '', '%') + '<span class="u">' + esc(P.unit) + '</span>';
+    else if (K === 'packs' && P.creator) x = '<b class="num" ' + bigText('Pack Creator') + '>Pack Creator</b><span class="u">Build your own packs</span>';
     else if (K === 'packs' && P.pct) x = counter(P.pct, '', '%') + '<span class="u">World POTM packs</span>';
     else if (K === 'packs' && P.rating) x = counter(P.rating, '', '+') + '<span class="u">' + esc(P.short.replace(/^\d+\+\s*/, '')) + '</span>';
+    else if (P.unl && UNIT[K]) x = '<b class="num" style="--fs:24cqw">∞</b><span class="u">Unlimited ' + esc(UNIT[K]) + '</span>';
     else if (P.v) { var s = (P.x ? 'x' : '') + fmt(P.v); x = '<b class="num" ' + bigText(s) + ' data-n="' + P.v + '" data-pre="' + (P.x ? 'x' : '') + '" data-suf="">' + (P.x ? 'x' : '') + '0</b><span class="u">' + esc(UNIT[K] || P.short.replace(/^[\dx.,KM]+\s*/i, '')) + '</span>'; }
     else x = '<b class="num" ' + bigText(P.short) + '>' + esc(P.short) + '</b><span class="u">MadFut 27</span>';
     var rays = '<div class="rays" style="--r:' + rgba(P.th[0], .14) + '"></div><div class="ring"></div>';
@@ -183,6 +190,12 @@
       return slide('ft', 'Bot trades', head('Any 3 cards, <em>every trade</em>', 'Ask the bot for any 3 cards you want, on every trade.') + '<div class="sc"><div><div class="tw"><div class="cols">' + cols + '</div><div class="ok"><span class="a">Accept trade</span><span class="b">✓ Trade accepted</span></div></div><div class="left">Trades on your account: <b>' + (P.v ? fmt(P.v) : 'lots') + '</b></div></div></div>');
     }
     if (K === 'ltm') return slide('ft', 'LTM points', head('Unlock the <em>LTM players</em>', 'Your points go straight to your account, ready to spend on limited-time players.') + '<div class="sc"><div class="lu"><div class="c">' + img(c[0]) + '<span class="q">?</span></div><div class="bar"><i></i></div><span class="stamp" style="top:18cqw">UNLOCKED</span></div></div>');
+    if (K === 'packs' && P.creator) {
+      var opts = [['pack-gold.jpg', 'Gold'], ['pack-85.jpg', '85+'], ['hero/pack.webp', 'Special']];
+      return slide('ft', 'Pack Creator', head('Build your <em>own pack</em>', 'Pick the packs you want and how many cards go in each one.') +
+        '<div class="sc"><div class="pcb"><small>1 · Choose your pack</small><div class="po3">' + opts.map(function (o, i) { return '<span class="o" style="--dl:' + (i * 1.5) + 's">' + img(o[0]) + '<em>' + o[1] + '</em></span>'; }).join('') + '</div>' +
+        '<small>2 · Cards per pack</small><div class="stp"><span class="bt">−</span><span class="nw"><span class="st2"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b></span></span><span class="bt on">+</span></div></div></div>');
+    }
     if (K === 'packs') {
       var r = P.rating || (P.pct ? 90 + Math.round(P.pct / 25) : 86 + Math.floor(R() * 10)), a = packArt(P), lb = packLabel(P);
       var hh = P.rating ? 'Every card <em>' + P.rating + '+ rated</em>' : P.pct ? 'POTM chance: <em>' + P.pct + '%</em>' : 'Open them <em>yourself</em>';
@@ -247,7 +260,8 @@
 
   function checks(P) {
     var plat = /^iOS/.test(P.short) ? 'iPhone & iPad' : 'Android', L, h;
-    if (P.kind === 'packs') { h = 'Inside the <em>packs</em>'; L = [P.pct ? P.pct + '% World POTM packs' : P.rating ? 'Every card rated ' + P.rating + '+' : P.short.replace(/\s*Packs?$/i, '') + ' cards inside', 'Packs added straight to your club', 'Open them whenever you like']; }
+    if (P.kind === 'packs' && P.creator) { h = 'Make it <em>yours</em>'; L = ['Choose which packs you want', 'Pick how many cards go in each pack', 'Packs added straight to your club']; }
+    else if (P.kind === 'packs') { h = 'Inside the <em>packs</em>'; L = [P.pct ? P.pct + '% World POTM packs' : P.rating ? 'Every card rated ' + P.rating + '+' : P.short.replace(/\s*Packs?$/i, '') + ' cards inside', 'Packs added straight to your club', 'Open them whenever you like']; }
     else if (P.kind === 'sbc') { h = 'Ready to <em>hand in</em>'; L = ['Every card the ' + P.player + ' SBC asks for', 'Sent straight to your club', 'Hand it in and claim ' + P.player]; }
     else if (P.kind === 'potmc') { h = 'Good to <em>know</em>'; L = [P.player + ' ' + P.rating + ' World POTM card', 'Added with a backup & restore of your account', 'Help on Discord if you get stuck']; }
     else if (P.kind === 'tool') { h = 'Good to <em>know</em>'; L = P.tool === 'ads' ? ['Blocks the ads in MadFut 27', 'Made for ' + plat, 'Help on Discord if you get stuck'] : ['Taps for you, non-stop', 'Get thousands of cards right away', 'Made for ' + plat]; }
