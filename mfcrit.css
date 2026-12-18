@@ -1099,3 +1099,9 @@ html:not(.mf-up):not(.mf-zin)::after{content:"";position:fixed;left:50%;top:calc
 /* v2.6 loading screen reaches under the iPhone toolbars too (Safari's fixed inset:0 stops above the bottom bar) */
 html:not(.mf-up):not(.mf-zin) body::before,html.mf-zin body::before{top:-50vh!important;bottom:-50vh!important;left:0!important;right:0!important;height:auto!important}
 html:not(.mf-up),html.mf-zin,html:not(.mf-up) body,html.mf-zin body{background-color:#0f0b24!important}
+/* v2.7 while the loading screen is up, the page itself is invisible too: iPhone Safari draws the strip under its
+   bottom bar from the page, not from fixed layers, so only the dark background can show there */
+html:not(.mf-up):not(.mf-zin) body>*,html.mf-zin:not(.mf-zout) body>*{animation:mfHold 6.2s step-end both!important}
+@keyframes mfHold{0%{opacity:0;visibility:hidden}100%{opacity:1;visibility:visible}}
+html:not(.mf-up):not(.mf-zin),html.mf-zin{background:#0f0b24!important}
+html:not(.mf-up):not(.mf-zin) body,html.mf-zin body{background:#0f0b24!important}
