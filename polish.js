@@ -171,7 +171,7 @@
       var cover = document.querySelector('.ins-tile--cover');
       if (cover && !document.getElementById('mf-h1')) {
         var h = document.createElement('h1'); h.id = 'mf-h1'; h.className = 'mf-sr-only';
-        h.textContent = 'MadFutShop \u2013 MadFut 27 coins, packs, bot trades and LTM points, delivered same day';
+        h.textContent = 'MadFutShop \u2013 MadFut 27 coins, packs, bot trades and LTM points, delivered automatically';
         cover.insertBefore(h, cover.firstChild);
       }
     }

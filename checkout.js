@@ -17,7 +17,7 @@
 
   var CFG = {
     addon: { id: 869011220, name: '50K Coins', price: 7.00, label: 'Add 50K Coins to your order', img: '' },
-    trust: ['43,500+ orders', 'Same-day delivery', 'Secure checkout']
+    trust: ['43,500+ orders', 'Automatic delivery', 'Secure checkout']
   };
 
   /* ---------------- styles ---------------- */

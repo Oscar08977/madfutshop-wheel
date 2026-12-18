@@ -324,7 +324,7 @@
       '<div class="bd"><div class="im"><button type="button" class="nv p" aria-label="Previous">‹</button><div class="st"></div><button type="button" class="nv n" aria-label="Next">›</button></div>' +
       '<div class="sd"><div class="rq"></div>' + (x.note ? '<div class="nt">💡 ' + esc(x.note) + '</div>' : '') +
       '<div class="ft"><div class="fr"><button type="button" class="ok"></button><div class="vt"><span class="vq"></span><div class="vb"><button type="button" class="up">👍 <span></span></button><button type="button" class="dn">👎</button></div></div></div>' +
-      '<button type="button" class="by">⚡ Get all ' + x.cards + ' cards · ' + money(x.price) + '</button><div class="bn">Cards of your choice, delivered same day · ' + money(PER_CARD) + ' per card' + (x.credit ? ' · Solution credit: ' + esc(x.credit) : '') + '</div></div></div></div></div>';
+      '<button type="button" class="by">⚡ Get all ' + x.cards + ' cards · ' + money(x.price) + '</button><div class="bn">Cards of your choice, delivered automatically · ' + money(PER_CARD) + ' per card' + (x.credit ? ' · Solution credit: ' + esc(x.credit) : '') + '</div></div></div></div></div>';
     document.body.appendChild(V); document.documentElement.classList.add('mfsv-lock');
     requestAnimationFrame(function () { V.classList.add('on'); });
     try { history.replaceState(null, '', '#sbc=' + x.id); } catch (e) {}

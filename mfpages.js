@@ -64,7 +64,7 @@ try {
     var hero = wrap.querySelector('.mfab-hero');
     if (hero && isAbout()) {
       var st = document.createElement('div'); st.className = 'mfab-stats';
-      st.innerHTML = '<span><b>43,500+</b>orders delivered</span><span><b>Same-day</b>delivery</span><span><b>3 socials</b>TikTok · IG · YT</span>';
+      st.innerHTML = '<span><b>43,500+</b>orders delivered</span><span><b>Automatic</b>delivery</span><span><b>3 socials</b>TikTok · IG · YT</span>';
       hero.appendChild(st);
     }
     b.appendChild(wrap);

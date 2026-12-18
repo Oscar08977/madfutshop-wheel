@@ -327,7 +327,7 @@ try {
 
   var CFG = {
     addon: { id: 869011220, name: '50K Coins', price: 7.00, label: 'Add 50K Coins to your order', img: '' },
-    trust: ['43,500+ orders', 'Same-day delivery', 'Secure checkout']
+    trust: ['43,500+ orders', 'Automatic delivery', 'Secure checkout']
   };
 
   /* ---------------- styles ---------------- */
@@ -1251,7 +1251,7 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
       '<div class="mfm-top">' + (logoSrc ? '<img class="mfm-logo" alt="" src="' + logoSrc + '">' : '') + '<div class="mfm-brand"><b>MadFut 27 Store</b></div><button type="button" class="mfm-close" aria-label="Close menu">' + I.x + '</button></div>' +
       '<div class="mfm-scroll">' +
         '<form class="mfm-search" role="search"><span>' + I.search + '</span><input type="search" enterkeyhint="search" placeholder="Search coins, packs, players…" aria-label="Search the shop"></form>' +
-        '<div><a class="mfm-cta" href="/products">' + I.bag + 'Shop now</a><div class="mfm-trust"><span>' + I.check + '43,500+ orders</span><span>' + I.check + 'Same-day delivery</span></div></div>' +
+        '<div><a class="mfm-cta" href="/products">' + I.bag + 'Shop now</a><div class="mfm-trust"><span>' + I.check + '43,500+ orders</span><span>' + I.check + 'Automatic delivery</span></div></div>' +
         '<div class="mfm-h">Shop<a href="/products">View all</a></div>' +
         '<div class="mfm-cats">' + CATS.map(function (c) { return '<a class="mfm-cat" href="' + c[1] + '"><img alt="" loading="lazy" src="' + IMG + c[2] + '"><span>' + c[0] + '</span></a>'; }).join('') + '</div>' +
         '<div class="mfm-h">Free stuff</div>' +
@@ -2276,7 +2276,7 @@ try {
     sec.innerHTML = '<div class="w"><div class="top"><div data-r>' +
             '<h2>Why we’re the <em>#1 MadFut shop</em> in the community</h2>' +
       '<p class="lead">For years, MADFUT players worldwide have trusted us for <b>premium cards, packs and exclusive content.</b> With MADFUT 27 here, we’re taking it to another level.</p>' +
-      '<div class="st"><div><b><span>43,500+</span></b><small>Orders delivered</small></div><div><b><span>Same-day</span></b><small>Delivery</small></div><div><b><span>3</span> socials</b><small>TikTok · IG · YT</small></div></div>' +
+      '<div class="st"><div><b><span>43,500+</span></b><small>Orders delivered</small></div><div><b><span>Automatic</span></b><small>Delivery</small></div><div><b><span>3</span> socials</b><small>TikTok · IG · YT</small></div></div>' +
       '</div><div class="lg" data-r><div class="fr"><img src="' + WHY_IMG + '" alt="MadFut Shop" loading="lazy"></div><div class="bd"><i>★★★★★</i> Trusted by thousands</div></div></div>' +
       '<div class="ft">' +
       '<div class="f" data-r><div class="ic">' + WI.star + '</div><h3>Trusted by thousands</h3><p>A recognised name across TikTok, Instagram and YouTube, backed by thousands of orders and returning customers.</p></div>' +
@@ -2718,7 +2718,7 @@ try {
       if (t && t.previousElementSibling === ap) return;
       if (t) t.remove();
       t = document.createElement('div'); t.id = 'mf-trust';
-      t.innerHTML = '<span>\u26a1 Same-day delivery</span><span>\ud83d\udd12 Secure checkout</span><span>\u2b50 43,500+ orders</span>';
+      t.innerHTML = '<span>\u26a1 Automatic delivery</span><span>\ud83d\udd12 Secure checkout</span><span>\u2b50 43,500+ orders</span>';
       ap.parentNode.insertBefore(t, ap.nextSibling);
     }
     function descBits() {
@@ -3003,7 +3003,7 @@ try {
       how.innerHTML = '<p class="h">How delivery works</p><ol>' +
         '<li><i>1</i><span><b>Check out securely</b>Apple Pay, Google Pay or card.</span></li>' +
         '<li><i>2</i><span><b>Choose how we reach you</b>Discord, Instagram, WhatsApp, Telegram or Messenger.</span></li>' +
-        '<li><i>3</i><span><b>Get it in MadFut</b>Delivered to your account the same day.</span></li></ol>';
+        '<li><i>3</i><span><b>Get it in MadFut</b>Delivered to your account automatically.</span></li></ol>';
       tr.parentNode.insertBefore(how, tr.nextSibling);
     }
     function codesMore() {
@@ -3157,7 +3157,7 @@ try {
       satcPos();
     }
 
-    var MFI = { '/howthisworks': 'Step by step', '/deliveryreturns': 'Same-day delivery', '/loyaltysystem': 'MadFut Rewards' };
+    var MFI = { '/howthisworks': 'Step by step', '/deliveryreturns': 'Automatic delivery', '/loyaltysystem': 'MadFut Rewards' };
     var MFI_IDS = [882694386, 882725310, 882694385, 882725313, 882830267, 882830266, 882694384, 882831511, 882725346, 882694382];
     function infoBg() {
       if (document.getElementById('mfi-bg')) return;
@@ -3265,7 +3265,7 @@ try {
       h.innerHTML = '<div class="au"><i></i><i></i><i></i></div><div class="gr"></div>' +
         '<div class="tx"><span class="k"><i></i>' + (soonC ? 'Coming soon' : 'MadFut 27 Store') + '</span><h2>' + html + '</h2>' +
         (soonC ? '<p class="mfsn-sub">New FUT games are on the way to the store. Follow us on TikTok and Instagram so you catch the drop first.</p><div class="st"><span>🚀 Dropping soon</span><span>⚡ Same-day delivery</span></div>'
-          : '<div class="st">' + stat + '<span>⚡ Same-day delivery</span><span>🔒 Secure checkout</span></div>') + '</div>' +
+          : '<div class="st">' + stat + '<span>⚡ Automatic delivery</span><span>🔒 Secure checkout</span></div>') + '</div>' +
         '<div class="fan">' + pics.map(function (p) { return '<span class="c"><img alt="" src="' + p.replace(/"/g, '&quot;') + '">' + (soonC ? '<em class="mfsn-st"><i></i>Coming soon</em>' : '') + '</span>'; }).join('') + '</div>';
       if (soonC) h.classList.add('mfsn');
       d.appendChild(h);
@@ -3433,7 +3433,7 @@ try {
             dRow('3', 'Your satisfaction', 'Not satisfied for a valid reason? We will replace or swap your products for you.');
         } else if (/Trust/i.test(s)) {
           html = '<div class="mfdz-big"><b>43,500+</b><span>orders delivered</span><i>★★★★★</i></div>' +
-            dRow('⚡', 'Same-day delivery', 'Orders are claimed within minutes and delivered the same day.') +
+            dRow('⚡', 'Automatic delivery', 'Every order is delivered to your account automatically.') +
             dRow('🔒', '100% safe & secure', 'Digital, in-game delivery with checkout you can trust.') +
             dRow('💬', 'Real reviews', 'Scroll down to read what other players say about this product.');
         } else if (/Reward/i.test(s)) {
@@ -4186,7 +4186,7 @@ try {
       var cover = document.querySelector('.ins-tile--cover');
       if (cover && !document.getElementById('mf-h1')) {
         var h = document.createElement('h1'); h.id = 'mf-h1'; h.className = 'mf-sr-only';
-        h.textContent = 'MadFutShop \u2013 MadFut 27 coins, packs, bot trades and LTM points, delivered same day';
+        h.textContent = 'MadFutShop \u2013 MadFut 27 coins, packs, bot trades and LTM points, delivered automatically';
         cover.insertBefore(h, cover.firstChild);
       }
     }
