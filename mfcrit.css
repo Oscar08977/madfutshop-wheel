@@ -1069,3 +1069,6 @@ html.mf-home .ins-tiles--main:has(>#tile-call-to-action-AufYQz){flex-direction:r
 html.mf-home :is(#tile-call-to-action-AufYQz,#tile-call-to-action-CVnYZx) .ins-tile__description a *{padding:0!important;margin:0!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;white-space:normal!important;background:none!important;border:0!important;box-shadow:none!important}
 /* v2.3: no ribbon labels on product images */
 .grid-product__label,.ins-tile__product-label,.ins-tile__product-item .ec-label,.ins-tile__product-card .ec-label,.product-details__label,.product-details .details-gallery .ec-label{display:none!important}
+
+/* laptop/desktop: gap between Order Total and promo coupon cards, gold gift icon */
+@media (min-width: 769px) { html.mfc-on .ec-cart .ec-cart__summary { margin-bottom: 12px !important; } html.mfc-on .ec-cart .ec-cart-coupon svg * { fill: currentColor !important; } }

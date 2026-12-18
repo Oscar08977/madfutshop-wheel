@@ -62,6 +62,9 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     '.evc-s i{font-style:normal;font-weight:700;font-size:calc(var(--cw,130px)*.058);opacity:.85;line-height:1.1}',
     '.evc-s b{font-weight:800;font-size:calc(var(--cw,130px)*.11);line-height:1.05;font-variant-numeric:tabular-nums}',
     '.evc .fb{position:absolute;right:.5%;top:12.5%;width:15%;aspect-ratio:93/310;z-index:2}',
+    '.evc.pr-evo .fb{right:8%;top:14%;width:13.5%}',
+    '.evc.pr-evo .evc-top{left:12%;top:15%}',
+    '.evc.pr-evo .evc-s.six{left:9%;right:9%}',
     '.evc.pr-totw .fb{right:3.5%;top:14%}',
     '.evc.pr-us .fb{right:5%;top:15%}',
     '.evc.pr-heritage .fb{right:5.5%;top:15%}',
@@ -306,7 +309,7 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     var bottom;
     if (six) { var lab = e.pos === 'GK' ? ['DIV', 'HAN', 'KIC', 'REF', 'SPD', 'POS'] : ['PAC', 'SHO', 'PAS', 'DRI', 'DEF', 'PHY']; bottom = '<div class="evc-s six">' + six.map(function (v, i) { return '<span><i>' + lab[i] + '</i><b>' + v + '</b></span>'; }).join('') + '</div>'; }
     else { var l3 = ['ATT', 'CTR', 'DEF']; bottom = '<div class="evc-s">' + [1, 2, 3].map(function (i) { return '<span><i>' + l3[i - 1] + '</i>' + num(i) + '</span>'; }).join('') + '</div>'; }
-    var pf = promoOf(e), st = pf ? 'background-image:url(' + BASE + pf[1] + ');--ar:' + pf[2] + ';--line:' + pf[3] + ';--tc:' + pf[4] : 'background-image:url(' + BASE + FRAME[t] + ');--tc:' + TCOL[t];
+    var pf = evolved ? [null, 'card-evo.webp', .824, '64%', '#2be0b5'] : promoOf(e), st = pf ? 'background-image:url(' + BASE + pf[1] + ');--ar:' + pf[2] + ';--line:' + pf[3] + ';--tc:' + pf[4] : 'background-image:url(' + BASE + FRAME[t] + ');--tc:' + TCOL[t];
     return '<div class="evc ' + (pf ? 'pr pr-' + pf[1].replace(/card-|\.webp/g, '') : 't-' + t) + (evolved ? ' evo' : ' base') + (id ? '' : ' nf') + '" style="' + st + '">' +
       (id ? '<img class="evc-f" src="' + FACE + id + '.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'nf\');this.remove()">' : '') +
       '<span class="evc-sil" aria-hidden="true">' + (fl || '') + '</span>' +
