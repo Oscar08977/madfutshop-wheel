@@ -49,6 +49,7 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     '.evc.pr .evc-top,.evc.pr .evc-n,.evc.pr .evc-s{text-shadow:0 2px 6px rgba(0,0,0,.75)}',
     '.evc.pr::before{content:"";position:absolute;left:10%;right:10%;top:56%;bottom:10%;background:radial-gradient(ellipse at center,rgba(0,0,0,.5),transparent 72%);pointer-events:none;z-index:0}',
     '.evc-f{position:absolute;left:23%;width:64%;top:calc(var(--line) - 64% * var(--ar));pointer-events:none;-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}',
+    '.evc.t-gold .evc-f,.evc.t-silver .evc-f,.evc.t-bronze .evc-f{-webkit-mask-image:none;mask-image:none}',
     '.evc-sil{display:none}',
     '.evc.nf .evc-sil{display:block;position:absolute;left:50%;top:21%;transform:translateX(-50%);font-size:calc(var(--cw,130px)*.3);line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));opacity:.95}',
     '.evc-top{position:absolute;left:9.5%;top:14%;display:grid;justify-items:center;line-height:.95;z-index:1}',
@@ -60,13 +61,17 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     '.evc-s span{display:grid;justify-items:center;gap:1px}',
     '.evc-s i{font-style:normal;font-weight:700;font-size:calc(var(--cw,130px)*.058);opacity:.85;line-height:1.1}',
     '.evc-s b{font-weight:800;font-size:calc(var(--cw,130px)*.11);line-height:1.05;font-variant-numeric:tabular-nums}',
-    '.evc .fb{position:absolute;right:7.5%;top:11.5%;width:13.5%;height:auto;z-index:2;overflow:visible;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}',
-    '.evc .fb text{font:800 15px/1 "Barlow Condensed","Arial Narrow",sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:2px}',
-    '.evc .fb .lo{opacity:.72}',
-    '.evc .fb .hi path:first-child{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px rgba(255,255,255,.6))}',
-    '.evc .fb .fsh{animation:evxFsh 2.4s ease-in-out infinite;mix-blend-mode:screen}',
-    '@keyframes evxFsh{0%,100%{opacity:0}50%{opacity:1}}',
-    '.evc.pr .fb{top:13%}',
+    '.evc .fb{position:absolute;right:.5%;top:12.5%;width:15%;aspect-ratio:93/310;z-index:2}',
+    '.evc.pr-totw .fb{right:3.5%;top:14%}',
+    '.evc.pr-us .fb{right:5%;top:15%}',
+    '.evc.pr-heritage .fb{right:5.5%;top:15%}',
+    '.evc.pr-dfg .fb{right:4%;top:14%}',
+    '.evc.pr-fs .fb{right:4.5%;top:13%}',
+    '.evc .fb img{display:block;width:100%;height:100%}',
+    '.evc .fb span{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;line-height:1}',
+    '.evc .fb b{font:800 calc(var(--cw,130px)*.072)/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}',
+    '.evc .fb.on{animation:evxFbGlow 2.6s ease-in-out infinite}',
+    '@keyframes evxFbGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(255,255,255,.35))}50%{filter:drop-shadow(0 0 7px rgba(255,255,255,.8))}}',
     '.evc-s.six{left:8%;right:8%;grid-template-columns:repeat(6,1fr)}',
     '.evc-s.six i{font-size:calc(var(--cw,130px)*.052)}',
     '.evc-s.six b{font-size:calc(var(--cw,130px)*.094)}',
@@ -91,6 +96,25 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     '@keyframes evxCharge{40%{transform:scale(.95) translateX(3px)}70%{transform:scale(1.02) translateX(-2px)}}',
     '@keyframes evxBump{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}',
 
+    /* tags */
+    P + '.tags{display:flex;flex-wrap:wrap;gap:6px}',
+    P + '.tags .evx-tg{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:999px;font:700 10.5px/1 "Clash Display",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;box-shadow:none;margin:0}',
+    P + '.tags .evx-tg::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:300% 100%;animation:evxTagSh 3.6s ease-in-out infinite;pointer-events:none}',
+    '@keyframes evxTagSh{0%,60%{background-position:120% 0}100%{background-position:-30% 0}}',
+    P + '.tags .tg-new{background:linear-gradient(135deg,#ff5a7a,#ff2d55 55%,#c2185b);border-color:transparent;box-shadow:0 0 14px -2px rgba(255,45,85,.7)}',
+    P + '.tags .tg-new::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:mfstPulse 1.4s ease-in-out infinite;animation-name:evxDot}',
+    '@keyframes evxDot{50%{opacity:.35;transform:scale(.7)}}',
+    P + '.tags .tg-gold{background:linear-gradient(135deg,#fff1b8,#f5c542 45%,#c98a12);color:#3a2300;border-color:transparent;box-shadow:0 0 12px -3px rgba(245,197,66,.7)}',
+    P + '.tags .tg-silver{background:linear-gradient(135deg,#ffffff,#cfd8e3 45%,#8a99ab);color:#1e293b;border-color:transparent;box-shadow:0 0 12px -3px rgba(223,231,241,.6)}',
+    P + '.tags .tg-bronze{background:linear-gradient(135deg,#ffd9b3,#d08a4a 45%,#8a4a1c);color:#2e1405;border-color:transparent;box-shadow:0 0 12px -3px rgba(224,162,106,.6)}',
+    P + '.tags .tg-promo{background:linear-gradient(135deg,rgba(168,85,247,.35),rgba(236,72,153,.3));border-color:rgba(216,180,254,.45);color:#f5d0fe}',
+    P + '.tags .tg-skill{background:linear-gradient(135deg,rgba(34,211,238,.3),rgba(59,130,246,.3));border-color:rgba(103,232,249,.45);color:#cffafe}',
+    P + '.tags .tg-league{background:linear-gradient(135deg,rgba(74,222,128,.28),rgba(16,185,129,.28));border-color:rgba(134,239,172,.45);color:#dcfce7}',
+    P + '.tags .tg-nation{background:linear-gradient(135deg,rgba(251,146,60,.32),rgba(239,68,68,.3));border-color:rgba(253,186,116,.45);color:#ffedd5}',
+    P + '.tags .tg-chain{background:linear-gradient(135deg,rgba(250,204,21,.25),rgba(168,85,247,.3));border-color:rgba(253,224,71,.4);color:#fef9c3}',
+    P + '.tags .evx-tg .ti{width:12px;height:12px;display:inline-grid}',
+    P + '.tags .evx-tg .ti svg{width:100%;height:100%}',
+
     /* gains, meta, top */
     P + '.gains{display:flex;flex-wrap:wrap;gap:6px}',
     P + '.gains .g{display:inline-flex;align-items:center;gap:5px;padding:6px 11px 6px 8px;border-radius:999px;font-weight:700;font-size:12.5px;border:1px solid;background:none}',
@@ -112,7 +136,7 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     P + '.up.on,' + P + '.up.liked,' + P + '.up[aria-pressed=true]{background:linear-gradient(135deg,#ffe08a,#f5a524);color:#1a1000;border-color:transparent;box-shadow:0 6px 18px -6px rgba(245,165,36,.7)}',
 
     /* actions + details */
-    P + '.acts{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:8px}',
+    P + '.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}',
     P + '.acts .ab span{flex:none}',
     P + '.acts .ab{font-size:13px!important;padding:0 8px!important;gap:5px!important}',
     P + '.acts .ab .bi{width:15px!important;height:15px!important;flex:none}',
@@ -124,10 +148,10 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     P + '.acts .ab.did{background:rgba(74,222,128,.14);border-color:rgba(74,222,128,.42);color:#86efac}',
     P + '.card:not(.evx-open) .gains,' + P + '.card:not(.evx-open) .meta,' + P + '.card:not(.evx-open) .why,' + P + '.card:not(.evx-open) .more{display:none!important}',
     P + '.card.evx-open .gains,' + P + '.card.evx-open .meta,' + P + '.card.evx-open .why{animation:evxDrop .35s ease both}',
-    P + '.acts .ab.evx-det{display:none!important}',
+    P + '.acts .ab.evx-det,' + P + '.acts .ab.evx-share{display:none!important}',
     P + '.acts .ab{white-space:nowrap}',
     P + '.grid{align-items:start!important}',
-    '@media(max-width:480px){' + P + '.acts .ab:not(.evx-more) span{display:none}' + P + '.acts{grid-template-columns:minmax(0,1fr) 46px 46px}' + P + '.acts .ab:not(.evx-more){width:46px;padding:0!important}' + P + '.acts .ab:not(.evx-more) .bi{width:19px;height:19px}}',
+    '@media(max-width:480px){' + P + '.acts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}',
     P + '.acts .evx-more{justify-content:center!important;flex-direction:row!important;background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(168,85,247,.16))!important;border-color:rgba(103,232,249,.32)!important}',
     P + '.card.evx-open .acts .evx-more .bi{transform:rotate(180deg)}',
     '@media(max-width:420px){' + P + '.acts .ab{padding:0 12px;font-size:13px}}',
@@ -263,31 +287,22 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
   function faceId(e) { if (FID[e.p]) return FID[e.p]; var k = Object.keys(FID); for (var i = 0; i < k.length; i++) if (fold(k[i]) === fold(e.p)) return FID[k[i]]; return 0; }
 
   /* ---------- card render ---------- */
-  var SEG = [['M4 12L20 3L36 12V42L20 33L4 42Z', '#3ef04a', '#13863a', 25], ['M4 42L20 33L36 42V74L20 83L4 74Z', '#2aa0ff', '#0a3fd6', 58], ['M4 74L20 83L36 74V108L20 117L4 108Z', '#f2334d', '#b0163a', 95]];
   function fatal(s, hi, from) {
-    var id = nid(), any = hi.some(Boolean), out = '<svg class="fb" viewBox="0 0 40 120" aria-hidden="true"><defs>';
-    SEG.forEach(function (g, i) { out += '<linearGradient id="' + id + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + g[1] + '"/><stop offset="1" stop-color="' + g[2] + '"/></linearGradient>'; });
-    out += '<linearGradient id="' + id + 'sh" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
-    var order = [0, 1, 2].sort(function (a, b) { return (hi[a] ? 1 : 0) - (hi[b] ? 1 : 0); });
-    order.forEach(function (i) {
-      var g = SEG[i], h = hi[i];
-      out += '<g class="' + (h ? 'hi' : any ? 'lo' : '') + '"><path d="' + g[0] + '" fill="url(#' + id + i + ')"' + (h ? ' stroke="#fff" stroke-width="3" stroke-linejoin="round"' : '') + '/>' +
-        (h ? '<path class="fsh" d="' + g[0] + '" fill="url(#' + id + 'sh)"/>' : '') +
-        '<text x="20" y="' + (g[3] + 1) + '" text-anchor="middle" dominant-baseline="middle"' + (from ? ' data-f="' + from[i + 1] + '" data-t="' + s[i + 1] + '"' : '') + '>' + s[i + 1] + '</text></g>';
-    });
-    return out + '</svg>';
+    var bits = hi.map(function (h) { return h ? 1 : 0; }).join(''), ys = [19, 50, 81];
+    return '<div class="fb' + (hi.some(Boolean) ? ' on' : '') + '" aria-hidden="true"><img src="' + BASE + 'fatal/fb_' + bits + '.png" alt="" decoding="async">' +
+      [1, 2, 3].map(function (i) { return '<span style="top:' + ys[i - 1] + '%"><b' + (from ? ' data-f="' + from[i] + '" data-t="' + s[i] + '"' : '') + '>' + s[i] + '</b></span>'; }).join('') + '</div>';
   }
   function cardHTML(e, s, evolved) {
     var r = s[0], t = tierOf(r), id = faceId(e), fl = FLAG[e.nat] || '', six = FST[e.p];
     if (!six) Object.keys(FST).some(function (k) { if (fold(k) === fold(e.p)) { six = FST[k]; return true; } });
     var from = evolved ? e.a : null, hi = [false, false, false];
-    if (evolved) { var g = [1, 2, 3].map(function (i) { return e.b[i] - e.a[i]; }), mx = Math.max.apply(null, g); if (mx > 0) hi = g.map(function (v) { return v === mx; }); }
+    hi = [1, 2, 3].map(function (i) { return s[i] >= s[0]; });
     function num(i) { return '<b' + (from ? ' data-f="' + from[i] + '" data-t="' + s[i] + '"' : '') + '>' + s[i] + '</b>'; }
     var bottom;
     if (six) { var lab = e.pos === 'GK' ? ['DIV', 'HAN', 'KIC', 'REF', 'SPD', 'POS'] : ['PAC', 'SHO', 'PAS', 'DRI', 'DEF', 'PHY']; bottom = '<div class="evc-s six">' + six.map(function (v, i) { return '<span><i>' + lab[i] + '</i><b>' + v + '</b></span>'; }).join('') + '</div>'; }
     else { var l3 = ['ATT', 'CTR', 'DEF']; bottom = '<div class="evc-s">' + [1, 2, 3].map(function (i) { return '<span><i>' + l3[i - 1] + '</i>' + num(i) + '</span>'; }).join('') + '</div>'; }
     var pf = promoOf(e), st = pf ? 'background-image:url(' + BASE + pf[1] + ');--ar:' + pf[2] + ';--line:' + pf[3] + ';--tc:' + pf[4] : 'background-image:url(' + BASE + FRAME[t] + ');--tc:' + TCOL[t];
-    return '<div class="evc ' + (pf ? 'pr' : 't-' + t) + (evolved ? ' evo' : ' base') + (id ? '' : ' nf') + '" style="' + st + '">' +
+    return '<div class="evc ' + (pf ? 'pr pr-' + pf[1].replace(/card-|\.webp/g, '') : 't-' + t) + (evolved ? ' evo' : ' base') + (id ? '' : ' nf') + '" style="' + st + '">' +
       (id ? '<img class="evc-f" src="' + FACE + id + '.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'nf\');this.remove()">' : '') +
       '<span class="evc-sil" aria-hidden="true">' + (fl || '') + '</span>' +
       '<div class="evc-top">' + num(0) + '<span>' + esc(e.pos) + '</span><i>' + fl + '</i></div>' +
@@ -306,7 +321,7 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
 
   /* ---------- evolve animation ---------- */
   function countUp(card, dur) {
-    [].forEach.call(card.querySelectorAll('b[data-t],text[data-t]'), function (b) {
+    [].forEach.call(card.querySelectorAll('b[data-t]'), function (b) {
       var a = +b.dataset.f, z = +b.dataset.t; if (RM || a === z) { b.textContent = z; return; }
       var t0 = performance.now(); b.textContent = a;
       (function f(t) { var k = Math.min(1, (t - t0) / dur), v = a + (z - a) * (1 - Math.pow(1 - k, 3)); b.textContent = Math.round(v); if (k < 1) requestAnimationFrame(f); })(t0);
@@ -346,9 +361,9 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     var label = stripEmoji(raw).replace(/[▾▴▲▼↗]/g, '').trim(), ic = '', cls = '';
     if (/details|less|more/i.test(label)) { ic = ICON.chev; cls = 'evx-det' + (/less/i.test(label) ? ' open' : ''); }
     else if (/done|undo/i.test(label)) { ic = ICON.check; cls = /^done|undo|✓/i.test(label) || b.classList.contains('on') ? 'did' : ''; }
-    else if (/share|copied|link/i.test(label)) ic = ICON.link;
+    else if (/share|copied|link/i.test(label)) { ic = ICON.link; cls = 'evx-share'; }
     b.innerHTML = (ic ? '<i class="bi">' + ic + '</i>' : '') + '<span>' + esc(label) + '</span>'; b.setAttribute('aria-label', label); b.title = label;
-    b.classList.remove('open', 'did', 'evx-det'); if (cls) cls.split(' ').forEach(function (c) { b.classList.add(c); }); b.dataset.evx = b.textContent.trim();
+    b.classList.remove('open', 'did', 'evx-det', 'evx-share'); if (cls) cls.split(' ').forEach(function (c) { b.classList.add(c); }); b.dataset.evx = b.textContent.trim();
   }
   function enhanceCard(card) {
     var e = findEvo(card); if (!e || !e.a || !e.b) return;
@@ -369,6 +384,11 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     [].forEach.call(card.querySelectorAll('.acts .ab:not(.evx-more)'), relabel);
     var acts = card.querySelector('.acts');
     if (acts && !acts.querySelector('.evx-more')) acts.insertAdjacentHTML('afterbegin', '<button type="button" class="ab evx-more"><span>' + (card.classList.contains('evx-open') ? 'Show less' : 'Show more') + '</span><i class="bi">' + ICON.chev + '</i></button>');
+    [].forEach.call(card.querySelectorAll('.tags > *'), function (t) {
+      if (t.dataset.evx) return; t.dataset.evx = 1; var x = t.textContent.trim().toLowerCase(), k = /new/.test(x) ? 'new' : /gold/.test(x) ? 'gold' : /silver/.test(x) ? 'silver' : /bronze/.test(x) ? 'bronze' : /promo/.test(x) ? 'promo' : /skill|position/.test(x) ? 'skill' : /league/.test(x) ? 'league' : /nation/.test(x) ? 'nation' : /chain/.test(x) ? 'chain' : 'promo';
+      var ic = { promo: ICON.star, skill: ICON.bolt, league: ICON.pos, nation: ICON.globe, chain: ICON.link }[k];
+      t.classList.add('evx-tg', 'tg-' + k); if (ic) t.insertAdjacentHTML('afterbegin', '<i class="ti">' + ic + '</i>');
+    });
     var up = card.querySelector('.up'); if (up) { var f = up.firstElementChild; if (f && !f.classList.contains('upn') && !f.dataset.evx) { f.innerHTML = ICON.thumb; f.dataset.evx = 1; f.classList.add('upi'); } }
     [].forEach.call(card.querySelectorAll('.more .blk'), function (b) {
       if (b.dataset.evx) return; b.dataset.evx = 1; var lb = b.querySelector('.lb'), t = lb ? lb.textContent.toLowerCase() : '';
