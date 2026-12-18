@@ -3148,7 +3148,7 @@ try {
       }
       var p = satcParts();
       if (p.pp) {
-        var nm = p.pp.querySelector('.product-details__product-title'), pr = p.pp.querySelector('.details-product-price__value'), im = p.pp.querySelector('.details-gallery__wrap img') || p.pp.querySelector('.details-gallery img:not(#mfg img), [class*=gallery] img:not(#mfg img)');
+        var nm = p.pp.querySelector('.product-details__product-title'), pr = p.pp.querySelector('.details-product-price__value'), im = p.pp.querySelector('.details-gallery__wrap img');
         var n = nm ? nm.textContent.trim() : '', pt = pr ? pr.textContent.trim() : '';
         var a = SATC.querySelector('.nm'), b = SATC.querySelector('.pr'), c = SATC.querySelector('.im');
         if (a.textContent !== n) a.textContent = n;

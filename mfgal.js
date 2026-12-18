@@ -433,7 +433,8 @@ window.__mfGalCss = [
   /* while the gallery loads, and once it is in, Ecwid's still pictures stay out of sight (free prizes keep them) */
   'html.mfg-ready:not(.mfg-skip) .ec-store__product-page .details-gallery__wrap{opacity:0}',
   /* Ecwid's own gallery stays in the page (for its zoom and for search engines) but out of sight */
-  'html.mfg-on .ec-store__product-page .details-gallery__wrap{display:none!important}',
+  'html.mfg-on .ec-store__product-page .details-gallery{position:relative!important}',
+  'html.mfg-on .ec-store__product-page .details-gallery__wrap{position:absolute!important;left:0!important;top:0!important;width:100%!important;opacity:0!important;pointer-events:none!important;z-index:-1!important;visibility:visible!important}',
   'html.mfg-on .ec-store__product-page .details-gallery{display:block!important}',
   'html.mfg-on .ec-store__product-page .details-gallery__scroll{display:none!important}'
 ].join('');
@@ -801,6 +802,7 @@ try {
     var gi = pg.querySelector('.details-gallery__image img'); P.img = gi ? (gi.currentSrc || gi.src || '') : '';
     P.photo = '';
     if (gi) { var best = 0; (gi.getAttribute('srcset') || '').split(',').forEach(function (c) { var m2 = c.trim().split(/\s+/), w = parseFloat(m2[1]) || 1; if (m2[0] && w > best && /^https?:/.test(m2[0])) { best = w; P.photo = m2[0]; } }); if (!P.photo && /^https?:/.test(P.img)) P.photo = P.img; }
+    if (!P.photo && Date.now() - (G.wait || Date.now()) > 900) { var og = document.querySelector('meta[property="og:image"]'); if (og && /^https?:/.test(og.content || '') && !/logo/i.test(og.content)) P.photo = og.content; }
     if (!P.photo && Date.now() - (G.wait || (G.wait = Date.now())) < 1500) return;
     if (!/^https?:/.test(P.img) || !(P.kind === 'sbc' || P.kind === 'potmc')) P.img = '';
     if ((P.kind === 'sbc' || P.kind === 'potmc') && !P.img && Date.now() - (G.wait || (G.wait = Date.now())) < 1500) return;
