@@ -1,4 +1,4 @@
-/* MadFutShop cart cards v1: shows the real card (frame, face, rating) instead of the plain "Pack Pull Card"
+/* MadFutShop cart cards v2: shows the real card (frame, face, rating) instead of the plain "Pack Pull Card"
    picture in the basket, checkout and order summary. Reads the "Player" option on each item. Separate from mf.js. */
 (function(){
 'use strict';
@@ -11,17 +11,18 @@ var FB={};D.fb.split(';').forEach(function(e){var k=e.split(':');if(k[1])FB[k[0]
 var G=null,P=null,SB=null,loading=null,sbLoading=null;
 function load(){if(loading)return loading;loading=fetch(BASE+'cards.json').then(function(r){return r.json()}).then(function(d){G={};P={};(d.cards||[]).forEach(function(c){var k=c[0]+'|'+c[1];if(!G[k]&&c[8])G[k]='n'+c[8]});(d.promos||[]).forEach(function(c){if(c[7])P[c[0]+'|'+c[1]+'|'+c[6]]=c[7]})}).catch(function(){G=G||{};P=P||{}});return loading}
 function loadSB(){if(sbLoading)return sbLoading;sbLoading=fetch(BASE+'sb.json').then(function(r){return r.json()}).then(function(d){SB={};['s','b'].forEach(function(t){(d[t]||[]).forEach(function(c){var k=c[0]+'|'+c[1];if(!SB[k]&&c[5])SB[k]='n'+c[5]})})}).catch(function(){SB=SB||{}});return sbLoading}
-var CSS='.mfcc-on{position:relative;background-image:none!important;overflow:visible!important}'+
-'.mfcc{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}'+
-'.mfcc-c{position:relative;height:100%;aspect-ratio:var(--ar);container-type:size;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}'+
-'.mfcc-c>img.fr{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}'+
-'.mfcc-f{position:absolute;left:20%;width:66%;top:calc(63% - 66% * var(--ar));aspect-ratio:1;object-fit:contain;-webkit-mask-image:linear-gradient(#000 84%,transparent 100%);mask-image:linear-gradient(#000 84%,transparent 100%)}'+
-'.mfcc-b{position:absolute;left:20%;width:70%;top:calc(63% - 70% * var(--ar));aspect-ratio:1;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(#000 84%,transparent 100%);mask-image:linear-gradient(#000 84%,transparent 100%)}'+
-'.mfcc-t{position:absolute;left:9%;top:12%;display:grid;justify-items:center;line-height:.85;font-family:"Barlow Condensed","Clash Display",system-ui,sans-serif;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}'+
-'.mfcc-t b{font-size:22cqh;letter-spacing:-.02em}.mfcc-t i{font-style:normal;font-size:9cqh;font-weight:700}'+
-'.mfcc-c.dk .mfcc-t{color:#2e2516;text-shadow:0 1px 3px rgba(255,255,255,.6)}'+
-'.mfcc-n{position:absolute;left:4%;right:4%;top:66%;text-align:center;font:800 8.5cqh/1 "Barlow Condensed",system-ui,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.6)}'+
-'.mfcc-c.dk .mfcc-n{color:#2e2516;text-shadow:none}';
+var CSS='html body .mfcc-on{position:relative!important;background-image:none!important;overflow:visible!important}'+
+'html body .mfcc{position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;pointer-events:none!important}'+
+'html body .mfcc-c{position:relative!important;height:100%!important;aspect-ratio:var(--ar)!important;container-type:size!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))!important}'+
+'html body .mfcc-c>img.fr{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important}'+
+'html body .mfcc-f{position:absolute!important;left:11%!important;width:80%!important;top:calc(64% - 80% * var(--ar))!important;aspect-ratio:1!important;object-fit:contain!important;-webkit-mask-image:linear-gradient(#000 84%,transparent 100%)!important;mask-image:linear-gradient(#000 84%,transparent 100%)!important}'+
+'html body .mfcc-b{position:absolute!important;left:20%!important;width:70%!important;top:calc(63% - 70% * var(--ar))!important;aspect-ratio:1!important;background-repeat:no-repeat!important;-webkit-mask-image:linear-gradient(#000 84%,transparent 100%)!important;mask-image:linear-gradient(#000 84%,transparent 100%)!important}'+
+'html body .mfcc-t{position:absolute!important;left:9%!important;top:12%!important;display:grid!important;justify-items:center!important;line-height:.85!important;font-family:"Barlow Condensed","Clash Display",system-ui,sans-serif!important;font-weight:800!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.6)!important}'+
+'html body .mfcc-t b{font-size:17cqh!important;letter-spacing:-.02em!important}html body .mfcc-t i{display:none!important}'+
+'html body .mfcc-c.dk .mfcc-t{color:#2e2516!important;text-shadow:0 1px 3px rgba(255,255,255,.6)!important}'+
+'html body .mfcc-n{position:absolute!important;left:4%!important;right:4%!important;top:67%!important;text-align:center!important;font:800 10.5cqh/1 "Barlow Condensed",system-ui,sans-serif!important;color:#fff!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-shadow:0 1px 2px rgba(0,0,0,.6)!important}'+
+'html body .mfcc-l{display:block!important;margin:2px 0 0!important;font-size:12.5px!important;line-height:1.3!important;font-weight:600!important;color:#ffd76a!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}'+
+'html body .mfcc-c.dk .mfcc-n{color:#2e2516!important;text-shadow:none!important}';
 function css(){if(document.getElementById('mfcc-css'))return;var s=document.createElement('style');s.id='mfcc-css';s.textContent=CSS;document.head.appendChild(s)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 // "Name 87 RW (Set name) · MFP-XXXXXX"
@@ -39,10 +40,10 @@ function cardHTML(x){var st=x.set?D.sets[x.set]:null,fr,ar,face,sid='';
  return '<span class="mfcc"><span class="mfcc-c'+(dk?' dk':'')+'" style="--ar:'+ar+'"><img class="fr" src="'+BASE+fr+'" alt="">'+faceHTML(face)+'<span class="mfcc-t"><b>'+x.r+'</b><i>'+esc(x.pos)+'</i></span><span class="mfcc-n">'+esc(x.n.split(' ').slice(-1)[0])+'</span></span></span>'}
 function labelOf(item){var o=item.querySelectorAll('.ec-cart-item__option');for(var i=0;i<o.length;i++){var p=o[i].querySelectorAll('.ec-cart-option');if(p.length>1&&/^Player:?$/.test(p[0].textContent.trim()))return p[1].textContent.trim()}return ''}
 function scan(){var items=document.querySelectorAll('.ec-cart-item');if(!items.length)return;
- var todo=[];[].forEach.call(items,function(it){var t=it.querySelector('.ec-cart-item__title,.ec-cart-item__image span');if(!t||!/Pack Pull Card/i.test(it.textContent))return;var lab=labelOf(it),x=parse(lab);if(!x)return;var pic=it.querySelector('.ec-cart-item__picture-inner');if(!pic)return;if(pic.dataset.mfcc===lab&&pic.querySelector('.mfcc'))return;todo.push([pic,lab,x])});
+ var todo=[];[].forEach.call(items,function(it){var t=it.querySelector('.ec-cart-item__title,.ec-cart-item__image span');if(!t||!/Pack Pull Card/i.test(it.textContent))return;var lab=labelOf(it),x=parse(lab);if(!x)return;var pic=it.querySelector('.ec-cart-item__picture-inner');if(!pic)return;if(pic.dataset.mfcc===lab&&pic.querySelector('.mfcc')&&(!it.querySelector('.ec-cart-item__title')||it.querySelector('.mfcc-l')))return;todo.push([pic,lab,x])});
  if(!todo.length)return;css();
  var need=todo.some(function(t){return !t[2].set&&t[2].r<75});
- Promise.all([load(),need?loadSB():null]).then(function(){todo.forEach(function(t){var pic=t[0];var old=pic.querySelector('.mfcc');if(old)old.remove();pic.dataset.mfcc=t[1];pic.classList.add('mfcc-on');pic.insertAdjacentHTML('beforeend',cardHTML(t[2]))})})}
+ Promise.all([load(),need?loadSB():null]).then(function(){todo.forEach(function(t){var pic=t[0];var old=pic.querySelector('.mfcc');if(old)old.remove();pic.dataset.mfcc=t[1];pic.classList.add('mfcc-on');pic.insertAdjacentHTML('beforeend',cardHTML(t[2]));var it=pic.closest('.ec-cart-item'),ti=it&&it.querySelector('.ec-cart-item__title');if(ti){var l=it.querySelector('.mfcc-l');var txt=t[2].n+' '+t[2].r+' '+t[2].pos+(t[2].set?' \u00b7 '+t[2].set:'');if(!l){l=document.createElement('div');l.className='mfcc-l';ti.insertAdjacentElement('afterend',l)}l.textContent=txt}})})}
 var tm=0;function soon(){clearTimeout(tm);tm=setTimeout(scan,120)}
 function start(){scan();try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(e){setInterval(scan,1500)}}
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
