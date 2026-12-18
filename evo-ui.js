@@ -3,6 +3,7 @@
   if (window.__evxUI) return; window.__evxUI = 1;
 var FID={"Yassine":70017,"Zema":80772,"Çalhanoğlu":208128,"Jorge Ortíz":228303,"Giroud":178509,"Molebe":74883,"Veerman":253109,"Rader":83034,"Mollet":209288,"Moi Gómez":206590,"Chandler":202316,"Lim Dug Keun":252810,"Gerso":209449,"Clauss":239093,"Wedemeyer":241847,"Acuña":224334,"Tiffoney":245404,"Oxlade-Chamberlain":198784,"Kanté":229045,"Jerdea":262259,"Bruno Costa":244960,"Markovic":83831,"Sarkaria":241536,"Olschowsky":257273,"Lucas Vázquez":208618};
 var FLAG={"Albania":"🇦🇱","Algeria":"🇩🇿","Angola":"🇦🇴","Argentina":"🇦🇷","Armenia":"🇦🇲","Australia":"🇦🇺","Austria":"🇦🇹","Belgium":"🇧🇪","Bosnia and Herzegovina":"🇧🇦","Brazil":"🇧🇷","Bulgaria":"🇧🇬","Burkina Faso":"🇧🇫","Burundi":"🇧🇮","Cameroon":"🇨🇲","Canada":"🇨🇦","Cape Verde Islands":"🇨🇻","Central African Republic":"🇨🇫","Chile":"🇨🇱","Colombia":"🇨🇴","Comoros":"🇰🇲","Congo DR":"🇨🇩","Costa Rica":"🇨🇷","Croatia":"🇭🇷","Czech Republic":"🇨🇿","Côte d'Ivoire":"🇨🇮","Denmark":"🇩🇰","Dominican Republic":"🇩🇴","Ecuador":"🇪🇨","Egypt":"🇪🇬","England":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","Equatorial Guinea":"🇬🇶","Finland":"🇫🇮","France":"🇫🇷","Gabon":"🇬🇦","Gambia":"🇬🇲","Georgia":"🇬🇪","Germany":"🇩🇪","Ghana":"🇬🇭","Greece":"🇬🇷","Guatemala":"🇬🇹","Guinea":"🇬🇳","Guinea-Bissau":"🇬🇼","Haiti":"🇭🇹","Holland":"🇳🇱","Honduras":"🇭🇳","Hungary":"🇭🇺","Iceland":"🇮🇸","Indonesia":"🇮🇩","Iran":"🇮🇷","Israel":"🇮🇱","Italy":"🇮🇹","Jamaica":"🇯🇲","Japan":"🇯🇵","Jordan":"🇯🇴","Korea Republic":"🇰🇷","Kosovo":"🇽🇰","Liberia":"🇱🇷","Luxembourg":"🇱🇺","Malawi":"🇲🇼","Mali":"🇲🇱","Mauritania":"🇲🇷","Mexico":"🇲🇽","Montenegro":"🇲🇪","Morocco":"🇲🇦","Mozambique":"🇲🇿","New Caledonia":"🇳🇨","New Zealand":"🇳🇿","Nigeria":"🇳🇬","North Macedonia":"🇲🇰","Northern Ireland":"🏴󠁧󠁢󠁮󠁩󠁲󠁿","Norway":"🇳🇴","Paraguay":"🇵🇾","Philippines":"🇵🇭","Poland":"🇵🇱","Portugal":"🇵🇹","Republic of Ireland":"🇮🇪","Romania":"🇷🇴","Russia":"🇷🇺","Saudi Arabia":"🇸🇦","Scotland":"🏴󠁧󠁢󠁳󠁣󠁴󠁿","Senegal":"🇸🇳","Serbia":"🇷🇸","Slovakia":"🇸🇰","Slovenia":"🇸🇮","South Africa":"🇿🇦","Spain":"🇪🇸","Suriname":"🇸🇷","Sweden":"🇸🇪","Switzerland":"🇨🇭","Togo":"🇹🇬","Trinidad and Tobago":"🇹🇹","Tunisia":"🇹🇳","Turkey":"🇹🇷","Ukraine":"🇺🇦","United Arab Emirates":"🇦🇪","United States":"🇺🇸","Uruguay":"🇺🇾","Uzbekistan":"🇺🇿","Venezuela":"🇻🇪","Wales":"🏴󠁧󠁢󠁷󠁬󠁳󠁿","Zambia":"🇿🇲","Zimbabwe":"🇿🇼","USA":"🇺🇸","South Korea":"🇰🇷","Netherlands":"🇳🇱"};
+var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu":[68,81,85,82,81,68],"Jorge Ortíz":[86,65,62,66,39,62],"Giroud":[47,78,70,72,41,76],"Molebe":[80,63,50,71,19,60],"Veerman":[48,74,84,77,66,71],"Rader":[70,67,74,76,21,57],"Mollet":[53,66,75,65,51,54],"Moi Gómez":[59,71,78,77,66,62],"Chandler":[34,67,68,61,68,65],"Lim Dug Keun":[60,57,55,62,63,75],"Gerso":[94,66,59,73,41,77],"Clauss":[83,68,75,77,71,69],"Wedemeyer":[73,38,60,64,78,77],"Acuña":[72,71,77,80,69,85],"Tiffoney":[82,61,53,65,41,52],"Oxlade-Chamberlain":[71,73,73,75,67,69],"Kanté":[88,62,56,62,23,76],"Jerdea":[63,58,62,64,36,38],"Bruno Costa":[65,69,68,70,59,60],"Markovic":[66,56,63,64,60,60],"Sarkaria":[76,67,69,71,35,66],"Olschowsky":[69,68,68,68,20,66],"Lucas Vázquez":[62,73,79,79,70,65]};
   var P = '#mfe.evx-on ';
   var CSS = [
     /* toolbar */
@@ -59,6 +60,16 @@ var FLAG={"Albania":"🇦🇱","Algeria":"🇩🇿","Angola":"🇦🇴","Argenti
     '.evc-s span{display:grid;justify-items:center;gap:1px}',
     '.evc-s i{font-style:normal;font-weight:700;font-size:calc(var(--cw,130px)*.058);opacity:.85;line-height:1.1}',
     '.evc-s b{font-weight:800;font-size:calc(var(--cw,130px)*.11);line-height:1.05;font-variant-numeric:tabular-nums}',
+    '.evc .fb{position:absolute;right:7.5%;top:11.5%;width:13.5%;height:auto;z-index:2;overflow:visible;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}',
+    '.evc .fb text{font:800 15px/1 "Barlow Condensed","Arial Narrow",sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:2px}',
+    '.evc .fb .lo{opacity:.72}',
+    '.evc .fb .hi path:first-child{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px rgba(255,255,255,.6))}',
+    '.evc .fb .fsh{animation:evxFsh 2.4s ease-in-out infinite;mix-blend-mode:screen}',
+    '@keyframes evxFsh{0%,100%{opacity:0}50%{opacity:1}}',
+    '.evc.pr .fb{top:13%}',
+    '.evc-s.six{left:8%;right:8%;grid-template-columns:repeat(6,1fr)}',
+    '.evc-s.six i{font-size:calc(var(--cw,130px)*.052)}',
+    '.evc-s.six b{font-size:calc(var(--cw,130px)*.094)}',
     '.evc.base{filter:saturate(.8) brightness(.9) drop-shadow(0 8px 14px rgba(0,0,0,.45))}',
     '.evc.evo{filter:drop-shadow(0 0 8px var(--tc)) drop-shadow(0 0 20px rgba(34,211,238,.55))}',
     '.evc-tag{position:absolute;left:50%;bottom:0;transform:translate(-50%,55%);font:700 calc(var(--cw,130px)*.06)/1 "Clash Display",system-ui,sans-serif;letter-spacing:.14em;padding:5px 9px;border-radius:999px;background:linear-gradient(90deg,#22d3ee,#a855f7);color:#fff;font-style:normal;box-shadow:0 4px 14px -2px rgba(34,211,238,.7);white-space:nowrap;z-index:3}',
@@ -249,18 +260,36 @@ var FLAG={"Albania":"🇦🇱","Algeria":"🇩🇿","Angola":"🇦🇴","Argenti
   function faceId(e) { if (FID[e.p]) return FID[e.p]; var k = Object.keys(FID); for (var i = 0; i < k.length; i++) if (fold(k[i]) === fold(e.p)) return FID[k[i]]; return 0; }
 
   /* ---------- card render ---------- */
+  var SEG = [['M4 12L20 3L36 12V42L20 33L4 42Z', '#3ef04a', '#13863a', 25], ['M4 42L20 33L36 42V74L20 83L4 74Z', '#2aa0ff', '#0a3fd6', 58], ['M4 74L20 83L36 74V108L20 117L4 108Z', '#f2334d', '#b0163a', 95]];
+  function fatal(s, hi, from) {
+    var id = nid(), any = hi.some(Boolean), out = '<svg class="fb" viewBox="0 0 40 120" aria-hidden="true"><defs>';
+    SEG.forEach(function (g, i) { out += '<linearGradient id="' + id + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + g[1] + '"/><stop offset="1" stop-color="' + g[2] + '"/></linearGradient>'; });
+    out += '<linearGradient id="' + id + 'sh" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
+    var order = [0, 1, 2].sort(function (a, b) { return (hi[a] ? 1 : 0) - (hi[b] ? 1 : 0); });
+    order.forEach(function (i) {
+      var g = SEG[i], h = hi[i];
+      out += '<g class="' + (h ? 'hi' : any ? 'lo' : '') + '"><path d="' + g[0] + '" fill="url(#' + id + i + ')"' + (h ? ' stroke="#fff" stroke-width="3" stroke-linejoin="round"' : '') + '/>' +
+        (h ? '<path class="fsh" d="' + g[0] + '" fill="url(#' + id + 'sh)"/>' : '') +
+        '<text x="20" y="' + (g[3] + 1) + '" text-anchor="middle" dominant-baseline="middle"' + (from ? ' data-f="' + from[i + 1] + '" data-t="' + s[i + 1] + '"' : '') + '>' + s[i + 1] + '</text></g>';
+    });
+    return out + '</svg>';
+  }
   function cardHTML(e, s, evolved) {
-    var r = s[0], t = tierOf(r), id = faceId(e), fl = FLAG[e.nat] || '';
-    var lab = (e.pos === 'GK') ? ['DIV', 'REF', 'POS'] : ['ATT', 'CTR', 'DEF'];
-    var from = evolved ? e.a : null;
+    var r = s[0], t = tierOf(r), id = faceId(e), fl = FLAG[e.nat] || '', six = FST[e.p];
+    if (!six) Object.keys(FST).some(function (k) { if (fold(k) === fold(e.p)) { six = FST[k]; return true; } });
+    var from = evolved ? e.a : null, hi = [false, false, false];
+    if (evolved) { var g = [1, 2, 3].map(function (i) { return e.b[i] - e.a[i]; }), mx = Math.max.apply(null, g); if (mx > 0) hi = g.map(function (v) { return v === mx; }); }
     function num(i) { return '<b' + (from ? ' data-f="' + from[i] + '" data-t="' + s[i] + '"' : '') + '>' + s[i] + '</b>'; }
+    var bottom;
+    if (six) { var lab = e.pos === 'GK' ? ['DIV', 'HAN', 'KIC', 'REF', 'SPD', 'POS'] : ['PAC', 'SHO', 'PAS', 'DRI', 'DEF', 'PHY']; bottom = '<div class="evc-s six">' + six.map(function (v, i) { return '<span><i>' + lab[i] + '</i><b>' + v + '</b></span>'; }).join('') + '</div>'; }
+    else { var l3 = ['ATT', 'CTR', 'DEF']; bottom = '<div class="evc-s">' + [1, 2, 3].map(function (i) { return '<span><i>' + l3[i - 1] + '</i>' + num(i) + '</span>'; }).join('') + '</div>'; }
     var pf = promoOf(e), st = pf ? 'background-image:url(' + BASE + pf[1] + ');--ar:' + pf[2] + ';--line:' + pf[3] + ';--tc:' + pf[4] : 'background-image:url(' + BASE + FRAME[t] + ');--tc:' + TCOL[t];
     return '<div class="evc ' + (pf ? 'pr' : 't-' + t) + (evolved ? ' evo' : ' base') + (id ? '' : ' nf') + '" style="' + st + '">' +
       (id ? '<img class="evc-f" src="' + FACE + id + '.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'nf\');this.remove()">' : '') +
       '<span class="evc-sil" aria-hidden="true">' + (fl || '') + '</span>' +
       '<div class="evc-top">' + num(0) + '<span>' + esc(e.pos) + '</span><i>' + fl + '</i></div>' +
-      '<div class="evc-n">' + esc(e.p) + '</div>' +
-      '<div class="evc-s">' + [1, 2, 3].map(function (i) { return '<span><i>' + lab[i - 1] + '</i>' + num(i) + '</span>'; }).join('') + '</div>' +
+      fatal(s, hi, from) +
+      '<div class="evc-n">' + esc(e.p) + '</div>' + bottom +
       (evolved ? '<em class="evc-tag">EVOLVED</em>' : '') + '</div>';
   }
   function pairHTML(e) {
@@ -274,7 +303,7 @@ var FLAG={"Albania":"🇦🇱","Algeria":"🇩🇿","Angola":"🇦🇴","Argenti
 
   /* ---------- evolve animation ---------- */
   function countUp(card, dur) {
-    [].forEach.call(card.querySelectorAll('b[data-t]'), function (b) {
+    [].forEach.call(card.querySelectorAll('b[data-t],text[data-t]'), function (b) {
       var a = +b.dataset.f, z = +b.dataset.t; if (RM || a === z) { b.textContent = z; return; }
       var t0 = performance.now(); b.textContent = a;
       (function f(t) { var k = Math.min(1, (t - t0) / dur), v = a + (z - a) * (1 - Math.pow(1 - k, 3)); b.textContent = Math.round(v); if (k < 1) requestAnimationFrame(f); })(t0);
