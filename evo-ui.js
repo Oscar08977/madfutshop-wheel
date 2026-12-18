@@ -316,7 +316,7 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
       '<div class="evc-top">' + num(0) + '<span>' + esc(e.pos) + '</span><i>' + fl + '</i></div>' +
       fatal(s, hi, from) +
       '<div class="evc-n">' + esc(e.p) + '</div>' + bottom +
-      (evolved ? '<em class="evc-tag">EVOLVED</em>' : '') + '</div>';
+      '</div>';
   }
   function pairHTML(e) {
     var gain = e.b[0] - e.a[0], sp = '';
