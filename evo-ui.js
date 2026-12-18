@@ -366,9 +366,10 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
     var row = b.closest('.evx-add'), pid = +row.dataset.deal;
     if (!window.Ecwid || !Ecwid.Cart || !pid) { b.textContent = 'Try again'; return; }
     b.disabled = true; b.textContent = 'Adding\u2026';
-    var done = function (ok) { b.disabled = false; if (ok) { row.classList.add('in'); b.textContent = 'In basket \u2713'; b.disabled = true; } else b.textContent = 'Try again'; };
-    try { Ecwid.Cart.addProduct({ id: pid, quantity: 1, options: { 'Super Savers': 'No Thanks!' }, callback: function (ok) { if (ok) done(true); else { try { Ecwid.Cart.addProduct({ id: pid, quantity: 1, callback: done }); } catch (x) { done(false); } } } }); }
-    catch (x) { done(false); }
+    var fail = function () { b.disabled = false; b.textContent = 'Try again'; try { Ecwid.openPage('product', { id: pid }); } catch (x) {} };
+    var check = function () { Ecwid.Cart.get(function (c) { var hit = c && c.items && c.items.some(function (x) { return x.product && x.product.id === pid; }); if (hit) { row.classList.add('in'); b.textContent = 'In basket \u2713'; } else fail(); }); };
+    try { Ecwid.Cart.addProduct({ id: pid, quantity: 1, options: { '--> Super Savers:': 'No Thanks!' }, callback: function () { setTimeout(check, 400); } }); }
+    catch (x) { fail(); }
   }, true);
 
   /* ---------- evolve animation ---------- */
