@@ -1,109 +1,298 @@
-/* MadFutShop Fatal Best Teams Weekly v1.1 - mounts into <div id="mfs-fatal"></div>.
+/* MadFutShop Fatal Best Teams Weekly v2 - mounts into <div id="mfs-fatal"></div>.
    Hidden from visitors until RELEASED is true, except for the owner's preview link (?preview=CODE).
-   Weekly update: edit fatal/teams.json (the page reads the newest copy), then rebuild this file so the built-in copy matches. */
+   Weekly update: edit fatal/teams.json (the page reads the newest copy), then rebuild this file so the built-in copy matches.
+   v2: real card frames and faces, Best/Budget switch (shown when a series has "budget" data), series reward and season
+   countdown, save squad as image, missing-card picker with Bot Trades, "Did it win?" votes. */
 (function () {
   'use strict';
   if (window.__mfFatal) return; window.__mfFatal = 1;
+  var ME = (document.currentScript && document.currentScript.src) || '';
   var CFG = {
     RELEASED: false,                       // flip to true to make the page public
     PREVIEW: 'mff-oscar-4k9x',             // ?preview=mff-oscar-4k9x turns preview on, ?preview=off turns it off
     DATA: 'https://raw.githubusercontent.com/Oscar08977/madfutshop-wheel/main/fatal/teams.json',
-    BUY: '/products/Madfut-27-Bot-Trades-c162414845'
+    BASE: ME ? ME.replace(/fatalpage(\.min)?\.js.*$/, '') : 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@main/',
+    FACES: 'https://trivela.b-cdn.net/27/normalFacesBig/',
+    BUY: '/products/Madfut-27-Bot-Trades-c162414845',
+    BT: { id: 869044308, name: 'x50 Bot Trades', url: '/products/x50-Bot-Trades-p869044308' },   // smallest Bot Trades pack
+    COUNT: 'https://countapi.mileshilliard.com/api/v1/'
   };
-  var BUILTIN = {"season":12,"updated":"2026-12-12","source":{"user":"NOSxGAR","url":"https://www.reddit.com/r/MADFUT/comments/1yjpbvv/fatal_my_club_season_12/"},"series":[{"id":"73","formation":"4-1-3-2","players":[["ST","Poulsen",73,"sp"],["ST","Echeverri",73,"s"],["LM","Gr\u00f8nb\u00e6k",73,"s"],["CM","Skov",72,"s"],["RM","Trezza",73,"s"],["CDM","Tiago Esgaio",72,"s"],["LB","Juranovic",73,"s"],["CB","Bari\u0161ic",71,"s"],["CB","Sergio Barcia",73,"s"],["RB","Malatini",69,"s"],["GK","Cl\u00e1udio Ramos",73,"s"]]},{"id":"79","formation":"4-1-3-2","players":[["ST","Gabriel Jesus",79,"g"],["ST","Amoura",79,"g"],["LM","Sergio G\u00f3mez",78,"g"],["CM","Boudaoui",75,"g"],["RM","Yeremy Pino",79,"g"],["CDM","Ruiz de Galarreta",79,"g"],["LB","Angeli\u00f1o",78,"g"],["CB","Ot\u00e1vio",73,"s"],["CB","Marcos Alonso",79,"g"],["RB","Green",69,"s"],["GK","Sergio Herrera",79,"g"]]},{"id":"83","formation":"3-5-2","players":[["ST","Gnabry",83,"g"],["ST","Fudalla",83,"g"],["CAM","Adeyemi",83,"sp"],["LM","B\u00fclter",82,"sp"],["RM","Jo\u00e3o Cancelo",83,"g"],["CDM","Stiller",83,"g"],["CDM","D\u00e4britz",83,"g"],["CB","Ginter",83,"g"],["CB","R\u00fcdiger",83,"g"],["CB","Andreia Jacinto",82,"g"],["GK","Frohms",82,"g"]]},{"id":"86","formation":"3-4-1-2","players":[["ST","Toney",85,"sp"],["ST","Akinfenwa",86,"sp"],["CAM","Maddison",86,"sp"],["LM","Oxlade-Chamberlain",86,"sp"],["RM","Bronze",86,"sp"],["CM","Scott",86,"sp"],["CM","Bischof",86,"sp"],["CB","Tomori",86,"sp"],["CB","Carragher",86,"sp"],["CB","Varane",86,"ic"],["GK","Mahmutovic",82,"g"]]},{"id":"89","formation":"3-4-1-2","players":[["ST","Giroud",89,"sp"],["ST","Malen",89,"sp"],["CAM","Reijnders",89,"sp"],["LM","Nuno Mendes",89,"sp"],["RM","Clauss",88,"sp"],["CM","Sneijder",88,"sp"],["CM","Veerman",88,"sp"],["CB","Ricardo Carvalho",88,"sp"],["CB","Pepe",89,"ic"],["CB","Vidic",89,"ic"],["GK","van der Sar",89,"ic"]]},{"id":"91","formation":"3-4-1-2","players":[["ST","van Basten",91,"ic"],["ST","Kane",91,"sp"],["CAM","Sawa",91,"ic"],["LM","Rummenigge",90,"ic"],["RM","Diomande",91,"sp"],["CM","Vanaken",91,"sp"],["CM","Xavi",91,"ic"],["CB","Konsa",90,"sp"],["CB","Gabriel",91,"sp"],["CB","Andreia Jacinto",86,"sp"],["GK","Pierce Charles",91,"sp"]]},{"id":"X","formation":"3-5-2","players":[["ST","Kane",97,"sp"],["ST","Ronaldo",95,"ic"],["CAM","Nico Paz",94,"sp"],["LM","Ngumoha",96,"sp"],["RM","Olise",92,"sp"],["CDM","Can",92,"sp"],["CDM","Karetsas",96,"sp"],["CB","Konsa",94,"sp"],["CB","Scirea",95,"sp"],["CB","Comuzzo",96,"sp"],["GK","Alisson",87,"g"]]}]};
+  var BUILTIN = {"season":12,"updated":"2026-12-12","seasonEnds":"2026-12-19T18:00:00Z","source":{"user":"NOSxGAR","url":"https://www.reddit.com/r/MADFUT/comments/1yjpbvv/fatal_my_club_season_12/"},"series":[{"id":"73","formation":"4-1-3-2","pts":15,"reward":"Special pack (100% new, 90-91)","players":[["ST","Poulsen",73,"fcpro",207791],["ST","Echeverri",73,"silver",276528],["LM","Gr\u00f8nb\u00e6k",73,"silver",256949],["CM","Skov",72,"silver",215449],["RM","Trezza",73,"silver",255876],["CDM","Tiago Esgaio",72,"silver",251994],["LB","Juranovic",73,"silver",257771],["CB","Bari\u0161ic",71,"silver",268468],["CB","Sergio Barcia",73,"silver",259581],["RB","Malatini",69,"silver",261182],["GK","Cl\u00e1udio Ramos",73,"silver",198513]]},{"id":"79","formation":"4-1-3-2","pts":15,"reward":"x2 World POTM pack (20%)","players":[["ST","Gabriel Jesus",79,"goldr",230666],["ST","Amoura",79,"goldr",264697],["LM","Sergio G\u00f3mez",78,"goldr",241811],["CM","Boudaoui",75,"goldr",253157],["RM","Yeremy Pino",79,"goldr",259377],["CDM","Ruiz de Galarreta",79,"goldr",205157],["LB","Angeli\u00f1o",78,"goldr",220651],["CB","Ot\u00e1vio",73,"silver",275070],["CB","Marcos Alonso",79,"goldr",192638],["RB","Green",69,"silver",0],["GK","Sergio Herrera",79,"goldr",224003]]},{"id":"83","formation":"3-5-2","pts":15,"reward":"88+ pack","players":[["ST","Gnabry",83,"goldr",206113],["ST","Fudalla",83,"goldr",265377],["CAM","Adeyemi",83,"otw",251852],["LM","B\u00fclter",82,"totw",244390],["RM","Jo\u00e3o Cancelo",83,"goldr",210514],["CDM","Stiller",83,"goldr",250959],["CDM","D\u00e4britz",83,"goldr",227327],["CB","Ginter",83,"goldr",207862],["CB","R\u00fcdiger",83,"goldr",205452],["CB","Andreia Jacinto",82,"goldr",261843],["GK","Frohms",82,"goldr",247789]]},{"id":"86","formation":"3-4-1-2","pts":16,"reward":"86-89 player pick","players":[["ST","Toney",85,"totw",212228],["ST","Akinfenwa",86,"hero",156321],["CAM","Maddison",86,"totw",220697],["LM","Oxlade-Chamberlain",86,"heritage",198784],["RM","Bronze",86,"totw",227246],["CM","Scott",86,"fs",261299],["CM","Bischof",86,"fs",263765],["CB","Tomori",86,"uel",232756],["CB","Carragher",86,"bmh",0],["CB","Varane",86,"futicon",201535],["GK","Mahmutovic",82,"goldr",271860]]},{"id":"89","formation":"3-4-1-2","pts":21,"reward":"Special pack (100% new)","players":[["ST","Giroud",89,"evo",178509],["ST","Malen",89,"nominee",231447],["CAM","Reijnders",89,"nominee",240638],["LM","Nuno Mendes",89,"dfg",252145],["RM","Clauss",88,"evo",239093],["CM","Sneijder",88,"hero",274750],["CM","Veerman",88,"evo",253109],["CB","Ricardo Carvalho",88,"hero",0],["CB","Pepe",89,"icon2",120533],["CB","Vidic",89,"bmi",140601],["GK","van der Sar",89,"bmi",51539]]},{"id":"91","formation":"3-4-1-2","pts":15,"reward":"World POTM pack (50%)","players":[["ST","van Basten",91,"icon2",192181],["ST","Kane",91,"ts",202126],["CAM","Sawa",91,"icon2",227006],["LM","Rummenigge",90,"icon2",243075],["RM","Diomande",91,"evo",78012],["CM","Vanaken",91,"draft",200155],["CM","Xavi",91,"icon2",10535],["CB","Konsa",90,"nominee",227678],["CB","Gabriel",91,"ts",232580],["CB","Andreia Jacinto",86,"potmf",261843],["GK","Pierce Charles",91,"draft",273839]]},{"id":"X","formation":"3-5-2","pts":21,"reward":"92+ pack","players":[["ST","Kane",97,"potm",202126],["ST","Ronaldo",95,"tsi",37576],["CAM","Nico Paz",94,"potm",277846],["LM","Ngumoha",96,"tint:#c8102e",80376],["RM","Olise",92,"nominee",247827],["CDM","Can",92,"evo",208333],["CDM","Karetsas",96,"tint:#b89a00",70497],["CB","Konsa",94,"potm",227678],["CB","Scirea",95,"draft",0],["CB","Comuzzo",96,"tint:#7a1f2b",278340],["GK","Alisson",87,"goldr",212831]]}]};
   var LS = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; };
   var pv = new URLSearchParams(location.search).get('preview');
   if (pv === CFG.PREVIEW) LS('mff_preview', '1');
   if (pv === 'off') LS('mff_preview', null);
   var PREVIEW = LS('mff_preview') === '1', OPEN = CFG.RELEASED || PREVIEW;
 
+  /* card positions: [x centre %, top %] in the order the players are listed */
   var POS = {
-    '4-1-3-2': [[34, 3], [66, 3], [13, 25], [50, 22], [87, 25], [50, 42], [12.5, 60], [37.5, 62], [62.5, 62], [87.5, 60], [50, 82]],
-    '3-5-2': [[34, 3], [66, 3], [50, 20], [13, 30], [87, 30], [35, 43], [65, 43], [22, 62], [50, 64], [78, 62], [50, 82]]
+    '4-1-3-2': [[34, 2.5], [66, 2.5], [13, 25], [50, 21.5], [87, 25], [50, 41.5], [12.5, 60], [37.5, 62], [62.5, 62], [87.5, 60], [50, 81.5]],
+    '3-5-2': [[34, 2.5], [66, 2.5], [50, 19.5], [13, 30], [87, 30], [35, 42.5], [65, 42.5], [22, 61], [50, 63], [78, 61], [50, 81.5]]
   };
   POS['3-4-1-2'] = POS['3-5-2'];
-  var TYPE = { g: 'Gold', s: 'Silver', sp: 'Special', ic: 'Icon' };
+  var DARK = { goldr: 1, silver: 1, bronze: 1, icon2: 1, futicon: 1, bmi: 1, wwi: 1, tsi: 1 };   // frames that need dark text
+  var AR = 0.78;   // every card is drawn in the same box so the pitch stays tidy
 
   var CSS = [
     '#mffx{--bg:#0f0b24;--gl:rgba(255,255,255,.06);--ln:rgba(255,255,255,.12);--mut:rgba(255,255,255,.62);--fa:#ff8a3c;color:#fff;font-family:"Clash Display",system-ui,sans-serif;position:relative;margin:0;padding:40px 16px 34px;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);-webkit-font-smoothing:antialiased}',
-    '#mffx *{box-sizing:border-box}',
+    '#mffx *{box-sizing:border-box}#mffx button{font-family:inherit;-webkit-tap-highlight-color:transparent}',
     '#mffx .in{max-width:520px;margin:0 auto}',
-    '#mffx .eye{display:flex;justify-content:center;gap:8px;margin:0 0 12px}',
-    '#mffx .pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--ln);background:var(--gl);font:600 12px/1 "Clash Display",sans-serif;color:var(--mut);letter-spacing:.02em}',
+    '#mffx .eye{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 12px}',
+    '#mffx .pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--ln);background:var(--gl);font:600 12px/1 "Clash Display",sans-serif;color:var(--mut);letter-spacing:.02em;white-space:nowrap}',
     '#mffx .pill b{color:#fff;font-weight:700}#mffx .pill.pv{border-color:rgba(255,138,60,.5);color:#ffb37a}',
+    '#mffx .pill.cdn{border-color:rgba(255,138,60,.45);background:rgba(255,138,60,.1);color:#ffc9a3}#mffx .pill.cdn i{width:7px;height:7px;border-radius:50%;background:#ff8a3c;animation:mffpu 1.6s ease-in-out infinite}',
+    '@keyframes mffpu{50%{opacity:.25}}',
     '#mffx h1{margin:0;text-align:center;font:800 clamp(34px,10vw,54px)/.98 "Clash Display",sans-serif;letter-spacing:-.015em;background:linear-gradient(90deg,#fff 30%,#ffd76a 68%,#ff8a3c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}',
-    '#mffx .sub{margin:12px auto 22px;max-width:400px;text-align:center;font:500 14.5px/1.5 "Clash Display",sans-serif;color:var(--mut)}',
-    '#mffx .tabs{display:flex;gap:6px;margin:0 -16px 14px;padding:2px 16px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}#mffx .tabs::-webkit-scrollbar{display:none}',
-    '#mffx .tab{flex:1 1 0;min-width:44px;height:54px;padding:0 2px;border-radius:16px;border:1px solid var(--ln);background:var(--gl);color:rgba(255,255,255,.7);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:transform .2s,background .2s,border-color .2s;-webkit-tap-highlight-color:transparent}',
+    '#mffx .sub{margin:12px auto 20px;max-width:400px;text-align:center;font:500 14.5px/1.5 "Clash Display",sans-serif;color:var(--mut)}',
+    '#mffx .tabs{display:flex;gap:6px;margin:0 0 12px}',
+    '#mffx .tab{flex:1 1 0;min-width:0;height:54px;padding:0 2px;border-radius:16px;border:1px solid var(--ln);background:var(--gl);color:rgba(255,255,255,.7);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:transform .2s,background .2s,border-color .2s}',
     '#mffx .tab b{font:800 20px/1 "Clash Display",sans-serif;font-style:italic}#mffx .tab i{font:600 8px/1 "Clash Display",sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;opacity:.6}',
     '#mffx .tab.on{background:linear-gradient(135deg,#ffd76a,#ff8a3c);border-color:transparent;color:#1a1300;transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(255,138,60,.9)}',
+    '#mffx .seg{display:flex;gap:4px;margin:0 0 12px;padding:4px;border-radius:14px;background:var(--gl);border:1px solid var(--ln)}#mffx .seg button{flex:1;height:36px;border:0;border-radius:10px;background:transparent;color:rgba(255,255,255,.7);font:700 13.5px/1 "Clash Display",sans-serif;cursor:pointer}#mffx .seg button.on{background:#fff;color:#14102e}',
     '#mffx .panel{border-radius:24px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(165deg,rgba(40,31,96,.55),rgba(17,13,44,.8));box-shadow:0 22px 44px -26px rgba(0,0,0,.85);overflow:hidden}',
-    '#mffx .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 12px}',
+    '#mffx .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px}',
     '#mffx .hd .t{font:800 19px/1.1 "Clash Display",sans-serif}#mffx .hd .t span{color:var(--fa)}',
     '#mffx .hd .m{display:flex;gap:6px}#mffx .hd .m span{height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.07);font:600 12px/26px "Clash Display",sans-serif;color:rgba(255,255,255,.8);white-space:nowrap}',
-    '#mffx .pitch{position:relative;margin:0 10px;aspect-ratio:100/150;border-radius:18px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,rgba(255,138,60,.16),transparent 60%),linear-gradient(180deg,#1b1640,#120e2e)}',
-    '#mffx .pitch::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,.09)) 0 37%/100% 1px no-repeat,linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,.09)) 0 79%/100% 1px no-repeat;pointer-events:none}',
-    '#mffx .pitch::after{content:"";position:absolute;left:50%;top:37%;width:34%;aspect-ratio:1;border:1px solid rgba(255,255,255,.09);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}',
-    '#mffx .pl{position:absolute;width:19.5%;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;opacity:0;animation:mffin .45s cubic-bezier(.2,.8,.2,1) forwards}',
+    '#mffx .rw{display:flex;align-items:center;gap:10px;margin:0 10px 10px;padding:10px 12px;border-radius:14px;background:linear-gradient(90deg,rgba(255,215,106,.14),rgba(255,138,60,.08));border:1px solid rgba(255,215,106,.22)}',
+    '#mffx .rw .ic{flex:none;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#ffd76a,#ff8a3c);display:grid;place-items:center;font-size:16px}',
+    '#mffx .rw .tx{min-width:0;font:500 11.5px/1.25 "Clash Display",sans-serif;color:var(--mut)}#mffx .rw .tx b{display:block;font:700 14px/1.2 "Clash Display",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '#mffx .rw .pt{margin-left:auto;flex:none;text-align:right;font:500 10.5px/1.1 "Clash Display",sans-serif;color:var(--mut)}#mffx .rw .pt b{display:block;font:800 18px/1 "Clash Display",sans-serif;color:#ffd76a}',
+    '#mffx .pitch{position:relative;margin:0 10px;aspect-ratio:100/160;border-radius:18px;overflow:hidden;container-type:inline-size;background:radial-gradient(120% 70% at 50% 0%,rgba(255,138,60,.16),transparent 60%),linear-gradient(180deg,#1b1640,#120e2e)}',
+    '#mffx .pitch::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,.09)) 0 39%/100% 1px no-repeat,linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,.09)) 0 80%/100% 1px no-repeat;pointer-events:none}',
+    '#mffx .pitch::after{content:"";position:absolute;left:50%;top:39%;width:34%;aspect-ratio:1;border:1px solid rgba(255,255,255,.09);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}',
+    '#mffx .pl{position:absolute;width:22%;padding:0;border:0;background:none;color:inherit;cursor:pointer;transform:translate(-50%,0);opacity:0;animation:mffin .45s cubic-bezier(.2,.8,.2,1) forwards;z-index:1}',
     '@keyframes mffin{from{opacity:0;transform:translate(-50%,10px) scale(.94)}to{opacity:1;transform:translate(-50%,0) scale(1)}}',
-    '#mffx .cd{position:relative;width:100%;aspect-ratio:100/118;border-radius:12px 12px 16px 16px;padding:9% 6% 0;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;box-shadow:0 8px 16px -8px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.35)}',
-    '#mffx .cd::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.28),transparent 38%);pointer-events:none}',
-    '#mffx .cd.g{background:linear-gradient(160deg,#f6dc8b,#d9ae45 60%,#b98a2a);color:#3a2600}',
-    '#mffx .cd.s{background:linear-gradient(160deg,#eef1f5,#bfc6d0 60%,#9aa3b0);color:#1f2530}',
-    '#mffx .cd.sp{background:linear-gradient(160deg,#7b4dff,#3a1f9c 55%,#150b45);color:#fff}',
-    '#mffx .cd.ic{background:linear-gradient(160deg,#fffaf0,#e9dcc0 60%,#cdb98c);color:#3b2f17}',
-    '#mffx .cd .r{font:800 clamp(17px,6.2vw,30px)/.9 "Clash Display",sans-serif}',
-    '#mffx .cd .p{margin-top:3%;font:700 clamp(8px,2.5vw,12px)/1 "Clash Display",sans-serif;letter-spacing:.06em;opacity:.8}',
-    '#mffx .cd .n{position:absolute;left:0;right:0;bottom:0;padding:7% 5% 9%;font:700 clamp(8.5px,2.55vw,12.5px)/1.1 "Clash Display",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(0,0,0,.14)}',
-    '#mffx .cd.sp .n{background:rgba(0,0,0,.3)}','#mffx .cd .n.lo{font-size:clamp(7px,2.05vw,10.5px);letter-spacing:-.02em;padding-left:2%;padding-right:2%}',
-    '#mffx .sl{margin-top:4px;height:17px;padding:0 8px;border-radius:999px;background:rgba(10,8,30,.75);border:1px solid rgba(92,225,255,.35);font:700 9.5px/15px "Clash Display",sans-serif;letter-spacing:.08em;color:#7fe6ff}',
-    '#mffx .lg{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:12px 14px 4px;font:500 11.5px/1 "Clash Display",sans-serif;color:var(--mut)}#mffx .lg span{display:inline-flex;align-items:center;gap:5px}#mffx .lg i{width:10px;height:10px;border-radius:3px;display:inline-block}',
-    '#mffx .cta{padding:12px 14px 16px;display:grid;gap:8px}',
-    '#mffx .buy{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:16px;background:linear-gradient(135deg,#ffd76a,#ff8a3c);color:#1a1300;-webkit-text-fill-color:#1a1300;font:800 16px/1 "Clash Display",sans-serif;text-decoration:none;box-shadow:0 14px 26px -14px rgba(255,138,60,.95);transition:transform .15s}#mffx .buy:active{transform:scale(.98)}',
-    '#mffx .cp{height:44px;border-radius:14px;border:1px solid var(--ln);background:var(--gl);color:#fff;font:600 14px/1 "Clash Display",sans-serif;cursor:pointer}',
-    '#mffx .hint{text-align:center;font:500 12px/1.45 "Clash Display",sans-serif;color:var(--mut);margin:0}',
+    '#mffx .cd{position:relative;display:block;width:100%;aspect-ratio:' + AR + ';background:center/100% 100% no-repeat;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.75);filter:drop-shadow(0 6px 8px rgba(0,0,0,.55));transition:transform .18s,filter .18s,opacity .18s}',
+    '#mffx .cd.dk{color:#2b1d00;text-shadow:none}#mffx .cd.s-silver{color:#1f2530}',
+    '#mffx .cd.tn{border-radius:11% 11% 14% 14%/8% 8% 12% 12%;background:linear-gradient(160deg,var(--tc),#0d0a1e 135%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.5)}',
+    '#mffx .cd .fc{position:absolute;left:25%;width:62%;top:calc(63% - 62% * ' + AR + ');height:auto;pointer-events:none;-webkit-mask-image:linear-gradient(#000 90%,transparent 100%);mask-image:linear-gradient(#000 90%,transparent 100%)}',
+    '#mffx .cd .sil{position:absolute;left:31%;width:50%;top:24%;opacity:.35;pointer-events:none}',
+    '#mffx .cd .r{position:absolute;left:9%;top:13%;width:24%;text-align:center;font:800 clamp(13px,4.6vw,23px)/.85 "Clash Display",sans-serif;letter-spacing:-.03em}',
+    '#mffx .cd .p{position:absolute;left:9%;top:30.5%;width:24%;text-align:center;font:700 clamp(6.5px,2vw,10px)/1 "Clash Display",sans-serif;letter-spacing:.02em}',
+    '#mffx .cd .n{position:absolute;left:7%;right:7%;top:66%;text-align:center;font:700 clamp(8px,2.5vw,12.5px)/1.1 "Clash Display",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '#mffx .cd .n.lo{font-size:clamp(6.5px,1.95vw,10px);letter-spacing:-.02em}',
+    '#mffx .cd .wm{position:absolute;left:0;right:0;top:80%;text-align:center;font:600 clamp(5px,1.5vw,7.5px)/1 "Clash Display",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.55}',
+    '@supports (font-size:1cqw){#mffx .cd .r{font-size:5.3cqw}#mffx .cd .p{font-size:2.2cqw}#mffx .cd .n{font-size:2.8cqw}#mffx .cd .n.lo{font-size:2.15cqw}#mffx .cd .wm{font-size:1.6cqw}}',
+    '#mffx .pl.miss .cd{filter:grayscale(1) brightness(.55);transform:scale(.95)}',
+    '#mffx .pl .need{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);opacity:0;padding:4px 8px;border-radius:999px;background:#ff3b5c;color:#fff;font:800 10px/1 "Clash Display",sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 14px -4px rgba(255,59,92,.9);transition:transform .18s,opacity .18s;pointer-events:none}',
+    '#mffx .pl.miss .need{opacity:1;transform:translate(-50%,-50%) scale(1)}',
+    '#mffx .tip{margin:10px 14px 0;text-align:center;font:500 12px/1.4 "Clash Display",sans-serif;color:var(--mut)}',
+    '#mffx .cta{padding:10px 14px 4px;display:grid;gap:8px}',
+    '#mffx .buy{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border:0;border-radius:16px;background:linear-gradient(135deg,#ffd76a,#ff8a3c);color:#1a1300;-webkit-text-fill-color:#1a1300;font:800 16px/1 "Clash Display",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 14px 26px -14px rgba(255,138,60,.95);transition:transform .15s}#mffx .buy:active{transform:scale(.98)}#mffx .buy[disabled]{opacity:.6}',
+    '#mffx .needbar{display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,59,92,.1);border:1px solid rgba(255,59,92,.3);font:500 12px/1.3 "Clash Display",sans-serif;color:rgba(255,255,255,.75)}#mffx .needbar b{display:block;font:800 15px/1.2 "Clash Display",sans-serif;color:#fff}#mffx .needbar button{flex:none;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--ln);background:transparent;color:#fff;font:600 12px/1 "Clash Display",sans-serif;cursor:pointer}',
+    '#mffx .cta.has .needbar{display:flex}',
+    '#mffx .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}',
+    '#mffx .sec{height:44px;border-radius:14px;border:1px solid var(--ln);background:var(--gl);color:#fff;font:600 14px/1 "Clash Display",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}#mffx .sec[disabled]{opacity:.6}',
+    '#mffx .vote{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 14px 14px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}',
+    '#mffx .vote .q{font:600 13.5px/1.2 "Clash Display",sans-serif;color:#fff}#mffx .vote .c{display:block;margin-top:3px;font:500 11.5px/1.2 "Clash Display",sans-serif;color:var(--mut);min-height:14px}',
+    '#mffx .vote .b{display:flex;gap:6px;flex:none}#mffx .vote button{height:36px;min-width:44px;padding:0 10px;border-radius:999px;border:1px solid var(--ln);background:var(--gl);color:#fff;font:700 14px/1 "Clash Display",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}#mffx .vote button.on{background:#fff;color:#14102e;border-color:#fff}',
     '#mffx .ft{margin:18px auto 0;text-align:center;font:500 12px/1.5 "Clash Display",sans-serif;color:rgba(255,255,255,.45)}#mffx .ft a{color:rgba(255,255,255,.7);-webkit-text-fill-color:rgba(255,255,255,.7);text-decoration:underline;text-underline-offset:2px}',
-    '#mffx .soon{margin:10px auto 0;max-width:420px;padding:34px 22px;border-radius:24px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(165deg,rgba(40,31,96,.55),rgba(17,13,44,.8));text-align:center}#mffx .soon p{margin:10px 0 18px;font:500 14.5px/1.5 "Clash Display",sans-serif;color:var(--mut)}#mffx .soon .buy{padding:0 22px;display:inline-flex}',
-    '@media (min-width:700px){#mffx{padding-top:64px}#mffx .cd .r{font-size:30px}#mffx .cd .p{font-size:12px}#mffx .cd .n{font-size:12.5px}}',
-    '@media (prefers-reduced-motion:reduce){#mffx .pl{animation:none;opacity:1}}'
+    '#mffx .soon{margin:10px auto 0;max-width:420px;padding:34px 22px;border-radius:24px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(165deg,rgba(40,31,96,.55),rgba(17,13,44,.8));text-align:center}#mffx .soon p{margin:10px 0 18px;font:500 14.5px/1.5 "Clash Display",sans-serif;color:var(--mut)}#mffx .soon .buy{width:auto;padding:0 22px;display:inline-flex}',
+    '@media (min-width:700px){#mffx{padding-top:64px}}',
+    '@media (prefers-reduced-motion:reduce){#mffx .pl{animation:none;opacity:1}#mffx .pill.cdn i{animation:none}}'
   ].join('');
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fmtDate(s) { var d = new Date(s + 'T12:00:00Z'); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); }
+  var SIL = '<svg class="sil" viewBox="0 0 40 44" aria-hidden="true"><circle cx="20" cy="13" r="10" fill="currentColor"/><path d="M2 44c0-11 8-17 18-17s18 6 18 17z" fill="currentColor"/></svg>';
 
-  var root, data = BUILTIN, cur = 0;
+  var root, data = BUILTIN, cur = 0, mode = 'best', missing = {}, tick = 0;
 
-  function panel() {
-    var s = data.series[cur], pos = POS[s.formation] || POS['3-5-2'];
-    var avg = Math.round(s.players.reduce(function (a, p) { return a + p[2]; }, 0) / s.players.length);
-    var h = '<div class="hd"><div class="t"><span>' + esc(s.id) + '</span> Series</div><div class="m"><span>' + esc(s.formation) + '</span><span>Avg ' + avg + '</span></div></div><div class="pitch">';
-    s.players.forEach(function (p, i) {
-      var xy = pos[i] || [50, 50];
-      h += '<div class="pl" style="left:' + xy[0] + '%;top:' + xy[1] + '%;animation-delay:' + (i * 28) + 'ms"><div class="cd ' + esc(p[3]) + '"><span class="r">' + p[2] + '</span><span class="p">' + esc(p[0]) + '</span><span class="n' + (p[1].length > 10 ? ' lo' : '') + '">' + esc(p[1]) + '</span></div></div>';
+  function squad() { var s = data.series[cur]; return (mode === 'budget' && s.budget) ? s.budget : s; }
+  function mkey() { return data.season + ':' + data.series[cur].id + ':' + mode; }
+  function miss() { return missing[mkey()] || (missing[mkey()] = {}); }
+  function frameOf(p) { var f = String(p[3] || 'goldr'); return f.indexOf('tint:') === 0 ? { tint: f.slice(5) } : { key: f, url: CFG.BASE + 'card-' + f + '.webp' }; }
+
+  function cardHTML(p) {
+    var f = frameOf(p), long = p[1].length > 10;
+    var face = p[4] ? '<img class="fc" src="' + CFG.FACES + p[4] + '.png" alt="" crossorigin="anonymous" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.outerHTML=this.getAttribute(\'data-f\')" data-f="' + esc(SIL) + '">' : SIL;
+    return '<span class="cd' + (f.tint ? ' tn' : ' s-' + esc(f.key) + (DARK[f.key] ? ' dk' : '')) + '" style="' + (f.tint ? '--tc:' + esc(f.tint) : 'background-image:url(' + esc(f.url) + ')') + '">' + face +
+      '<span class="r">' + p[2] + '</span><span class="p">' + esc(p[0]) + '</span><span class="n' + (long ? ' lo' : '') + '">' + esc(p[1]) + '</span><span class="wm">madfutshop.com</span></span>';
+  }
+
+  /* ---- season countdown ---- */
+  function seasonEnd() {
+    var t = Date.parse(data.seasonEnds || ''); if (isNaN(t)) return null;
+    return t;
+  }
+  function cdText() {
+    var t = seasonEnd(); if (t === null) return '';
+    var ms = t - Date.now();
+    if (ms <= 0) return '<i></i>New season is live \u00b7 fresh teams soon';
+    var m = Math.floor(ms / 6e4), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mi = m % 60;
+    return '<i></i>Season ends in <b>' + (d ? d + 'd ' : '') + h + 'h ' + (d ? '' : mi + 'm') + '</b>';
+  }
+  function cdPaint() { var e = root && root.querySelector('.cdn'); if (e) e.innerHTML = cdText(); }
+
+  /* ---- votes (only real taps are counted) ---- */
+  function vkey() { return 'madfutshop_fatal_s' + data.season + '_' + String(data.series[cur].id).replace(/[^A-Za-z0-9]/g, '') + (mode === 'budget' ? '_b' : ''); }
+  function count(path, cb) {
+    try {
+      fetch(CFG.COUNT + path).then(function (r) { return r.status === 404 ? { value: 0 } : (r.ok ? r.json() : null); })
+        .then(function (d) { cb(d && typeof d.value === 'number' ? d.value : null); }, function () { cb(null); });
+    } catch (e) { cb(null); }
+  }
+  function votes(box) {
+    var k = vkey(), q = box.querySelector('.q'), c = box.querySelector('.c'), up = box.querySelector('.up'), dn = box.querySelector('.dn');
+    var n = parseInt(LS('mffn_' + k), 10) || 0;
+    function paint() {
+      var v = LS('mffv_' + k);
+      up.classList.toggle('on', v === 'up'); dn.classList.toggle('on', v === 'dn');
+      up.lastChild.textContent = n > 0 ? String(n) : '';
+      c.textContent = n > 0 ? n + (n === 1 ? ' player says' : ' players say') + ' it wins' : 'Be the first to rate it';
+      q.textContent = v === 'up' ? 'Nice, enjoy the rewards' : (v === 'dn' ? 'Thanks, noted' : 'Did this team win?');
+    }
+    function seen(x) { if (k !== vkey()) return; if (x !== null && x > n) { n = x; LS('mffn_' + k, String(n)); paint(); } }
+    function vote(v) {
+      var curv = LS('mffv_' + k), nv = curv === v ? null : v; LS('mffv_' + k, nv);
+      if (nv === 'up' && !LS('mffc_' + k)) { LS('mffc_' + k, '1'); n += 1; LS('mffn_' + k, String(n)); count('hit/' + k, seen); }
+      paint();
+    }
+    up.onclick = function () { vote('up'); }; dn.onclick = function () { vote('dn'); };
+    paint(); count('get/' + k, seen);
+  }
+
+  /* ---- missing cards -> Bot Trades ---- */
+  function ctaPaint() {
+    var cta = root.querySelector('.cta'), n = Object.keys(miss()).length, buy = cta.querySelector('.buy'), nb = cta.querySelector('.needbar b'), tip = root.querySelector('.tip');
+    cta.classList.toggle('has', n > 0);
+    buy.dataset.done = '';
+    if (n > 0) {
+      nb.textContent = 'You need ' + n + (n === 1 ? ' card' : ' cards');
+      buy.textContent = 'Add ' + CFG.BT.name + ' to basket';
+      tip.textContent = 'One ' + CFG.BT.name + ' pack covers every card you ticked.';
+    } else {
+      buy.textContent = 'Missing a card? Get Bot Trades';
+      tip.textContent = 'Tap any card you don\u2019t own to mark it.';
+    }
+  }
+  function buyClick(e) {
+    var b = e.currentTarget, n = Object.keys(miss()).length;
+    if (b.dataset.done) { try { window.Ecwid.Cart.gotoCheckout(); } catch (er) { location.href = '/products/cart'; } return; }
+    if (!n) { location.href = CFG.BUY; return; }
+    var E = window.Ecwid;
+    if (!E || !E.Cart || !E.Cart.addProduct) { location.href = CFG.BT.url; return; }
+    b.disabled = true; b.textContent = 'Adding\u2026';
+    var done = false, fin = function (ok) {
+      if (done) return; done = true; b.disabled = false;
+      if (ok) { b.dataset.done = '1'; b.textContent = 'Added \u00b7 Go to basket'; } else { location.href = CFG.BT.url; }
+    };
+    try { E.Cart.addProduct({ id: CFG.BT.id, quantity: 1, callback: function (ok) { fin(ok !== false); } }); } catch (er) { fin(false); }
+    setTimeout(function () { fin(false); }, 6000);
+  }
+
+  /* ---- save squad as image ---- */
+  function loadImg(src) { return new Promise(function (res) { var i = new Image(); i.crossOrigin = 'anonymous'; i.referrerPolicy = 'no-referrer'; i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src; }); }
+  function rr(x, X, Y, W, H, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + W, Y, X + W, Y + H, r); x.arcTo(X + W, Y + H, X, Y + H, r); x.arcTo(X, Y + H, X, Y, r); x.arcTo(X, Y, X + W, Y, r); x.closePath(); }
+  function fit(x, text, maxW, size, weight) { var s = size; do { x.font = weight + ' ' + s + 'px "Clash Display",system-ui,sans-serif'; if (x.measureText(text).width <= maxW) break; s -= 1; } while (s > 10); }
+  function makeImage() {
+    var s = data.series[cur], sq = squad(), pos = POS[sq.formation] || POS['3-5-2'];
+    var W = 1080, H = 1830, cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d');
+    var jobs = sq.players.map(function (p) { var f = frameOf(p); return Promise.all([f.url ? loadImg(f.url) : null, p[4] ? loadImg(CFG.FACES + p[4] + '.png') : null]); });
+    var fonts = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('800 40px "Clash Display"'), document.fonts.load('600 20px "Clash Display"')]).catch(function () {}) : Promise.resolve();
+    return Promise.all([Promise.all(jobs), fonts]).then(function (res) {
+      var imgs = res[0], F = '"Clash Display",system-ui,sans-serif';
+      x.fillStyle = '#0f0b24'; x.fillRect(0, 0, W, H);
+      var g = x.createRadialGradient(W / 2, 0, 0, W / 2, 0, 900); g.addColorStop(0, 'rgba(255,138,60,.28)'); g.addColorStop(1, 'rgba(255,138,60,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+      x.fillStyle = 'rgba(255,255,255,.62)'; x.font = '600 26px ' + F; x.fillText('FATAL MY CLUB \u00b7 SEASON ' + data.season + (mode === 'budget' && s.budget ? ' \u00b7 BUDGET' : ''), W / 2, 78);
+      var tg = x.createLinearGradient(240, 0, 840, 0); tg.addColorStop(.3, '#fff'); tg.addColorStop(.68, '#ffd76a'); tg.addColorStop(1, '#ff8a3c');
+      x.fillStyle = tg; x.font = '800 84px ' + F; x.fillText('Best ' + s.id + ' Series Team', W / 2, 168);
+      x.fillStyle = 'rgba(255,255,255,.8)'; x.font = '600 28px ' + F; x.fillText(sq.formation + (s.reward ? '  \u00b7  Reward: ' + s.reward : ''), W / 2, 222);
+      var PX = 60, PY = 262, PW = W - 120, PH = Math.round(PW * 1.42);
+      rr(x, PX, PY, PW, PH, 36); var pg = x.createLinearGradient(0, PY, 0, PY + PH); pg.addColorStop(0, '#1e1848'); pg.addColorStop(1, '#120e2e'); x.fillStyle = pg; x.fill();
+      x.strokeStyle = 'rgba(255,255,255,.1)'; x.lineWidth = 2;
+      x.beginPath(); x.moveTo(PX, PY + PH * .39); x.lineTo(PX + PW, PY + PH * .39); x.moveTo(PX, PY + PH * .8); x.lineTo(PX + PW, PY + PH * .8); x.stroke();
+      x.beginPath(); x.arc(W / 2, PY + PH * .39, PW * .17, 0, 6.2832); x.stroke();
+      var cw = PW * .2, ch = cw / AR, span = PH - ch - 20;   // rows are spread over the image pitch
+      sq.players.forEach(function (p, i) {
+        var xy = pos[i] || [50, 50], cx = PX + PW * xy[0] / 100, X = cx - cw / 2, Y = PY + 10 + (xy[1] - 2.5) / 79 * span, f = frameOf(p), im = imgs[i], dark = !f.tint && DARK[f.key];
+        x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 18; x.shadowOffsetY = 8;
+        if (im[0]) x.drawImage(im[0], X, Y, cw, ch);
+        else { rr(x, X, Y, cw, ch, 20); var cg = x.createLinearGradient(X, Y, X + cw, Y + ch * 1.3); cg.addColorStop(0, f.tint || '#3a2a8c'); cg.addColorStop(1, '#0d0a1e'); x.fillStyle = cg; x.fill(); }
+        x.restore();
+        if (im[1]) { var fw = cw * .62; x.drawImage(im[1], X + cw * .25, Y + ch * .63 - fw, fw, fw); }
+        x.fillStyle = dark ? (f.key === 'silver' ? '#1f2530' : '#2b1d00') : '#fff';
+        if (!dark) { x.shadowColor = 'rgba(0,0,0,.75)'; x.shadowBlur = 6; }
+        x.textAlign = 'center';
+        x.font = '800 ' + Math.round(cw * .235) + 'px ' + F; x.fillText(String(p[2]), X + cw * .21, Y + ch * .13 + cw * .2);
+        x.font = '700 ' + Math.round(cw * .1) + 'px ' + F; x.fillText(p[0], X + cw * .21, Y + ch * .305 + cw * .1);
+        fit(x, p[1], cw * .84, Math.round(cw * .125), 700); x.fillText(p[1], cx, Y + ch * .66 + cw * .12);
+        x.shadowColor = 'transparent'; x.shadowBlur = 0;
+      });
+      var by = PY + PH + 34;
+      rr(x, 60, by, W - 120, 120, 30); var bg = x.createLinearGradient(60, 0, W - 60, 0); bg.addColorStop(0, '#ffd76a'); bg.addColorStop(1, '#ff8a3c'); x.fillStyle = bg; x.fill();
+      x.fillStyle = '#1a1300'; x.textAlign = 'center'; x.font = '800 46px ' + F; x.fillText('madfutshop.com/fatal', W / 2, by + 62);
+      x.font = '600 24px ' + F; x.fillText('Best Fatal teams for every series, updated every season', W / 2, by + 98);
+      return new Promise(function (ok, no) { try { cv.toBlob(function (b) { b ? ok(b) : no(new Error('blob')); }, 'image/png'); } catch (e) { no(e); } });
     });
-    h += '</div><div class="lg"><span><i style="background:#d9ae45"></i>Gold</span><span><i style="background:#bfc6d0"></i>Silver</span><span><i style="background:#6a3ff0"></i>Special</span><span><i style="background:#e9dcc0"></i>Icon</span></div>';
-    h += '<div class="cta"><a class="buy" href="' + CFG.BUY + '">Missing a card? Get Bot Trades</a><button class="cp" type="button">Copy this team</button><p class="hint">Bot Trades let you trade for any card you need to finish this squad.</p></div>';
+  }
+  function saveImage(btn) {
+    var s = data.series[cur], label = btn.textContent; btn.disabled = true; btn.textContent = 'Making image\u2026';
+    var fin = function (t) { btn.disabled = false; btn.textContent = t || label; if (t) setTimeout(function () { btn.textContent = label; }, 1800); };
+    makeImage().then(function (blob) {
+      var name = 'madfutshop-fatal-s' + data.season + '-' + String(s.id).toLowerCase() + '-series.png', file = null;
+      try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: 'Best ' + s.id + ' Series Fatal team' }).then(function () { fin('Shared'); }, function () { fin(); });
+        return;
+      }
+      var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 4000); fin('Saved');
+    }).catch(function () { fin('Couldn\u2019t make image'); });
+  }
+
+  /* ---- page ---- */
+  function panel() {
+    var s = data.series[cur], sq = squad(), pos = POS[sq.formation] || POS['3-5-2'], m = miss();
+    var avg = Math.round(sq.players.reduce(function (a, p) { return a + p[2]; }, 0) / sq.players.length);
+    var h = '<div class="hd"><div class="t"><span>' + esc(s.id) + '</span> Series</div><div class="m"><span>' + esc(sq.formation) + '</span><span>Avg ' + avg + '</span></div></div>';
+    if (s.reward) h += '<div class="rw"><span class="ic">\ud83c\udf81</span><span class="tx">Series reward<b>' + esc(s.reward) + '</b></span>' + (s.pts ? '<span class="pt"><b>' + esc(s.pts) + '</b>pts to claim</span>' : '') + '</div>';
+    h += '<div class="pitch">';
+    sq.players.forEach(function (p, i) {
+      var xy = pos[i] || [50, 50];
+      h += '<button type="button" class="pl' + (m[i] ? ' miss' : '') + '" data-i="' + i + '" aria-pressed="' + (m[i] ? 'true' : 'false') + '" aria-label="' + esc(p[1] + ' ' + p[2] + ' ' + p[0]) + '" style="left:' + xy[0] + '%;top:' + xy[1] + '%;animation-delay:' + (i * 28) + 'ms">' + cardHTML(p) + '<span class="need">Need</span></button>';
+    });
+    h += '</div><p class="tip"></p>' +
+      '<div class="cta"><div class="needbar"><span><b></b>Bot Trades get you any card.</span><button type="button" class="clr">Clear</button></div>' +
+      '<button type="button" class="buy"></button>' +
+      '<div class="row2"><button type="button" class="sec img">Save as image</button><button type="button" class="sec cp">Copy team</button></div></div>' +
+      '<div class="vote"><span><span class="q"></span><span class="c"></span></span><span class="b"><button type="button" class="up" aria-label="It won">\ud83d\udc4d<span></span></button><button type="button" class="dn" aria-label="It lost">\ud83d\udc4e</button></span></div>';
     return h;
   }
   function draw() {
+    var s = data.series[cur]; if (mode === 'budget' && !s.budget) mode = 'best';
+    var seg = root.querySelector('.seg');
+    seg.style.display = s.budget ? '' : 'none';
+    [].forEach.call(seg.querySelectorAll('button'), function (b) { b.classList.toggle('on', b.dataset.m === mode); });
     var p = root.querySelector('.panel'); p.innerHTML = panel();
     [].forEach.call(root.querySelectorAll('.tab'), function (t, i) { t.classList.toggle('on', i === cur); t.setAttribute('aria-selected', i === cur); });
-    var b = p.querySelector('.cp');
-    b.onclick = function () {
-      var s = data.series[cur], txt = 'Fatal My Club - ' + s.id + ' Series (' + s.formation + ')\n' + s.players.map(function (x) { return x[0] + ': ' + x[1] + ' ' + x[2]; }).join('\n') + '\nmadfutshop.com/fatal';
-      var ok = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy this team'; }, 1600); };
+    [].forEach.call(p.querySelectorAll('.pl'), function (b) {
+      b.onclick = function () { var m = miss(), i = b.dataset.i; if (m[i]) delete m[i]; else m[i] = 1; b.classList.toggle('miss', !!m[i]); b.setAttribute('aria-pressed', m[i] ? 'true' : 'false'); ctaPaint(); };
+    });
+    p.querySelector('.clr').onclick = function () { missing[mkey()] = {}; [].forEach.call(p.querySelectorAll('.pl.miss'), function (b) { b.classList.remove('miss'); b.setAttribute('aria-pressed', 'false'); }); ctaPaint(); };
+    p.querySelector('.buy').onclick = buyClick;
+    p.querySelector('.img').onclick = function (e) { saveImage(e.currentTarget); };
+    var cp = p.querySelector('.cp');
+    cp.onclick = function () {
+      var sq = squad(), txt = 'Fatal My Club - ' + s.id + ' Series (' + sq.formation + ')\n' + sq.players.map(function (x) { return x[0] + ': ' + x[1] + ' ' + x[2]; }).join('\n') + '\nmadfutshop.com/fatal';
+      var ok = function () { cp.textContent = 'Copied'; setTimeout(function () { cp.textContent = 'Copy team'; }, 1600); };
       try { navigator.clipboard.writeText(txt).then(ok, function () {}); } catch (e) {}
     };
+    ctaPaint(); votes(p.querySelector('.vote'));
   }
   function render() {
-    var h = '<div class="in"><div class="eye"><span class="pill">Season <b>' + data.season + '</b></span><span class="pill">Updated <b>' + esc(fmtDate(data.updated)) + '</b></span>' + (PREVIEW && !CFG.RELEASED ? '<span class="pill pv">Preview</span>' : '') + '</div>' +
+    var h = '<div class="in"><div class="eye"><span class="pill">Season <b>' + esc(data.season) + '</b></span>' + (seasonEnd() !== null ? '<span class="pill cdn"></span>' : '<span class="pill">Updated <b>' + esc(fmtDate(data.updated)) + '</b></span>') + (PREVIEW && !CFG.RELEASED ? '<span class="pill pv">Preview</span>' : '') + '</div>' +
       '<h1>Fatal Best Teams Weekly</h1><p class="sub">The strongest Fatal My Club squad for every series, refreshed each season.</p>' +
       '<div class="tabs" role="tablist">' + data.series.map(function (s) { return '<button class="tab" role="tab" type="button"><b>' + esc(s.id) + '</b><i>Series</i></button>'; }).join('') + '</div>' +
+      '<div class="seg" style="display:none"><button type="button" data-m="best">Best team</button><button type="button" data-m="budget">Budget team</button></div>' +
       '<div class="panel"></div>' +
       '<p class="ft">Squads picked from the r/MADFUT community' + (data.source && data.source.user ? ' \u00b7 credit <a href="' + esc(data.source.url) + '" target="_blank" rel="noopener nofollow">u/' + esc(data.source.user) + '</a>' : '') + '<br>MadFutShop is not affiliated with MADFUT.</p></div>';
     root.innerHTML = h;
-    [].forEach.call(root.querySelectorAll('.tab'), function (t, i) { t.onclick = function () { cur = i; draw(); try { t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {} }; });
-    draw();
+    [].forEach.call(root.querySelectorAll('.tab'), function (t, i) { t.onclick = function () { cur = i; draw(); }; });
+    [].forEach.call(root.querySelectorAll('.seg button'), function (b) { b.onclick = function () { mode = b.dataset.m; draw(); }; });
+    draw(); cdPaint();
+    if (!tick) tick = setInterval(cdPaint, 30000);
   }
   function soon() {
     root.innerHTML = '<div class="in"><h1>Fatal Best Teams Weekly</h1><div class="soon"><span class="pill">Coming soon</span><p>The best Fatal My Club squad for every series, updated every season. Dropping soon.</p><a class="buy" href="/products">Browse the store</a></div></div>';
@@ -119,12 +308,12 @@
       soon(); return true;
     }
     var want = (location.hash || '').replace('#', '').toUpperCase();
-    data.series.forEach(function (s, i) { if (s.id === want) cur = i; });
+    data.series.forEach(function (s, i) { if (String(s.id) === want) cur = i; });
     render();
     try {
       fetch(CFG.DATA + '?t=' + Math.floor(Date.now() / 3e5)).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         if (!d || !d.series || !d.series.length) return;
-        if (d.season > data.season || (d.season === data.season && d.updated > data.updated)) { data = d; if (cur >= d.series.length) cur = 0; render(); }
+        if (d.season > data.season || (d.season === data.season && d.updated > data.updated)) { data = d; missing = {}; if (cur >= d.series.length) cur = 0; render(); }
       }).catch(function () {});
     } catch (e) {}
     return true;
