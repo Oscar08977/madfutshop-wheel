@@ -140,7 +140,8 @@ var FLAG={"Albania":"🇦🇱","Algeria":"🇩🇿","Angola":"🇦🇴","Argenti
     '.evx-i{grid-area:i;width:54px;height:54px;position:relative;display:grid;place-items:center;animation:evxBob 3s ease-in-out infinite}',
     '.evx-i::before{content:"";position:absolute;inset:-24%;border-radius:50%;background:radial-gradient(closest-side,var(--gl),transparent);animation:evxGlow 3s ease-in-out infinite}',
     '.evx-i svg{width:100%;height:100%;position:relative;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}',
-    '@media(max-width:520px){.evx-i{width:40px;height:40px}' + P + '.sg .sc{padding:14px 12px}' + P + '.sg .sc .sn{font-size:13px}}',
+    '@media(max-width:520px){.evx-i{width:38px;height:38px;align-self:start}' + P + '.sg .sc{padding:14px 12px;grid-template-areas:"kv i" "sn sn" "kl kl"}' + P + '.sg .sc .sn{font-size:13px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}' + P + '.sg .sc .kv:empty{display:none}}',
+    '@media(max-width:520px){' + P + '.bar .row{flex-wrap:wrap}' + P + '.bar .srch{flex:1 1 100%}' + P + '.bar .sel{max-width:none;height:40px;font-size:13px}' + P + '.bar .sico{top:23px}}',
     '@keyframes evxBob{50%{transform:translateY(-5px)}}',
     '@keyframes evxGlow{50%{opacity:.5;transform:scale(.9)}}',
 
