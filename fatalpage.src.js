@@ -1,4 +1,4 @@
-/* MadFutShop Fatal Best Teams Weekly v1 - mounts into <div id="mfs-fatal"></div>.
+/* MadFutShop Fatal Best Teams Weekly v1.1 - mounts into <div id="mfs-fatal"></div>.
    Hidden from visitors until RELEASED is true, except for the owner's preview link (?preview=CODE).
    Weekly update: edit fatal/teams.json (the page reads the newest copy), then rebuild this file so the built-in copy matches. */
 (function () {
@@ -25,7 +25,7 @@
   var TYPE = { g: 'Gold', s: 'Silver', sp: 'Special', ic: 'Icon' };
 
   var CSS = [
-    '#mffx{--bg:#0f0b24;--gl:rgba(255,255,255,.06);--ln:rgba(255,255,255,.12);--mut:rgba(255,255,255,.62);--fa:#ff8a3c;color:#fff;font-family:"Clash Display",system-ui,sans-serif;position:relative;margin:-56px -20px -64px;padding:96px 16px 70px;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);-webkit-font-smoothing:antialiased}',
+    '#mffx{--bg:#0f0b24;--gl:rgba(255,255,255,.06);--ln:rgba(255,255,255,.12);--mut:rgba(255,255,255,.62);--fa:#ff8a3c;color:#fff;font-family:"Clash Display",system-ui,sans-serif;position:relative;margin:0;padding:40px 16px 34px;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);-webkit-font-smoothing:antialiased}',
     '#mffx *{box-sizing:border-box}',
     '#mffx .in{max-width:520px;margin:0 auto}',
     '#mffx .eye{display:flex;justify-content:center;gap:8px;margin:0 0 12px}',
@@ -64,7 +64,7 @@
     '#mffx .hint{text-align:center;font:500 12px/1.45 "Clash Display",sans-serif;color:var(--mut);margin:0}',
     '#mffx .ft{margin:18px auto 0;text-align:center;font:500 12px/1.5 "Clash Display",sans-serif;color:rgba(255,255,255,.45)}#mffx .ft a{color:rgba(255,255,255,.7);-webkit-text-fill-color:rgba(255,255,255,.7);text-decoration:underline;text-underline-offset:2px}',
     '#mffx .soon{margin:10px auto 0;max-width:420px;padding:34px 22px;border-radius:24px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(165deg,rgba(40,31,96,.55),rgba(17,13,44,.8));text-align:center}#mffx .soon p{margin:10px 0 18px;font:500 14.5px/1.5 "Clash Display",sans-serif;color:var(--mut)}#mffx .soon .buy{padding:0 22px;display:inline-flex}',
-    '@media (min-width:700px){#mffx{padding-top:120px}#mffx .cd .r{font-size:30px}#mffx .cd .p{font-size:12px}#mffx .cd .n{font-size:12.5px}}',
+    '@media (min-width:700px){#mffx{padding-top:64px}#mffx .cd .r{font-size:30px}#mffx .cd .p{font-size:12px}#mffx .cd .n{font-size:12.5px}}',
     '@media (prefers-reduced-motion:reduce){#mffx .pl{animation:none;opacity:1}}'
   ].join('');
 
