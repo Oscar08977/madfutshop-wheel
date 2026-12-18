@@ -363,7 +363,7 @@ var FST={"Yassine":[65,63,70,81,40,46],"Zema":[67,55,62,70,35,42],"Çalhanoğlu"
       g.innerHTML = '<i class="bi">' + ICON.up + '</i>' + esc(g.textContent.trim());
     });
     [].forEach.call(card.querySelectorAll('.meta > span'), function (s) { metaIcon(s, e); });
-    [].forEach.call(card.querySelectorAll('.acts .ab'), relabel);
+    [].forEach.call(card.querySelectorAll('.acts .ab:not(.evx-more)'), relabel);
     var acts = card.querySelector('.acts');
     if (acts && !acts.querySelector('.evx-more')) acts.insertAdjacentHTML('afterbegin', '<button type="button" class="ab evx-more"><span>' + (card.classList.contains('evx-open') ? 'Show less' : 'Show more') + '</span><i class="bi">' + ICON.chev + '</i></button>');
     var up = card.querySelector('.up'); if (up) { var f = up.firstElementChild; if (f && !f.classList.contains('upn') && !f.dataset.evx) { f.innerHTML = ICON.thumb; f.dataset.evx = 1; f.classList.add('upi'); } }
