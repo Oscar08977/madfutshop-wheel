@@ -47,7 +47,7 @@
     '#mffx .pill b{color:#fff;font-weight:700}#mffx .pill.pv{border-color:rgba(255,138,60,.5);color:#ffb37a}',
     '#mffx .pill.cdn{border-color:rgba(255,138,60,.45);background:rgba(255,138,60,.1);color:#ffc9a3}#mffx .pill.cdn i{width:7px;height:7px;border-radius:50%;background:#ff8a3c;animation:mffpu 1.6s ease-in-out infinite}',
     '@keyframes mffpu{50%{opacity:.25}}',
-    '#mffx h1{margin:0;text-align:center;font:800 clamp(34px,10vw,54px)/.98 "Clash Display",sans-serif;letter-spacing:-.015em;background:linear-gradient(90deg,#fff 30%,#ffd76a 68%,#ff8a3c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}',
+    '#mffx h1{margin:0;text-align:center;font:800 clamp(34px,10vw,54px)/.98 "Clash Display",sans-serif;letter-spacing:-.015em;background:linear-gradient(90deg,#fff 15%,#ffd76a 34%,#ff8a3c 50%,#ffd76a 66%,#fff 85%) 0 0/200% 100%;-webkit-background-clip:text;animation:mffsh 7s linear infinite;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}',
     '#mffx .sub{margin:12px auto 20px;max-width:400px;text-align:center;font:500 14.5px/1.5 "Clash Display",sans-serif;color:var(--mut)}',
     '#mffx .tabs{display:flex;gap:6px;margin:0 0 12px}',
     '#mffx .tab{flex:1 1 0;min-width:0;height:54px;padding:0 2px;border-radius:16px;border:1px solid var(--ln);background:var(--gl);color:rgba(255,255,255,.7);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:transform .2s,background .2s,border-color .2s}',
@@ -93,8 +93,22 @@
     '#mffx .vote .b{display:flex;gap:6px;flex:none}#mffx .vote button{height:36px;min-width:44px;padding:0 10px;border-radius:999px;border:1px solid var(--ln);background:var(--gl);color:#fff;font:700 14px/1 "Clash Display",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}#mffx .vote button.on{background:#fff;color:#14102e;border-color:#fff}',
     '#mffx .ft{margin:18px auto 0;text-align:center;font:500 12px/1.5 "Clash Display",sans-serif;color:rgba(255,255,255,.45)}#mffx .ft a{color:rgba(255,255,255,.7);-webkit-text-fill-color:rgba(255,255,255,.7);text-decoration:underline;text-underline-offset:2px}',
     '#mffx .soon{margin:10px auto 0;max-width:420px;padding:34px 22px;border-radius:24px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(165deg,rgba(40,31,96,.55),rgba(17,13,44,.8));text-align:center}#mffx .soon p{margin:10px 0 18px;font:500 14.5px/1.5 "Clash Display",sans-serif;color:var(--mut)}#mffx .soon .buy{width:auto;padding:0 22px;display:inline-flex}',
+    '@keyframes mffsh{to{background-position:-200% 0}}',
+    '#mffx .logo{position:relative;display:block;width:min(300px,78%);margin:2px auto 16px;border-radius:16px;overflow:hidden;aspect-ratio:477/198;background:#1e3b4f;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 40px -18px rgba(255,90,40,.75);animation:mfflg .8s cubic-bezier(.2,.8,.2,1) both,mffgw 3.4s ease-in-out .8s infinite}',
+    '#mffx .logo img{display:block;width:100%;height:100%;object-fit:cover}',
+    '#mffx .logo::after{content:"";position:absolute;top:-20%;left:-60%;width:38%;height:140%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:mffsw 4.8s ease-in-out 1.1s infinite;pointer-events:none}',
+    '@keyframes mfflg{from{opacity:0;transform:translateY(-8px) scale(.9);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}',
+    '@keyframes mffgw{50%{box-shadow:0 0 0 1px rgba(255,138,60,.45),0 18px 46px -14px rgba(255,90,40,.95)}}',
+    '@keyframes mffsw{0%{left:-60%}45%,100%{left:130%}}',
+    '#mffx .tab{animation:mfftb .5s cubic-bezier(.2,.8,.2,1) backwards}#mffx .tab:nth-child(2){animation-delay:.04s}#mffx .tab:nth-child(3){animation-delay:.08s}#mffx .tab:nth-child(4){animation-delay:.12s}#mffx .tab:nth-child(5){animation-delay:.16s}#mffx .tab:nth-child(6){animation-delay:.2s}#mffx .tab:nth-child(7){animation-delay:.24s}#mffx .tab:nth-child(n+8){animation-delay:.28s}',
+    '@keyframes mfftb{from{opacity:0;transform:translateY(10px) scale(.92)}}',
+    '#mffx .tab:not(.on):hover{border-color:rgba(255,138,60,.5);color:#fff}',
+    '#mffx .panel.pop{animation:mffpn .45s cubic-bezier(.2,.8,.2,1)}@keyframes mffpn{from{opacity:.4;transform:translateY(8px)}}',
+    '#mffx .pl .cd{animation:mfffl .9s ease-out calc(var(--i,0) * 60ms + .35s)}',
+    '@keyframes mfffl{45%{filter:drop-shadow(0 6px 14px rgba(255,160,80,.65)) brightness(1.3)}}',
+    '@media (hover:hover){#mffx .pl:not(.miss):hover .cd{transform:translateY(-4px) scale(1.05);filter:drop-shadow(0 10px 14px rgba(255,138,60,.5))}}',
     '@media (min-width:700px){#mffx{padding-top:64px}}',
-    '@media (prefers-reduced-motion:reduce){#mffx .pl{animation:none;opacity:1}#mffx .pill.cdn i{animation:none}}'
+    '@media (prefers-reduced-motion:reduce){#mffx .pl{animation:none;opacity:1}#mffx .pill.cdn i{animation:none}#mffx h1,#mffx .logo,#mffx .logo::after,#mffx .tab,#mffx .panel.pop,#mffx .pl .cd{animation:none!important}#mffx .logo::after{display:none}}'
   ].join('');
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -256,7 +270,7 @@
     h += '<div class="pitch">';
     sq.players.forEach(function (p, i) {
       var xy = pos[i] || [50, 50];
-      h += '<button type="button" class="pl' + (m[i] ? ' miss' : '') + '" data-i="' + i + '" aria-pressed="' + (m[i] ? 'true' : 'false') + '" aria-label="' + esc(p[1] + ' ' + p[2] + ' ' + p[0]) + '" style="left:' + xy[0] + '%;top:' + xy[1] + '%;animation-delay:' + (i * 28) + 'ms">' + cardHTML(p) + '<span class="need">Need</span></button>';
+      h += '<button type="button" class="pl' + (m[i] ? ' miss' : '') + '" data-i="' + i + '" aria-pressed="' + (m[i] ? 'true' : 'false') + '" aria-label="' + esc(p[1] + ' ' + p[2] + ' ' + p[0]) + '" style="left:' + xy[0] + '%;top:' + xy[1] + '%;animation-delay:' + (i * 28) + 'ms;--i:' + i + '">' + cardHTML(p) + '<span class="need">Need</span></button>';
     });
     h += '</div><p class="tip"></p>' +
       '<div class="cta"><div class="needbar"><span><b></b>Bot Trades get you any card.</span><button type="button" class="clr">Clear</button></div>' +
@@ -270,7 +284,7 @@
     var seg = root.querySelector('.seg');
     seg.style.display = s.budget ? '' : 'none';
     [].forEach.call(seg.querySelectorAll('button'), function (b) { b.classList.toggle('on', b.dataset.m === mode); });
-    var p = root.querySelector('.panel'); p.innerHTML = panel();
+    var p = root.querySelector('.panel'); p.innerHTML = panel(); p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop');
     [].forEach.call(root.querySelectorAll('.tab'), function (t, i) { t.classList.toggle('on', i === cur); t.setAttribute('aria-selected', i === cur); });
     [].forEach.call(p.querySelectorAll('.pl'), function (b) {
       b.onclick = function () { var m = miss(), i = b.dataset.i; if (m[i]) delete m[i]; else m[i] = 1; b.classList.toggle('miss', !!m[i]); b.setAttribute('aria-pressed', m[i] ? 'true' : 'false'); ctaPaint(); };
@@ -288,6 +302,7 @@
   }
   function render() {
     var h = '<div class="in"><div class="eye"><span class="pill">Season <b>' + esc(data.season) + '</b></span>' + (seasonEnd() !== null ? '<span class="pill cdn"></span>' : '<span class="pill">Updated <b>' + esc(fmtDate(data.updated)) + '</b></span>') + (PREVIEW && !CFG.RELEASED ? '<span class="pill pv">Preview</span>' : '') + '</div>' +
+      '<span class="logo"><img src="' + CFG.BASE + 'fatal/fatal-logo.jpg" alt="FATAL" width="477" height="198" decoding="async"></span>' +
       '<h1>Fatal Best Teams Weekly</h1><p class="sub">The strongest Fatal My Club squad for every series, refreshed each season.</p>' +
       '<div class="tabs" role="tablist">' + data.series.map(function (s) { return '<button class="tab" role="tab" type="button"><b>' + esc(s.id) + '</b><i>Series</i></button>'; }).join('') + '</div>' +
       '<div class="seg" style="display:none"><button type="button" data-m="best">Best team</button><button type="button" data-m="budget">Budget team</button></div>' +

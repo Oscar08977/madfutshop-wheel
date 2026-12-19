@@ -1261,7 +1261,7 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
           prow('/mfminigames', 'games.png', 'rgba(109,93,252,.75)', 'Daily Mini-Games', '') +
           prow('/sbcsolutions', 'sbc.png', 'rgba(232,38,214,.7)', 'SBC Solutions', '') +
           prow('/evolutions', 'evo.png', 'rgba(34,197,94,.7)', 'MadFut Evolutions', '') +
-          prow('/fatal', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@1b77c02/menu/fatal.png', 'rgba(255,106,40,.75)', 'Fatal Teams', '') +
+          prow('/fatal', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@50c0422/fatal/fatal-icon.png', 'rgba(255,106,40,.75)', 'Fatal Teams', '') +
         '</div>' +
         '<div class="mfm-h">Help</div>' +
         '<div class="mfm-list">' +
@@ -1744,7 +1744,7 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
       card('/sbcsolutions', 'sbc.png', '#e826d6', '-1.6s', 'SBC Solutions', 'Every group solved') +
       card('#', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@197e2ca/menu/mf27.png', '#ffb800', '-3.2s', 'Spin the Wheel', 'Win prizes every day', '', 'wheel') +
       card('/evolutions', 'evo.png', '#22c55e', '-4.8s', 'Evolutions', 'Best picks for every evo') +
-      card('/fatal', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@1b77c02/menu/fatal.png', '#ff6a28', '-6.4s', 'Fatal Teams', 'Best team for every series') + '</div>';
+      card('/fatal', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@50c0422/fatal/fatal-icon.png', '#ff6a28', '-6.4s', 'Fatal Teams', 'Best team for every series') + '</div>';
     q.addEventListener('click', function (e) {
       var a = e.target.closest('a[data-act="wheel"]'); if (!a) return;
       e.preventDefault(); var w = document.getElementById('mfs-btn'); if (w) w.click();

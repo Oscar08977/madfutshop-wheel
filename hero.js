@@ -243,7 +243,7 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
       card('/sbcsolutions', 'sbc.png', '#e826d6', '-1.6s', 'SBC Solutions', 'Every group solved') +
       card('#', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@197e2ca/menu/mf27.png', '#ffb800', '-3.2s', 'Spin the Wheel', 'Win prizes every day', '', 'wheel') +
       card('/evolutions', 'evo.png', '#22c55e', '-4.8s', 'Evolutions', 'Best picks for every evo') +
-      card('/fatal', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@1b77c02/menu/fatal.png', '#ff6a28', '-6.4s', 'Fatal Teams', 'Best team for every series') + '</div>';
+      card('/fatal', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@50c0422/fatal/fatal-icon.png', '#ff6a28', '-6.4s', 'Fatal Teams', 'Best team for every series') + '</div>';
     q.addEventListener('click', function (e) {
       var a = e.target.closest('a[data-act="wheel"]'); if (!a) return;
       e.preventDefault(); var w = document.getElementById('mfs-btn'); if (w) w.click();
