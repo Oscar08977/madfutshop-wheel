@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 var CFG={
-  LAUNCH:'2026-12-20T00:00:00Z',          // goes public at this moment (UK midnight)
+  LAUNCH:'2026-12-20T10:00:00Z',          // goes public at this moment (10:00 UK)
   PREVIEW:'mfp-oscar-7q2k',               // ?preview=mfp-oscar-7q2k turns preview on, ?preview=off turns it off
   DATA:(document.currentScript&&document.currentScript.src||'').replace(/packs(\.min)?\.js.*$/,'cards.json'),
   PRODUCTS:{ '0.2':0, '0.35':0, '7':0 }    // Ecwid product id per shop price (filled in below)
@@ -18,7 +18,45 @@ var q=new URLSearchParams(location.search),pv=q.get('preview');
 if(pv===CFG.PREVIEW)LS('mfp_preview','1');
 if(pv==='off')LS('mfp_preview',null);
 var PREVIEW=LS('mfp_preview')==='1', LIVE=Date.now()>=Date.parse(CFG.LAUNCH);
-if(!LIVE&&!PREVIEW)return;
+if(!LIVE&&!PREVIEW){(function(){
+ var T=Date.parse(CFG.LAUNCH),B=CFG.DATA.replace(/cards\.json.*$/,''),n=0;
+ var css='#mfw{--g:#f5c542;--g2:#ca8a04;font:16px/1.5 Outfit,system-ui,sans-serif;color:#fff;max-width:1100px;margin:0 auto;padding:clamp(28px,6vw,64px) 18px 56px;text-align:center;position:relative;overflow:hidden}'+
+ '#mfw *{box-sizing:border-box}#mfw .k{display:inline-flex;align-items:center;gap:8px;background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.35);color:var(--g);border-radius:99px;padding:7px 14px;font:700 13px/1 Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase}'+
+ '#mfw .k i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 rgba(245,197,66,.7);animation:mfwP 1.6s infinite}@keyframes mfwP{70%{box-shadow:0 0 0 10px rgba(245,197,66,0)}100%{box-shadow:0 0 0 0 rgba(245,197,66,0)}}'+
+ '#mfw h1{font:800 clamp(40px,9vw,84px)/.95 "Barlow Condensed",Outfit,sans-serif;text-transform:uppercase;margin:18px 0 10px;letter-spacing:.01em;color:#fff!important}#mfw h1 span{color:var(--g)}'+
+ '#mfw .s{color:#c9c3ea;max-width:52ch;margin:0 auto 26px;font-size:clamp(15px,2.2vw,18px)}'+
+ '#mfw .fan{position:relative;height:clamp(170px,30vw,250px);margin:6px auto 26px;max-width:460px}'+
+ '#mfw .fan img{position:absolute;left:50%;top:50%;width:clamp(96px,17vw,140px);border-radius:12px;box-shadow:0 18px 40px -12px rgba(0,0,0,.8),0 0 30px -6px rgba(245,197,66,.45);animation:mfwF 5s ease-in-out infinite}'+
+ '#mfw .fan img:nth-child(1){transform:translate(-125%,-46%) rotate(-12deg);animation-delay:-1s}#mfw .fan img:nth-child(3){transform:translate(25%,-46%) rotate(12deg);animation-delay:-2.5s}#mfw .fan img:nth-child(2){transform:translate(-50%,-54%) scale(1.12);z-index:2}'+
+ '@keyframes mfwF{50%{margin-top:-8px}}'+
+ '#mfw .cd{display:flex;justify-content:center;gap:clamp(8px,2vw,16px);margin:0 auto 12px}'+
+ '#mfw .u{min-width:clamp(70px,17vw,110px);background:linear-gradient(180deg,#2a2350,#1a1534);border:1px solid #3a3363;border-radius:16px;padding:14px 6px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}'+
+ '#mfw .u b{display:block;font:800 clamp(38px,9vw,64px)/1 "Barlow Condensed",sans-serif;color:var(--g)!important;font-variant-numeric:tabular-nums}'+
+ '#mfw .u small{display:block;margin-top:6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9d97c4}'+
+ '#mfw .wh{color:#c9c3ea;font-size:15px;margin:0 0 28px}#mfw .wh b{color:#fff!important}'+
+ '#mfw .ft{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:960px;margin:0 auto 28px;text-align:left}'+
+ '#mfw .f{background:#1c1738;border:1px solid #2f2a4a;border-radius:14px;padding:14px 16px}#mfw .f b{display:block;color:#fff!important;font-size:15px}#mfw .f span{color:#a9a3cf;font-size:14px}'+
+ '#mfw .bt{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}'+
+ '#mfw .bt a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;font-weight:800;text-decoration:none!important;font-size:16px}'+
+ '#mfw .bt .p{background:linear-gradient(180deg,#f9d25a,#ca8a04);color:#1b1300!important;box-shadow:0 10px 28px -10px #ca8a04}#mfw .bt .g{border:1px solid #3a3363;color:#fff!important;background:#1c1738}'+
+ '@media (max-width:760px){#mfw .ft{grid-template-columns:1fr 1fr;gap:10px}#mfw .f{padding:12px 13px}#mfw .f b{font-size:14px}#mfw .f span{font-size:13px}#mfw .bt a{flex:1 1 100%}}'+
+ '@media (prefers-reduced-motion:reduce){#mfw *{animation:none!important}}';
+ function pad(x){return (x<10?'0':'')+x}
+ function draw(r){if(r.dataset.mfw)return;r.dataset.mfw='1';
+  if(!document.getElementById('mfw-css')){var st=document.createElement('style');st.id='mfw-css';st.textContent=css;document.head.appendChild(st);var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Outfit:wght@400;600;700;800&display=swap';document.head.appendChild(lk)}
+  var loc=new Date(T).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),uk=new Date(T).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
+  r.innerHTML='<div id="mfw"><span class="k"><i></i>Free packs · Opening soon</span><h1>MadFut 27 <span>Packs</span></h1>'+
+  '<p class="s">Open free packs as many times as you like and keep only the cards you want, every one 20% under the shop price.</p>'+
+  '<div class="fan" aria-hidden="true"><img src="'+B+'pack-silver.jpg" alt=""><img src="'+B+'pack-gold.jpg" alt=""><img src="'+B+'pack-85.jpg" alt=""></div>'+
+  '<div class="cd" role="timer" aria-live="off"><div class="u"><b data-u="h">--</b><small>Hours</small></div><div class="u"><b data-u="m">--</b><small>Mins</small></div><div class="u"><b data-u="s">--</b><small>Secs</small></div></div>'+
+  '<p class="wh">Opens <b>Sunday 20 December at '+uk+' UK</b>'+(loc!==uk?' ('+loc+' your time)':'')+'</p>'+
+  '<div class="ft"><div class="f"><b>Free, unlimited packs</b><span>Open as many as you like.</span></div><div class="f"><b>20% under shop price</b><span>Only pay for the cards you keep.</span></div><div class="f"><b>Store Exclusives</b><span>Free bot trades, discounts and more.</span></div><div class="f"><b>Weekly shout-out</b><span>Top the leaderboard, get shouted out to 150K+.</span></div></div>'+
+  '<div class="bt"><a class="p" href="https://discord.gg/sxtbRPu2Yx" target="_blank" rel="noopener">Get notified on Discord</a><a class="g" href="/">Shop while you wait</a></div></div>';
+  var el={h:r.querySelector('[data-u=h]'),m:r.querySelector('[data-u=m]'),s:r.querySelector('[data-u=s]')};
+  (function tk(){var d=T-Date.now();if(d<=0){location.reload();return}var x=Math.floor(d/1000);el.h.textContent=pad(Math.floor(x/3600));el.m.textContent=pad(Math.floor(x/60)%60);el.s.textContent=pad(x%60);setTimeout(tk,1000-(Date.now()%1000)+5)})();
+ }
+ (function f(){var r=document.getElementById('mfs-packs');if(r)return draw(r);if(++n<80)setTimeout(f,250)})();
+})();return}
 
 var TIERS=[
  {min:91,max:99,price:7,odds:.01,cls:'legend'},
