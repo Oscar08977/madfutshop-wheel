@@ -4,7 +4,7 @@
 'use strict';
 var CFG={
   LAUNCH:'2026-12-20T10:00:00Z',          // goes public at this moment (10:00 UK)
-  PREVIEW:'mfp-oscar-7q2k',               // ?preview=mfp-oscar-7q2k turns preview on, ?preview=off turns it off
+  PREVIEW:'mfp-oscar-r8x4',               // ?preview=mfp-oscar-r8x4 turns preview on, ?preview=off turns it off
   DATA:(document.currentScript&&document.currentScript.src||'').replace(/packs(\.min)?\.js.*$/,'cards.json'),
   PRODUCTS:{ '0.2':0, '0.35':0, '7':0 }    // Ecwid product id per shop price (filled in below)
 };
@@ -15,9 +15,9 @@ CFG.PRODUCTS={ '0.05':883647060, '0.075':883610726, '0.2':883585928, '0.35':8835
 
 var LS=function(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null};
 var q=new URLSearchParams(location.search),pv=q.get('preview');
-if(pv===CFG.PREVIEW)LS('mfp_preview','1');
-if(pv==='off')LS('mfp_preview',null);
-var PREVIEW=LS('mfp_preview')==='1', LIVE=Date.now()>=Date.parse(CFG.LAUNCH);
+if(pv===CFG.PREVIEW)LS('mfp_pv2','1');
+if(pv==='off')LS('mfp_pv2',null);LS('mfp_preview',null);
+var PREVIEW=LS('mfp_pv2')==='1', LIVE=Date.now()>=Date.parse(CFG.LAUNCH);
 if(!LIVE&&!PREVIEW){(function(){
  var T=Date.parse(CFG.LAUNCH),B=CFG.DATA.replace(/cards\.json.*$/,''),n=0;
  var css='#mfw{--g:#f5c542;--g2:#ca8a04;font:16px/1.5 Outfit,system-ui,sans-serif;color:#fff;max-width:1100px;margin:0 auto;padding:clamp(28px,6vw,64px) 18px 56px;text-align:center;position:relative;overflow:hidden}'+
@@ -44,7 +44,7 @@ if(!LIVE&&!PREVIEW){(function(){
  function pad(x){return (x<10?'0':'')+x}
  function draw(r){if(r.dataset.mfw)return;r.dataset.mfw='1';
   if(!document.getElementById('mfw-css')){var st=document.createElement('style');st.id='mfw-css';st.textContent=css;document.head.appendChild(st);var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Outfit:wght@400;600;700;800&display=swap';document.head.appendChild(lk)}
-  var loc=new Date(T).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),uk=new Date(T).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
+  var loc=new Date(T).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),uk=new Date(T).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
   r.innerHTML='<div id="mfw"><span class="k"><i></i>Free packs · Opening soon</span><h1>MadFut 27 <span>Packs</span></h1>'+
   '<p class="s">Open free packs as many times as you like and keep only the cards you want, every one 20% under the shop price.</p>'+
   '<div class="fan" aria-hidden="true"><img src="'+B+'pack-silver.jpg" alt=""><img src="'+B+'pack-gold.jpg" alt=""><img src="'+B+'pack-85.jpg" alt=""></div>'+
