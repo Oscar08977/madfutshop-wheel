@@ -231,7 +231,7 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
       return '<a class="mfm-row" href="' + href + '"' + (attrs || '') + '><span class="mfm-ic" style="--c:' + color + '">' + icon + '</span><span class="mfm-t"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + (tag || '') + I.chev + '</a>';
     };
     var prow = function (href, img, glow, title, sub, tag, attrs) {
-      return '<a class="mfm-row mfm-prow" href="' + href + '"' + (attrs || '') + ' style="--gl:' + glow + '"><span class="mfm-pic"><img alt="" src="' + PIC + img + '"></span><span class="mfm-t"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + (tag || '') + I.chev + '</a>';
+      return '<a class="mfm-row mfm-prow" href="' + href + '"' + (attrs || '') + ' style="--gl:' + glow + '"><span class="mfm-pic"><img alt="" src="' + (/^https?:/.test(img) ? img : PIC + img) + '"></span><span class="mfm-t"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + (tag || '') + I.chev + '</a>';
     };
     var st2 = function (txt, id) { return '<span class="mfm-st"' + (id ? ' id="' + id + '"' : '') + '><i></i>' + txt + '</span>'; };
     var html = '<div id="mfm-bg"></div><nav id="mfm" aria-label="Main menu" aria-hidden="true">' +
@@ -248,6 +248,7 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
           prow('/mfminigames', 'games.png', 'rgba(109,93,252,.75)', 'Daily Mini-Games', '') +
           prow('/sbcsolutions', 'sbc.png', 'rgba(232,38,214,.7)', 'SBC Solutions', '') +
           prow('/evolutions', 'evo.png', 'rgba(34,197,94,.7)', 'MadFut Evolutions', '') +
+          prow('/fatal', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@1b77c02/menu/fatal.png', 'rgba(255,106,40,.75)', 'Fatal Teams', '') +
         '</div>' +
         '<div class="mfm-h">Help</div>' +
         '<div class="mfm-list">' +

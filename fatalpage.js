@@ -8,7 +8,7 @@
   if (window.__mfFatal) return; window.__mfFatal = 1;
   var ME = (document.currentScript && document.currentScript.src) || '';
   var CFG = {
-    RELEASED: false,                       // flip to true to make the page public
+    RELEASED: true,                        // flip to true to make the page public
     PREVIEW: 'mff-oscar-4k9x',             // ?preview=mff-oscar-4k9x turns preview on, ?preview=off turns it off
     DATA: 'https://raw.githubusercontent.com/Oscar08977/madfutshop-wheel/main/fatal/teams.json',
     BASE: ME ? ME.replace(/fatalpage(\.min)?\.js.*$/, '') : 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@main/',

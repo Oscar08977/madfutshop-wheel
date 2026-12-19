@@ -193,8 +193,8 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
     quick(t);
   }
 
-  /* four glowing shortcuts under the strip: Daily Codes, SBC Solutions, Spin the Wheel, Evolutions
-     (4 across on laptops and phones, 2 x 2 on tablets) */
+  /* five glowing shortcuts under the strip: Daily Codes, SBC Solutions, Spin the Wheel, Evolutions, Fatal Teams
+     (5 across on laptops and phones, 2 x 2 + one wide on tablets) */
   var QPIC = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@7ff3632/menu/';
   window.__mfQuick = function (t) { return quick(t); };
   function quick(t) {
@@ -206,7 +206,7 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
         '#mfh-ql{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:30px 20px 10px;background:#000;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax);font-family:"Clash Display",Poppins,system-ui,sans-serif;transition:opacity .35s,transform .35s}' +
         'html.mfm-open #mfh-ql,html.mfq-hide #mfh-ql,body:has(.ins-tile--open-menu) #mfh-ql{opacity:0;transform:translateY(12px);pointer-events:none}' +
         '#mfh-ql a{--c:#fff;position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(160deg,#1d1742,#100c27);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 0 24px -8px var(--c),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;transition:transform .25s,box-shadow .25s;opacity:0;animation:mfqlIn .6s cubic-bezier(.2,.8,.2,1) forwards}' +
-        '#mfh-ql a:nth-child(2){animation-delay:.1s}#mfh-ql a:nth-child(3){animation-delay:.2s}#mfh-ql a:nth-child(4){animation-delay:.3s}' +
+        '#mfh-ql a:nth-child(2){animation-delay:.1s}#mfh-ql a:nth-child(3){animation-delay:.2s}#mfh-ql a:nth-child(4){animation-delay:.3s}#mfh-ql a:nth-child(5){animation-delay:.4s}' +
         '#mfh-ql a:hover{transform:translateY(-3px);box-shadow:0 0 34px -6px var(--c),inset 0 1px 0 rgba(255,255,255,.1)}' +
         '#mfh-ql a::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 0% 50%,color-mix(in srgb,var(--c) 28%,transparent),transparent 60%);pointer-events:none}' +
         '#mfh-ql a::after{content:"";position:absolute;top:-30%;left:-60%;width:40%;height:160%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:mfqlShine 5s ease-in-out infinite;animation-delay:var(--d,0s);pointer-events:none}' +
@@ -225,8 +225,9 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
         '#mfh-ql a:hover{transform:none;box-shadow:inset 0 -2px 0 var(--c)}' +
         '#mfh-ql a::before{background:radial-gradient(60% 55% at 50% 32%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%)}' +
         '#mfh-ql .ic{flex:0 0 auto;width:38px;height:38px}#mfh-ql b{font-size:12.5px;font-weight:600;white-space:nowrap}#mfh-ql small{display:none}}' +
-        '#mfh-ql .in{grid-template-columns:repeat(4,minmax(0,1fr))}#mfh-ql a{min-width:0}' +
-        '@media (min-width:641px) and (max-width:1023px){#mfh-ql .in{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
+        '#mfh-ql .in{grid-template-columns:repeat(5,minmax(0,1fr))}#mfh-ql a{min-width:0}' +
+        '@media (min-width:641px) and (max-width:1023px){#mfh-ql .in{grid-template-columns:repeat(2,minmax(0,1fr))}#mfh-ql a:nth-child(5){grid-column:1/-1}}' +
+        '@media (min-width:1024px){#mfh-ql{max-width:1180px}#mfh-ql a{padding:14px 12px;gap:10px}#mfh-ql .ic{flex-basis:44px;height:44px}#mfh-ql b{font-size:16px}}' +
         '@media (max-width:640px){#mfh-ql a{justify-content:flex-start;padding:14px 2px 12px}#mfh-ql b{font-size:11.5px;letter-spacing:0;line-height:1.15;white-space:normal;text-wrap:balance}}' +
         '@media (max-width:360px){#mfh-ql .ic{width:34px;height:34px}#mfh-ql b{font-size:11px}}' +
         '@media (prefers-reduced-motion:reduce){#mfh-ql a,#mfh-ql a::after,#mfh-ql .ic img{animation:none!important;opacity:1}}';
@@ -241,7 +242,8 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
       card('/MadFutCodes', 'codes-gift.png', '#22d3ee', '0s', 'Daily Codes', 'Fresh free codes every day') +
       card('/sbcsolutions', 'sbc.png', '#e826d6', '-1.6s', 'SBC Solutions', 'Every group solved') +
       card('#', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@197e2ca/menu/mf27.png', '#ffb800', '-3.2s', 'Spin the Wheel', 'Win prizes every day', '', 'wheel') +
-      card('/evolutions', 'evo.png', '#22c55e', '-4.8s', 'Evolutions', 'Best picks for every evo') + '</div>';
+      card('/evolutions', 'evo.png', '#22c55e', '-4.8s', 'Evolutions', 'Best picks for every evo') +
+      card('/fatal', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@1b77c02/menu/fatal.png', '#ff6a28', '-6.4s', 'Fatal Teams', 'Best team for every series') + '</div>';
     q.addEventListener('click', function (e) {
       var a = e.target.closest('a[data-act="wheel"]'); if (!a) return;
       e.preventDefault(); var w = document.getElementById('mfs-btn'); if (w) w.click();
