@@ -40,7 +40,7 @@ var CARD_PIDS = [883647060, 883610726, 883585928, 883593665, 883587678, 88361856
 // Pack milestone rewards: packs opened -> [reward, code prefix]. Must match RWD in packs.js.
 var RW = { 50: ['x5 Bot Trades', 'BT5'], 100: ['x20 91+ Packs', 'P91X20'], 250: ['x25 Bot Trades', 'BT25'], 500: ['x200 91+ Packs', 'P91X200'], 1000: ['x50 Bot Trades', 'BT50'] };
 var RW_MIN = 10;   // minimum order (£) for a reward code
-var DEAL_EVERY = 5, DEAL_DAY = 6, DEAL_MIN = 15, DEAL_HOUR_ALL = 1500;
+var DEAL_EVERY = 5, DEAL_DAY = 6, DEAL_MIN = 15, DEAL_HOUR_ALL = 150;   // site-wide pack deals per hour (anti-farming)
 
 // ---------------------------------------------------------------- web endpoints
 function doGet(e) {
