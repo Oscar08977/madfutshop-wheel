@@ -1887,7 +1887,7 @@ function openList(kind){
  function draw(d){var L=(top?d.top:d.best)||[];if(!L.length){g.innerHTML='<p class="empty">Nothing yet. Open a pack to start the list.</p>';return}
   var need=L.some(function(x){var sl=String(x[2]).toLowerCase();return sl==='silver'||sl==='bronze'});
   if(need&&!SB&&!draw.ld){draw.ld=1;fetch(CFG.DATA.replace(/cards\.json$/,'sb.json')).then(function(r){return r.json()}).then(function(j){SB=j;draw(d)}).catch(function(){})}
-  g.innerHTML=L.map(function(x,i){var c=findCard(x[0],x[1],x[2]);var w=innerWidth<=560?96:118;
+  g.innerHTML=L.map(function(x,i){var c=findCard(x[0],x[1],x[2]);var w=innerWidth<=560?96:118,ar=c&&!c.shop?((c.set||SETS[0]).ar||.82):.82;w=Math.round(w*ar/.867);
    return '<div class="li'+(i<3?' li'+(i+1):'')+'"><span class="lr">#'+(i+1)+'</span>'+(c?cardHTML(c,w):'<div class="lph" style="width:'+w+'px"><b>'+x[1]+'</b><span>'+esc(x[0])+'</span></div>')+'<b class="ln">'+esc(lastName(x[0]))+' '+x[1]+'</b><small>'+esc(x[2]||'Gold')+'</small><span class="lc">'+(top?'Packed '+x[3]+(x[3]===1?' time':' times'):(x[4]?agoStr(x[4]):'')+(x[3]>1?' · x'+x[3]:''))+'</span></div>'}).join('')}
  statGet((LIVE?'':'test=1&')+'list=1&_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(draw).catch(function(){g.innerHTML='<p class="empty">Couldn\'t load the list. Try again in a moment.</p>'})}
 var smLast=null,smY=0;
