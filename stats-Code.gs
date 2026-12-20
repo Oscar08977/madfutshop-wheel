@@ -40,7 +40,7 @@ var CARD_PIDS = [883647060, 883610726, 883585928, 883593665, 883587678, 88361856
 // Pack milestone rewards: packs opened -> [reward, code prefix]. Must match RWD in packs.js.
 var RW = { 50: ['x5 Bot Trades', 'BT5'], 100: ['x20 91+ Packs', 'P91X20'], 250: ['x25 Bot Trades', 'BT25'], 500: ['x200 91+ Packs', 'P91X200'], 1000: ['x50 Bot Trades', 'BT50'] };
 var RW_MIN = 10;   // minimum order (£) for a reward code
-var DEAL_EVERY = 5, DEAL_DAY = 6, DEAL_MIN = 15, DEAL_HOUR_ALL = 150;   // site-wide pack deals per hour (anti-farming)
+var DEAL_EVERY = 5, DEAL_DAY = 6, DEAL_MIN = 15, DEAL_HOUR_ALL = 500;   // site-wide pack deals per hour (anti-farming)
 
 // ---------------------------------------------------------------- web endpoints
 function doGet(e) {
@@ -77,7 +77,7 @@ function doPost(e) {
 // ---------------------------------------------------------------- queue
 /** Normalise a batch (or a single event from an older page) into {p, n, e:[...]}. Never trusts Exclusives sent by the page. */
 function batch_(d) {
-  var pid = cleanPid_(d.p || d.pid), name = String(d.n || d.name || '').slice(0, 24), ev = [];
+  var pid = cleanPid_(d.p || d.pid), name = String(d.n || d.name || '').slice(0, 32), ev = [];
   var list = d.t === 'b' ? (d.e || []) : [d];
   list.slice(0, 40).forEach(function (x) {
     if (!x) return;
@@ -677,7 +677,7 @@ function setupV7() {
 // ---------------------------------------------------------------- names
 var BAD_SUB = ['fuck', 'fuk', 'shit', 'cunt', 'bitch', 'nigg', 'niga', 'faggot', 'retard', 'whore', 'slut', 'pussy', 'penis', 'vagina', 'porn', 'hitler', 'wank', 'twat', 'bastard', 'bollock', 'tranny', 'motherf', 'asshole', 'dildo', 'jizz', 'pedo', 'paedo', 'molest', 'rapist', 'nazi', 'kkk', 'cock', 'dick'];
 var BAD_TOK = ['ass', 'fag', 'cum', 'anal', 'sex', 'rape', 'paki', 'chink', 'spic', 'kike', 'nonce', 'tit', 'tits', 'coon', 'gay', 'homo'];
-var IMP = ['madfutshop', 'madfutstore', 'madfutofficial', 'officialmadfut', 'madfutteam', 'madfutsupport', 'futcentral', 'fc27central', 'futtheory', 'admin', 'moderator', 'official', 'staff', 'support', 'claude', 'anthropic', 'ecwid', 'owner'];
+var IMP = ['madfutshop', 'madfutstore', 'madfutofficial', 'officialmadfut', 'madfutteam', 'madfutsupport', 'futcentral', 'fc27central', 'futtheory', 'admin', 'moderator', 'claude', 'anthropic', 'ecwid'];
 function nameOk_(n) {
   n = cleanName_(n); if (!n) return false;
   var low = n.toLowerCase(), lt = low.replace(/[0@]/g, 'o').replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/[5$]/g, 's').replace(/7/g, 't').replace(/8/g, 'b');
@@ -688,7 +688,7 @@ function nameOk_(n) {
   if (toks.some(function (t) { return BAD_TOK.indexOf(t) >= 0 || t === 'mod' || t === 'mods'; })) return false;
   return true;
 }
-function cleanName_(n) { n = String(n || '').replace(/[^A-Za-z0-9 _.@\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20); return n.replace(/@/g, '').length >= 2 ? n : ''; }
+function cleanName_(n) { n = String(n || '').replace(/[^A-Za-z0-9 _.@\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 31); return n.replace(/@/g, '').length >= 2 ? n : ''; }
 function cleanPid_(p) { return String(p || '').replace(/[^a-z0-9]/gi, '').slice(0, 24); }
 
 /** Run once from the editor: wipes ALL pack stats (live + test) and the Store Exclusive counts, so everything starts from 0.
