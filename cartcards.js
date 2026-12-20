@@ -1,4 +1,4 @@
-/* MadFutShop cart cards v4.4: shows the real card (same design as the pack opener) instead of the plain
+/* MadFutShop cart cards v4.5: shows the real card (same design as the pack opener) instead of the plain
    "Pack Pull Card" picture in the basket and checkout. Reads the "Player" option on each item.
    Each card is drawn inside its own shadow root, so the store's styles can't bend it. Separate from mf.js. */
 (function(){
@@ -57,8 +57,7 @@ var PK_IMG=BASE+'pack-rainbow.jpg';
 function pkCss(){if(document.getElementById('mfpk-css'))return;var s=document.createElement('style');s.id='mfpk-css';s.textContent=
 '.mfpk-new{flex:none;display:inline-block;font:800 10.5px/1 system-ui,sans-serif;letter-spacing:.1em;padding:5px 8px;border-radius:99px;color:#fff;background:#ff2d87;box-shadow:0 0 0 0 rgba(255,45,135,.7);animation:mfpkNew 1.8s ease-in-out infinite}'+
 '@keyframes mfpkNew{0%,100%{transform:scale(1);box-shadow:0 0 6px 0 rgba(255,45,135,.55)}50%{transform:scale(1.08);box-shadow:0 0 16px 3px rgba(255,45,135,.75)}}'+
-'#mfpk-m{display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:10px 12px;border-radius:16px;text-decoration:none!important;color:#fff!important;background:linear-gradient(160deg,#1d1742,#100c27);border:1px solid rgba(255,45,135,.45);box-shadow:0 0 22px -8px #ff2d87}'+
-'#mfpk-m img{width:30px;height:43px;object-fit:cover;border-radius:4px;flex:none}#mfpk-m .t{flex:1;min-width:0}#mfpk-m b{display:block;font-weight:800;font-size:15px;line-height:1.2}#mfpk-m small{display:block;font-size:12px;opacity:.7;margin-top:2px}'+
+'#mfpk-m .mfm-pic img{object-fit:cover;border-radius:4px}#mfpk-m .mfpk-new{margin-left:auto;margin-right:6px}'+
 '#mfh-ql #mfpk-h{--c:#ff2d87;display:flex!important;flex-direction:row!important;align-items:center;gap:14px;margin-top:14px;padding:12px 16px!important;text-align:left!important;border-radius:20px;text-decoration:none!important;color:#fff!important;background:linear-gradient(160deg,#1d1742,#100c27)!important;border:1px solid color-mix(in srgb,#ff2d87 45%,transparent)!important;box-shadow:0 0 24px -8px #ff2d87,inset 0 1px 0 rgba(255,255,255,.08)!important;overflow:hidden;position:relative;transform-origin:top;animation:mfpkOpen .6s cubic-bezier(.2,1,.3,1) .35s both}'+
 '#mfh-ql #mfpk-h::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 120% at 8% 50%,rgba(255,45,135,.28),transparent 70%);pointer-events:none}'+
 '#mfh-ql #mfpk-h img{position:relative;width:34px;height:49px;object-fit:cover;border-radius:5px;flex:none;filter:drop-shadow(0 0 8px rgba(255,45,135,.6))}'+
@@ -71,8 +70,10 @@ function pkCss(){if(document.getElementById('mfpk-css'))return;var s=document.cr
 '@media(prefers-reduced-motion:reduce){.mfpk-new,#mfh-ql #mfpk-h{animation:none!important}}';document.head.appendChild(s)}
 function pkPromo(){
  var sc=document.querySelector('#mfm .mfm-scroll');
- if(sc&&!document.getElementById('mfpk-m')){pkCss();var a=document.createElement('a');a.id='mfpk-m';a.href='/packs';a.innerHTML='<img src="'+PK_IMG+'" alt="" aria-hidden="true"><span class="t"><b>Pack Opener</b><small>Open free packs, keep the cards you want</small></span><span class="mfpk-new">NEW</span>';
-  var f=sc.querySelector('.mfm-search');if(f)f.insertAdjacentElement('afterend',a);else sc.insertBefore(a,sc.firstChild)}
+ if(sc&&!document.getElementById('mfpk-m')){var hd=[].filter.call(sc.querySelectorAll('.mfm-h'),function(h){return /free stuff/i.test(h.textContent)})[0],lst=hd&&hd.nextElementSibling;
+  if(lst&&lst.classList.contains('mfm-list')){pkCss();var a=document.createElement('a');a.id='mfpk-m';a.className='mfm-row mfm-prow';a.href='/packs';a.style.setProperty('--gl','rgba(255,45,135,.7)');
+   a.innerHTML='<span class="mfm-pic"><img src="'+PK_IMG+'" alt="" aria-hidden="true"></span><span class="mfm-t"><b>Pack Opener</b></span><span class="mfpk-new">NEW</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+   lst.insertBefore(a,lst.firstChild)}}
  var ql=document.getElementById('mfh-ql'),inn=ql&&ql.querySelector('.in');
  if(inn&&!document.getElementById('mfpk-h')&&!/\/packs/.test(location.pathname)){pkCss();var h=document.createElement('a');h.id='mfpk-h';h.href='/packs';h.innerHTML='<img src="'+PK_IMG+'" alt="" aria-hidden="true"><span class="t"><span class="r"><b>Pack Opener</b><span class="mfpk-new">NEW</span></span><small>Open free packs \u00b7 keep the cards you pull at 20% off</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
   inn.insertAdjacentElement('afterend',h);ql.classList.add('mfpk-j')}
