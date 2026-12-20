@@ -959,6 +959,8 @@ button.mfp-cpb::after{content:"";position:absolute;inset:0;border-radius:inherit
 #mfp-odds td+td,#mfp-odds th+th{text-align:right}\
 html.mfp-open #mfs-btn,html.mfp-open #mfq,html.mfp-open #mfs-pop,html.mfp-page #mfs-btn,html.mfp-page:not(.mfq-is-open) #mfq,html.mfp-page #mfs-pop{display:none!important}\
 #mfp-stage .beams,#mfp-stage .floor{z-index:0}\
+#mfp-deal .dcode.ok{border-color:#3dffa8!important;box-shadow:0 0 18px rgba(61,255,168,.35)}\
+#mfp-deal .dcode.ok em{color:#3dffa8!important}\
 #mfp-stage .floor{-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 97%);mask-image:linear-gradient(180deg,#000 35%,transparent 97%)}\
 #mfp-stage{background-color:#05040d}\
 #mfp-stage::before{content:"";position:absolute;inset:-220px 0;background:#000;opacity:0;transition:opacity .6s;pointer-events:none;z-index:1}\
@@ -1081,7 +1083,7 @@ var cdnDown=0;function statGet(qs,o){var direct=function(){return fetch(CFG.STAT
 var statBusy=0;function loadStats(){if(!CFG.STATS||document.visibilityState==='hidden')return;if(statBusy&&Date.now()-statBusy<12000)return;statBusy=Date.now();var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort()},10000);statGet((LIVE?'':'test=1&')+'_='+Date.now(),{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){return r.json()}).then(function(d){clearTimeout(to);statBusy=0;if(d&&typeof d.packs==='number'){STATS=d;statAt=Date.now();renderStats(true);updAgo()}}).catch(function(){clearTimeout(to);statBusy=0})}
 function bumpStats(cards){if(!STATS)STATS={packs:0,cards:0,value:0,walkouts:0,untradeables:0,promos:0,added:0};STATS.packs++;cards.forEach(function(c){if(c.shop){STATS.ex=STATS.ex||{};STATS.ex[c.shop.id]=(+STATS.ex[c.shop.id]||0)+1}});cards.forEach(function(c){if(!c.p)return;STATS.cards++;STATS.value+=priceOf(c);if(c.p[1]>=91)STATS.walkouts++;if(c.sp)STATS.untradeables++;if(c.promo)STATS.promos++});renderStats(false)}
 function cnt(el,to,money){if(!el)return;var from=+(el.dataset.v||0);el.dataset.v=to;if(from===to){el.textContent=money?'£'+Math.round(to).toLocaleString():to.toLocaleString();return}var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1200),v=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=money?'£'+Math.round(v).toLocaleString():Math.round(v).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)}
-var VER='4.39',statAt=0;
+var VER='4.40',statAt=0;
 function osIcon(k){var fr=function(f,c){return '<i class="fr'+(c?' '+c:'')+'" style="background-image:url('+BASE+f+')"></i>'};
  if(k==='packs')return '<div class="os-i os-pk">'+PACKS.filter(function(pk){return pk.img}).map(function(pk,i){return '<span'+(i===2?' class="on"':'')+' style="background-image:url('+BASE+pk.img+')"></span>'}).join('')+'</div>';
  if(k==='cards')return '<div class="os-i os-fan">'+fr('card-goldr.webp')+fr('card-goldr.webp')+fr('card-goldr.webp')+'</div>';
@@ -1677,7 +1679,7 @@ function dealShow(){if(!DEAL||!dealLeft())return dealGone();var d=DEAL,m=$('mfp-
  var its=d.items.map(function(x){return '<div class="di">'+(x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy" onerror="this.remove()">':'<i class="dimg"></i>')+'<div><b>'+esc(x.n)+'</b><span><s>'+money(x.p)+'</s> '+money(x.np)+'</span></div></div>'}).join(d.pair?'<i class="dplus">+</i>':'');
  m.innerHTML='<div class="dbg"></div><div class="dw"><button class="dx" aria-label="Close">\u2715</button><div class="dtop"><span class="dtag">\ud83d\udd25 Pack deal</span><span class="dtime">Ends in <b class="mfp-dt">'+dealFmt(dealLeft())+'</b></span></div>'+head+'<div class="dits">'+its+'</div><button class="dcode" aria-label="Copy code '+esc(d.code)+'"><span>Your code</span><b>'+esc(d.code)+'</b><em>Copy</em></button><button class="open dgo">'+(d.pair?'Add both to basket':'Add to basket')+' & copy code</button><button class="ghost dno">Maybe later</button><p class="dfine">One use only \u00b7 paste the code at checkout \u00b7 '+(d.pair?'both products must be in your basket':'only for this product')+'</p></div>';
  m.classList.add('on');dealChip();
- var cp=function(){try{navigator.clipboard.writeText(d.code)}catch(e){}};
+ var cp=function(){var ok=0;try{navigator.clipboard.writeText(d.code);ok=1}catch(e){}if(!ok){try{var ta=document.createElement('textarea');ta.value=d.code;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,99);document.execCommand('copy');ta.remove()}catch(e){}}var bt=m.querySelector('.dcode'),em=bt&&bt.querySelector('em');if(em){em.textContent='Copied \u2713';bt.classList.add('ok');clearTimeout(cp.t);cp.t=setTimeout(function(){em.textContent='Copy';bt.classList.remove('ok')},2200)}};
  var hide=function(){m.classList.remove('on');dealChip()};
  m.querySelector('.dbg').onclick=hide;m.querySelector('.dx').onclick=hide;m.querySelector('.dno').onclick=hide;
  m.querySelector('.dcode').onclick=function(){cp();toast('Code copied. Paste it at checkout.')};
