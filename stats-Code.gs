@@ -678,6 +678,28 @@ function nameOk_(n) {
 function cleanName_(n) { n = String(n || '').replace(/[^A-Za-z0-9 _.@\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20); return n.replace(/@/g, '').length >= 2 ? n : ''; }
 function cleanPid_(p) { return String(p || '').replace(/[^a-z0-9]/gi, '').slice(0, 24); }
 
+/** Run once from the editor: wipes ALL pack stats (live + test) and the Store Exclusive counts, so everything starts from 0.
+ *  Keeps Orders, Rewards and settings (token, signing key). Added 20 Dec 2026 before launch. */
+function resetAllStats() {
+  var lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try {
+    ['', 't_'].forEach(function (pf) {
+      C.put(pf + 'qf', String(+C.get(pf + 'qi') || 0), TTL);      // drop anything still queued
+      var ks = [pf + 's_tot', pf + 's_list', pf + 's_lb', pf + 'pulls', pf + 'fl'];
+      for (var i = 0; i < PSH; i++) ks.push(pf + 'me' + i);
+      for (var j = 0; j < ks.length; j += 100) C.removeAll(ks.slice(j, j + 100));
+      P.deleteProperty(pf + 'exc');
+    });
+    var all = P.getProperties();
+    Object.keys(all).forEach(function (k) { if (k.indexOf('R|') === 0) P.deleteProperty(k); });   // open Exclusive reservations
+    ['State', 'Players', 'Players (test)', 'Cards', 'Cards (test)', 'Log', 'Pulls', 'Pulls (test)', 'Exclusives', 'Daily', 'Top Players', 'Totals'].forEach(function (n) {
+      var s = SH.getSheetByName(n); if (s && s.getLastRow() > 1) s.getRange(2, 1, s.getLastRow() - 1, Math.max(1, s.getLastColumn())).clearContent();
+    });
+  } finally { lock.releaseLock(); }
+  flush_('', true); flush_('t_', true);
+  return 'reset done: ' + (snap_('', 'tot') || '');
+}
+
 // ---------------------------------------------------------------- sheet helpers
 function state_() {
   var s = tab_('State', ['Key', 'Value (JSON)']), v = rows_(s, 2), o = {};
