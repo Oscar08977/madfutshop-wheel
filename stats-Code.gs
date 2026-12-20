@@ -834,3 +834,6 @@ function migrateV6() {
   exTab_();
   return 'ok';
 }
+
+/** Run from the editor to rebuild the pack-deal product list now (normally hourly). */
+function refreshDeals() { return refreshBest_(); }
