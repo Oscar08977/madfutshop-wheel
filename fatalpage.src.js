@@ -94,11 +94,11 @@
     '#mffx .ft{margin:18px auto 0;text-align:center;font:500 12px/1.5 "Clash Display",sans-serif;color:rgba(255,255,255,.45)}#mffx .ft a{color:rgba(255,255,255,.7);-webkit-text-fill-color:rgba(255,255,255,.7);text-decoration:underline;text-underline-offset:2px}',
     '#mffx .soon{margin:10px auto 0;max-width:420px;padding:34px 22px;border-radius:24px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(165deg,rgba(40,31,96,.55),rgba(17,13,44,.8));text-align:center}#mffx .soon p{margin:10px 0 18px;font:500 14.5px/1.5 "Clash Display",sans-serif;color:var(--mut)}#mffx .soon .buy{width:auto;padding:0 22px;display:inline-flex}',
     '@keyframes mffsh{to{background-position:-200% 0}}',
-    '#mffx .logo{position:relative;display:block;width:min(300px,78%);margin:2px auto 16px;border-radius:16px;overflow:hidden;aspect-ratio:477/198;background:#1e3b4f;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 40px -18px rgba(255,90,40,.75);animation:mfflg .8s cubic-bezier(.2,.8,.2,1) both,mffgw 3.4s ease-in-out .8s infinite}',
-    '#mffx .logo img{display:block;width:100%;height:100%;object-fit:cover}',
-    '#mffx .logo::after{content:"";position:absolute;top:-20%;left:-60%;width:38%;height:140%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:mffsw 4.8s ease-in-out 1.1s infinite;pointer-events:none}',
+    '#mffx .logo{position:relative;display:block;width:min(300px,78%);margin:2px auto 16px;aspect-ratio:422/146;background:none;filter:drop-shadow(0 10px 26px rgba(255,90,40,.45));animation:mfflg .8s cubic-bezier(.2,.8,.2,1) both,mffgw 3.4s ease-in-out .8s infinite}',
+    '#mffx .logo img{display:block;width:100%;height:100%;object-fit:contain}',
+    '#mffx .logo::after{display:none;content:"";position:absolute;top:-20%;left:-60%;width:38%;height:140%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:mffsw 4.8s ease-in-out 1.1s infinite;pointer-events:none}',
     '@keyframes mfflg{from{opacity:0;transform:translateY(-8px) scale(.9);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}',
-    '@keyframes mffgw{50%{box-shadow:0 0 0 1px rgba(255,138,60,.45),0 18px 46px -14px rgba(255,90,40,.95)}}',
+    '@keyframes mffgw{50%{filter:drop-shadow(0 10px 30px rgba(255,90,40,.8))}}',
     '@keyframes mffsw{0%{left:-60%}45%,100%{left:130%}}',
     '#mffx .tab{animation:mfftb .5s cubic-bezier(.2,.8,.2,1) backwards}#mffx .tab:nth-child(2){animation-delay:.04s}#mffx .tab:nth-child(3){animation-delay:.08s}#mffx .tab:nth-child(4){animation-delay:.12s}#mffx .tab:nth-child(5){animation-delay:.16s}#mffx .tab:nth-child(6){animation-delay:.2s}#mffx .tab:nth-child(7){animation-delay:.24s}#mffx .tab:nth-child(n+8){animation-delay:.28s}',
     '@keyframes mfftb{from{opacity:0;transform:translateY(10px) scale(.92)}}',
@@ -302,7 +302,7 @@
   }
   function render() {
     var h = '<div class="in"><div class="eye"><span class="pill">Season <b>' + esc(data.season) + '</b></span>' + (seasonEnd() !== null ? '<span class="pill cdn"></span>' : '<span class="pill">Updated <b>' + esc(fmtDate(data.updated)) + '</b></span>') + (PREVIEW && !CFG.RELEASED ? '<span class="pill pv">Preview</span>' : '') + '</div>' +
-      '<span class="logo"><img src="' + CFG.BASE + 'fatal/fatal-logo.jpg" alt="FATAL" width="477" height="198" decoding="async"></span>' +
+      '<span class="logo"><img src="' + CFG.BASE + 'fatal/fatal-logo-cut.png" alt="FATAL" width="422" height="146" decoding="async"></span>' +
       '<h1>Fatal Best Teams Weekly</h1><p class="sub">The strongest Fatal My Club squad for every series, refreshed each season.</p>' +
       '<div class="tabs" role="tablist">' + data.series.map(function (s) { return '<button class="tab" role="tab" type="button"><b>' + esc(s.id) + '</b><i>Series</i></button>'; }).join('') + '</div>' +
       '<div class="seg" style="display:none"><button type="button" data-m="best">Best team</button><button type="button" data-m="budget">Budget team</button></div>' +

@@ -248,7 +248,7 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
           prow('/mfminigames', 'games.png', 'rgba(109,93,252,.75)', 'Daily Mini-Games', '') +
           prow('/sbcsolutions', 'sbc.png', 'rgba(232,38,214,.7)', 'SBC Solutions', '') +
           prow('/evolutions', 'evo.png', 'rgba(34,197,94,.7)', 'MadFut Evolutions', '') +
-          prow('/fatal', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@50c0422/fatal/fatal-icon.png', 'rgba(255,106,40,.75)', 'Fatal Teams', '') +
+          prow('/fatal', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@193a15ce342ffb359af74be8a81a3c97ad4144cb/fatal/fatal-icon-cut.png', 'rgba(255,106,40,.75)', 'Fatal Teams', '') +
         '</div>' +
         '<div class="mfm-h">Help</div>' +
         '<div class="mfm-list">' +
