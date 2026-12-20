@@ -1,4 +1,4 @@
-/* MadFutShop cart cards v4.3: shows the real card (same design as the pack opener) instead of the plain
+/* MadFutShop cart cards v4.4: shows the real card (same design as the pack opener) instead of the plain
    "Pack Pull Card" picture in the basket and checkout. Reads the "Player" option on each item.
    Each card is drawn inside its own shadow root, so the store's styles can't bend it. Separate from mf.js. */
 (function(){
@@ -55,26 +55,27 @@ function product(){var m=location.pathname.match(/-p(\d+)\/?$/),on=!!(m&&PULL[m[
 // Pack Opener promo (20 Dec 2026): "NEW" row at the top of the menu and a full-width banner under the home quick links.
 var PK_IMG=BASE+'pack-rainbow.jpg';
 function pkCss(){if(document.getElementById('mfpk-css'))return;var s=document.createElement('style');s.id='mfpk-css';s.textContent=
-'#mfpk-m{display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:10px 12px;border-radius:16px;text-decoration:none!important;color:#fff!important;position:relative;overflow:hidden;background:linear-gradient(120deg,rgba(255,79,216,.22),rgba(124,58,237,.28) 55%,rgba(34,228,255,.18));border:1px solid rgba(255,140,230,.45);box-shadow:0 0 22px rgba(255,79,216,.25)}'+
-'#mfpk-m img{width:34px;height:48px;object-fit:cover;border-radius:5px;box-shadow:0 4px 12px rgba(0,0,0,.45);flex:none}'+
-'#mfpk-m b{display:block;font-weight:800;font-size:15px;line-height:1.2}#mfpk-m small{display:block;font-size:12px;opacity:.75;margin-top:2px}#mfpk-m span.t{flex:1;min-width:0}'+
-'.mfpk-new{flex:none;font:800 10.5px/1 system-ui,sans-serif;letter-spacing:.08em;padding:6px 8px;border-radius:99px;color:#1a0b2e;background:linear-gradient(90deg,#ffd76a,#ff7ae6)}'+
-'#mfpk-h{display:flex!important;align-items:center;gap:16px;box-sizing:border-box!important;width:auto!important;max-width:1360px;margin:14px 20px 6px!important;padding:14px 18px;border-radius:20px;text-decoration:none!important;color:#fff!important;position:relative;overflow:hidden;'+
-'background:radial-gradient(120% 140% at 0% 50%,rgba(255,79,216,.35),transparent 60%),radial-gradient(120% 140% at 100% 50%,rgba(34,228,255,.22),transparent 60%),#160d33;border:1px solid rgba(255,140,230,.5);box-shadow:0 0 30px rgba(255,79,216,.22),inset 0 0 0 1px rgba(255,255,255,.04)}'+
-'#mfpk-h::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);transform:translateX(-100%);animation:mfpkSh 3.6s ease-in-out infinite;pointer-events:none}'+
-'@keyframes mfpkSh{60%,100%{transform:translateX(100%)}}'+
-'#mfpk-h .pk{display:flex;flex:none}#mfpk-h .pk img{width:44px;height:63px;object-fit:cover;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.5)}#mfpk-h .pk img+img{margin-left:-22px;transform:rotate(8deg) translateY(2px)}'+
-'#mfpk-h .t{flex:1;min-width:0}#mfpk-h b{display:block;font-weight:800;font-size:clamp(16px,2.2vw,22px);line-height:1.15}#mfpk-h small{display:block;font-size:clamp(12px,1.4vw,14px);opacity:.78;margin-top:3px}'+
-'#mfpk-h .go{flex:none;font-weight:800;font-size:14px;padding:11px 16px;border-radius:12px;color:#1a0b2e;background:linear-gradient(90deg,#ffd76a,#ff9f1a);box-shadow:0 4px 14px rgba(255,159,26,.35)}'+
-'@media(min-width:1400px){#mfpk-h{margin:14px auto 6px!important}}@media(max-width:600px){#mfpk-h{gap:12px;padding:12px 14px;margin:10px 12px 4px!important}#mfpk-h .go{display:none}#mfpk-h .pk img{width:38px;height:54px}}'+
-'@media(prefers-reduced-motion:reduce){#mfpk-h::after{animation:none;display:none}}';document.head.appendChild(s)}
+'.mfpk-new{flex:none;display:inline-block;font:800 10.5px/1 system-ui,sans-serif;letter-spacing:.1em;padding:5px 8px;border-radius:99px;color:#fff;background:#ff2d87;box-shadow:0 0 0 0 rgba(255,45,135,.7);animation:mfpkNew 1.8s ease-in-out infinite}'+
+'@keyframes mfpkNew{0%,100%{transform:scale(1);box-shadow:0 0 6px 0 rgba(255,45,135,.55)}50%{transform:scale(1.08);box-shadow:0 0 16px 3px rgba(255,45,135,.75)}}'+
+'#mfpk-m{display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:10px 12px;border-radius:16px;text-decoration:none!important;color:#fff!important;background:linear-gradient(160deg,#1d1742,#100c27);border:1px solid rgba(255,45,135,.45);box-shadow:0 0 22px -8px #ff2d87}'+
+'#mfpk-m img{width:30px;height:43px;object-fit:cover;border-radius:4px;flex:none}#mfpk-m .t{flex:1;min-width:0}#mfpk-m b{display:block;font-weight:800;font-size:15px;line-height:1.2}#mfpk-m small{display:block;font-size:12px;opacity:.7;margin-top:2px}'+
+'#mfh-ql #mfpk-h{--c:#ff2d87;display:flex!important;flex-direction:row!important;align-items:center;gap:14px;margin-top:14px;padding:12px 16px!important;text-align:left!important;border-radius:20px;text-decoration:none!important;color:#fff!important;background:linear-gradient(160deg,#1d1742,#100c27)!important;border:1px solid color-mix(in srgb,#ff2d87 45%,transparent)!important;box-shadow:0 0 24px -8px #ff2d87,inset 0 1px 0 rgba(255,255,255,.08)!important;overflow:hidden;position:relative;transform-origin:top;animation:mfpkOpen .6s cubic-bezier(.2,1,.3,1) .35s both}'+
+'#mfh-ql #mfpk-h::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 120% at 8% 50%,rgba(255,45,135,.28),transparent 70%);pointer-events:none}'+
+'#mfh-ql #mfpk-h img{position:relative;width:34px;height:49px;object-fit:cover;border-radius:5px;flex:none;filter:drop-shadow(0 0 8px rgba(255,45,135,.6))}'+
+'#mfh-ql #mfpk-h .t{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}#mfh-ql #mfpk-h .r{display:flex;align-items:center;gap:8px}'+
+'#mfh-ql #mfpk-h b{font-size:16px!important;font-weight:700;line-height:1.15;white-space:nowrap}#mfh-ql #mfpk-h small{font-size:12.5px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+'#mfh-ql #mfpk-h svg{position:relative;flex:none;opacity:.7}'+
+'@keyframes mfpkOpen{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(-10px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}'+
+'@media(max-width:640px){#mfh-ql.mfpk-j .in{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}'+
+'#mfh-ql #mfpk-h{margin-top:0;border-radius:0 0 22px 22px;border-top:1px solid rgba(255,255,255,.08)!important;background:linear-gradient(180deg,#120e2e,#0e0b26)!important;box-shadow:0 14px 30px -16px rgba(255,45,135,.55)!important;padding:11px 14px!important}}'+
+'@media(prefers-reduced-motion:reduce){.mfpk-new,#mfh-ql #mfpk-h{animation:none!important}}';document.head.appendChild(s)}
 function pkPromo(){
  var sc=document.querySelector('#mfm .mfm-scroll');
  if(sc&&!document.getElementById('mfpk-m')){pkCss();var a=document.createElement('a');a.id='mfpk-m';a.href='/packs';a.innerHTML='<img src="'+PK_IMG+'" alt="" aria-hidden="true"><span class="t"><b>Pack Opener</b><small>Open free packs, keep the cards you want</small></span><span class="mfpk-new">NEW</span>';
   var f=sc.querySelector('.mfm-search');if(f)f.insertAdjacentElement('afterend',a);else sc.insertBefore(a,sc.firstChild)}
- var ql=document.getElementById('mfh-ql');
- if(ql&&!document.getElementById('mfpk-h')&&!/\/packs/.test(location.pathname)){pkCss();var h=document.createElement('a');h.id='mfpk-h';h.href='/packs';h.innerHTML='<span class="pk"><img src="'+PK_IMG+'" alt="" aria-hidden="true"><img src="'+BASE+'pack-gold.jpg" alt="" aria-hidden="true"></span><span class="t"><span class="mfpk-new">NEW</span><b style="margin-top:6px">Free Pack Opener is live</b><small>Open packs for free and add the cards you pull at 20% off</small></span><span class="go">Open packs \u2192</span>';
-  ql.insertAdjacentElement('afterend',h)}
+ var ql=document.getElementById('mfh-ql'),inn=ql&&ql.querySelector('.in');
+ if(inn&&!document.getElementById('mfpk-h')&&!/\/packs/.test(location.pathname)){pkCss();var h=document.createElement('a');h.id='mfpk-h';h.href='/packs';h.innerHTML='<img src="'+PK_IMG+'" alt="" aria-hidden="true"><span class="t"><span class="r"><b>Pack Opener</b><span class="mfpk-new">NEW</span></span><small>Open free packs \u00b7 keep the cards you pull at 20% off</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  inn.insertAdjacentElement('afterend',h);ql.classList.add('mfpk-j')}
 }
 var tm=0;function soon(){clearTimeout(tm);tm=setTimeout(function(){try{pkPromo()}catch(e){}scan();markItems();product();if(document.querySelector('.mfcc-item'))fixQty()},150)}
 function start(){css();soon();try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(e){setInterval(scan,1500)}window.addEventListener('resize',soon)}
