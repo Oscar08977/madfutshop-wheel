@@ -70,7 +70,7 @@ var TIERS=[
  {min:75,max:77,price:.2,odds:.20,cls:'gold'}];
 var DISC=.2, FACE=82, WALK=91, FLARE=87, SIZE=9;
 var SP={pack:.01,price:7};
-var PR={pack:.05};var WK={gold:.01,gold80:.015,super:.025,x3:.01};var PRO={gold:.07,gold80:.12,super:.35,p85:1,x3:0};var SPO={gold:.008,gold80:.015,super:.03,p85:.07,x3:.03,silver:.03,bronze:0};
+var PR={pack:.05};var WK={gold:.01,gold80:.015,super:.025,x3:.01,spc:.01};var PRO={gold:.07,gold80:.12,super:.35,p85:1,x3:0,spc:1};var SPO={gold:.008,gold80:.015,super:.03,p85:.07,x3:.03,silver:.03,bronze:0};
 function spPool(pk){return SPC.filter(function(c){return pk.low?(pk.low==='s'&&c.set.id==='fcpro'):(c.set.id!=='fcpro'&&(pk.min<=75||c.p[1]>=pk.min))})}
 function prPool(pk){return PRC.filter(function(c){return c.p[1]>=pk.min&&(pk.k!=='gold'||c.p[1]<85)})} // promo cards (TOTW, OTW, Heroes, Icons): chance per pack, Icons/FUT Icons £2, Heroes/OTW/88+ TOTW £1, other TOTW 35p (see priceOf)
 var PRC=[]; // untradeable MadFut cards: chance per pack, shop price
@@ -98,6 +98,7 @@ var PACKS=[
  {k:'gold80',name:'80+ Gold Pack',min:80,art:'80+',cls:'g80',img:'pack-80.jpg',a:'#fff1b3',b:'#ff9f1a',sub:'9 players · all 80+'},
  {k:'super',name:'Super Gold Pack',min:83,art:'SUPER',cls:'prem',img:'pack-super.jpg',a:'#ff9f1a',b:'#ff2d87',tag:'Popular',sub:'9 players · all 83+'},
  {k:'p85',name:'85+ Pack',min:85,max:90,art:'85+',cls:'prem',img:'pack-85.jpg',a:'#22e4ff',b:'#2bff88',tag:'Special guaranteed',sub:'9 players · 85–90 + 1 special card'},
+ {k:'spc',name:'Special Pack',min:75,art:'SPECIAL',cls:'prem',img:'pack-special.jpg',a:'#ff7ae6',b:'#a855f7',tag:'New',sub:'9 players · 1 special card guaranteed'},
  {k:'x3',name:'x3 Random Pack',min:75,n:3,art:'X3',cls:'prem',img:'pack-x3.jpg',a:'#ffe14d',b:'#ff9f1a',tag:'3 specials',sub:'9 players · 3 special cards'},
  {k:'silver',name:'Silver Pack',min:65,low:'s',art:'SILVER',cls:'silv',img:'pack-silver.jpg',a:'#eef2f8',b:'#8b97aa',sub:'9 players · 65–74 rated'},
  {k:'bronze',name:'Bronze Pack',min:0,low:'b',art:'BRONZE',cls:'bron',img:'pack-bronze.jpg',a:'#f0b27a',b:'#8a4f22',sub:'9 players · under 65'}];
@@ -861,6 +862,7 @@ button.mfp-cpb .cpb-i{font-size:20px;line-height:1;filter:drop-shadow(0 0 6px rg
 .mfp .claim.prize{background:linear-gradient(135deg,#ffcc4d,#ff9f1a);border-color:transparent;color:#1a1033}\
 .mfp .claim[disabled]{opacity:.6;cursor:default}\
 .mfp .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}\
+@media (min-width:900px) and (hover:hover) and (pointer:fine){#mfp-bar{display:none!important}}\
 #mfp-bar{position:fixed;left:0;right:0;bottom:0;z-index:2147483001;background:rgba(20,12,48,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.12);color:#fff;font-family:"Clash Display",system-ui,sans-serif;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,4vw,40px);box-shadow:0 -10px 30px rgba(0,0,0,.4);transform:translateY(110%);transition:transform .35s}\
 #mfp-bar:not(.on){display:none!important}#mfp-bar.on{transform:none;animation:mfpBarUp .35s cubic-bezier(.2,1,.3,1) both}@keyframes mfpBarUp{from{transform:translateY(110%)}to{transform:none}}\
 #mfp-bar .bi{margin-right:auto;line-height:1.25}\
@@ -1059,7 +1061,7 @@ var cdnDown=0;function statGet(qs,o){var direct=function(){return fetch(CFG.STAT
 var statBusy=0;function loadStats(){if(!CFG.STATS||document.visibilityState==='hidden')return;if(statBusy&&Date.now()-statBusy<12000)return;statBusy=Date.now();var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort()},10000);statGet((LIVE?'':'test=1&')+'_='+Date.now(),{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){return r.json()}).then(function(d){clearTimeout(to);statBusy=0;if(d&&typeof d.packs==='number'){STATS=d;statAt=Date.now();renderStats(true);updAgo()}}).catch(function(){clearTimeout(to);statBusy=0})}
 function bumpStats(cards){if(!STATS)STATS={packs:0,cards:0,value:0,walkouts:0,untradeables:0,promos:0,added:0};STATS.packs++;cards.forEach(function(c){if(c.shop){STATS.ex=STATS.ex||{};STATS.ex[c.shop.id]=(+STATS.ex[c.shop.id]||0)+1}});cards.forEach(function(c){if(!c.p)return;STATS.cards++;STATS.value+=priceOf(c);if(c.p[1]>=91)STATS.walkouts++;if(c.sp)STATS.untradeables++;if(c.promo)STATS.promos++});renderStats(false)}
 function cnt(el,to,money){if(!el)return;var from=+(el.dataset.v||0);el.dataset.v=to;if(from===to){el.textContent=money?'£'+Math.round(to).toLocaleString():to.toLocaleString();return}var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1200),v=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=money?'£'+Math.round(v).toLocaleString():Math.round(v).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)}
-var VER='4.34',statAt=0;
+var VER='4.36',statAt=0;
 function osIcon(k){var fr=function(f,c){return '<i class="fr'+(c?' '+c:'')+'" style="background-image:url('+BASE+f+')"></i>'};
  if(k==='packs')return '<div class="os-i os-pk">'+PACKS.filter(function(pk){return pk.img}).map(function(pk,i){return '<span'+(i===2?' class="on"':'')+' style="background-image:url('+BASE+pk.img+')"></span>'}).join('')+'</div>';
  if(k==='cards')return '<div class="os-i os-fan">'+fr('card-goldr.webp')+fr('card-goldr.webp')+fr('card-goldr.webp')+'</div>';
