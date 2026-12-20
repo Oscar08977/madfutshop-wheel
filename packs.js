@@ -171,6 +171,12 @@ var CSS='\
 .mfp .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px;position:relative}\
 .mfp .stat{border:1px solid rgba(255,255,255,.12);background:linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,.03));border-radius:16px;padding:12px 14px;flex:0 1 130px;text-align:center}\
 .mfp .stat b{display:block;font:700 26px/1 var(--fd)}\
+#mfp.mfp .stat{position:relative;border-color:rgba(255,204,77,.35)!important;box-shadow:0 0 22px -6px rgba(255,159,26,.45),inset 0 0 18px -8px rgba(255,204,77,.35);animation:mfpStatPulse 3s ease-in-out infinite}\
+#mfp.mfp .stat:nth-child(2){animation-delay:-1s}#mfp.mfp .stat:nth-child(3){animation-delay:-2s}\
+#mfp.mfp .stat b{background:linear-gradient(180deg,#fff7d6,#ffd35a 55%,#ff9f1a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(255,190,60,.65))}\
+#mfp.mfp .stat small{color:#ffe7a8!important;text-shadow:0 0 8px rgba(255,190,60,.55)}\
+@keyframes mfpStatPulse{0%,100%{box-shadow:0 0 16px -6px rgba(255,159,26,.35),inset 0 0 14px -8px rgba(255,204,77,.3)}50%{box-shadow:0 0 30px -4px rgba(255,159,26,.7),inset 0 0 22px -6px rgba(255,204,77,.45)}}\
+@media(prefers-reduced-motion:reduce){#mfp.mfp .stat{animation:none}}\
 .mfp .stat small{display:block;margin-top:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}\
 .mfp .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px;position:relative}\
 .mfp .chip{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;letter-spacing:.06em;min-height:40px;display:inline-flex;align-items:center;gap:6px}\
@@ -970,6 +976,7 @@ button.mfp-cpb::after{content:"";position:absolute;inset:0;border-radius:inherit
 #mfp-odds td+td,#mfp-odds th+th{text-align:right}\
 html.mfp-open #mfs-btn,html.mfp-open #mfq,html.mfp-open #mfs-pop,html.mfp-page #mfs-btn,html.mfp-page:not(.mfq-is-open) #mfq,html.mfp-page #mfs-pop{display:none!important}\
 #mfp-stage .beams,#mfp-stage .floor{z-index:0}\
+html.mfp-page,html.mfp-page body{overscroll-behavior-y:none}\
 #mfp-deal .dcode.ok{border-color:#3dffa8!important;box-shadow:0 0 18px rgba(61,255,168,.35)}\
 #mfp-deal .dcode.ok em{color:#3dffa8!important}\
 #mfp-stage .floor{-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 97%);mask-image:linear-gradient(180deg,#000 35%,transparent 97%)}\
@@ -1094,7 +1101,7 @@ var cdnDown=0;function statGet(qs,o){var direct=function(){return fetch(CFG.STAT
 var statBusy=0;function loadStats(){if(!CFG.STATS||document.visibilityState==='hidden')return;if(statBusy&&Date.now()-statBusy<12000)return;statBusy=Date.now();var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort()},10000);statGet((LIVE?'':'test=1&')+'_='+Date.now(),{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){return r.json()}).then(function(d){clearTimeout(to);statBusy=0;if(d&&typeof d.packs==='number'){STATS=d;statAt=Date.now();renderStats(true);updAgo()}}).catch(function(){clearTimeout(to);statBusy=0})}
 function bumpStats(cards){if(!STATS)STATS={packs:0,cards:0,value:0,walkouts:0,untradeables:0,promos:0,added:0};STATS.packs++;cards.forEach(function(c){if(c.shop){STATS.ex=STATS.ex||{};STATS.ex[c.shop.id]=(+STATS.ex[c.shop.id]||0)+1}});cards.forEach(function(c){if(!c.p)return;STATS.cards++;STATS.value+=priceOf(c);if(c.p[1]>=91)STATS.walkouts++;if(c.sp)STATS.untradeables++;if(c.promo)STATS.promos++});renderStats(false)}
 function cnt(el,to,money){if(!el)return;var from=+(el.dataset.v||0);el.dataset.v=to;if(from===to){el.textContent=money?'£'+Math.round(to).toLocaleString():to.toLocaleString();return}var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1200),v=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=money?'£'+Math.round(v).toLocaleString():Math.round(v).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)}
-var VER='4.42',statAt=0;
+var VER='4.43',statAt=0;
 function osIcon(k){var fr=function(f,c){return '<i class="fr'+(c?' '+c:'')+'" style="background-image:url('+BASE+f+')"></i>'};
  if(k==='packs')return '<div class="os-i os-pk">'+PACKS.filter(function(pk){return pk.img}).map(function(pk,i){return '<span'+(i===2?' class="on"':'')+' style="background-image:url('+BASE+pk.img+')"></span>'}).join('')+'</div>';
  if(k==='cards')return '<div class="os-i os-fan">'+fr('card-goldr.webp')+fr('card-goldr.webp')+fr('card-goldr.webp')+'</div>';
