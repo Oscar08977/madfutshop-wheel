@@ -49,6 +49,8 @@ function doGet(e) {
   try {
     if (q.tk) return json_(tickets_(q, pf));
     if (q.sg) return json_(sign_(q, pf));
+    if (q.xp) return json_(xpClaim_(q, pf));
+    if (q.xpl) return json_({ left: xpLeft_(pf), lim: XP_LIM, mine: !!(q.pid && P.getProperty(pf + 'xp|' + cleanPid_(q.pid))) });
     if (q.deal) return json_(deal_(q, pf));
     if (q.rw !== undefined) return json_(reward_(q, pf));
     if (q.v) return verifyPage_(String(q.v));
@@ -360,6 +362,33 @@ function exSettle_(pf, confirm) {
 function exCode_(pf, id, no, pid, t) {
   var sig = sig_([pf, id, no, pid, t].join('|'));
   return 'MFX-' + (pf ? 'TEST-' : '') + id.toUpperCase() + '-' + ('00' + no).slice(-3) + '-' + sig;
+}
+
+// ---------------------------------------------------------------- Exclusive Pack (limited, worldwide)
+var XP_LIM = 25, XP_POOL = [['d10', 60], ['bt5', 30], ['d25', 10]];   // only the low-tier Exclusives
+function xpLeft_(pf) { return Math.max(0, XP_LIM - (+P.getProperty(pf + 'xp_n') || 0)); }
+/** Claim one Exclusive Pack: 1 per player, XP_LIM worldwide, each with a guaranteed low-tier Store Exclusive ticket. */
+function xpClaim_(q, pf) {
+  var pid = cleanPid_(q.pid);
+  if (!pid) return { ok: false, left: xpLeft_(pf) };
+  var lock = LockService.getScriptLock(), n;
+  if (!lock.tryLock(8000)) return { ok: false, busy: 1, left: xpLeft_(pf) };
+  try {
+    n = +P.getProperty(pf + 'xp_n') || 0;
+    if (n >= XP_LIM) return { ok: false, sold: 1, left: 0 };
+    if (P.getProperty(pf + 'xp|' + pid)) return { ok: false, mine: 1, left: XP_LIM - n };
+    P.setProperty(pf + 'xp_n', String(n + 1)); P.setProperty(pf + 'xp|' + pid, String(Date.now()));
+  } finally { lock.releaseLock(); }
+  var tot = XP_POOL.reduce(function (s, x) { return s + x[1]; }, 0), r = Math.random() * tot, order = [];
+  for (var i = 0; i < XP_POOL.length; i++) { if ((r -= XP_POOL[i][1]) <= 0) { order.push(XP_POOL[i][0]); break; } }
+  XP_POOL.forEach(function (x) { if (order.indexOf(x[0]) < 0) order.push(x[0]); });
+  var got = null;
+  for (var k = 0; k < order.length && !got; k++) got = issue_(pf, pid, order[k], 'Exclusive Pack ' + (n + 1) + '/' + XP_LIM, false);
+  if (!got) {   // no stock left of any low-tier Exclusive: give the pack back
+    if (lock.tryLock(8000)) { try { P.setProperty(pf + 'xp_n', String(Math.max(0, (+P.getProperty(pf + 'xp_n') || 1) - 1))); P.deleteProperty(pf + 'xp|' + pid); } finally { lock.releaseLock(); } }
+    return { ok: false, nostock: 1, left: xpLeft_(pf) };
+  }
+  return { ok: true, tk: got, left: XP_LIM - n - 1 };
 }
 
 // ---------------------------------------------------------------- basket pull codes
