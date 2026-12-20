@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 var CFG={
-  LAUNCH:'2026-12-20T10:00:00Z',          // goes public at this moment (10:00 UK)
+  LAUNCH:'2026-12-20T00:20:00Z',          // goes public at this moment (10:00 UK)
   PREVIEW:'mfp-oscar-r8x4',               // ?preview=mfp-oscar-r8x4 turns preview on, ?preview=off turns it off
   DATA:(document.currentScript&&document.currentScript.src||'').replace(/packs(\.min)?\.js.*$/,'cards.json'),
   PRODUCTS:{ '0.2':0, '0.35':0, '7':0 }    // Ecwid product id per shop price (filled in below)
@@ -70,7 +70,7 @@ var TIERS=[
  {min:75,max:77,price:.2,odds:.20,cls:'gold'}];
 var DISC=.2, FACE=82, WALK=91, FLARE=87, SIZE=9;
 var SP={pack:.01,price:7};
-var PR={pack:.05};var WK={gold:.01,gold80:.015,super:.025,x3:.01,spc:.01};var PRO={gold:.07,gold80:.12,super:.35,p85:1,x3:0,spc:1};var SPO={gold:.008,gold80:.015,super:.03,p85:.07,x3:.03,silver:.03,bronze:0};
+var PR={pack:.05};var WK={gold:.01,gold80:.015,super:.025,x3:.01,rb:.01};var PRO={gold:.07,gold80:.12,super:.35,p85:1,x3:0,rb:1};var SPO={gold:.008,gold80:.015,super:.03,p85:.07,x3:.03,rb:1,silver:.03,bronze:0};
 function spPool(pk){return SPC.filter(function(c){return pk.low?(pk.low==='s'&&c.set.id==='fcpro'):(c.set.id!=='fcpro'&&(pk.min<=75||c.p[1]>=pk.min))})}
 function prPool(pk){return PRC.filter(function(c){return c.p[1]>=pk.min&&(pk.k!=='gold'||c.p[1]<85)})} // promo cards (TOTW, OTW, Heroes, Icons): chance per pack, Icons/FUT Icons £2, Heroes/OTW/88+ TOTW £1, other TOTW 35p (see priceOf)
 var PRC=[]; // untradeable MadFut cards: chance per pack, shop price
@@ -98,7 +98,7 @@ var PACKS=[
  {k:'gold80',name:'80+ Gold Pack',min:80,art:'80+',cls:'g80',img:'pack-80.jpg',a:'#fff1b3',b:'#ff9f1a',sub:'9 players · all 80+'},
  {k:'super',name:'Super Gold Pack',min:83,art:'SUPER',cls:'prem',img:'pack-super.jpg',a:'#ff9f1a',b:'#ff2d87',tag:'Popular',sub:'9 players · all 83+'},
  {k:'p85',name:'85+ Pack',min:85,max:90,art:'85+',cls:'prem',img:'pack-85.jpg',a:'#22e4ff',b:'#2bff88',tag:'Special guaranteed',sub:'9 players · 85–90 + 1 special card'},
- {k:'spc',name:'Special Pack',min:75,art:'SPECIAL',cls:'prem',img:'pack-special.jpg',a:'#ff7ae6',b:'#a855f7',tag:'New',sub:'9 players · 1 special card guaranteed'},
+ {k:'rb',name:'Rainbow Pack',min:75,mix:1,art:'RAINBOW',cls:'prem',img:'pack-rainbow.jpg',a:'#ff4fd8',b:'#7c3aed',tag:'New',sub:'9 players · gold, silver, bronze, special + untradeable'},
  {k:'x3',name:'x3 Random Pack',min:75,n:3,art:'X3',cls:'prem',img:'pack-x3.jpg',a:'#ffe14d',b:'#ff9f1a',tag:'3 specials',sub:'9 players · 3 special cards'},
  {k:'silver',name:'Silver Pack',min:65,low:'s',art:'SILVER',cls:'silv',img:'pack-silver.jpg',a:'#eef2f8',b:'#8b97aa',sub:'9 players · 65–74 rated'},
  {k:'bronze',name:'Bronze Pack',min:0,low:'b',art:'BRONZE',cls:'bron',img:'pack-bronze.jpg',a:'#f0b27a',b:'#8a4f22',sub:'9 players · under 65'}];
@@ -1066,7 +1066,7 @@ var cdnDown=0;function statGet(qs,o){var direct=function(){return fetch(CFG.STAT
 var statBusy=0;function loadStats(){if(!CFG.STATS||document.visibilityState==='hidden')return;if(statBusy&&Date.now()-statBusy<12000)return;statBusy=Date.now();var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort()},10000);statGet((LIVE?'':'test=1&')+'_='+Date.now(),{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){return r.json()}).then(function(d){clearTimeout(to);statBusy=0;if(d&&typeof d.packs==='number'){STATS=d;statAt=Date.now();renderStats(true);updAgo()}}).catch(function(){clearTimeout(to);statBusy=0})}
 function bumpStats(cards){if(!STATS)STATS={packs:0,cards:0,value:0,walkouts:0,untradeables:0,promos:0,added:0};STATS.packs++;cards.forEach(function(c){if(c.shop){STATS.ex=STATS.ex||{};STATS.ex[c.shop.id]=(+STATS.ex[c.shop.id]||0)+1}});cards.forEach(function(c){if(!c.p)return;STATS.cards++;STATS.value+=priceOf(c);if(c.p[1]>=91)STATS.walkouts++;if(c.sp)STATS.untradeables++;if(c.promo)STATS.promos++});renderStats(false)}
 function cnt(el,to,money){if(!el)return;var from=+(el.dataset.v||0);el.dataset.v=to;if(from===to){el.textContent=money?'£'+Math.round(to).toLocaleString():to.toLocaleString();return}var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1200),v=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=money?'£'+Math.round(v).toLocaleString():Math.round(v).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)}
-var VER='4.37',statAt=0;
+var VER='4.38',statAt=0;
 function osIcon(k){var fr=function(f,c){return '<i class="fr'+(c?' '+c:'')+'" style="background-image:url('+BASE+f+')"></i>'};
  if(k==='packs')return '<div class="os-i os-pk">'+PACKS.filter(function(pk){return pk.img}).map(function(pk,i){return '<span'+(i===2?' class="on"':'')+' style="background-image:url('+BASE+pk.img+')"></span>'}).join('')+'</div>';
  if(k==='cards')return '<div class="os-i os-fan">'+fr('card-goldr.webp')+fr('card-goldr.webp')+fr('card-goldr.webp')+'</div>';
@@ -1177,7 +1177,21 @@ function genLow(pk,force){var L=LOWT[pk.low],list=SB[pk.low],used={},out=[],i,s=
  if(force==='special'||Math.random()<(SPO[pk.k]||0)){var fl=spPool(pk);if(fl.length){out.pop();out.unshift(fl[Math.floor(Math.random()*fl.length)])}}
  if(s){dropLow(out);out.unshift({shop:s,code:CURTK.code,no:CURTK.no})}
  return out}
-function gen(pk,force){if(pk.low)return genLow(pk,force);var used={},out=[],i,s=null;
+function lowPick(k,used){var L=LOWT[k],list=SB[k],sum=0,r,t=L[L.length-1];L.forEach(function(x){sum+=x.odds});r=Math.random()*sum;for(var i=0;i<L.length;i++){if((r-=L[i].odds)<=0){t=L[i];break}}
+ var key=k+t.min;if(!SBP[key]){SBP[key]=[];list.forEach(function(x,j){if(x[1]>=t.min&&x[1]<=t.max)SBP[key].push(j)})}var pool=SBP[key],j=pool[0];for(var q=0;q<30;q++){j=pool[Math.floor(Math.random()*pool.length)];if(!used[k+j])break}used[k+j]=1;return lowCard(list[j])}
+// Rainbow Pack: 9 players = 3 gold (75+), 2 silver, 2 bronze, 1 special (promo) and 1 untradeable, every time
+function genMix(pk,force){var used={},lu={},out=[],i,j,s;
+ for(i=0;i<3;i++){j=pick(rollTier(75),used);out.push({id:j,p:DATA[j]})}
+ if(force==='walkout'){j=pick(TIERS[0],used);out[0]={id:j,p:DATA[j]}}
+ if(force==='elite'){j=pick(TIERS[1],used);out[0]={id:j,p:DATA[j]}}
+ for(i=0;i<2;i++){out.push(lowPick('s',lu));out.push(lowPick('b',lu))}
+ var pe=prPool(pk),bt={};pe.forEach(function(c){(bt[c.set.id]=bt[c.set.id]||[]).push(c)});var ks=Object.keys(bt);if(ks.length){var ar=bt[ks[Math.floor(Math.random()*ks.length)]];out.push(ar[Math.floor(Math.random()*ar.length)])}
+ out.sort(function(a,b){return b.p[1]-a.p[1]});
+ var el=spPool(pk);if(el.length)out.unshift(el[Math.floor(Math.random()*el.length)]);
+ while(out.length>SIZE)dropLow(out);
+ s=curEx();if(s){dropLow(out);out.unshift({shop:s,code:CURTK.code,no:CURTK.no})}
+ return out}
+function gen(pk,force){if(pk.low)return genLow(pk,force);if(pk.mix)return genMix(pk,force);var used={},out=[],i,s=null;
  for(i=0;i<SIZE;i++){var j=pick(rollTier(pk.min,pk.max),used);out.push({id:j,p:DATA[j]})}
  if(!pk.max&&Math.random()<(WK[pk.k]||0)){j=pick(TIERS[0],used);out[SIZE-1]={id:j,p:DATA[j]}}
  if(force==='walkout'){j=pick(TIERS[0],used);out[0]={id:j,p:DATA[j]}}
@@ -1227,7 +1241,7 @@ var TCM=null,TCO=null;function bleedOn(){try{document.documentElement.style.back
 function bleedOff(){try{document.documentElement.style.background='';document.body.style.backgroundColor='';if(TCM){if(TCO!==null)TCM.setAttribute('content',TCO);else TCM.remove()}TCM=null}catch(e){}}
 function unlockZoom(){try{if(VPM){if(VPO!==null)VPM.setAttribute('content',VPO);else VPM.remove()}VPO=null;VPM=null}catch(e){}}
 function open(pk,force){
- if(pk.low&&!SB){if(open.ld)return;open.ld=1;toast('Loading '+pk.name+'…');fetch(CFG.DATA.replace(/cards\.json$/,'sb.json')).then(function(r){return r.json()}).then(function(d){SB=d;open.ld=0;open(pk,force)}).catch(function(){open.ld=0;toast('Couldn\'t load that pack. Try again.')});return}
+ if((pk.low||pk.mix)&&!SB){if(open.ld)return;open.ld=1;toast('Loading '+pk.name+'…');fetch(CFG.DATA.replace(/cards\.json$/,'sb.json')).then(function(r){return r.json()}).then(function(d){SB=d;open.ld=0;open(pk,force)}).catch(function(){open.ld=0;toast('Couldn\'t load that pack. Try again.')});return}
  if(busy||!DATA)return;
  if((force==='shop'||force==='whole')&&!open.ft){if(open.fl)return;open.fl=1;toast('Getting a test Store Exclusive from the server…');getTK(force).then(function(t){open.fl=0;if(!t){toast('Couldn\'t reach the server for a test Store Exclusive.');return}open.ft=t;open(pk,force)});return}
  CURTK=open.ft||(force==='shop'||force==='whole'?null:takeTK());open.ft=null;
@@ -1655,8 +1669,8 @@ function dealShow(){if(!DEAL||!dealLeft())return dealGone();var d=DEAL,m=$('mfp-
  var go=m.querySelector('.dgo');go.onclick=function(){if(go.dataset.done){hide();try{Ecwid.Cart.gotoCheckout()}catch(e){location.href='/products/cart'}return}
   cp();if(!window.Ecwid||!Ecwid.Cart){toast('Code copied. Basket isn\'t ready yet, try again in a second.');return}
   go.disabled=true;go.textContent='Adding\u2026';var left=d.items.length,okN=0;
-  d.items.forEach(function(x){try{Ecwid.Cart.addProduct({id:+x.id,quantity:1,callback:function(ok){if(ok)okN++;if(--left)return;go.disabled=false;
-   if(okN){d.added=1;dealSave();go.dataset.done=1;go.textContent='Checkout \u00b7 paste '+d.code;toast('Added to your basket. Code copied: paste it at checkout.')}else{go.textContent='Try again';toast('Couldn\'t add that. It may be out of stock.')}}})}catch(e){left--}})};
+  d.items.forEach(function(x){try{Ecwid.Cart.addProduct({id:+x.id,quantity:1,options:x.o||{},callback:function(ok){if(ok)okN++;if(--left)return;go.disabled=false;
+   if(okN){d.added=1;dealSave();go.dataset.done=1;go.textContent='Checkout \u00b7 paste '+d.code;toast('Added to your basket. Code copied: paste it at checkout.')}else{var u=d.items[0]&&d.items[0].u;toast('Opening the product: pick your options, add it, then paste '+d.code+' at checkout.');if(u)setTimeout(function(){location.href=u},1200);else go.textContent='Try again'}}})}catch(e){left--}})};
  setTimeout(function(){try{go.focus({preventScroll:true})}catch(e){}},60)}
 // ---------- pack milestone rewards ----------
 // Lifetime packs per player (this device's player ID). The server counts them and hands out a single-use

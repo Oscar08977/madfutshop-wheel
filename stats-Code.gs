@@ -554,7 +554,20 @@ function refreshBest_() {
     var f = ecwid_('get', 'products?enabled=true&inStock=true&sortBy=DEFINED_BY_STORE_OWNER&limit=40');
     if (f.ok) (f.data.items || []).filter(ok).forEach(function (x) { if (list.length < 12 && !list.some(function (y) { return y.id === x.id; })) list.push(x); });
   }
-  var best = list.slice(0, 12).map(function (x) { return { id: x.id, n: String(x.name || '').slice(0, 80), p: +x.price, img: x.thumbnailUrl || x.imageUrl || x.smallThumbnailUrl || '', u: x.url || '' }; });
+  // required options: pick the free "No thanks" style choice so the deal can go straight into the basket; skip products that need typed input
+  var opts = function (x) {
+    var o = {}, bad = false;
+    (x.options || []).forEach(function (op) {
+      if (!op.required) return;
+      var ch = op.choices || [];
+      if (!ch.length) { bad = true; return; }
+      var c = ch.filter(function (k) { return /no\s*thank/i.test(k.text || ''); })[0] || ch.filter(function (k) { return !+k.priceModifier; })[0] || ch[op.defaultChoice || 0] || ch[0];
+      o[op.name] = c.text;
+    });
+    return bad ? null : o;
+  };
+  list = list.filter(function (x) { return opts(x) !== null; });
+  var best = list.slice(0, 12).map(function (x) { return { id: x.id, n: String(x.name || '').slice(0, 80), p: +x.price, img: x.thumbnailUrl || x.imageUrl || x.smallThumbnailUrl || '', u: x.url || '', o: opts(x) }; });
   if (best.length) P.setProperty('best', JSON.stringify(best));
   P.setProperty('best_t', String(Date.now()));
   return best.length + ' deal products';
@@ -588,7 +601,7 @@ function deal_(q, pf) {
     try { var dl = JSON.parse(C.get('dl') || '[]'); dl.push([r.data.id, exp.getTime() + 60000]); C.put('dl', JSON.stringify(dl.slice(-3000)), TTL); } finally { lock.releaseLock(); }
   }
   tab_('Deals', ['Time', 'Mode', 'Code', 'Deal', 'Products', 'Full price (£)', 'Expires', 'Player ID']).appendRow([now, pf ? 'TEST' : 'LIVE', code, pct + '% off' + (bundle ? ' (pair)' : ''), items.map(function (x) { return x.n; }).join(' + '), full, exp, pid]);
-  return { ok: true, code: code, pct: pct, pair: bundle, exp: exp.getTime(), items: items.map(function (x) { return { id: x.id, n: x.n, p: x.p, np: round_(x.p * (1 - pct / 100)), img: x.img, u: x.u }; }) };
+  return { ok: true, code: code, pct: pct, pair: bundle, exp: exp.getTime(), items: items.map(function (x) { return { id: x.id, n: x.n, p: x.p, np: round_(x.p * (1 - pct / 100)), img: x.img, u: x.u, o: x.o || {} }; }) };
 }
 
 // ---------------------------------------------------------------- pack milestone rewards
