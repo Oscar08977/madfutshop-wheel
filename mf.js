@@ -1854,6 +1854,11 @@ try {
     { id: 'otw-upgrade', name: "Ones To Watch Upgrade", cat: 'live', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b9f40da/sbc/badges/otwUpgrade.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b9f40da/sbc/badges/otwUpgrade.png'], soon: true },
   ];
   var EXTRA = [
+    { id: 'malen-87-potm', name: "Donyell Malen 87 POTM (Serie A)", rating: 87, tag: 'New', cat: 'standard', added: '2026-12-21',
+      card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/serieAGroup.png',
+      images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/serieAGroup.png'].concat([1,2,3,4,5].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@3278b92/sbc/malen-87/g' + n + '.jpg'; })),
+      groupNames: ["Squad 1", "Squad 2", "Squad 3", "Squad 4", "Squad 5"],
+      credit: 'u/tm4p29 on r/MADFUT' },
     { id: 'bernd-schuster', name: "Bernd Schuster", rating: 95, tag: 'New', cat: 'madfut', added: '2026-12-18',
       card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@774e8ea/sbc/badges/schuster2.webp',
       images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@774e8ea/sbc/badges/schuster2.webp'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@969760e/sbc/schuster/g' + n + '.jpg'; })),
