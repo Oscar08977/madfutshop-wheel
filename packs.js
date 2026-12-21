@@ -101,8 +101,7 @@ var PACKS=[
  {k:'rb',name:'Rainbow Pack',min:75,mix:1,art:'RAINBOW',cls:'prem',img:'pack-rainbow.jpg',a:'#ff4fd8',b:'#7c3aed',tag:'New',sub:'9 players · gold, silver, bronze + special · 1 in 5 untradeable'},
  {k:'x3',name:'x3 Random Pack',min:75,n:3,art:'X3',cls:'prem',img:'pack-x3.jpg',a:'#ffe14d',b:'#ff9f1a',tag:'3 specials',sub:'9 players · 3 special cards'},
  {k:'silver',name:'Silver Pack',min:65,low:'s',art:'SILVER',cls:'silv',img:'pack-silver.jpg',a:'#eef2f8',b:'#8b97aa',sub:'9 players · 65–74 rated'},
- {k:'bronze',name:'Bronze Pack',min:0,low:'b',art:'BRONZE',cls:'bron',img:'pack-bronze.jpg',a:'#f0b27a',b:'#8a4f22',sub:'9 players · under 65'},
- {k:'xp',name:'Exclusive Pack',min:75,xp:1,art:'EXCLUSIVE',cls:'prem',img:'pack-exclusive.jpg',a:'#ffd24a',b:'#2ce6a0',tag:'25 left',sub:'9 players + 1 Store Exclusive guaranteed · 1 per person'}];
+ {k:'bronze',name:'Bronze Pack',min:0,low:'b',art:'BRONZE',cls:'bron',img:'pack-bronze.jpg',a:'#f0b27a',b:'#8a4f22',sub:'9 players · under 65'}];
 // Silver and bronze: own packs, loaded from sb.json when first opened. Shop price 7.5p silver, 5p bronze (6p / 4p pulled).
 var LOWT={s:[{min:72,max:74,odds:.15},{min:70,max:71,odds:.25},{min:67,max:69,odds:.30},{min:65,max:66,odds:.30}],b:[{min:60,max:64,odds:.50},{min:55,max:59,odds:.35},{min:0,max:54,odds:.15}]};
 var SLV={min:65,max:74,price:.075,cls:'silver'},BRZ={min:0,max:64,price:.05,cls:'bronze'},SB=null,SBP={};

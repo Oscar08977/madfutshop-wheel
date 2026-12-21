@@ -83,7 +83,42 @@ function pkPromo(){
  if(inn&&!document.getElementById('mfpk-h')&&!/\/packs/.test(location.pathname)){pkCss();var h=document.createElement('a');h.id='mfpk-h';h.href='/packs';h.innerHTML='<span class="fan" aria-hidden="true"><img class="l2" src="'+BASE+'pack-super.jpg" alt=""><img class="l" src="'+BASE+'pack-gold.jpg" alt=""><img class="r2" src="'+BASE+'pack-silver.jpg" alt=""><img class="r" src="'+BASE+'pack-85.jpg" alt=""><img class="c" src="'+PK_IMG+'" alt=""></span><span class="t"><span class="r"><b>Pack Opener</b><span class="mfpk-new">NEW</span></span><small>Open free packs \u00b7 keep the cards you pull at 20% off</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
   inn.insertAdjacentElement('afterend',h);ql.classList.add('mfpk-j')}
 }
-var tm=0;function soon(){clearTimeout(tm);tm=setTimeout(function(){try{pkPromo()}catch(e){}scan();markItems();product();if(document.querySelector('.mfcc-item'))fixQty()},150)}
+// x2 promo (21 Dec 2026): animated banner with countdown under the home Pack Opener card. Hides itself at X2_END.
+var X2_END=Date.parse('2026-12-21T23:00:00Z');
+function x2Css(){if(document.getElementById('mfx2-css'))return;var s=document.createElement('style');s.id='mfx2-css';s.textContent=
+'#mfx2{position:relative;display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 16px;border-radius:20px;text-decoration:none!important;color:#fff!important;overflow:hidden;isolation:isolate;background:linear-gradient(160deg,#241a4f,#110c2b);animation:mfx2In .6s cubic-bezier(.2,1,.3,1) .5s both}'+
+'#mfx2::before{content:"";position:absolute;inset:-60%;z-index:-2;background:conic-gradient(from 0deg,#ffd24a,#ff2d87,#8b5cf6,#2ce6a0,#ffd24a);animation:mfx2Spin 4s linear infinite}'+
+'#mfx2::after{content:"";position:absolute;inset:2px;z-index:-1;border-radius:18px;background:radial-gradient(60% 120% at 12% 50%,rgba(255,210,74,.22),transparent 70%),linear-gradient(160deg,#211848,#0f0b26)}'+
+'#mfx2 .sh{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%) -150% 0/60% 100% no-repeat;animation:mfx2Sh 3.2s ease-in-out infinite}'+
+'#mfx2 .x{position:relative;flex:none;display:grid;place-items:center;width:62px;height:62px;border-radius:16px;font:900 30px/1 system-ui,sans-serif;letter-spacing:-.02em;color:#1b1300;background:linear-gradient(160deg,#ffe58a,#ffb21e);box-shadow:0 0 0 0 rgba(255,210,74,.6),0 8px 20px -6px rgba(255,178,30,.8);animation:mfx2Pop 1.6s ease-in-out infinite}'+
+'#mfx2 .x i{font-style:normal;font-size:20px;margin-right:1px}'+
+'#mfx2 .t{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}'+
+'#mfx2 .k{font:800 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#ffd24a;text-transform:uppercase}'+
+'#mfx2 b.h{font-size:16.5px!important;font-weight:800;line-height:1.2;color:#fff!important}'+
+'#mfx2 .cd{position:relative;flex:none;display:flex;gap:5px}'+
+'#mfx2 .cd span{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:7px 4px 5px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}'+
+'#mfx2 .cd b{font:800 20px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#ffd24a!important}'+
+'#mfx2 .cd small{margin-top:3px;font:700 8.5px/1 system-ui,sans-serif;letter-spacing:.12em;opacity:.6}'+
+'#mfx2 .cd b.tk{animation:mfx2Tk .5s ease-out}'+
+'@keyframes mfx2Spin{to{transform:rotate(360deg)}}@keyframes mfx2Sh{0%{background-position:-150% 0}60%,100%{background-position:250% 0}}'+
+'@keyframes mfx2Pop{0%,100%{transform:scale(1) rotate(-4deg);box-shadow:0 0 0 0 rgba(255,210,74,.55),0 8px 20px -6px rgba(255,178,30,.8)}50%{transform:scale(1.08) rotate(3deg);box-shadow:0 0 0 10px rgba(255,210,74,0),0 8px 24px -4px rgba(255,178,30,.95)}}'+
+'@keyframes mfx2Tk{from{transform:translateY(-35%);opacity:.3}to{transform:none;opacity:1}}'+
+'@keyframes mfx2In{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}'+
+'@media(max-width:640px){#mfx2{flex-wrap:wrap;gap:10px 12px;padding:13px 13px 12px}#mfx2 .x{width:52px;height:52px;font-size:26px;border-radius:14px}#mfx2 b.h{font-size:15px!important}#mfx2 .cd{width:100%;justify-content:stretch}#mfx2 .cd span{flex:1}}'+
+'@media(prefers-reduced-motion:reduce){#mfx2,#mfx2::before,#mfx2 .sh,#mfx2 .x,#mfx2 .cd b{animation:none!important}}';document.head.appendChild(s)}
+function x2Promo(){
+ var ex=document.getElementById('mfx2');if(Date.now()>=X2_END){if(ex)ex.remove();return}
+ var pk=document.getElementById('mfpk-h');if(!pk||ex)return;x2Css();
+ var a=document.createElement('a');a.id='mfx2';a.href='/products';
+ a.innerHTML='<i class="sh" aria-hidden="true"></i><span class="x" aria-hidden="true"><i>x</i>2</span><span class="t"><span class="k">Double up \u00b7 limited time</span><b class="h">Next orders for 3 hours get it x2!</b></span><span class="cd" role="timer" aria-label="Time left"><span><b data-u="h">00</b><small>HRS</small></span><span><b data-u="m">00</b><small>MIN</small></span><span><b data-u="s">00</b><small>SEC</small></span></span>';
+ pk.insertAdjacentElement('afterend',a);
+ var el={h:a.querySelector('[data-u=h]'),m:a.querySelector('[data-u=m]'),s:a.querySelector('[data-u=s]')};
+ function p2(n){return (n<10?'0':'')+n}
+ (function tk(){if(!a.isConnected)return;var d=X2_END-Date.now();if(d<=0){a.remove();return}var x=Math.floor(d/1000),v={h:p2(Math.floor(x/3600)),m:p2(Math.floor(x/60)%60),s:p2(x%60)};
+  for(var k in v){if(el[k].textContent!==v[k]){el[k].textContent=v[k];el[k].classList.remove('tk');void el[k].offsetWidth;el[k].classList.add('tk')}}
+  setTimeout(tk,1000-(Date.now()%1000)+5)})();
+}
+var tm=0;function soon(){clearTimeout(tm);tm=setTimeout(function(){try{pkPromo()}catch(e){}try{x2Promo()}catch(e){}scan();markItems();product();if(document.querySelector('.mfcc-item'))fixQty()},150)}
 function start(){css();soon();try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(e){setInterval(scan,1500)}window.addEventListener('resize',soon)}
 // Page transition hand-over on iPhone: Safari skips "beforeunload", so the next page never got the loading screen and
 // the line froze half way before the new page popped in. "pagehide" always fires, so hand the screen over there too.
