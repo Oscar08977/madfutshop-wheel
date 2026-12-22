@@ -15,6 +15,8 @@
     "html body .mfva-on{cursor:default;scroll-snap-type:x proximity!important}",
     "html body .mfva-on::after{content:'→' '\\A' 'View all' '\\A' attr(data-va);white-space:pre;flex:none;align-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;width:var(--va-w,170px);min-height:260px;padding:16px 10px;border-radius:22px;cursor:pointer;" +
       "background:radial-gradient(70% 50% at 50% 30%,rgba(255,215,106,.22),transparent 70%),linear-gradient(165deg,rgba(40,31,96,.75),rgba(17,13,44,.9));border:1px solid rgba(255,215,106,.4);color:#fff;font:800 17px/1.5 'Clash Display',system-ui,sans-serif}",
+    /* two product rows in a row: keep the swipe bar's glow above the next row, so its edge doesn't cut the glow off */
+    'html body [id^=tile-category-products]:has(+[id^=tile-category-products]){z-index:7!important}',
     /* bold buy now on home rows */
     '[id^=tile-category-products] .ins-tile__product-item .ins-control__button,[id^=tile-category-products] .ins-tile__product-item .ins-control__text{font-family:"Clash Display",system-ui,sans-serif!important;font-weight:700!important}',
     /* empty ratings */
@@ -67,8 +69,14 @@
 
   function css() { if (document.getElementById('mfpolish-css')) return; var s = document.createElement('style'); s.id = 'mfpolish-css'; s.textContent = CSS; document.head.appendChild(s); }
 
+  /* rows further down use content-visibility:auto (drawn only when needed), which also clips the swipe bar's glow at the row's edge.
+     Once a row is about to be seen it is drawn anyway, so let the glow spill over from then on. */
+  var seen = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { seen.unobserve(e.target); e.target.style.setProperty('content-visibility', 'visible', 'important'); } });
+  }, { rootMargin: '250px 0px' }) : null;
   function rows() {
     [].forEach.call(document.querySelectorAll('[id^=tile-category-products]'), function (t) {
+      if (seen && !t.__mfsee) { t.__mfsee = 1; seen.observe(t); }
       var items = t.querySelectorAll('.ins-tile__product-item');
       var url = ROWS[t.id.replace('tile-category-products-', '')];
       var box = items.length && items[0].parentNode;
