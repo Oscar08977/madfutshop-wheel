@@ -298,6 +298,9 @@ window.__mfGalCss = [
   /* tools */
   /* H&L helper app */
   '#mfg .hlp{width:32cqw;height:58cqw}',
+  '#mfg .hv .hlp{transform:scale(.8);margin:-6cqw 0}',
+  '#mfg .tools .hlp{transform:scale(.7);margin:-9cqw -5cqw}',
+  '#mfg .tools:has(.hlp){margin-top:6cqw}',
   '#mfg .hlp .scr{display:block}',
   '#mfg .hlp .ans{position:absolute;left:2.6cqw;right:2.6cqw;top:6cqw;height:7.4cqw;border-radius:4cqw;overflow:hidden;z-index:2;box-shadow:0 0 4cqw rgba(44,230,140,.55)}',
   '#mfg .hlp .ans b{position:absolute;inset:0;display:grid;place-items:center;font-size:3.6cqw!important;font-weight:800!important;letter-spacing:.06em;color:#06281a!important;-webkit-text-fill-color:currentColor!important;background:#2ce68c}',
