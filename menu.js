@@ -260,7 +260,7 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
         '<div class="mfm-list">' + row('/products/account', I.user, 'linear-gradient(135deg,#a78bfa,#7c3aed)', 'My account', '') + '</div>' +
       '</div>' +
       '<div class="mfm-foot"><div class="mfm-soc">' +
-        '<a class="mfm-ig" href="https://instagram.com/madfutstore27" target="_blank" rel="noopener" aria-label="Instagram">' + BRAND.ig + '</a>' +
+        '<a class="mfm-ig" href="https://instagram.com/madfut.apps" target="_blank" rel="noopener" aria-label="Instagram">' + BRAND.ig + '</a>' +
         '<a class="mfm-wa" href="https://wa.me/353899479063" target="_blank" rel="noopener" aria-label="WhatsApp">' + BRAND.wa + '</a>' +
         '<a class="mfm-dc" href="https://discord.gg/Gkxj2jzgsv" target="_blank" rel="noopener" aria-label="Discord">' + BRAND.dc + '</a>' +
         '<a class="mfm-em" href="mailto:contact@madfutshop.com" aria-label="Email us">' + I.mail + '</a>' +

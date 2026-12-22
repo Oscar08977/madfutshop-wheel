@@ -4,7 +4,7 @@
 window.MFQ_CHAT_CONFIG = window.MFQ_CHAT_CONFIG || {
   whatsapp: "353899479063",                  // digits only, with country code
   sms: "+353899479063",                      // set to "" to hide SMS
-  instagram: "madfutstore27",                // no @
+  instagram: "madfut.apps",                // no @
   discord: "https://discord.gg/sxtbRPu2Yx",
   email: "contact@madfutshop.com",
 

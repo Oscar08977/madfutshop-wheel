@@ -89,7 +89,7 @@ try {
 window.MFQ_CHAT_CONFIG = window.MFQ_CHAT_CONFIG || {
   whatsapp: "353899479063",                  // digits only, with country code
   sms: "+353899479063",                      // set to "" to hide SMS
-  instagram: "madfutstore27",                // no @
+  instagram: "madfut.apps",                // no @
   discord: "https://discord.gg/sxtbRPu2Yx",
   email: "contact@madfutshop.com",
 
@@ -921,8 +921,8 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
       steps: [ORDER_STEP, 'Join our Discord server, <b>MadFUT Store 27</b>.', 'Go to <b>#tickets</b> and open a <b>Shop</b> ticket.', 'Send your order number and our staff will deliver it.'],
       cta: 'Join our Discord', href: 'https://discord.gg/Gkxj2jzgsv' },
     instagram: { t: 'Instagram pickup', c1: '#d6249f', c2: '#fd5949',
-      steps: [ORDER_STEP, 'Message our official account, <b>@madfutstore27</b>.', 'Send your order number and our staff will deliver it.'],
-      cta: 'Message @madfutstore27', href: 'https://ig.me/m/madfutstore27' },
+      steps: [ORDER_STEP, 'Message our official account, <b>@madfut.apps</b>.', 'Send your order number and our staff will deliver it.'],
+      cta: 'Message @madfut.apps', href: 'https://ig.me/m/madfut.apps' },
     whatsapp: { t: 'WhatsApp pickup', c1: '#25D366', c2: '#9bf0b8',
       steps: [ORDER_STEP, 'Message us on WhatsApp at <b>+353 89 947 9063</b>.', 'Send your order number and our staff will deliver it.'],
       cta: 'WhatsApp +353 89 947 9063', href: 'https://wa.me/353899479063' },
@@ -1273,7 +1273,7 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
         '<div class="mfm-list">' + row('/products/account', I.user, 'linear-gradient(135deg,#a78bfa,#7c3aed)', 'My account', '') + '</div>' +
       '</div>' +
       '<div class="mfm-foot"><div class="mfm-soc">' +
-        '<a class="mfm-ig" href="https://instagram.com/madfutstore27" target="_blank" rel="noopener" aria-label="Instagram">' + BRAND.ig + '</a>' +
+        '<a class="mfm-ig" href="https://instagram.com/madfut.apps" target="_blank" rel="noopener" aria-label="Instagram">' + BRAND.ig + '</a>' +
         '<a class="mfm-wa" href="https://wa.me/353899479063" target="_blank" rel="noopener" aria-label="WhatsApp">' + BRAND.wa + '</a>' +
         '<a class="mfm-dc" href="https://discord.gg/Gkxj2jzgsv" target="_blank" rel="noopener" aria-label="Discord">' + BRAND.dc + '</a>' +
         '<a class="mfm-em" href="mailto:contact@madfutshop.com" aria-label="Email us">' + I.mail + '</a>' +
