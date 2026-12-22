@@ -776,7 +776,7 @@ try {
     else if (P.kind === 'packs') { h = 'Inside the <em>packs</em>'; L = [P.pct ? P.pct + '% World POTM packs' : P.rating ? 'Every card rated ' + P.rating + '+' : P.short.replace(/\s*Packs?$/i, '') + ' cards inside', 'Packs added straight to your club', 'Open them whenever you like']; }
     else if (P.kind === 'sbc') { h = 'Ready to <em>hand in</em>'; L = ['Every card the ' + P.player + ' SBC asks for', 'Sent straight to your club', 'Hand it in and claim ' + P.player]; }
     else if (P.kind === 'potmc') { h = 'Good to <em>know</em>'; L = [P.player + ' ' + P.rating + ' World POTM card', 'Added with a backup & restore of your account', 'Help on Discord if you get stuck']; }
-    else if (P.kind === 'hl') { h = 'It\u2019s an <em>app</em>'; L = ['An app for your phone, not points sent to you', 'Works on iPhone & Android: pick yours below', 'Up to 300K LTM Points in 20 minutes', 'One key works on one phone']; }
+    else if (P.kind === 'hl') { h = 'It\u2019s an <em>app</em>'; L = ['An app for your phone, not points sent to you', 'Works on iPhone & Android: pick yours below', 'Up to 300K LTM Points in 20 minutes', 'Easy install guide included']; }
     else if (P.kind === 'tool') { h = 'Good to <em>know</em>'; L = P.tool === 'ads' ? ['Blocks the ads in MadFut 27', 'Made for ' + plat, 'Help on Discord if you get stuck'] : ['Taps for you, non-stop', 'Get thousands of cards right away', 'Made for ' + plat]; }
     else { h = 'Good to <em>know</em>'; L = [P.short, 'Delivered to your MadFut 27 account', 'Help on Discord, WhatsApp & Instagram']; }
     return slide('chk', 'Good to know', head(h) + '<div class="ck">' + L.map(function (x, i) { return '<div class="r" style="--dl:' + (i * .35 + .3).toFixed(2) + 's"><i>✓</i><span>' + esc(x) + '</span></div>'; }).join('') + '</div>');
@@ -792,7 +792,7 @@ try {
     bolt: '<svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg>'
   };
   function how(P) {
-    if (P.kind === 'hl') { var st0 = [['bag', 'Pick your phone', 'Choose iPhone or Android, then check out.'], ['lock', 'Get your key', 'Your key and install guide arrive straight away.'], ['bolt', 'Install & farm', 'Open MadFut, play Higher or Lower, farm LTM.']];
+    if (P.kind === 'hl') { var st0 = [['bag', 'Pick your phone', 'Choose iPhone or Android, then check out.'], ['lock', 'Get the app', 'We send you the app and an easy install guide.'], ['bolt', 'Install & farm', 'Open MadFut, play Higher or Lower, farm LTM.']];
       return slide('how', 'How it works', head('Three steps, <em>that\u2019s it</em>') + '<div class="hw">' + st0.map(function (s, i) { return '<div class="st" style="--dl:' + (i * .15 + .1) + 's;--dl2:' + (i * 1.3 + .6) + 's"><span class="ic">' + IC[s[0]] + '<em>' + (i + 1) + '</em></span><div><b>' + esc(s[1]) + '</b><span>' + esc(s[2]) + '</span></div></div>'; }).join('') + '</div>'); }
     var last = P.kind === 'potmc' ? ['Back up & restore', 'The card is added to your account.'] : P.kind === 'coc' ? ['Tell us your players', 'We send the cards you picked to your club.'] : ['Delivered to your club', 'Straight to your MadFut 27 account.'];
     var st = [['bag', 'Add to bag', 'Pick your amount and check out.'], ['lock', 'Pay securely', 'Safe, encrypted checkout.'], ['bolt', last[0], last[1]]];
