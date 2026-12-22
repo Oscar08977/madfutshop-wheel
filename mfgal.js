@@ -727,7 +727,7 @@ try {
     }
     if (K === 'unl') {
       var u = P.items.slice(0, 2).map(function (it) { return '<div class="mt"><div class="ic">' + (it.t === 'coins' || it.t === 'ltm' ? coin(it.t) : img(itemArt(it.t, it.l))) + '</div>' + counter(9999999, '', '', 'n') + '<span>' + esc(it.l) + '</span><span class="rf">↻ NEVER RUNS OUT</span></div>'; }).join('');
-      return slide('ft', 'Unlimited', head('No limits, <em>ever</em>', 'Keep using it. It never runs out.') + '<div class="sc"><div class="inf"><div class="meter">' + u + '</div></div></div>');
+      return slide('ft', 'Unlimited', head('The <em>maximum</em> amount', 'You get the full cap. The exact number is in the description.') + '<div class="sc"><div class="inf"><div class="meter">' + u + '</div></div></div>');
     }
     if (K === 'hl') return slide('ft', 'How the app works', head('It tells you <em>Higher or Lower</em>', 'Play Higher or Lower in MadFut 27 and the app shows the right answer on top of your screen.') +
       '<div class="sc"><div class="tools">' + hlPhone() + '<div class="tcnt">' + counter(300000, '', '', 'n') + '<span>LTM Points<br>in 20 minutes</span></div></div></div>');

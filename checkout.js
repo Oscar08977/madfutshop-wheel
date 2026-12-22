@@ -359,7 +359,7 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
     [/^Pickup method$/i, 'Delivery method'],
     [/^Select your preferred pickup method\.?$/i, 'Choose where you want to receive your order.'],
     [/^Subscribe For Updates and Exclusive Bundles!?$/i, 'Send me exclusive deals & new bundles'],
-    [/^I agree with$/i, 'I agree to the'],
+    [/^I agree with$/i, 'Please deliver straight away, within the 14-day cancellation period. I understand that I lose my right to cancel digital items once they are delivered. I also agree to the'],
     [/^Next$/, 'Next steps'],
     [/^-->\s*/, '']
   ];
@@ -390,7 +390,7 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
   }
 
   /* numbered steps: 1 email, 2 Instagram/Discord, 3 agree box. The next one to do pulses and its box glows; done ones turn into a tick */
-  var NUMS = [[/^Email for order updates$/i, 'text'], [/^Instagram or Discord username$/i, 'text'], [/^I agree to the\b/i, 'checkbox']];
+  var NUMS = [[/^Email for order updates$/i, 'text'], [/^Instagram or Discord username$/i, 'text'], [/(^I|I also) agree to the\b/i, 'checkbox']];
   function deepest(root, re) {
     var hit = null;
     $$('label, div, span, p, legend, h3, h4', root).forEach(function (x) {

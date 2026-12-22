@@ -67,7 +67,13 @@
     'html body .ins-tile__product-review *:not(svg):not(path):not([class*=star-rating]),html body .grid-product__review *:not(svg):not(path):not([class*=star-rating]){color:rgba(255,255,255,.72)!important}',
   ].join('');
 
-  function css() { if (document.getElementById('mfpolish-css')) return; var s = document.createElement('style'); s.id = 'mfpolish-css'; s.textContent = CSS; document.head.appendChild(s); }
+  /* cookie banner in the store's dark style; Accept and Decline stay equally visible */
+  var CK = '#tile-gdpr-banner .ins-cookie-banner__wrap{background:#17113a!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:20px!important;box-shadow:0 24px 60px -20px rgba(0,0,0,.85)!important;color:#fff!important}' +
+    '#tile-gdpr-banner .ins-cookie-banner__wrap *{color:#fff!important}' +
+    '#tile-gdpr-banner a:not(.ins-control){color:#ffd76a!important}' +
+    '#tile-gdpr-banner .ins-control--outline{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:12px!important}' +
+    '@media (max-width:600px){#tile-gdpr-banner .ins-cookie-banner__wrap{font-size:13px!important;line-height:1.4!important;max-height:70vh;overflow:auto}}';
+  function css() { if (document.getElementById('mfpolish-css')) return; var s = document.createElement('style'); s.id = 'mfpolish-css'; s.textContent = CSS + CK; document.head.appendChild(s); }
 
   /* rows further down use content-visibility:auto (drawn only when needed), which also clips the swipe bar's glow at the row's edge.
      Once a row is about to be seen it is drawn anyway, so let the glow spill over from then on. */
