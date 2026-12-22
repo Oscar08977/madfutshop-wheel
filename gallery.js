@@ -24,7 +24,7 @@
   var TH = {
     coins: ['#ffd76a', '#f39a3d'], ltm: ['#ff9a3c', '#ff3d71'], bot: ['#3ef0c3', '#2a9dff'], packs: ['#c46bff', '#ff4fd1'],
     coc: ['#7fd3ff', '#5b6bff'], season: ['#63ff9e', '#19c9d6'], sbc: ['#ff6fae', '#8a5cff'], xmas: ['#ff4d5e', '#2fd27a'],
-    potm: ['#5a8dff', '#ffd76a'], starter: ['#ffb84d', '#ff6a3d'], unl: ['#a07bff', '#3ee8ff'], tool: ['#b6ff5c', '#2fe0b5'],
+    potm: ['#5a8dff', '#ffd76a'], starter: ['#ffb84d', '#ff6a3d'], unl: ['#a07bff', '#3ee8ff'], tool: ['#b6ff5c', '#2fe0b5'], hl: ['#2ce68c', '#ff4fa0'],
     misc: ['#ffd76a', '#8a5cff'], evo: ['#3df5a0', '#ffd76a']
   };
   var UNIT = { coins: 'Coins', ltm: 'LTM Points', bot: 'Bot Trades', coc: 'Cards of your choice', packs: 'Special Packs', season: 'Season Pass' };
@@ -46,6 +46,7 @@
     if (/^Unlimited .*Bundle/i.test(n)) { P.kind = 'unl'; return P; }
     if ((m = n.match(/^(.+?)\s+(\d{2})\s+World POTM Card/i))) { P.kind = 'potmc'; P.player = m[1]; P.rating = +m[2]; return P; }
     if ((m = n.match(/^(\d+)%\s+World POTM Packs/i))) { P.kind = 'packs'; P.pct = +m[1]; P.potm = true; return P; }
+    if (/H&L Helper|Higher (?:or|&) Lower Helper/i.test(n)) { P.kind = 'hl'; P.os = /Android/i.test(n) ? 'Android' : 'iPhone'; return P; }
     if (/Auto-Clicker/i.test(n)) { P.kind = 'tool'; P.tool = 'click'; return P; }
     if (/Ad-Blocker/i.test(n)) { P.kind = 'tool'; P.tool = 'ads'; return P; }
     if ((m = n.match(/^(\d+)%\s+(.+)$/)) && !/Pack/i.test(n)) { P.pct = +m[1]; P.sub = /Collection/i.test(n) ? 'coll' : 'cards'; P.unit = m[2]; return P; }
@@ -125,6 +126,9 @@
     return h + '</div>';
   }
 
+  function hlPhone() {
+    return '<div class="ph hlp"><div class="scr"><span class="ans"><b class="a1">HIGHER ▲</b><b class="a2">LOWER ▼</b></span><span class="cds"><i>' + img('card-futicon.webp') + '<em>87</em></i><i>' + img('hero/gold.webp') + '<em>?</em></i></span><span class="btn"><u>LOWER</u><u>HIGHER</u></span></div></div>';
+  }
   function hero(P, R) {
     var v = '', x = '', price = P.price ? '<span class="pr">' + esc(P.price) + '</span>' : '', K = P.kind;
     var tier = P.v >= 5e6 || (K === 'bot' && P.v >= 1000) || (K === 'coc' && P.v >= 750) ? 3 : P.v >= 5e5 || P.v >= 300 ? 2 : 1;
@@ -155,6 +159,8 @@
       var icn = function (it) { return art(it.t === 'coins' ? 'fall/coins.webp' : it.t === 'ltm' ? 'fall/ltm.webp' : itemArt(it.t, it.l)); };
       v = '<div class="hu"><svg viewBox="0 0 380 190"><defs><linearGradient id="mfgGr"><stop offset="0" stop-color="' + P.th[0] + '"/><stop offset="1" stop-color="' + P.th[1] + '"/></linearGradient></defs><path class="p1" d="' + d + '"/><path class="p2" d="' + d + '"/>' +
         u.map(function (it, i) { return '<image href="' + esc(icn(it)) + '" x="-42" y="-42" width="84" height="84"><animateMotion dur="6s" repeatCount="indefinite" begin="' + (-i * 3) + 's" path="' + d + '"/></image>'; }).join('') + '</svg></div>';
+    } else if (K === 'hl') {
+      v = hlPhone() + '<div class="hlc">' + coin('ltm', '13cqw') + '</div>';
     } else if (K === 'tool') {
       v = '<div class="ph"><div class="scr"><span class="ic">' + (P.tool === 'ads' ? '🛡️' : '👆') + '</span></div></div>';
     } else {
@@ -166,6 +172,7 @@
     else if (K === 'potmc') x = counter(P.rating, '', '', 'num') + '<span class="u">' + esc(P.player) + ' · World POTM</span>';
     else if (K === 'deal') x = '<b class="num" ' + bigText(P.tier) + '>' + esc(P.tier) + '</b><span class="u">' + esc({ xmas: 'Christmas deal', potm: 'World POTM deal', starter: 'Starter deal', sbund: 'Starter bundle', xmasb: 'Christmas bundle' }[P.fam]) + '</span>';
     else if (K === 'unl') x = '<b class="num" style="--fs:24cqw">∞</b><span class="u">Unlimited bundle</span>';
+    else if (K === 'hl') x = '<b class="num" style="--fs:24cqw">∞</b><span class="u">LTM Points · app for ' + esc(P.os) + '</span>';
     else if (K === 'tool') x = '<b class="num" ' + bigText(P.short) + '>' + esc(P.short.replace(/^(iOS|Android)\s+/, '')) + '</b><span class="u">' + esc(/^iOS/.test(P.short) ? 'For iPhone & iPad' : 'For Android') + '</span>';
     else if (K === 'misc' && P.pct) x = counter(P.pct, '', '%') + '<span class="u">' + esc(P.unit) + '</span>';
     else if (K === 'packs' && P.creator) x = '<b class="num" ' + bigText('Pack Creator') + '>Pack Creator</b><span class="u">Build your own packs</span>';
@@ -225,6 +232,8 @@
       var u = P.items.slice(0, 2).map(function (it) { return '<div class="mt"><div class="ic">' + (it.t === 'coins' || it.t === 'ltm' ? coin(it.t) : img(itemArt(it.t, it.l))) + '</div>' + counter(9999999, '', '', 'n') + '<span>' + esc(it.l) + '</span><span class="rf">↻ NEVER RUNS OUT</span></div>'; }).join('');
       return slide('ft', 'Unlimited', head('No limits, <em>ever</em>', 'Keep using it. It never runs out.') + '<div class="sc"><div class="inf"><div class="meter">' + u + '</div></div></div>');
     }
+    if (K === 'hl') return slide('ft', 'How the app works', head('It tells you <em>Higher or Lower</em>', 'Play Higher or Lower in MadFut 27 and the app shows the right answer on top of your screen.') +
+      '<div class="sc"><div class="tools">' + hlPhone() + '<div class="tcnt">' + counter(300000, '', '', 'n') + '<span>LTM Points<br>in 20 minutes</span></div></div></div>');
     if (K === 'tool') {
       var scr = P.tool === 'ads' ? [0, 1, 2].map(function (i) { return '<span class="ad" style="--y:' + (14 + i * 13) + 'cqw;--dl:' + (i * .4) + 's">AD</span>'; }).join('') : [0, 1, 2].map(function (i) { return '<i class="tp" style="--dl:' + (i * .17) + 's"></i>'; }).join('');
       return slide('ft', P.tool === 'ads' ? 'Ad-blocker' : 'Auto-clicker', head(P.tool === 'ads' ? 'MadFut, <em>without the ads</em>' : 'Thousands of cards, <em>on autopilot</em>', P.tool === 'ads' ? 'Play and open packs with no ads in the way.' : 'It taps for you, so you can get thousands of cards right away.') +
@@ -242,7 +251,12 @@
     return slide('inc', 'What you get', head('What you <em>get</em>', it.length > 1 ? it.length + ' things in this bundle' : 'Added to your MadFut 27 account') + '<div class="inc n' + Math.min(6, it.length) + '">' + g + '</div>');
   }
 
+  var HLP = [['1 Day', '£7.50'], ['1 Week', '£20'], ['1 Month', '£35'], ['Unlimited', '£50']];
   function value(P) {
+    if (P.kind === 'hl') {
+      var b = HLP.map(function (x, i) { return '<div class="b' + (i === 2 ? ' me' : '') + '" style="--h:' + (22 + i * 24) + '%;--dl:' + (i * .1).toFixed(2) + 's">' + (i === 2 ? '<em>POPULAR</em>' : i === 3 ? '<em>FOREVER</em>' : '') + '<strong>' + x[1] + '</strong><i></i><span>' + x[0] + '</span></div>'; }).join('');
+      return slide('val', 'Pick your pass', head('Pick your <em>pass</em>', 'Choose how long you want the app for at checkout.') + '<div class="lad hlad">' + b + '</div>');
+    }
     if (P.kind === 'deal' && TIERS[P.fam]) {
       var t = TIERS[P.fam], at = t.indexOf(P.tier); if (at < 0) return '';
       var b = t.map(function (x, i) { return '<div class="b' + (i === at ? ' me' : '') + '" style="--h:' + (18 + i * 72 / (t.length - 1)).toFixed(0) + '%;--dl:' + (i * .07).toFixed(2) + 's">' + (i === at ? '<em>THIS ONE</em>' : '') + '<i></i><span>' + esc(P.fam === 'sbund' ? x.slice(0, 3) : x) + '</span></div>'; }).join('');
@@ -264,6 +278,7 @@
     else if (P.kind === 'packs') { h = 'Inside the <em>packs</em>'; L = [P.pct ? P.pct + '% World POTM packs' : P.rating ? 'Every card rated ' + P.rating + '+' : P.short.replace(/\s*Packs?$/i, '') + ' cards inside', 'Packs added straight to your club', 'Open them whenever you like']; }
     else if (P.kind === 'sbc') { h = 'Ready to <em>hand in</em>'; L = ['Every card the ' + P.player + ' SBC asks for', 'Sent straight to your club', 'Hand it in and claim ' + P.player]; }
     else if (P.kind === 'potmc') { h = 'Good to <em>know</em>'; L = [P.player + ' ' + P.rating + ' World POTM card', 'Added with a backup & restore of your account', 'Help on Discord if you get stuck']; }
+    else if (P.kind === 'hl') { h = 'It\u2019s an <em>app</em>'; L = ['An app for your ' + P.os + ', not points sent to you', 'Up to 300K LTM Points in 20 minutes', 'One key works on one phone']; }
     else if (P.kind === 'tool') { h = 'Good to <em>know</em>'; L = P.tool === 'ads' ? ['Blocks the ads in MadFut 27', 'Made for ' + plat, 'Help on Discord if you get stuck'] : ['Taps for you, non-stop', 'Get thousands of cards right away', 'Made for ' + plat]; }
     else { h = 'Good to <em>know</em>'; L = [P.short, 'Delivered to your MadFut 27 account', 'Help on Discord, WhatsApp & Instagram']; }
     return slide('chk', 'Good to know', head(h) + '<div class="ck">' + L.map(function (x, i) { return '<div class="r" style="--dl:' + (i * .35 + .3).toFixed(2) + 's"><i>✓</i><span>' + esc(x) + '</span></div>'; }).join('') + '</div>');
@@ -279,6 +294,8 @@
     bolt: '<svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg>'
   };
   function how(P) {
+    if (P.kind === 'hl') { var st0 = [['bag', 'Pick your pass', 'Choose 1 day, 1 week, 1 month or unlimited.'], ['lock', 'Get your key', 'Your key and install guide arrive straight away.'], ['bolt', 'Install & farm', 'Open MadFut, play Higher or Lower, farm LTM.']];
+      return slide('how', 'How it works', head('Three steps, <em>that\u2019s it</em>') + '<div class="hw">' + st0.map(function (s, i) { return '<div class="st" style="--dl:' + (i * .15 + .1) + 's;--dl2:' + (i * 1.3 + .6) + 's"><span class="ic">' + IC[s[0]] + '<em>' + (i + 1) + '</em></span><div><b>' + esc(s[1]) + '</b><span>' + esc(s[2]) + '</span></div></div>'; }).join('') + '</div>'); }
     var last = P.kind === 'potmc' ? ['Back up & restore', 'The card is added to your account.'] : P.kind === 'coc' ? ['Tell us your players', 'We send the cards you picked to your club.'] : ['Delivered to your club', 'Straight to your MadFut 27 account.'];
     var st = [['bag', 'Add to bag', 'Pick your amount and check out.'], ['lock', 'Pay securely', 'Safe, encrypted checkout.'], ['bolt', last[0], last[1]]];
     return slide('how', 'How it works', head('Three steps, <em>that\u2019s it</em>') + '<div class="hw">' + st.map(function (s, i) { return '<div class="st" style="--dl:' + (i * .15 + .1) + 's;--dl2:' + (i * 1.3 + .6) + 's"><span class="ic">' + IC[s[0]] + '<em>' + (i + 1) + '</em></span><div><b>' + esc(s[1]) + '</b><span>' + esc(s[2]) + '</span></div></div>'; }).join('') + '</div>');
@@ -316,7 +333,7 @@
     if (P.kind === 'packs' && P.potm) th = TH.potm;
     P.th = th;
     var sl = [hero(P, R), feature(P, R), included(P), value(P)].filter(Boolean);
-    if (sl.length < 3) sl.push(checks(P));
+    if (sl.length < 3 || P.kind === 'hl') sl.push(checks(P));
     sl = sl.concat([how(P), speed(), trust()]);
     var ph = photo(P); if (ph) sl.unshift(ph);
     var el = document.createElement('div'); el.id = 'mfg'; el.setAttribute('data-pid', P.id); el.setAttribute('role', 'region'); el.setAttribute('aria-label', P.name + ' pictures');
