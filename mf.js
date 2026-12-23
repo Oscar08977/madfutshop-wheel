@@ -361,7 +361,9 @@ html body .ec-store__confirmation-page,html body .ec-store__confirmation-page .e
 html body .ecwid-productBrowser[class*=OrderConfirmation]{background:transparent!important}
 html body .ecwid-productBrowser:has(.ec-store__confirmation-page){background:transparent!important}
 html body .ec-store__confirmation-page{color:#fff!important;font-family:"Clash Display",system-ui,-apple-system,sans-serif!important}
-html body .ec-store__confirmation-page .ec-store__content-wrapper{max-width:720px;margin-left:auto!important;margin-right:auto!important}
+html body .ec-store__confirmation-page .ec-store__content-wrapper{display:block!important;width:auto!important;max-width:640px!important;margin-left:auto!important;margin-right:auto!important}
+html body .ec-store__confirmation-page .ec-confirmation__steps,html body .ec-store__confirmation-page .ec-confirmation__email,html body .ec-store__confirmation-page .ec-confirmation__step{max-width:none!important}
+html body .ec-store__confirmation-page .ec-confirmation__email{width:auto!important;display:block!important;float:none!important}
 html body .ec-store__confirmation-page .ec-page-title{text-align:center!important;padding:8px 0 10px!important;margin:0!important}
 html body .ec-store__confirmation-page .ec-page-title::before{content:"";display:block;width:76px;height:76px;margin:12px auto 24px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306321c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.6l4 4L18.2 8'/%3E%3C/svg%3E") center/46px no-repeat,radial-gradient(circle at 50% 35%,#5dffb0,#12bd6a);box-shadow:0 0 0 8px rgba(43,255,136,.12),0 0 44px rgba(43,255,136,.4);animation:mfcfPop .7s cubic-bezier(.3,1.6,.5,1) both}
 html body .ec-store__confirmation-page .ec-page-title .ec-header-h1,html body .ec-store__confirmation-page .ec-page-title h1{text-align:center!important;font-size:clamp(30px,8vw,42px)!important;line-height:1.12!important;font-weight:700!important;margin:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;text-wrap:balance}
@@ -376,7 +378,6 @@ html body .ec-store__confirmation-page .ec-confirmation .ec-confirmation__title{
 html body .ec-store__confirmation-page .ec-confirmation .ec-confirmation__number{display:inline-block!important;margin:0 0 8px!important}
 html body .ec-store__confirmation-page .ec-confirmation .ec-confirmation__section{text-align:left!important;margin:0 0 6px!important;overflow-wrap:anywhere}
 html body .ec-store__confirmation-page .ec-confirmation [class*=ec-cart-item__] ,html body .ec-store__confirmation-page .ec-confirmation [class*=ec-cart-item__] *:not(img){color:#fff!important;-webkit-text-fill-color:currentColor}
-html body .ec-store__confirmation-page .ec-confirmation .ec-cart-item__count-inner{color:#1a1300!important;-webkit-text-fill-color:#1a1300!important}
 html body .ec-store__confirmation-page #mfcur-note{display:none!important}
 html body:has(.ec-store__confirmation-page) #mfs-small{display:none!important}
 /* closed side menu: its shadow used to fade the left edge of every page */
