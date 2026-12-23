@@ -41,7 +41,21 @@ try {
   var me = [].filter.call(document.scripts, function (x) { return /\/mf(\.min)?\.js(\?|$)/.test(x.src); })[0];
   var min = !!(me && /\.min\.js/.test(me.src));
   var base = me ? me.src.replace(/mf(\.min)?\.js.*$/, '') : 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@main/';
+  /* Christmas giveaway switch. live:false = only the owner's preview link (?preview=mfg-oscar-7h2k) shows it. */
+  var GV = window.__mfGV = { live: false, pv: false };
+  try { if (/[?&]preview=mfg-oscar-7h2k(&|$)/.test(location.search)) sessionStorage.setItem('mfg_pv', '1'); GV.pv = sessionStorage.getItem('mfg_pv') === '1'; } catch (e) {}
+  GV.on = GV.live || GV.pv;
+  /* hidden order field: links an order to the player on this phone, so £10s count as giveaway entries by themselves */
+  function tagOrder() {
+    var p = ''; try { p = localStorage.getItem('mfp_pid') || ''; } catch (e) {}
+    if (!p || !window.ec || !ec.order) return;
+    var x = ec.order.extraFields = ec.order.extraFields || {};
+    if (x.mfp_pid && x.mfp_pid.value === p) return;
+    x.mfp_pid = { value: p };
+    if (window.Ecwid && Ecwid.refreshConfig) try { Ecwid.refreshConfig(); } catch (e) {}
+  }
   var CH = [
+    { f: 'mfgive', t: /^\/(mfminigames|giveaways)\/?$/i, off: !GV.on },
     { f: 'mfcodes', t: /^\/(madfutcodes|sbcsolutions)/i },
     { f: 'mfpages', t: /^\/products\/pages\//i },
     { f: 'mfgal', t: /^\/products\/.+-p\d+/i, any: 1 }
@@ -54,15 +68,15 @@ try {
   }
   function check() {
     CH.forEach(function (c) {
-      if (c.s || !(c.t.test(location.pathname) || (c.any && c.go))) return;
+      if (c.off || c.s || !(c.t.test(location.pathname) || (c.any && c.go))) return;
       c.s = 1;
       var s = document.createElement('script'); s.src = base + c.f + (min ? '.min.js' : '.js'); s.async = true;
       s.onerror = function () { c.s = 0; };
       document.head.appendChild(s);
     });
   }
-  check();
-  setInterval(check, 700);
+  check(); tagOrder();
+  setInterval(function () { check(); tagOrder(); }, 700);
   /* on store pages, fetch the gallery ahead of time once the page is quiet, so opening a product is instant */
   if (/^\/(products|$)/i.test(location.pathname) || location.pathname === '/') setTimeout(function () { CH.forEach(function (c) { if (c.any) c.go = 1; }); check(); }, 2500);
 })();
@@ -1239,9 +1253,10 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
         '<div class="mfm-cats">' + CATS.map(function (c) { return '<a class="mfm-cat" href="' + c[1] + '"><img alt="" loading="lazy" src="' + IMG + c[2] + '"><span>' + c[0] + '</span></a>'; }).join('') + '</div>' +
         '<div class="mfm-h">Free stuff</div>' +
         '<div class="mfm-list">' +
+          (window.__mfGV && __mfGV.on ? prow('/mfminigames', 'codes-gift.png', 'rgba(255,90,90,.75)', 'Christmas Giveaways', '', '<span class="mfm-tag">FREE</span>') : '') +
           prow('/MadFutCodes', 'codes-gift.png', 'rgba(34,211,238,.7)', 'Daily Codes', '') +
           prow('#', 'wheel.png', 'rgba(255,184,0,.7)', 'Spin the Wheel', '', '<span class="mfm-tag">£25+ orders</span>', ' data-act="wheel"') +
-          prow('/mfminigames', 'games.png', 'rgba(109,93,252,.75)', 'Daily Mini-Games', '') +
+          (window.__mfGV && __mfGV.on ? '' : prow('/mfminigames', 'games.png', 'rgba(109,93,252,.75)', 'Daily Mini-Games', '')) +
           prow('/sbcsolutions', 'sbc.png', 'rgba(232,38,214,.7)', 'SBC Solutions', '') +
           prow('/evolutions', 'evo.png', 'rgba(34,197,94,.7)', 'MadFut Evolutions', '') +
           prow('/fatal', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@193a15ce342ffb359af74be8a81a3c97ad4144cb/fatal/fatal-icon-cut.png', 'rgba(255,106,40,.75)', 'Fatal Teams', '') +
@@ -3080,12 +3095,15 @@ try {
       var d = SOON[location.pathname.replace(/\/+$/, '').toLowerCase()];
       var de = document.documentElement;
       de.classList.toggle('mfsoon-pg', !!d);
+      var gv = window.__mfGV && __mfGV.on && /^\/(mfminigames|giveaways)$/i.test(location.pathname.replace(/\/+$/, ''));
+      if (gv) de.classList.add('mfsoon-pg');
       var ex = document.getElementById('mfsoon');
-      if (!d) { if (ex) ex.remove(); return; }
+      if (!d && !gv) { if (ex) ex.remove(); return; }
       var tiles = [].slice.call(document.querySelectorAll('.ins-tile')).filter(function (t) { return !/ins-tile--(header|footer)/.test(t.className); });
       if (!tiles.length) return;
       var host = tiles[0];
       tiles.forEach(function (t, i) { t.classList.toggle('mfsoon-host', i === 0); t.classList.toggle('mfsoon-hide', i > 0); });
+      if (gv) { if (ex) ex.remove(); if (window.__mfGive) window.__mfGive(host); return; }
       if (ex && host.contains(ex) && ex.getAttribute('data-p') === location.pathname) return;
       if (ex) ex.remove();
       var C = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@7ff3632/menu/';

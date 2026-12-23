@@ -1276,12 +1276,15 @@
       var d = SOON[location.pathname.replace(/\/+$/, '').toLowerCase()];
       var de = document.documentElement;
       de.classList.toggle('mfsoon-pg', !!d);
+      var gv = window.__mfGV && __mfGV.on && /^\/(mfminigames|giveaways)$/i.test(location.pathname.replace(/\/+$/, ''));
+      if (gv) de.classList.add('mfsoon-pg');
       var ex = document.getElementById('mfsoon');
-      if (!d) { if (ex) ex.remove(); return; }
+      if (!d && !gv) { if (ex) ex.remove(); return; }
       var tiles = [].slice.call(document.querySelectorAll('.ins-tile')).filter(function (t) { return !/ins-tile--(header|footer)/.test(t.className); });
       if (!tiles.length) return;
       var host = tiles[0];
       tiles.forEach(function (t, i) { t.classList.toggle('mfsoon-host', i === 0); t.classList.toggle('mfsoon-hide', i > 0); });
+      if (gv) { if (ex) ex.remove(); if (window.__mfGive) window.__mfGive(host); return; }
       if (ex && host.contains(ex) && ex.getAttribute('data-p') === location.pathname) return;
       if (ex) ex.remove();
       var C = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@7ff3632/menu/';

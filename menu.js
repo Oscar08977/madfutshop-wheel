@@ -243,9 +243,10 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
         '<div class="mfm-cats">' + CATS.map(function (c) { return '<a class="mfm-cat" href="' + c[1] + '"><img alt="" loading="lazy" src="' + IMG + c[2] + '"><span>' + c[0] + '</span></a>'; }).join('') + '</div>' +
         '<div class="mfm-h">Free stuff</div>' +
         '<div class="mfm-list">' +
+          (window.__mfGV && __mfGV.on ? prow('/mfminigames', 'codes-gift.png', 'rgba(255,90,90,.75)', 'Christmas Giveaways', '', '<span class="mfm-tag">FREE</span>') : '') +
           prow('/MadFutCodes', 'codes-gift.png', 'rgba(34,211,238,.7)', 'Daily Codes', '') +
           prow('#', 'wheel.png', 'rgba(255,184,0,.7)', 'Spin the Wheel', '', '<span class="mfm-tag">£25+ orders</span>', ' data-act="wheel"') +
-          prow('/mfminigames', 'games.png', 'rgba(109,93,252,.75)', 'Daily Mini-Games', '') +
+          (window.__mfGV && __mfGV.on ? '' : prow('/mfminigames', 'games.png', 'rgba(109,93,252,.75)', 'Daily Mini-Games', '')) +
           prow('/sbcsolutions', 'sbc.png', 'rgba(232,38,214,.7)', 'SBC Solutions', '') +
           prow('/evolutions', 'evo.png', 'rgba(34,197,94,.7)', 'MadFut Evolutions', '') +
           prow('/fatal', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@193a15ce342ffb359af74be8a81a3c97ad4144cb/fatal/fatal-icon-cut.png', 'rgba(255,106,40,.75)', 'Fatal Teams', '') +
