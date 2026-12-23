@@ -353,6 +353,35 @@ try {
 
   /* ---------------- styles ---------------- */
   var css = `
+/* ORDER CONFIRMATION (thank-you page). Real Ecwid layout:
+   .ec-store__confirmation-page > .ec-store__content-wrapper > .ec-page-title (big heading), .ec-confirmation__email,
+   .ec-confirmation > __steps > __step > __wrap > __title.ec-header-h5 (small card heading) + __body > __section.
+   Overrides the older rules in mfcrit.css, which treated every card heading as the big one. */
+html body .ec-store__confirmation-page,html body .ec-store__confirmation-page .ec-store__content-wrapper,html body .ec-store__confirmation-page .ec-confirmation,html body .ec-store__confirmation-page .ec-confirmation__steps,html body .ec-store__confirmation-page .ec-page-title,html body .ec-store__confirmation-page .ec-confirmation__wrap,html body .ec-store__confirmation-page .ec-confirmation__body,html body .ec-store__confirmation-page .ec-confirmation__section,html body .ec-store__confirmation-page .ec-cart__products,html body .ec-store__confirmation-page .ec-cart-item{background:transparent!important;box-shadow:none!important}
+html body .ecwid-productBrowser[class*=OrderConfirmation]{background:transparent!important}
+html body .ecwid-productBrowser:has(.ec-store__confirmation-page){background:transparent!important}
+html body .ec-store__confirmation-page{color:#fff!important;font-family:"Clash Display",system-ui,-apple-system,sans-serif!important}
+html body .ec-store__confirmation-page .ec-store__content-wrapper{max-width:720px;margin-left:auto!important;margin-right:auto!important}
+html body .ec-store__confirmation-page .ec-page-title{text-align:center!important;padding:8px 0 10px!important;margin:0!important}
+html body .ec-store__confirmation-page .ec-page-title::before{content:"";display:block;width:76px;height:76px;margin:12px auto 24px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306321c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.6l4 4L18.2 8'/%3E%3C/svg%3E") center/46px no-repeat,radial-gradient(circle at 50% 35%,#5dffb0,#12bd6a);box-shadow:0 0 0 8px rgba(43,255,136,.12),0 0 44px rgba(43,255,136,.4);animation:mfcfPop .7s cubic-bezier(.3,1.6,.5,1) both}
+html body .ec-store__confirmation-page .ec-page-title .ec-header-h1,html body .ec-store__confirmation-page .ec-page-title h1{text-align:center!important;font-size:clamp(30px,8vw,42px)!important;line-height:1.12!important;font-weight:700!important;margin:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;text-wrap:balance}
+html body .ec-store__confirmation-page .ec-confirmation__email{text-align:center!important;margin:0 0 22px!important;font-size:15px!important;line-height:1.45!important;color:rgba(255,255,255,.75)!important;-webkit-text-fill-color:currentColor!important}
+html body .ec-store__confirmation-page .ec-confirmation{max-width:none!important;margin:0 0 40px!important;padding:0!important}
+html body .ec-store__confirmation-page .ec-confirmation .ec-confirmation__steps{display:flex!important;flex-direction:column!important;gap:14px!important}
+html body .ec-store__confirmation-page .ec-confirmation .ec-confirmation__step{width:100%!important;float:none!important;box-sizing:border-box!important;padding:20px!important;margin:0!important}
+html body .ec-store__confirmation-page .ec-confirmation .ec-confirmation__wrap{padding:0!important;margin:0!important;border:0!important}
+html body .ec-store__confirmation-page .ec-confirmation .ec-confirmation__title::before,html body .ec-store__confirmation-page .ec-confirmation .ec-confirmation__title::after{content:none!important;display:none!important}
+html body .ec-store__confirmation-page .ec-confirmation .ec-confirmation__title,html body .ec-store__confirmation-page .ec-confirmation .ec-confirmation__title *{text-align:left!important;text-transform:none!important;letter-spacing:0!important;font-size:19px!important;line-height:1.25!important;font-weight:700!important;color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+html body .ec-store__confirmation-page .ec-confirmation .ec-confirmation__title{margin:0 0 12px!important;padding:0!important}
+html body .ec-store__confirmation-page .ec-confirmation .ec-confirmation__number{display:inline-block!important;margin:0 0 8px!important}
+html body .ec-store__confirmation-page .ec-confirmation .ec-confirmation__section{text-align:left!important;margin:0 0 6px!important;overflow-wrap:anywhere}
+html body .ec-store__confirmation-page .ec-confirmation [class*=ec-cart-item__] ,html body .ec-store__confirmation-page .ec-confirmation [class*=ec-cart-item__] *:not(img){color:#fff!important;-webkit-text-fill-color:currentColor}
+html body .ec-store__confirmation-page .ec-confirmation .ec-cart-item__count-inner{color:#1a1300!important;-webkit-text-fill-color:#1a1300!important}
+html body .ec-store__confirmation-page #mfcur-note{display:none!important}
+html body:has(.ec-store__confirmation-page) #mfs-small{display:none!important}
+/* closed side menu: its shadow used to fade the left edge of every page */
+html:not(.mfm-open) #mfm{box-shadow:none!important}
+@media (prefers-reduced-motion:reduce){html body .ec-store__confirmation-page .ec-page-title::before{animation:none!important}}
 html.mfc-on { --mfc-ink:#14102b; --mfc-mut:#6b6684; --mfc-line:#ebe8f3; --mfc-bg:#f7f6fb; --mfc-pur:#7c3aed; --mfc-gold1:#ffcc4d; --mfc-gold2:#ff9f1a; --mfc-ok:#16a34a; --mfc-r:18px; }
 html.mfc-on .ec-cart, html.mfc-on .ec-cart * { font-family: "Clash Display", system-ui, -apple-system, "Segoe UI", sans-serif !important; letter-spacing: 0 !important; }
 html.mfc-on .ec-cart { color: var(--mfc-ink); }
