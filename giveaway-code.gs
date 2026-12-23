@@ -162,7 +162,11 @@ function gvDraw() {
 function gvSetup() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'gvClose') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('gvClose').timeBased().at(new Date(new Date(GV.end).getTime() + 60000)).create();
-  gvTab_(''); gvTab_('t_'); gvOrdTab_(''); gvOrdTab_('t_'); gvWinTab_();
+  var fixed = 0;
+  [[gvTab_(''), GVH], [gvTab_('t_'), GVH], [gvOrdTab_(''), GVO], [gvOrdTab_('t_'), GVO], [gvWinTab_(), ['Drawn', 'Giveaway', 'Prize', '@', 'Player ID', 'Entries', 'Out of', 'Show on page (CHECK / LIVE)']]].forEach(function (x) {
+    if (x[0].getRange(1, 1).getValue() !== x[1][0]) { x[0].getRange(1, 1, 1, x[1].length).setValues([x[1]]).setFontWeight('bold'); x[0].setFrozenRows(1); fixed++; }   // a timed-out run can leave a tab without its header
+  });
+  Logger.log('headers fixed: ' + fixed);
   Logger.log('giveaway ready');
   return 'giveaway ready';
 }
