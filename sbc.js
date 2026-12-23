@@ -1284,7 +1284,7 @@
       if (!tiles.length) return;
       var host = tiles[0];
       tiles.forEach(function (t, i) { t.classList.toggle('mfsoon-host', i === 0); t.classList.toggle('mfsoon-hide', i > 0); });
-      if (gv) { if (ex) ex.remove(); if (window.__mfGive) window.__mfGive(host); return; }
+      if (gv) { if (ex && (window.__mfGive || !ex.classList.contains('mfgv-ld'))) ex.remove(); if (window.__mfGive) window.__mfGive(host); else if (!host.querySelector('.mfgv-ld')) { ex = document.createElement('div'); ex.id = 'mfsoon'; ex.className = 'mfgv-ld'; ex.setAttribute('role', 'status'); ex.setAttribute('aria-label', 'Loading giveaways'); ex.style.cssText = 'min-height:70vh;display:flex;align-items:center;justify-content:center'; ex.innerHTML = '<style>@keyframes gvld{to{transform:rotate(360deg)}}</style><i style="display:block;width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#ffc24d;animation:gvld .8s linear infinite"></i>'; host.appendChild(ex); } return; }
       if (ex && host.contains(ex) && ex.getAttribute('data-p') === location.pathname) return;
       if (ex) ex.remove();
       var C = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@7ff3632/menu/';

@@ -239,6 +239,7 @@ try {
   window.__mfGive = function (host) {
     if (el && el.isConnected && host.contains(el)) return;
     if (!document.getElementById('mfgv-css')) { var c = document.createElement('style'); c.id = 'mfgv-css'; c.textContent = CSS + 'html.mfsoon-pg .ins-tile.mfsoon-host>#mfgv{display:block!important}'; document.head.appendChild(c); }
+    var ld = document.querySelector('.mfgv-ld'); if (ld) ld.remove();
     if (el) el.remove();
     el = document.createElement('section'); el.id = 'mfgv'; el.innerHTML = shell(); host.appendChild(el);
     el.addEventListener('submit', submit);
@@ -247,6 +248,12 @@ try {
     document.title = 'MadFut 27 Christmas Giveaways | MadFutShop';
     shown = 0; cnt = -1; seen = null; view(/^#recent/.test(location.hash) ? 'r' : 'g'); paint(); tick(); load(); snow(); poll();
   };
+  /* mount by itself: on a slow connection this file can arrive after the page has settled, when nothing else would call it */
+  function mount() {
+    if (!/^\/(mfminigames|giveaways)\/?$/i.test(location.pathname)) return;
+    var h = document.querySelector('.ins-tile.mfsoon-host'); if (h) window.__mfGive(h);
+  }
+  mount(); setInterval(mount, 600);
   setInterval(tick, 1000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden && el && el.isConnected) load(); });
 })();
