@@ -31,13 +31,14 @@ function gvSpent_(tf) {
   return o;
 }
 
-/** ?gv=1 -> status, ?gv=join&name=, ?gv=order&o=&em=. Always with &pid=. &gt=1 is the preview (test tabs). */
+/** ?gv=feed -> live count + newest entrants (cheap, polled by the page). ?gv=1 -> status, ?gv=join&name=, ?gv=order&o=&em=. Always with &pid=. &gt=1 is the preview (test tabs). */
 function gvGet_(q) {
   var tf = q.gt ? 't_' : '', pid = cleanPid_(q.pid), out = { ok: true, end: GV.end, closed: gvClosed_() };
+  if (q.gv === 'feed') return gvFeed_(tf);
   if (q.gv === 'join') { var j = gvJoin_(tf, pid, q.name); if (!j.ok) return j; }
   if (q.gv === 'order') { var c = gvClaim_(tf, pid, q.o, q.em); if (!c.ok) return c; out.added = c.added; }
   out.me = pid ? gvMe_(tf, pid) : null;
-  var tot = gvTot_(tf); out.players = tot.players; out.entries = tot.entries;
+  var tot = gvFeed_(tf); out.players = tot.players; out.recent = tot.recent;
   out.winners = gvWinners_();
   return out;
 }
@@ -58,7 +59,7 @@ function gvJoin_(tf, pid, name) {
     all.forEach(function (r, i) { if (r[3] !== GV.id) return; if (r[0] === pid) mine = i; else if (r[1] === n) taken = true; });
     if (taken) return { ok: false, err: 'taken' };
     if (mine >= 0) t.getRange(mine + 2, 2).setValue(n);
-    else { t.appendRow([pid, n, new Date(), GV.id, '', '', '']); C.remove('gv_tot' + tf); }
+    else { t.appendRow([pid, n, new Date(), GV.id, '', '', '']); gvStale_(tf); }
   } finally { lock.releaseLock(); }
   return { ok: true };
 }
@@ -97,7 +98,7 @@ function gvLink_(tf, list, claim) {
     if (at === undefined) { v.push(row); ix[id] = v.length - 1; added += paid; } else v[at] = row;
     dirty = true;
   }
-  if (dirty) { t.getRange(2, 1, v.length, 6).setValues(v); C.remove('gv_tot' + tf); }
+  if (dirty) { t.getRange(2, 1, v.length, 6).setValues(v); gvStale_(tf); }
   return { ok: true, added: added };
 }
 /** Called by syncOrders every 5 minutes with every order that changed. */
@@ -118,12 +119,21 @@ function gvAll_(tf) {
     return [r[0], r[1], p, s, gvEntries_(p, s).total];
   });
 }
-function gvTot_(tf) {
-  var hit = C.get('gv_tot' + tf); if (hit) return JSON.parse(hit);
-  var a = gvAll_(tf), o = { players: a.length, entries: a.reduce(function (n, r) { return n + r[4]; }, 0) };
-  C.put('gv_tot' + tf, JSON.stringify(o), 120);
-  return o;
+/** Number of players in + the newest 50 as [@, seconds since 1970, entries]. Kept in the cache; when it is over 15 s old
+ *  one visitor's request rebuilds it and everyone else keeps getting the last copy, so the sheet is read at most 4x a minute. */
+function gvFeed_(tf) {
+  var k = 'gv_feed' + tf, hit = JSON.parse(C.get(k) || 'null'), now = Date.now();
+  if (hit && ((now - hit.t < 15000 && !C.get(k + 's')) || C.get(k + 'l'))) return hit;
+  C.put(k + 'l', '1', 10); C.remove(k + 's');
+  try {
+    var when = {}, a = gvAll_(tf);
+    gvRows_(tf).forEach(function (r) { when[r[0]] = Math.floor(new Date(r[2]).getTime() / 1000) || 0; });
+    var o = { ok: true, t: now, players: a.length, recent: a.map(function (r) { return [r[1], when[r[0]], r[4]]; }).sort(function (x, y) { return y[1] - x[1]; }).slice(0, 50) };
+    C.put(k, JSON.stringify(o), 3600);
+    return o;
+  } catch (x) { if (hit) return hit; throw x; } finally { C.remove(k + 'l'); }
 }
+function gvStale_(tf) { C.put('gv_feed' + tf + 's', '1', 600); }
 function gvWinners_() {
   var hit = C.get('gv_win'); if (hit) return JSON.parse(hit);
   var t = SH.getSheetByName('Giveaway winners'), o = {};
@@ -139,7 +149,7 @@ function gvClose() {
   var fin = {}, t = gvTab_('');
   gvAll_('').forEach(function (r) { fin[r[0]] = r; });
   rows_(t, 7).forEach(function (r, i) { var f = fin[r[0]]; if (r[3] === GV.id && r[6] === '' && f) t.getRange(i + 2, 5, 1, 3).setValues([[f[2], f[3], f[4]]]); });
-  C.remove('gv_tot');
+  gvStale_('');
 }
 /** Weighted random pick: more entries, more chance. x is a number from 0 up to (not including) the total entries. */
 function gvPick_(list, x) { for (var i = 0; i < list.length; i++) { x -= list[i][4]; if (x < 0) return list[i]; } return list[list.length - 1]; }
