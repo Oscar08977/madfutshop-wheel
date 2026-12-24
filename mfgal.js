@@ -144,6 +144,11 @@ window.__mfGalCss = [
   '#mfg .gl::after{content:"";position:absolute;left:50%;top:-7cqw;width:14cqw;height:8cqw;margin-left:-7cqw;border:1.8cqw solid #f6c45a;border-bottom:0;border-radius:7cqw 7cqw 0 0}',
   '#mfg .s.on .gl{animation:mfgLid 3.8s cubic-bezier(.5,0,.3,1) infinite}',
   '@keyframes mfgLid{0%,30%{transform:none}45%,80%{transform:translate(-2cqw,-9cqw) rotate(-16deg)}95%,100%{transform:none}}',
+  '#mfg .s.ph0.eve .hint{bottom:.8cqw!important;transform:translateX(-50%) scale(.82)!important;transform-origin:50% 100%}',
+  '#mfg .snw{position:absolute;inset:0;overflow:hidden;pointer-events:none}',
+  '#mfg .snw i{position:absolute;left:var(--x);top:-4%;width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:.8}',
+  '#mfg .s.on .snw i{animation:mfgSnw var(--d) var(--dl) linear infinite}',
+  '@keyframes mfgSnw{to{transform:translate(4cqw,112cqw)}}',
   '#mfg .gp{position:absolute;left:50%;bottom:16cqw;z-index:0;width:0;height:0}',
   '#mfg .gp>*{position:absolute;left:-5cqw;top:-5cqw;opacity:0}',
   '#mfg .s.on .gp>*{animation:mfgOut 3.8s var(--dl) cubic-bezier(.2,.8,.2,1) infinite}',
@@ -522,11 +527,12 @@ try {
     coins: ['#ffd76a', '#f39a3d'], ltm: ['#ff9a3c', '#ff3d71'], bot: ['#3ef0c3', '#2a9dff'], packs: ['#c46bff', '#ff4fd1'],
     coc: ['#7fd3ff', '#5b6bff'], season: ['#63ff9e', '#19c9d6'], sbc: ['#ff6fae', '#8a5cff'], xmas: ['#ff4d5e', '#2fd27a'],
     potm: ['#5a8dff', '#ffd76a'], starter: ['#ffb84d', '#ff6a3d'], unl: ['#a07bff', '#3ee8ff'], tool: ['#b6ff5c', '#2fe0b5'], hl: ['#2ce68c', '#ff4fa0'],
-    misc: ['#ffd76a', '#8a5cff'], evo: ['#3df5a0', '#ffd76a']
+    eve: ['#ffc94d', '#6f5bff'], misc: ['#ffd76a', '#8a5cff'], evo: ['#3df5a0', '#ffd76a']
   };
   var UNIT = { coins: 'Coins', ltm: 'LTM Points', bot: 'Bot Trades', coc: 'Cards of your choice', packs: 'Special Packs', season: 'Season Pass' };
   var TIERS = {
     xmas: ['£10', '£25', '£40', '£55', '£70', '£90', '£125', '£170', '£220'],
+    eve: ['£30', '£45', '£60', '£80', '£100', '£170'],
     potm: ['£20', '£40', '£55', '£70', '£100', '£125', '£170', '£250'],
     starter: ['£20', '£40', '£55', '£70', '£100', '£125', '£170', '£250'],
     sbund: ['Bronze', 'Silver', 'Gold', 'Icon', 'Diamond', 'Luxury', 'Supreme', 'Ultimate']
@@ -538,6 +544,7 @@ try {
     if (/SBC/i.test(n)) { P.kind = 'sbc'; P.player = n.replace(/\s*SBC.*$/i, '').trim(); return P; }
     var m;
     if ((m = n.match(/^£(\d+)\s+(?:MadFut\s+)?(Christmas|World POTM|Starter) Deal/i))) { P.kind = 'deal'; P.fam = /christ/i.test(m[2]) ? 'xmas' : /potm/i.test(m[2]) ? 'potm' : 'starter'; P.tier = '£' + m[1]; return P; }
+    if ((m = n.match(/^£(\d+)\s+Christmas Eve Pack/i))) { P.kind = 'deal'; P.fam = 'eve'; P.tier = '£' + m[1]; return P; }
     if ((m = n.match(/^(\w+) Starter Bundle/i))) { P.kind = 'deal'; P.fam = 'sbund'; P.tier = m[1]; return P; }
     if (/^Christmas .*Bundle/i.test(n)) { P.kind = 'deal'; P.fam = 'xmasb'; P.tier = n.replace(/^Christmas\s+|\s+Bundle$/gi, ''); return P; }
     if (/^Unlimited .*Bundle/i.test(n)) { P.kind = 'unl'; return P; }
@@ -589,7 +596,7 @@ try {
     l = String(l || '');
     if (t === 'packs' || t === 'xr') return /random/i.test(l) || t === 'xr' ? 'pack-x3.jpg' : 'hero/pack.webp';
     if (t === 'cards') return /Icon/i.test(l) ? 'card-icon2.webp' : /Silver/i.test(l) ? 'card-silver.webp' : /Bronze/i.test(l) ? 'card-bronze.webp' : /OTW/i.test(l) ? 'card-otw.webp' : /Hero/i.test(l) ? 'card-hero.webp' : 'card-goldr.webp';
-    return { coc: 'card-icon2.webp', untrade: 'card-fs.webp', potm: 'card-potm.webp', bot: 'card-totw.webp', token: 'menu/mf27.png', coll: 'card-tsi.webp', xp: 'hero/mf.webp' }[t] || 'hero/mf.webp';
+    return { coc: 'card-icon2.webp', untrade: 'card-fs.webp', potm: 'card-potm.webp', bot: 'card-totw.webp', token: 'menu/mf27.png', coll: 'eve/badge.webp', xp: 'hero/mf.webp' }[t] || 'hero/mf.webp';
   }
   function itemIcon(t, l) {
     if (t === 'coins' || t === 'ltm') return coin(t);
@@ -648,7 +655,7 @@ try {
     } else if (K === 'sbc' || K === 'potmc') {
       v = '<div class="ha"><i class="glow"></i><span class="art sh" style="--w:' + (P.img ? 40 : 34) + 'cqw">' + img(P.img || (K === 'sbc' ? 'card-sp.webp' : 'card-potm.webp')) + '</span>' + (K === 'sbc' ? '<span class="bdg">' + img('menu/sbc.png') + '</span>' : '') + '</div>';
     } else if (K === 'deal') {
-      var its = P.items.slice(0, 5), gp = '';
+      var its = P.items.slice(0, P.fam === 'eve' ? 6 : 5), gp = '';
       its.forEach(function (it, i) { var ang = (-60 + i * (120 / Math.max(1, its.length - 1))) * Math.PI / 180; gp += '<span style="--dl:' + (i * .08).toFixed(2) + 's;--tx:' + (Math.sin(ang) * 26).toFixed(1) + 'cqw;--ty:' + (-Math.cos(ang) * 22 - 8).toFixed(1) + 'cqw;width:10cqw;height:10cqw;display:grid;place-items:center">' + (it.t === 'coins' || it.t === 'ltm' ? coin(it.t, '10cqw') : img(itemArt(it.t, it.l)).replace('<img', '<img style="height:12cqw;width:auto"')) + '</span>'; });
       v = '<div class="hg"><div class="gp">' + gp + '</div><div class="gb"></div><div class="gl"></div>' + (P.tier && P.tier.charAt(0) === '£' ? '' : '') + '</div>';
     } else if (K === 'unl') {
@@ -661,13 +668,13 @@ try {
     } else if (K === 'tool') {
       v = '<div class="ph"><div class="scr"><span class="ic">' + (P.tool === 'ads' ? '🛡️' : '👆') + '</span></div></div>';
     } else {
-      var af = P.sub === 'token' ? 'menu/mf27.png' : P.sub === 'coll' ? 'card-tsi.webp' : P.sub === 'xp' ? 'hero/mf.webp' : P.img || 'hero/mf.webp';
+      var af = P.sub === 'token' ? 'menu/mf27.png' : P.sub === 'coll' ? 'eve/badge.webp' : P.sub === 'xp' ? 'hero/mf.webp' : P.img || 'hero/mf.webp';
       v = '<div class="ha"><i class="glow"></i><span class="art sh" style="--w:34cqw">' + img(af) + '</span></div>';
     }
     /* the big line under the art */
     if (K === 'sbc') x = '<b class="num" ' + bigText(P.player) + '>' + esc(P.player) + '</b><span class="u">SBC card bundle</span>';
     else if (K === 'potmc') x = counter(P.rating, '', '', 'num') + '<span class="u">' + esc(P.player) + ' · World POTM</span>';
-    else if (K === 'deal') x = '<b class="num" ' + bigText(P.tier) + '>' + esc(P.tier) + '</b><span class="u">' + esc({ xmas: 'Christmas deal', potm: 'World POTM deal', starter: 'Starter deal', sbund: 'Starter bundle', xmasb: 'Christmas bundle' }[P.fam]) + '</span>';
+    else if (K === 'deal') x = '<b class="num" ' + bigText(P.tier) + '>' + esc(P.tier) + '</b><span class="u">' + esc({ xmas: 'Christmas deal', potm: 'World POTM deal', starter: 'Starter deal', sbund: 'Starter bundle', xmasb: 'Christmas bundle', eve: 'Christmas Eve pack' }[P.fam]) + '</span>';
     else if (K === 'unl') x = '<b class="num" style="--fs:24cqw">∞</b><span class="u">Unlimited bundle</span>';
     else if (K === 'hl') x = (P.pass && !/Unlimited/i.test(P.pass) ? '<b class="num" ' + bigText(P.pass + ' pass') + '>' + esc(P.pass) + ' pass</b>' : '<b class="num" style="--fs:24cqw">∞</b>') + '<span class="u">Unlimited LTM Points · app for ' + esc(P.os) + '</span>';
     else if (K === 'tool') x = '<b class="num" ' + bigText(P.short) + '>' + esc(P.short.replace(/^(iOS|Android)\s+/, '')) + '</b><span class="u">' + esc(/^iOS/.test(P.short) ? 'For iPhone & iPad' : 'For Android') + '</span>';
@@ -679,7 +686,8 @@ try {
     else if (P.v) { var s = (P.x ? 'x' : '') + fmt(P.v); x = '<b class="num" ' + bigText(s) + ' data-n="' + P.v + '" data-pre="' + (P.x ? 'x' : '') + '" data-suf="">' + (P.x ? 'x' : '') + '0</b><span class="u">' + esc(UNIT[K] || P.short.replace(/^[\dx.,KM]+\s*/i, '')) + '</span>'; }
     else x = '<b class="num" ' + bigText(P.short) + '>' + esc(P.short) + '</b><span class="u">MadFut 27</span>';
     var rays = '<div class="rays" style="--r:' + rgba(P.th[0], .14) + '"></div><div class="ring"></div>';
-    return slide('hero', P.evo ? 'Evo deal' : 'MadFut 27', rays + price + '<div class="hv">' + v + '</div><div class="hx">' + x + '</div>');
+    if (P.fam === 'eve') { var sn = ''; for (var q0 = 0; q0 < 22; q0++) sn += '<i style="--x:' + (R() * 98).toFixed(1) + '%;--z:' + (.5 + R() * 1.1).toFixed(2) + 'cqw;--d:' + (4 + R() * 5).toFixed(2) + 's;--dl:' + (-R() * 9).toFixed(2) + 's"></i>'; rays += '<div class="snw">' + sn + '</div>'; }
+    return slide('hero', P.fam === 'eve' ? 'Christmas Eve' : P.evo ? 'Evo deal' : 'MadFut 27', rays + price + '<div class="hv">' + v + '</div><div class="hx">' + x + '</div>');
   }
 
   function feature(P, R) {
@@ -722,7 +730,7 @@ try {
     }
     if (K === 'potmc') return slide('ft', 'World POTM', head('Straight into <em>your club</em>', 'Needs a backup &amp; restore of your MadFut account.') + '<div class="sc"><div class="lu"><div class="c" style="width:30cqw">' + img(P.img || 'card-potm.webp') + '</div><div class="bar"><i></i></div><span class="stamp" style="top:20cqw">IN YOUR CLUB</span></div></div>');
     if (K === 'deal') {
-      var g = P.items.slice(0, 6).map(function (it, i) { return '<div class="it" style="--dl:' + (i * .12 + .2).toFixed(2) + 's"><div class="ic">' + itemIcon(it.t, it.l) + '</div><b' + fitAmt(it.a, Math.min(6, P.items.length)) + '>' + esc(it.a) + '</b><span>' + esc(it.l) + '</span></div>'; }).join('');
+      var g = P.items.slice(0, 6).map(function (it, i) { return '<div class="it" style="--dl:' + (i * .12 + .2).toFixed(2) + 's"><div class="ic">' + itemIcon(it.t, it.l) + '</div><b' + fitAmt(it.a, Math.min(6, P.items.length)) + '>' + esc(it.a) + '</b><span>' + esc(P.fam === 'eve' ? it.l.replace(/^Cards Of Your Choice$/i, 'Cards you pick').replace(/^Icon Mystery Boxes$/i, 'Icon boxes') : it.l) + '</span></div>'; }).join('');
       return slide('ft', 'In the box', head('Everything in <em>one box</em>', P.items.length ? P.items.length + ' things for one price.' : 'One price, everything in it.') + '<div class="inc n' + Math.max(1, Math.min(6, P.items.length)) + '">' + g + '</div>');
     }
     if (K === 'unl') {
@@ -783,7 +791,7 @@ try {
   }
   function photo(P) {
     if (!P.photo) return '';
-    return '<div class="s ph0" data-k="photo"><img class="pf" alt="' + esc(P.name) + '" decoding="async" src="' + esc(P.photo) + '">' +
+    return '<div class="s ph0' + (P.fam === 'eve' ? ' eve' : '') + '" data-k="photo"><img class="pf" alt="' + esc(P.name) + '" decoding="async" src="' + esc(P.photo) + '">' +
       '<button type="button" class="hint" aria-label="See more pictures"><span class="tch">Swipe to see more</span><span class="msc">See more</span><i class="cv"><b>›</b><b>›</b><b>›</b></i></button></div>';
   }
   var IC = {
@@ -831,6 +839,7 @@ try {
     if (P.kind === 'packs' && P.potm) th = TH.potm;
     P.th = th;
     var sl = [hero(P, R), feature(P, R), included(P), value(P)].filter(Boolean);
+    if (P.fam === 'eve') sl.splice(1, 0, feature(Object.assign({}, P, { kind: 'misc', sub: 'coll' }), R));
     if (sl.length < 3 || P.kind === 'hl') sl.push(checks(P));
     sl = sl.concat([how(P), speed(), trust()]);
     var ph = photo(P); if (ph) sl.unshift(ph);

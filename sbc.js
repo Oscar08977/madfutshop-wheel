@@ -1509,7 +1509,7 @@
     }
     function dIcon(t, lbl, sm) {
       var b = t === 'bot' ? '<em class="mfi-badge">⇄</em>' : t === 'xr' ? '<em class="mfi-badge">x15</em>' : t === 'coc' ? '<em class="mfi-badge">✓</em>' : '';
-      return '<i class="mfi-art' + (sm ? ' mfi-sm' : '') + '"><img alt="" loading="lazy" decoding="async" src="' + ART + dArt(t, lbl) + '">' + b + '</i>';
+      return '<i class="mfi-art' + (sm ? ' mfi-sm' : '') + '"><img alt="" loading="lazy" decoding="async" src="' + (t === 'coll' ? 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@4c9e15ae55918ece7ff37612267e6c5f6ada3dd8/eve/badge.webp' : ART + dArt(t, lbl)) + '">' + b + '</i>';
     }
     function dTile(t, amt, lbl, extra) { return '<div class="mfdz-it mfdz-t-' + t + '">' + dIcon(t, lbl) + '<b>' + dEsc(amt) + '</b><span>' + dEsc(lbl || MFLBL[t] || '') + '</span>' + (extra || '') + '</div>'; }
     function dItems(id, name, sec) {
