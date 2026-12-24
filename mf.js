@@ -3345,7 +3345,11 @@ try {
       function X(p, c, l, co, u) { var a = [['packs', p], ['cards', c], ['ltm', l]]; if (co) a.push(['coins', co]); if (u) a.push(['untrade', u]); return a; }
       function S(n, co, extra) { var a = [['coc', n], ['coins', co], ['bot', n], ['packs', n]]; return extra ? a.concat(extra) : a; }
       var U = 'Unlimited';
+      /* Christmas Eve Packs */
+      function E(n, co, bx) { return [['coll', '100%', 'Collection'], ['bot', n], ['coc', n], ['packs', n], ['coins', co], ['cards', bx, 'Icon Mystery Boxes']]; }
       return {
+        '884792267': E('300', '300K', '3'), '884792268': E('450', '450K', '5'), '884738650': E('600', '600K', '6'),
+        '884738651': E('1,000', '1M', '10'), '884792270': E('1,500', '1.5M', '15'), '884738652': E(U, '3.5M', '25'),
         '882831511': [['untrade', 'x100']], '882830266': [['coins', '20M']], '882830267': [['packs', 'x2,000']], '882830265': [['coc', 'x2,000']],
         '882725313': X(U, U, U, U, U), '882694387': X(U, U, U, '50M', '200'), '882682445': X(U, '4,000', '6M', '25M', '150'),
         '882694386': X('3,000', '3,000', '5M', '20M', '100'), '882694385': X('1,500', '1,500', '1.5M', '15M', '50'),
@@ -4094,8 +4098,12 @@ try {
   if (window.__mfPolish) return; window.__mfPolish = 1;
   var D = document.documentElement, MAX = 8;
   /* home row -> category it shows (matched by its products) */
-  var ROWS = { bXWrrN: '/products/Madfut-Bundles-c158077046', U4UHrx: '/products/Madfut-Bundles-c158077046', oASWkL: '/products/Madfut-Bundles-c158077046', EWbHp9: '/products/MadFut-LTM-Points-c207426918', rJZrej: '/products/Madfut-27-Bot-Trades-c162414845', v4ZYzN: '/products/MadFut-Season-Passes-c157174016' };
+  var ROWS = { xHZiZo: '/products/Christmas-Eve-Packs-c210950900', bXWrrN: '/products/Madfut-Bundles-c158077046', U4UHrx: '/products/Madfut-Bundles-c158077046', oASWkL: '/products/Madfut-Bundles-c158077046', EWbHp9: '/products/MadFut-LTM-Points-c207426918', rJZrej: '/products/Madfut-27-Bot-Trades-c162414845', v4ZYzN: '/products/MadFut-Season-Passes-c157174016' };
+  /* Christmas Eve Packs row: on sale until the end of Boxing Day (UK time), then the row hides itself */
+  var EVE_END = Date.UTC(2026, 11, 27);
+  (function eve() { var on = Date.now() < EVE_END; D.classList.toggle('mf-eve-off', !on); if (on) setTimeout(eve, Math.min(EVE_END - Date.now() + 500, 600000)); })();
   var CSS = [
+    'html.mf-eve-off #tile-category-products-xHZiZo{display:none!important}',
     /* view all tile, drawn after the 8th product */
     "html body [id^=tile-category-products] .ins-tile__product-item.mfva-hide{display:none!important}",
     "html body .mfva-on{cursor:default;scroll-snap-type:x proximity!important}",

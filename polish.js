@@ -8,8 +8,12 @@
   if (window.__mfPolish) return; window.__mfPolish = 1;
   var D = document.documentElement, MAX = 8;
   /* home row -> category it shows (matched by its products) */
-  var ROWS = { bXWrrN: '/products/Madfut-Bundles-c158077046', U4UHrx: '/products/Madfut-Bundles-c158077046', oASWkL: '/products/Madfut-Bundles-c158077046', EWbHp9: '/products/MadFut-LTM-Points-c207426918', rJZrej: '/products/Madfut-27-Bot-Trades-c162414845', v4ZYzN: '/products/MadFut-Season-Passes-c157174016' };
+  var ROWS = { xHZiZo: '/products/Christmas-Eve-Packs-c210950900', bXWrrN: '/products/Madfut-Bundles-c158077046', U4UHrx: '/products/Madfut-Bundles-c158077046', oASWkL: '/products/Madfut-Bundles-c158077046', EWbHp9: '/products/MadFut-LTM-Points-c207426918', rJZrej: '/products/Madfut-27-Bot-Trades-c162414845', v4ZYzN: '/products/MadFut-Season-Passes-c157174016' };
+  /* Christmas Eve Packs row: on sale until the end of Boxing Day (UK time), then the row hides itself */
+  var EVE_END = Date.UTC(2026, 11, 27);
+  (function eve() { var on = Date.now() < EVE_END; D.classList.toggle('mf-eve-off', !on); if (on) setTimeout(eve, Math.min(EVE_END - Date.now() + 500, 600000)); })();
   var CSS = [
+    'html.mf-eve-off #tile-category-products-xHZiZo{display:none!important}',
     /* view all tile, drawn after the 8th product */
     "html body [id^=tile-category-products] .ins-tile__product-item.mfva-hide{display:none!important}",
     "html body .mfva-on{cursor:default;scroll-snap-type:x proximity!important}",
