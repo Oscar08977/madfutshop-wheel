@@ -79,7 +79,7 @@ try {
     for (var i = 0; i < 13; i++) { var x = (i + .5) / 13, u = (x * 3) % 1; L += '<i style="left:' + (x * 100).toFixed(1) + '%;top:' + (12 + 4 * u * (1 - u) * 26).toFixed(1) + 'px;--c:' + C[i % 5] + ';--d:-' + (i * .53 % 1.8).toFixed(2) + 's"></i>'; }
     return '<div class="lt" aria-hidden="true"><svg viewBox="0 0 300 64" preserveAspectRatio="none"><path d="M0 10Q50 64 100 10Q150 64 200 10Q250 64 300 10" fill="none" stroke="#3b3560" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>' + L + '</div>' +
       '<div class="in">' + (TEST ? '<div class="pv">Preview: only you can see this page</div>' : '') +
-      '<h1>5 Free <span>Bot Trades</span></h1><p class="sub">For everyone. One claim per person.</p>' +
+      '<h1>5 Free <span style="white-space:nowrap">Bot Trades</span></h1><p class="sub">For everyone. One claim per person.</p>' +
       '<div class="hero" aria-hidden="true"><span class="glow"></span>' + ['card-heritage.webp', 'card-us.webp', 'card-totw.webp', 'card-potm.webp', 'card-icon.webp'].map(function (f, n) { return '<img alt="" class="h' + n + '" src="' + CDN + f + '">'; }).join('') + '<span class="swap">' + SWAP + '</span></div>' +
       '<div class="tk" aria-live="polite"></div><div class="cn"><span class="lv"><i></i><span data-c>Loading</span></span></div>' +
       '<h2 class="h">How it works</h2><ol class="st"></ol>' +
@@ -163,7 +163,7 @@ try {
   function put(q, h) { var e = el && el.querySelector(q); if (e && e._h !== h) { e.innerHTML = h; e._h = h; } }
   function paint() {
     if (!el) return;
-    var i = el.querySelector('.tk input'), v = i ? i.value : clean(ls('mfp_draft')), foc = i && document.activeElement === i;
+    var i = el.querySelector('.tk input'), v = i ? i.value : clean(ls('mfp_dc')), foc = i && document.activeElement === i;
     put('.tk', ticket()); put('.st', steps());
     i = el.querySelector('.tk input'); if (i) { if (i.value !== v) i.value = v; if (foc) i.focus(); }
     var w = S.d && S.d.winners || {};
@@ -177,7 +177,7 @@ try {
   function submit(e) {
     var f = e.target.closest('.tk form'); if (!f) return; e.preventDefault();
     if (S.busy) return;
-    var n = clean(f.n.value); ls('mfp_draft', n); f.n.value = n;
+    var n = clean(f.n.value); ls('mfp_dc', n); f.n.value = n;
     if (!/^[a-z0-9._]{2,32}$/.test(n)) { S.err = n ? ERR.name : 'Type your Discord username first.'; paint(); return; }
     S.busy = 1; S.err = ''; paint();
     call('gv=fclaim&name=' + encodeURIComponent(n)).then(function (d) { S.d = d; S.busy = ''; paint(); party(); }, function (x) { S.busy = ''; S.err = ERR[x.err] || ERR.net; if (x.err === 'off' && S.d) S.d.on = false; paint(); });

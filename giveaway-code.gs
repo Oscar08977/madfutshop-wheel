@@ -210,7 +210,7 @@ function fbGet_(q) {
 }
 function fbClaim_(tf, pid, name) {
   var n = gvName_(name);
-  if (!pid || !/^@[a-z0-9._]{2,32}$/.test(n) || !nameOk_(n)) return { ok: false, err: 'name' };
+  if (!pid || !/^@[a-z0-9._]{2,32}$/.test(n)) return { ok: false, err: 'name' };
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(12000)) return { ok: false, err: 'busy' };
   try {
