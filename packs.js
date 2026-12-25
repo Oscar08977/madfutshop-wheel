@@ -140,6 +140,7 @@ var LOWT={s:[{min:72,max:74,odds:.15},{min:70,max:71,odds:.25},{min:67,max:69,od
 var SLV={min:65,max:74,price:.075,cls:'silver'},BRZ={min:0,max:64,price:.05,cls:'bronze'},SB=null,SBP={};
 var HPK=[[0,-4,8,1,9,-14],[2,84,6,1.05,10,12],[3,6,56,.8,11,8],[1,88,58,.85,8.5,-10],[1,24,-6,.6,12,6],[0,68,-4,.62,10.5,-8],[3,30,74,.55,9.5,-6],[2,64,76,.58,11.5,10]];
 var BASE=(document.currentScript&&document.currentScript.src||'').replace(/[^\/]*$/,'');
+if(S2T&&!window.__mfW2){window.__mfW2=BASE;var w2=document.createElement('script');w2.async=true;w2.src=BASE+'wheel2.js';document.head.appendChild(w2)}
 var SETS=[
  {id:'gold',name:'Gold Players',tag:'',frame:'card-goldr.webp',ar:.719,col:'#f5c542',desc:'Every EA FC 27 player rated 75 or higher. Drops in every pack.',cards:null},
  {id:'ww',name:'Winter Wildcards',tag:'New',promo:1,frame:'card-ww.webp',ar:.748,col:'#2bd6a0',desc:'Winter Wildcards Team 1 from MadFut 27.',cards:[]},
