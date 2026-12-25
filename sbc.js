@@ -1477,7 +1477,7 @@
       function X(p, c, l, co, u) { var a = [['packs', p], ['cards', c], ['ltm', l]]; if (co) a.push(['coins', co]); if (u) a.push(['untrade', u]); return a; }
       function S(n, co, extra) { var a = [['coc', n], ['coins', co], ['bot', n], ['packs', n]]; return extra ? a.concat(extra) : a; }
       var U = 'Unlimited';
-      /* Christmas Eve Packs */
+      /* Christmas Day Deals (were the Christmas Eve Packs) */
       function E(n, co, bx) { return [['coll', '100%', 'Collection'], ['bot', n], ['coc', n], ['packs', n], ['coins', co], ['cards', bx, 'Icon Mystery Boxes']]; }
       return {
         '884792267': E('300', '300K', '3'), '884792268': E('450', '450K', '5'), '884738650': E('600', '600K', '6'),

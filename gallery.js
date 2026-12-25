@@ -25,7 +25,7 @@
     coins: ['#ffd76a', '#f39a3d'], ltm: ['#ff9a3c', '#ff3d71'], bot: ['#3ef0c3', '#2a9dff'], packs: ['#c46bff', '#ff4fd1'],
     coc: ['#7fd3ff', '#5b6bff'], season: ['#63ff9e', '#19c9d6'], sbc: ['#ff6fae', '#8a5cff'], xmas: ['#ff4d5e', '#2fd27a'],
     potm: ['#5a8dff', '#ffd76a'], starter: ['#ffb84d', '#ff6a3d'], unl: ['#a07bff', '#3ee8ff'], tool: ['#b6ff5c', '#2fe0b5'], hl: ['#2ce68c', '#ff4fa0'],
-    eve: ['#ffc94d', '#6f5bff'], misc: ['#ffd76a', '#8a5cff'], evo: ['#3df5a0', '#ffd76a']
+    eve: ['#ffd05c', '#ff3b52'], misc: ['#ffd76a', '#8a5cff'], evo: ['#3df5a0', '#ffd76a']
   };
   var UNIT = { coins: 'Coins', ltm: 'LTM Points', bot: 'Bot Trades', coc: 'Cards of your choice', packs: 'Special Packs', season: 'Season Pass' };
   var TIERS = {
@@ -42,7 +42,7 @@
     if (/SBC/i.test(n)) { P.kind = 'sbc'; P.player = n.replace(/\s*SBC.*$/i, '').trim(); return P; }
     var m;
     if ((m = n.match(/^£(\d+)\s+(?:MadFut\s+)?(Christmas|World POTM|Starter) Deal/i))) { P.kind = 'deal'; P.fam = /christ/i.test(m[2]) ? 'xmas' : /potm/i.test(m[2]) ? 'potm' : 'starter'; P.tier = '£' + m[1]; return P; }
-    if ((m = n.match(/^£(\d+)\s+Christmas Eve Pack/i))) { P.kind = 'deal'; P.fam = 'eve'; P.tier = '£' + m[1]; return P; }
+    if ((m = n.match(/^£(\d+)\s+Christmas (?:Eve Pack|Day Deal)/i))) { P.kind = 'deal'; P.fam = 'eve'; P.tier = '£' + m[1]; return P; }
     if ((m = n.match(/^(\w+) Starter Bundle/i))) { P.kind = 'deal'; P.fam = 'sbund'; P.tier = m[1]; return P; }
     if (/^Christmas .*Bundle/i.test(n)) { P.kind = 'deal'; P.fam = 'xmasb'; P.tier = n.replace(/^Christmas\s+|\s+Bundle$/gi, ''); return P; }
     if (/^Unlimited .*Bundle/i.test(n)) { P.kind = 'unl'; return P; }
@@ -172,7 +172,7 @@
     /* the big line under the art */
     if (K === 'sbc') x = '<b class="num" ' + bigText(P.player) + '>' + esc(P.player) + '</b><span class="u">SBC card bundle</span>';
     else if (K === 'potmc') x = counter(P.rating, '', '', 'num') + '<span class="u">' + esc(P.player) + ' · World POTM</span>';
-    else if (K === 'deal') x = '<b class="num" ' + bigText(P.tier) + '>' + esc(P.tier) + '</b><span class="u">' + esc({ xmas: 'Christmas deal', potm: 'World POTM deal', starter: 'Starter deal', sbund: 'Starter bundle', xmasb: 'Christmas bundle', eve: 'Christmas Eve pack' }[P.fam]) + '</span>';
+    else if (K === 'deal') x = '<b class="num" ' + bigText(P.tier) + '>' + esc(P.tier) + '</b><span class="u">' + esc({ xmas: 'Christmas deal', potm: 'World POTM deal', starter: 'Starter deal', sbund: 'Starter bundle', xmasb: 'Christmas bundle', eve: 'Christmas Day deal' }[P.fam]) + '</span>';
     else if (K === 'unl') x = '<b class="num" style="--fs:24cqw">∞</b><span class="u">Unlimited bundle</span>';
     else if (K === 'hl') x = (P.pass && !/Unlimited/i.test(P.pass) ? '<b class="num" ' + bigText(P.pass + ' pass') + '>' + esc(P.pass) + ' pass</b>' : '<b class="num" style="--fs:24cqw">∞</b>') + '<span class="u">Unlimited LTM Points · app for ' + esc(P.os) + '</span>';
     else if (K === 'tool') x = '<b class="num" ' + bigText(P.short) + '>' + esc(P.short.replace(/^(iOS|Android)\s+/, '')) + '</b><span class="u">' + esc(/^iOS/.test(P.short) ? 'For iPhone & iPad' : 'For Android') + '</span>';
@@ -185,7 +185,7 @@
     else x = '<b class="num" ' + bigText(P.short) + '>' + esc(P.short) + '</b><span class="u">MadFut 27</span>';
     var rays = '<div class="rays" style="--r:' + rgba(P.th[0], .14) + '"></div><div class="ring"></div>';
     if (P.fam === 'eve') { var sn = ''; for (var q0 = 0; q0 < 22; q0++) sn += '<i style="--x:' + (R() * 98).toFixed(1) + '%;--z:' + (.5 + R() * 1.1).toFixed(2) + 'cqw;--d:' + (4 + R() * 5).toFixed(2) + 's;--dl:' + (-R() * 9).toFixed(2) + 's"></i>'; rays += '<div class="snw">' + sn + '</div>'; }
-    return slide('hero', P.fam === 'eve' ? 'Christmas Eve' : P.evo ? 'Evo deal' : 'MadFut 27', rays + price + '<div class="hv">' + v + '</div><div class="hx">' + x + '</div>');
+    return slide('hero', P.fam === 'eve' ? 'Christmas Day' : P.evo ? 'Evo deal' : 'MadFut 27', rays + price + '<div class="hv">' + v + '</div><div class="hx">' + x + '</div>');
   }
 
   function feature(P, R) {
