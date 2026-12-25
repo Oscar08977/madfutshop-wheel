@@ -34,6 +34,7 @@ function gvSpent_(tf) {
 /** ?gv=feed -> live count + newest entrants (cheap, polled by the page). ?gv=1 -> status, ?gv=join&name=, ?gv=order&o=&em=. Always with &pid=. &gt=1 is the preview (test tabs). */
 function gvGet_(q) {
   var tf = q.gt ? 't_' : '', pid = cleanPid_(q.pid), out = { ok: true, end: GV.end, closed: gvClosed_() };
+  if (q.gv === 'free' || q.gv === 'fclaim') return fbGet_(q);
   if (q.gv === 'feed') return gvFeed_(tf);
   if (q.gv === 'join') { var j = gvJoin_(tf, pid, q.name); if (!j.ok) return j; }
   if (q.gv === 'order') { var c = gvClaim_(tf, pid, q.o, q.em); if (!c.ok) return c; out.added = c.added; }
@@ -179,4 +180,56 @@ function gvSetup() {
   Logger.log('headers fixed: ' + fixed);
   Logger.log('giveaway ready');
   return 'giveaway ready';
+}
+
+// ================================================================ 5 Free Bot Trades (replaces the giveaway on /giveaways, 25 Dec 2026)
+/** ?gv=free -> live count, newest claims, my claim. ?gv=fclaim&name= -> claims once per player and once per Discord name.
+ *  Every claim gets its own MF5- code in the "Free bot trades" tab. Staff type YES in "Given?" once the trades are done.
+ *  To stop new claims set FB.on to false and deploy a new version. */
+var FB = { on: true, n: 5, hour: 500 };
+var FBH = ['Code', 'Discord name', 'Claimed', 'Player ID', 'Reward', 'Given? (type YES)'];
+function fbTab_(tf) { return tab_('Free bot trades' + (tf ? ' (test)' : ''), FBH); }
+function fbMask_(n) { n = String(n).replace(/^@/, ''); return n.length < 4 ? n.charAt(0) + '***' : n.slice(0, 2) + '***' + n.slice(-1); }
+function fbFeed_(tf, fresh) {
+  var k = 'fb_feed' + tf, hit = fresh ? null : JSON.parse(C.get(k) || 'null');
+  if (hit) return hit;
+  var a = rows_(fbTab_(tf), 6), o = { claimed: a.length, recent: a.slice(-12).reverse().map(function (r) { return [fbMask_(r[1]), Math.floor(new Date(r[2]).getTime() / 1000) || 0]; }) };
+  C.put(k, JSON.stringify(o), 15);
+  return o;
+}
+function fbMe_(tf, pid) {
+  if (!pid) return null;
+  var r = rows_(fbTab_(tf), 6).filter(function (r) { return r[3] === pid; })[0];
+  return r ? { code: r[0], name: r[1], given: /^y/i.test(String(r[5])) } : null;
+}
+function fbGet_(q) {
+  var tf = q.gt ? 't_' : '', pid = cleanPid_(q.pid), did = false;
+  if (q.gv === 'fclaim') { var c = fbClaim_(tf, pid, q.name); if (!c.ok) return c; did = true; }
+  var f = fbFeed_(tf, did);
+  return { ok: true, on: FB.on, n: FB.n, claimed: f.claimed, recent: f.recent, me: q.lite ? undefined : fbMe_(tf, pid), winners: q.lite ? undefined : gvWinners_() };
+}
+function fbClaim_(tf, pid, name) {
+  var n = gvName_(name);
+  if (!pid || !/^@[a-z0-9._]{2,32}$/.test(n) || !nameOk_(n)) return { ok: false, err: 'name' };
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(12000)) return { ok: false, err: 'busy' };
+  try {
+    var t = fbTab_(tf), all = rows_(t, 6), i, now = new Date(), hr = 0;
+    for (i = 0; i < all.length; i++) if (all[i][3] === pid) return { ok: true };          // already claimed on this phone: same code again
+    for (i = 0; i < all.length; i++) if (all[i][1] === n) return { ok: false, err: 'taken' };
+    if (!FB.on) return { ok: false, err: 'off' };
+    for (i = all.length - 1; i >= 0 && now - new Date(all[i][2]) < 36e5; i--) hr++;
+    if (hr >= FB.hour) return { ok: false, err: 'busy' };
+    t.appendRow(['MF5-' + (tf ? 'TEST-' : '') + sig_(['fb', tf, pid, n, now.getTime()].join('|')), n, now, pid, FB.n + ' Bot Trades', '']);
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+/** Row for the staff code check page (?v=MF5-...). */
+function fbCheck_(c) {
+  var f = fbTab_(/^MF5-TEST-/.test(c) ? 't_' : '').createTextFinder(c).matchEntireCell(true).findNext();
+  if (!f) return [c, '✗ Not a real code', 'This free bot trades code was never given out. Don\'t honour it.'];
+  var r = f.getSheet().getRange(f.getRow(), 1, 1, 6).getValues()[0];
+  if (/^MF5-TEST-/.test(c)) return [c, '✗ Test code', 'Made with the preview. Not a real claim.'];
+  return [c, /^y/i.test(String(r[5])) ? '✗ Already given' : '✓ Valid', r[4] + ' · only for Discord ' + r[1] + ' · claimed ' + fmtT_(r[2])];
 }

@@ -41,12 +41,12 @@ try {
   var me = [].filter.call(document.scripts, function (x) { return /\/mf(\.min)?\.js(\?|$)/.test(x.src); })[0];
   var min = !!(me && /\.min\.js/.test(me.src));
   var base = me ? me.src.replace(/mf(\.min)?\.js.*$/, '') : 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@main/';
-  /* Christmas giveaway switch. live:false = only the owner's preview link (?preview=mfg-oscar-7h2k) shows it. */
-  var GV = window.__mfGV = { live: true, pv: false, end: Date.parse('2026-12-25T00:00:00Z') };
+  /* Free bot trades page switch (was the Christmas giveaway). live:false = only the owner's preview link (?preview=mfg-oscar-7h2k) shows it. */
+  var GV = window.__mfGV = { live: true, pv: false };
   if (GV.live && /^\/mfminigames\/?$/i.test(location.pathname)) location.replace('/giveaways' + location.hash);   // the page's old address
   try { if (/[?&]preview=mfg-oscar-7h2k(&|$)/.test(location.search)) sessionStorage.setItem('mfg_pv', '1'); GV.pv = sessionStorage.getItem('mfg_pv') === '1'; } catch (e) {}
   GV.on = GV.live || GV.pv;
-  /* hidden order field: links an order to the player on this phone, so £10s count as giveaway entries by themselves */
+  /* hidden order field: links an order to the player on this phone, so its cards and packs link up */
   function tagOrder() {
     var p = ''; try { p = localStorage.getItem('mfp_pid') || ''; } catch (e) {}
     if (!p || !window.ec || !ec.order) return;
@@ -56,14 +56,9 @@ try {
     if (window.Ecwid && Ecwid.refreshConfig) try { Ecwid.refreshConfig(); } catch (e) {}
   }
   /* home page: giveaway banner right under the Pack Opener strip (goes inside that block, never between Ecwid's sections) */
-  function gvLeft() {
-    var x = Math.floor((GV.end - Date.now()) / 1000); if (x <= 0) return 'Winners picked on Christmas Day';
-    var d = Math.floor(x / 86400), h = Math.floor(x / 3600) % 24, m = Math.floor(x / 60) % 60;
-    return 'Ends in ' + (d ? d + 'd ' + h + 'h' : h ? h + 'h ' + m + 'm' : m + 'm ' + (x % 60) + 's');
-  }
   function gvHome() {
     var b = document.getElementById('mfgv-h'), pk = document.getElementById('mfpk-h');
-    if (!GV.on || !pk || Date.now() > GV.end + 3 * 864e5) { if (b) b.remove(); return; }
+    if (!GV.on || !pk) { if (b) b.remove(); return; }
     if (!b) {
       if (!document.getElementById('mfgv-hc')) { var c = document.createElement('style'); c.id = 'mfgv-hc'; c.textContent =
         '#mfh-ql #mfgv-h{position:relative;opacity:1;display:flex!important;flex-direction:row!important;align-items:center;gap:14px;margin-top:12px;padding:14px 16px 14px 12px!important;text-align:left!important;text-decoration:none!important;border-radius:22px;overflow:hidden;color:#1d1400!important;-webkit-text-fill-color:#1d1400;background:linear-gradient(115deg,#ffe28f,#ffc24d 45%,#ff9440)!important;border:0!important;box-shadow:0 14px 34px -14px rgba(255,160,60,.75)!important;animation:gvhIn .6s cubic-bezier(.2,.9,.3,1.1) .5s both}@keyframes gvhIn{from{opacity:0;transform:translateY(-12px)}}' +
@@ -73,10 +68,9 @@ try {
         '@media(min-width:760px){#mfh-ql #mfgv-h{justify-content:center;gap:24px;padding:16px 26px!important}#mfh-ql #mfgv-h .t{flex:0 1 auto}#mfh-ql #mfgv-h b{font-size:25px!important}#mfh-ql #mfgv-h small{font-size:16px}}@media(prefers-reduced-motion:reduce){#mfh-ql #mfgv-h,#mfh-ql #mfgv-h *,#mfh-ql #mfgv-h::after{animation:none!important}}'; document.head.appendChild(c); }
       var A = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@3fa891e/';
       b = document.createElement('a'); b.id = 'mfgv-h'; b.href = '/giveaways';
-      b.innerHTML = '<span class="a" aria-hidden="true"><img class="l" alt="" src="' + A + 'pack-85.jpg"><img class="r" alt="" src="' + A + 'hero/pack.webp"><img class="m" alt="" src="https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@0ed5ae1adddca4587456202cf4a7aeea62ba7e4e/give/gift.png"></span><span class="t"><b>Free Christmas Giveaway</b><small>Win x500 Bot Trades or x500 Packs</small><span class="c"><em>Enter free</em><span data-e></span></span></span>';
+      b.innerHTML = '<span class="a" aria-hidden="true"><img class="l" alt="" src="' + A + 'card-totw.webp"><img class="r" alt="" src="' + A + 'card-icon.webp"><img class="m" alt="" src="https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@0ed5ae1adddca4587456202cf4a7aeea62ba7e4e/give/gift.png"></span><span class="t"><b>5 Free Bot Trades</b><small>For everyone, one claim per person</small><span class="c"><em>Claim free</em></span></span>';
     }
     if (pk.nextElementSibling !== b) pk.insertAdjacentElement('afterend', b);
-    var e = b.querySelector('[data-e]'), t = gvLeft(); if (e.textContent !== t) e.textContent = t;
   }
   var CH = [
     { f: 'mfgive', t: /^\/(mfminigames|giveaways)\/?$/i, off: !GV.on },
@@ -1307,7 +1301,7 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
         '<div class="mfm-cats">' + CATS.map(function (c) { return '<a class="mfm-cat" href="' + c[1] + '"><img alt="" loading="lazy" src="' + IMG + c[2] + '"><span>' + c[0] + '</span></a>'; }).join('') + '</div>' +
         '<div class="mfm-h">Free stuff</div>' +
         '<div class="mfm-list">' +
-          (window.__mfGV && __mfGV.on ? prow('/giveaways', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@0ed5ae1adddca4587456202cf4a7aeea62ba7e4e/give/gift.png', 'rgba(255,170,60,.8)', 'Free Giveaway', '', '<span class="mfm-tag">ENTER NOW</span>') : '') +
+          (window.__mfGV && __mfGV.on ? prow('/giveaways', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@0ed5ae1adddca4587456202cf4a7aeea62ba7e4e/give/gift.png', 'rgba(255,170,60,.8)', '5 Free Bot Trades', '', '<span class="mfm-tag">CLAIM NOW</span>') : '') +
           prow('/MadFutCodes', 'codes-gift.png', 'rgba(34,211,238,.7)', 'Daily Codes', '') +
           prow('#', 'wheel.png', 'rgba(255,184,0,.7)', 'Spin the Wheel', '', '<span class="mfm-tag">£25+ orders</span>', ' data-act="wheel"') +
           (window.__mfGV && __mfGV.on ? '' : prow('/mfminigames', 'games.png', 'rgba(109,93,252,.75)', 'Daily Mini-Games', '')) +
