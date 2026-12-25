@@ -1,3 +1,4 @@
+var CCBASE=(document.currentScript&&document.currentScript.src||'').replace(/[^\/]*$/,'');
 /* MadFutShop cart cards v4.7: shows the real card (same design as the pack opener) instead of the plain
    "Pack Pull Card" picture in the basket and checkout. Reads the "Player" option on each item.
    Each card is drawn inside its own shadow root, so the store's styles can't bend it. Separate from mf.js. */
@@ -90,3 +91,10 @@ function start(){css();soon();try{new MutationObserver(soon).observe(document.bo
 addEventListener('pagehide',function(e){try{var z=document.getElementById('mf-zoom');if(!z||sessionStorage.getItem('mf_zin'))return;var b=z.querySelector('i b'),w=b?Math.round(parseFloat(b.style.width)||10):10;sessionStorage.setItem('mf_zin',JSON.stringify({t:Date.now()-400,k:z.classList.contains('sl')?'s':'z',e:1800,w:w}))}catch(x){}});
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 })();
+
+// Season 2 token wheel. Off until S2AT; ?s2=mfp-s2-k7w3 shows it on one device. Anyone still holding a prize from the old wheel keeps the old wheel until it runs out.
+(function(){try{var S2AT='2099-01-01T00:00:00Z',q=location.search,L=localStorage;
+if(q.indexOf('s2=mfp-s2-k7w3')>0)L.setItem('mfp_s2','1');if(q.indexOf('s2=off')>0)L.removeItem('mfp_s2');
+if(L.getItem('mfp_s2')!=='1'&&Date.now()<Date.parse(S2AT))return;
+var w=(JSON.parse(L.getItem('mfSpinV4')||'{}').wins||[]).some(function(x){return /^U-/.test(x.c)&&Date.now()-x.t<864e5});if(w)return;
+var b=CCBASE;if(!b)return;window.__mfW2=b;var s=document.createElement('script');s.async=true;s.src=b+'wheel2.js';document.head.appendChild(s)}catch(e){}})();
