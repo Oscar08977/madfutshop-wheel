@@ -1913,8 +1913,8 @@ try {
       groupNames: ["Squad 1", "Squad 2", "Squad 3", "Squad 4", "Squad 5"],
       credit: 'u/bassistof on r/MADFUT' },
     { id: 'nani', name: "Nani", rating: 90, tag: 'New', cat: 'madfut', added: '2026-12-24',
-      card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@0abeb97/sbc/badges/nani.png',
-      images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@0abeb97/sbc/badges/nani.png'].concat([1,2,3,4,5,6,7,8,9,10,11].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@2f36967/sbc/nani/g' + n + '.jpg'; })),
+      card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@2a708a41685ef7a8dbbcfc9ef2eeb270431d30f3/sbc/badges/nani2.png',
+      images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@2a708a41685ef7a8dbbcfc9ef2eeb270431d30f3/sbc/badges/nani2.png'].concat([1,2,3,4,5,6,7,8,9,10,11].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@2f36967/sbc/nani/g' + n + '.jpg'; })),
       groupNames: ["Squad 1", "Squad 2", "Squad 3", "Squad 4", "Squad 5", "Squad 6", "Squad 7", "Squad 8", "Squad 9", "Squad 10", "Squad 11"],
       credit: 'u/tm4p29 on r/MADFUT' },
     { id: 'malen-87-potm', name: "Donyell Malen 87 POTM (Serie A)", rating: 87, tag: 'New', cat: 'standard', added: '2026-12-21',
@@ -2114,7 +2114,7 @@ try {
     o.price = Math.round(o.cards * PER_CARD * 100) / 100;
     o.order = i;
     o.endsT = o.ends ? new Date(o.ends + 'T23:59:59').getTime() : 0;
-    o.isNew = o.added ? (Date.now() - new Date(o.added + 'T00:00:00').getTime()) < 3 * 864e5 : /new/i.test(o.tag || ''); /* NEW for 3 days after 'added', then off automatically */
+    o.isNew = o.added ? (Date.now() - new Date(o.added + 'T00:00:00').getTime()) < 4 * 864e5 : false; /* NEW for 4 days after 'added', then off automatically; an SBC without a date never shows it */
     return o;
   }
   function left(t) {
@@ -2158,6 +2158,8 @@ try {
       var cols = ['#ffd76a', '#ff5fa2', '#ff9a3c', '#a77bff', '#5ee7a0', '#ffc94d', '#35d6f0', '#5ab8ff'];
       var st = document.createElement('style'); st.id = 'mfcat-css';
       st.textContent =
+        /* not shop categories for the main page: H&L Helper App (it has its own row) and Christmas Day Deals */
+        T + ' .ins-tile__category-item:has(a[href*="-c210907223"]),' + T + ' .ins-tile__category-item:has(a[href*="-c210950900"]){display:none!important}' +
         T + '{background:radial-gradient(55% 45% at 12% 8%,rgba(138,92,255,.28),transparent 70%),radial-gradient(50% 45% at 95% 85%,rgba(255,138,60,.16),transparent 70%),#0b0820!important;position:relative;overflow:hidden}' +
         T + '::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);pointer-events:none}' +
         T + ' .ins-tile__title{position:relative;font-family:"Clash Display",sans-serif!important;font-weight:700!important;letter-spacing:-.02em;color:#fff!important}' +

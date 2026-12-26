@@ -35,6 +35,8 @@
   POS['4-5-1'] = [[50, 2.5], [30, 19.5], [70, 19.5], [12.5, 37], [50, 41], [87.5, 37], [12.5, 61], [37.5, 63], [62.5, 63], [87.5, 61], [50, 81.5]];
   POS['5-4-1'] = [[50, 2.5], [12, 19], [88, 19], [34, 27], [66, 27], [11, 45], [89, 45], [26, 63], [50, 63], [74, 63], [50, 81.5]];
   POS['3-1-4-2'] = [[34, 2.5], [66, 2.5], [12.5, 21], [37.5, 23], [62.5, 23], [87.5, 21], [50, 42], [22, 61], [50, 63], [78, 61], [50, 81.5]];
+  POS['4-1-2-1-2'] = [[34, 2.5], [66, 2.5], [50, 21], [15, 31], [85, 31], [50, 41.5], [12.5, 60], [37.5, 62], [62.5, 62], [87.5, 60], [50, 81.5]];
+  POS['4-1-4-1'] = [[50, 2.5], [12.5, 23], [37.5, 21], [62.5, 21], [87.5, 23], [50, 41.5], [12.5, 60], [37.5, 62], [62.5, 62], [87.5, 60], [50, 81.5]];
   var DARK = { goldr: 1, silver: 1, bronze: 1, icon2: 1, futicon: 1, bmi: 1, wwi: 1, tsi: 1 };   // frames that need dark text
   var AR = 0.78;   // every card is drawn in the same box so the pitch stays tidy
 
@@ -308,7 +310,7 @@
       '<div class="tabs" role="tablist">' + data.series.map(function (s) { return '<button class="tab" role="tab" type="button"><b>' + esc(s.id) + '</b><i>Series</i></button>'; }).join('') + '</div>' +
       '<div class="seg" style="display:none"><button type="button" data-m="best">Best team</button><button type="button" data-m="budget">Budget team</button></div>' +
       '<div class="panel"></div>' +
-      '<p class="ft">Squads picked from the r/MADFUT community' + (data.source && data.source.user ? ' \u00b7 credit <a href="' + esc(data.source.url) + '" target="_blank" rel="noopener nofollow">u/' + esc(data.source.user) + '</a>' : '') + '<br>MadFutShop is not affiliated with MADFUT.</p></div>';
+      '<p class="ft">Squads picked from the MADFUT community' + (data.source && data.source.user ? ' \u00b7 credit <a href="' + esc(data.source.url) + '" target="_blank" rel="noopener nofollow">' + (/reddit\.com/.test(data.source.url) ? 'u/' : '') + esc(data.source.user) + '</a>' : '') + '<br>MadFutShop is not affiliated with MADFUT.</p></div>';
     root.innerHTML = h;
     [].forEach.call(root.querySelectorAll('.tab'), function (t, i) { t.onclick = function () { cur = i; draw(); }; });
     [].forEach.call(root.querySelectorAll('.seg button'), function (b) { b.onclick = function () { mode = b.dataset.m; draw(); }; });
