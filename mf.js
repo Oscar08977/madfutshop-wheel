@@ -1902,6 +1902,16 @@ try {
     { id: 'otw-upgrade', name: "Ones To Watch Upgrade", cat: 'live', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b9f40da/sbc/badges/otwUpgrade.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b9f40da/sbc/badges/otwUpgrade.png'], soon: true },
   ];
   var EXTRA = [
+    { id: 'florian-wirtz', name: "Florian Wirtz", tag: 'New', cat: 'standard', added: '2026-12-26',
+      card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/premierLeague.png',
+      images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/premierLeague.png'].concat([1,2,3,4,5].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@0f5cda4/sbc/florian-wirtz/g' + n + '.jpg'; })),
+      groupNames: ["Squad 1", "Squad 2", "Squad 3", "Squad 4", "Squad 5"],
+      credit: 'u/bassistof on r/MADFUT' },
+    { id: 'fullkrug-2', name: "Niclas Füllkrug", tag: 'New', cat: 'standard', added: '2026-12-26',
+      card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/bundesligaGroup.png',
+      images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/bundesligaGroup.png'].concat([1,2,3,4,5].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@e7b3489/sbc/fullkrug-2/g' + n + '.jpg'; })),
+      groupNames: ["Squad 1", "Squad 2", "Squad 3", "Squad 4", "Squad 5"],
+      credit: 'u/bassistof on r/MADFUT' },
     { id: 'nani', name: "Nani", rating: 90, tag: 'New', cat: 'madfut', added: '2026-12-24',
       card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@0abeb97/sbc/badges/nani.png',
       images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@0abeb97/sbc/badges/nani.png'].concat([1,2,3,4,5,6,7,8,9,10,11].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@2f36967/sbc/nani/g' + n + '.jpg'; })),
