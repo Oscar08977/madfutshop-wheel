@@ -93,7 +93,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
 })();
 
 // Season 2 token wheel. Off until S2AT; ?s2=mfp-s2-k7w3 shows it on one device. Anyone still holding a prize from the old wheel keeps the old wheel until it runs out.
-(function(){try{var S2AT='2099-01-01T00:00:00Z',q=location.search,L=localStorage;
+(function(){try{var S2AT='2026-12-26T12:00:00Z',q=location.search,L=localStorage;
 if(q.indexOf('s2=mfp-s2-k7w3')>0)L.setItem('mfp_s2','1');if(q.indexOf('s2=off')>0)L.removeItem('mfp_s2');
 if(L.getItem('mfp_s2')!=='1'&&Date.now()<Date.parse(S2AT))return;
 var w=(JSON.parse(L.getItem('mfSpinV4')||'{}').wins||[]).some(function(x){return /^U-/.test(x.c)&&Date.now()-x.t<864e5});if(w)return;
