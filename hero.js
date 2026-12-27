@@ -1,7 +1,7 @@
 /* MadFutShop homepage hero v4 (LIVE) + quick links
    Preview on: madfutshop.com/?heropreview=1   off: ?heropreview=0
    Replaces the flat cover picture with an animated version (New Year 2027 look since 27 Dec 2026):
-   cards slide out from behind the MF card, fireworks and gold dust, a real countdown to midnight on New Year's Eve (visitor's own clock). */
+   cards slide out from behind the MF card, fireworks and gold dust, a Happy New Year line (no countdown). */
 (function () {
   if (window.__mfhLoaded) return; window.__mfhLoaded = 1;
   var PREVIEW_ONLY = false;
@@ -145,14 +145,6 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !run) { run = true; last = 0; requestAnimationFrame(tick); } else if (!v) run = false; }).observe(host);
     if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) requestAnimationFrame(tick); else { next = 1e12; tick(0); run = false; }
   }
-  /* countdown to midnight on New Year's Eve, then "Happy New Year" */
-  function capHTML() {
-    var ms = new Date(2027, 0, 1).getTime() - Date.now(); if (ms <= 0) return 'Happy New Year!';
-    var s = Math.floor(ms / 1000), a = [[Math.floor(s / 86400), 'days'], [Math.floor(s / 3600) % 24, 'hrs'], [Math.floor(s / 60) % 60, 'mins'], [s % 60, 'secs']];
-    return '2027 starts in<div class="cdw">' + a.map(function (x) { return '<span>' + (x[0] < 10 ? '0' : '') + x[0] + '<em>' + x[1] + '</em></span>'; }).join('') + '</div>';
-  }
-
-
   /* MadFut cards, packs, coins and LTM points falling behind the box, each with a glowing trail */
   var FIMG = window.MFH_IMG ? IMG.replace(/hero\/$/, 'fall/') : 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@9ccb750/fall/';
   var FALL = [
@@ -288,7 +280,7 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
         '<div class="ord"><b>Over 43,500 Orders</b>' + STARS + '</div>' +
         '<div class="bx mid"><div class="in">' +
           '<div class="stage"><img class="pk" alt="" src="' + IMG + 'pack.webp"><img class="gd" alt="" src="' + IMG + 'gold.webp"><img class="mf" alt="MadFutShop card" src="' + IMG + 'mf.webp"></div>' +
-          '<div class="cap ny" role="timer" aria-live="off">' + capHTML() + '</div></div></div>' +
+          '<div class="cap"><i>✦</i>Happy New Year!<i>✦</i></div></div></div>' +
       '</div></div>';
     tile.classList.add('mfh-on'); tile.appendChild(el);
     var mf = el.querySelector('.mf');
@@ -302,7 +294,6 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
     [].forEach.call(imgs, function (im) { if (im.complete) { if (--left === 0) fire(); } else im.addEventListener('load', function () { if (--left === 0) fire(); }, { once: true }); });
     setTimeout(fire, 2500);
     window.addEventListener('resize', setH);
-    var cap = el.querySelector('.cap'), ct = setInterval(function () { if (!el.isConnected) return clearInterval(ct); var h = capHTML(); if (cap._h !== h) { cap.innerHTML = h; cap._h = h; } }, 1000);
     sky(el.querySelector('canvas'), el);
     faller(el);
     marquee(tile);
