@@ -1121,3 +1121,9 @@ html.mf-home:not(.mf-light) body,html.mf-home:not(.mf-light) #ec-instantsite,htm
 html.mf-home::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(75% 48% at 0% 12%,rgba(112,72,255,.26),transparent 72%),radial-gradient(75% 48% at 100% 82%,rgba(112,72,255,.2),transparent 72%),#0b0820}
 html.mf-home .ins-tile:not(#_a):not(#_b):not(.ins-tile--header):not(.ins-tile--cover):not(.ins-tile--footer):not(:has(#mfh-mq)):not([id^=tile-customer-review]):not([id^=tile-announcement]),html.mf-home #mfsh#mfsh#mfsh,html.mf-home #mfwy#mfwy#mfwy{background:none!important}
 html.mf-home #tile-category-collection-4gi64W#tile-category-collection-4gi64W::before,html.mf-home #mfwy#mfwy::before,html.mf-home .ins-tile--cta.mfcta:not(#_a)::before{display:none!important}
+html.mf-home #mfh-ql#mfh-ql{background:none!important;box-shadow:none!important;clip-path:none!important}
+html.mf-home #mfsh .im{margin-top:22px!important}
+html.mf-home .ins-tile:not(#_a):not(#_b) .ins-tile__body-inner:not(#_c),html.mf-home .ins-tile:not(#_a):not(#_b) .section__content:not(#_c){box-shadow:none!important}
+html.mf-home :is(#tile-call-to-action-AufYQz,#tile-call-to-action-CVnYZx) .ins-tile__description{display:flex!important;justify-content:center!important}
+html.mf-home :is(#tile-call-to-action-AufYQz,#tile-call-to-action-CVnYZx) .ins-control--button{flex:none!important}
+#mfpk-h .mfpk-new{display:none!important}
