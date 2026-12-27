@@ -6,7 +6,7 @@
    - 404 page: dark design with links to Home, Packs, Daily Codes and the store. */
 (function () {
   if (window.__mfPolish) return; window.__mfPolish = 1;
-  var D = document.documentElement, MAX = 8;
+  var D = document.documentElement, MAX = 9;
   /* home row -> category it shows (matched by its products) */
   var ROWS = { xHZiZo: '/products/Christmas-Day-Deals-c210950900', bXWrrN: '/products/Madfut-Bundles-c158077046', U4UHrx: '/products/Madfut-Bundles-c158077046', oASWkL: '/products/Madfut-Bundles-c158077046', EWbHp9: '/products/MadFut-LTM-Points-c207426918', rJZrej: '/products/Madfut-27-Bot-Trades-c162414845', v4ZYzN: '/products/MadFut-Season-Passes-c157174016' };
   /* Christmas Day Deals row (were the Christmas Eve Packs): on sale until the end of Boxing Day (UK time), then the row hides itself */
@@ -14,6 +14,8 @@
   (function eve() { var on = Date.now() < EVE_END; D.classList.toggle('mf-eve-off', !on); if (on) setTimeout(eve, Math.min(EVE_END - Date.now() + 500, 600000)); })();
   var CSS = [
     'html.mf-eve-off #tile-category-products-xHZiZo{display:none!important}',
+    /* £20.27 New Year deal first in its row */
+    '#tile-category-products-bXWrrN .ins-tile__product-item:has(a[href*="-p884994591"]){order:-1!important}',
     /* view all tile, drawn after the 8th product */
     "html body [id^=tile-category-products] .ins-tile__product-item.mfva-hide{display:none!important}",
     "html body .mfva-on{cursor:default;scroll-snap-type:x proximity!important}",
@@ -90,7 +92,7 @@
       var items = t.querySelectorAll('.ins-tile__product-item');
       var url = ROWS[t.id.replace('tile-category-products-', '')];
       var box = items.length && items[0].parentNode;
-      if (!box || items.length < MAX || !url) return;   /* rows now hold exactly 8 hand-picked products, so 8 still gets the tile */
+      if (!box || items.length < 8 || !url) return;   /* rows now hold exactly 8 hand-picked products, so 8 still gets the tile */
       for (var i = 0; i < items.length; i++) items[i].classList.toggle('mfva-hide', i >= MAX);
       /* the "View all" tile is drawn with CSS after the last product, so Ecwid's row updates cannot overwrite it */
       /* write only when something changed: re-setting the same values every tick re-styles the page for nothing */
