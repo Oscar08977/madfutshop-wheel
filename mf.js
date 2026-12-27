@@ -1072,16 +1072,16 @@ try {
     if (PREVIEW_ONLY && localStorage.getItem('mfm_preview') !== '1') return;
   } catch (e) { if (PREVIEW_ONLY) return; }
 
-  var IMG = 'https://d2j6dbq0eux0bg.cloudfront.net/images/71178600/categories/';
+  var IMG = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@9bb1071f603b6df809c156c1af3a850860ad324e/';
   var CATS = [
-    ['Season Passes', '/products/MadFut-Season-Passes-c157174016', '157174016/6523308197.png'],
-    ['Packs', '/products/Madfut-27-Packs-c157166539', '157166539/6523448857.png'],
-    ['Cards & Coins', '/products/Madfut-27-Cards-Coins-c156985151', '156985151/6523475003.png'],
-    ['Unlimited', '/products/MadFut-Unlimited-c175792828', '175792828/6523480253.png'],
-    ['Bundles', '/products/Madfut-Bundles-c158077046', '158077046/6523475008.png'],
-    ['Bot Trades', '/products/Madfut-27-Bot-Trades-c162414845', '162414845/6523480269.png'],
-    ['Other MadFut', '/products/Other-MadFut-Products-c156984706', '156984706/6523483509.png'],
-    ['Other FUT Games', '/products/Other-FUT-Games-c176165593', '176165593/6523483513.png']
+    ['Season Passes', '/products/MadFut-Season-Passes-c157174016', 'og-cat-season-s.webp'],
+    ['Packs', '/products/Madfut-27-Packs-c157166539', 'og-cat-packs-s.webp'],
+    ['Cards & Coins', '/products/Madfut-27-Cards-Coins-c156985151', 'og-cat-cards-s.webp'],
+    ['Unlimited', '/products/MadFut-Unlimited-c175792828', 'og-cat-unl-s.webp'],
+    ['Bundles', '/products/Madfut-Bundles-c158077046', 'og-cat-bundles-s.webp'],
+    ['Bot Trades', '/products/Madfut-27-Bot-Trades-c162414845', 'og-cat-bots-s.webp'],
+    ['Other MadFut', '/products/Other-MadFut-Products-c156984706', 'og-cat-other-s.webp'],
+    ['Other FUT Games', '/products/Other-FUT-Games-c176165593', 'og-cat-games-s.webp']
   ];
   var PIC = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@7ff3632/menu/';
   var CURS = [['GBP', 'GB', 'British Pound'], ['EUR', 'EU', 'Euro'], ['USD', 'US', 'US Dollar'], ['CAD', 'CA', 'Canadian Dollar'], ['AUD', 'AU', 'Australian Dollar'], ['SEK', 'SE', 'Swedish Krona'], ['NOK', 'NO', 'Norwegian Krone'], ['PLN', 'PL', 'Polish Zloty']];
