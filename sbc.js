@@ -1051,7 +1051,7 @@
         im.classList.add('mfimg-wait'); var on = function () { im.classList.add('mfimg-on'); im.classList.remove('mfimg-wait'); };
         im.addEventListener('load', on, { once: true }); im.addEventListener('error', on, { once: true }); setTimeout(on, 4000); })(ims[j]);
     }
-    var REC = { deals: [882694381, 884994591, 882694382, 882694384, 882725310, 882694385, 882694386, 882682445, 882694387, 882725313], bundles: [882830267, 882830266, 882830265, 882831511], unl: [882725346, 882725342] };
+    var REC = { deals: [882694381, 882694382, 882694384, 882725310, 882694385, 882694386, 882682445, 882694387, 882725313], bundles: [882830267, 882830266, 882830265, 882831511], unl: [882725346, 882725342] };
     function recMeta(id, cb) {
       var k = 'mfrec2_' + id, c = null; try { c = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) {}
       if (c && c.t > Date.now() - 864e5) return cb(c);
@@ -1496,7 +1496,7 @@
       return {
         '884792267': E('300', '300K', '3'), '884792268': E('450', '450K', '5'), '884738650': E('600', '600K', '6'),
         '884738651': E('1,000', '1M', '10'), '884792270': E('1,500', '1.5M', '15'), '884738652': E(U, '3.5M', '25'),
-        '884994591': X('400', '400', '400K', '4M'), '884994592': [['untrade', '1×', 'Untradeable card of your choice']], '884994417': [['untrade', '3×', 'Untradeable cards of your choice']], '884994634': [['untrade', '4×', 'Untradeable cards of one player']], '884994423': [['untrade', '3×', 'Untradeable cards of one player']], '885007815': [['untrade', '1×', 'Random untradeable card']],
+        '884994592': [['untrade', '1×', 'Untradeable card of your choice']], '884994417': [['untrade', '3×', 'Untradeable cards of your choice']], '884994634': [['untrade', '4×', 'Untradeable cards of one player']], '884994423': [['untrade', '3×', 'Untradeable cards of one player']], '885007815': [['untrade', '1×', 'Random untradeable card']],
         '882831511': [['untrade', 'x100']], '882830266': [['coins', '20M']], '882830267': [['packs', 'x2,000']], '882830265': [['coc', 'x2,000']],
         '882725313': X(U, U, U, U, U), '882694387': X(U, U, U, '50M', '200'), '882682445': X(U, '4,000', '6M', '25M', '150'),
         '882694386': X('3,000', '3,000', '5M', '20M', '100'), '882694385': X('1,500', '1,500', '1.5M', '15M', '50'),

@@ -14,8 +14,6 @@
   (function eve() { var on = Date.now() < EVE_END; D.classList.toggle('mf-eve-off', !on); if (on) setTimeout(eve, Math.min(EVE_END - Date.now() + 500, 600000)); })();
   var CSS = [
     'html.mf-eve-off #tile-category-products-xHZiZo{display:none!important}',
-    /* £20.27 New Year deal first in its row */
-    '#tile-category-products-bXWrrN .ins-tile__product-item:has(a[href*="-p884994591"]){order:-1!important}',
     /* view all tile, drawn after the 8th product */
     "html body [id^=tile-category-products] .ins-tile__product-item.mfva-hide{display:none!important}",
     "html body .mfva-on{cursor:default;scroll-snap-type:x proximity!important}",
