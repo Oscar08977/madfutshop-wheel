@@ -2945,9 +2945,9 @@ try {
         im.classList.add('mfimg-wait'); var on = function () { im.classList.add('mfimg-on'); im.classList.remove('mfimg-wait'); };
         im.addEventListener('load', on, { once: true }); im.addEventListener('error', on, { once: true }); setTimeout(on, 4000); })(ims[j]);
     }
-    var REC = { deals: [882694381, 882694382, 882694384, 882725310, 882694385, 882694386, 882682445, 882694387, 882725313], bundles: [882830267, 882830266, 882830265, 882831511], unl: [882725346, 882725342] };
+    var REC = { deals: [882694381, 884994591, 882694382, 882694384, 882725310, 882694385, 882694386, 882682445, 882694387, 882725313], bundles: [882830267, 882830266, 882830265, 882831511], unl: [882725346, 882725342] };
     function recMeta(id, cb) {
-      var k = 'mfrec_' + id, c = null; try { c = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) {}
+      var k = 'mfrec2_' + id, c = null; try { c = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) {}
       if (c && c.t > Date.now() - 864e5) return cb(c);
       fetch('/products/p-p' + id).then(function (r) { return r.text(); }).then(function (h) {
         var t = (h.match(/<meta[^>]+property="og:title"[^>]+content="([^"]+)"/i) || [])[1] || '', im = (h.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i) || [])[1] || '';
@@ -2962,7 +2962,7 @@ try {
       var box = document.getElementById('mf-rec'); if (box && box._id === id && box.isConnected) return; if (box) box.remove();
       var di = REC.deals.indexOf(id), picks = [], tags = [];
       if (di >= 0 && di < REC.deals.length - 1) { picks.push(REC.deals[di + 1]); tags.push('⬆️ Level up'); }
-      else if (di < 0) { picks.push(REC.deals[2]); tags.push('🔥 Top deal'); }
+      else if (di < 0) { picks.push(REC.deals[3]); tags.push('🔥 Top deal'); }
       var bs = REC.bundles.filter(function (b) { return b !== id; }); picks.push(bs[id % bs.length]); tags.push('🎁 Bundle');
       var us = REC.unl.filter(function (u) { return u !== id; }); if (us.length) { picks.push(us[id % us.length]); tags.push('♾️ Unlimited'); }
       if (picks.length < 3) { var b2 = bs[(id + 1) % bs.length]; if (picks.indexOf(b2) < 0) { picks.push(b2); tags.push('🎁 Bundle'); } }
@@ -3125,7 +3125,7 @@ try {
       box = document.createElement('div'); box.id = 'mf-cerec';
       box.innerHTML = '<p class="h">Popular right now</p><div class="ls"></div><a class="all" href="/#tile-category-products-bXWrrN">See all New Year deals →</a>';
       var ls = box.querySelector('.ls');
-      [REC.deals[5], REC.deals[3], REC.bundles[0]].forEach(function (pid) {
+      [REC.deals[6], REC.deals[4], REC.bundles[0]].forEach(function (pid) {
         var a = document.createElement('a'); a.href = '/products/p-p' + pid;
         a.innerHTML = '<span class="ph"></span><span class="nm">Loading…</span><span class="go">View</span>'; ls.appendChild(a);
         recMeta(pid, function (o) { if (!o.n) { a.remove(); return; } a.querySelector('.nm').textContent = o.n; if (o.i) { var im = new Image(); im.alt = ''; im.loading = 'lazy'; im.src = o.i; a.querySelector('.ph').appendChild(im); } });
