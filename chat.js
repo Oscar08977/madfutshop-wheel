@@ -79,7 +79,7 @@ function mfqInit() {
     var p = location.pathname, t = pageType;
     var checkout = /^(CART|CHECKOUT|ORDER)/.test(t) || /\/products\/(cart|checkout)/i.test(p);
     var product = t === 'PRODUCT' || (!t && /-p\d+$/.test(p));
-    var codes = /^\/madfutcodes/i.test(p);
+    var codes = /^\/(madfutcodes|untradeables)/i.test(p);
     var tabs = !checkout && (product || codes) && window.innerWidth < 1025;
     /* the "Need help?" pill is used everywhere except where the side tabs are */
     document.documentElement.classList.toggle('mfq-help', !tabs);
