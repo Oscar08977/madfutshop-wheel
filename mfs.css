@@ -503,6 +503,7 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
 #mfh .cap { margin-top: 12px; font-size: clamp(14px, 1.35vw, 20px); font-weight: 800; color: #111; display: flex; align-items: center; gap: 12px; }
 #mfh .cap i { font-style: normal; font-size: .7em; }
 #mfh .cap.ny { flex-direction: column; gap: 7px; margin-top: 10px; }
+@media (min-width: 760px) { #mfh .bx .stage { height: clamp(160px, 15.5vw, 224px); } #mfh .cap.ny { margin-top: 4px; gap: 5px; } }
 #mfh .cap .cdw { display: flex; gap: 6px; font-variant-numeric: tabular-nums; }
 #mfh .cap .cdw span { min-width: 50px; padding: 6px 7px 5px; border-radius: 11px; background: #0d1550; color: #ffd76a; font-size: 21px; line-height: 1; font-weight: 800; }
 #mfh .cap .cdw em { display: block; margin-top: 3px; font: 600 11px/1 inherit; font-size: 11px; font-weight: 600; font-style: normal; color: #dfe5ff; }
