@@ -23,7 +23,7 @@
   var CARDS = ['card-totw.webp', 'card-icon2.webp', 'card-goldr.webp', 'card-fs.webp', 'card-bmh.webp', 'card-tsi.webp', 'card-us.webp', 'card-heritage.webp', 'card-ecl.webp', 'card-futicon.webp', 'card-nominee.webp'];
   var TH = {
     coins: ['#ffd76a', '#f39a3d'], ltm: ['#ff9a3c', '#ff3d71'], bot: ['#3ef0c3', '#2a9dff'], packs: ['#c46bff', '#ff4fd1'],
-    coc: ['#7fd3ff', '#5b6bff'], season: ['#63ff9e', '#19c9d6'], sbc: ['#ff6fae', '#8a5cff'], xmas: ['#ffd76a', '#5a78ff'],
+    coc: ['#7fd3ff', '#5b6bff'], season: ['#63ff9e', '#19c9d6'], sbc: ['#ff6fae', '#8a5cff'], xmas: ['#a06bff', '#2fd6c4'],
     potm: ['#5a8dff', '#ffd76a'], starter: ['#ffb84d', '#ff6a3d'], unl: ['#a07bff', '#3ee8ff'], tool: ['#b6ff5c', '#2fe0b5'], hl: ['#2ce68c', '#ff4fa0'],
     eve: ['#ffd05c', '#ff3b52'], misc: ['#ffd76a', '#8a5cff'], evo: ['#3df5a0', '#ffd76a']
   };
@@ -152,6 +152,8 @@
       v = '<div class="hs sh">' + img('menu/mf27.png') + '<strong>SEASON<br>PASS</strong><span>MADFUT 27</span></div>';
     } else if (K === 'sbc' || K === 'potmc') {
       v = '<div class="ha"><i class="glow"></i><span class="art sh" style="--w:' + (P.img ? 40 : 34) + 'cqw">' + img(P.img || (K === 'sbc' ? 'card-sp.webp' : 'card-potm.webp')) + '</span>' + (K === 'sbc' ? '<span class="bdg">' + img('menu/sbc.png') + '</span>' : '') + '</div>';
+    } else if (K === 'deal' && /^xmas/.test(P.fam)) {
+      v = '<div class="hp"><span class="pk p1">' + img('hero/pack.webp') + '</span><span class="pk p2">' + img('hero/pack.webp') + '</span><span class="pk sh p0">' + img('hero/pack.webp') + '</span></div>';
     } else if (K === 'deal') {
       var its = P.items.slice(0, P.fam === 'eve' ? 6 : 5), gp = '';
       its.forEach(function (it, i) { var ang = (-60 + i * (120 / Math.max(1, its.length - 1))) * Math.PI / 180; gp += '<span style="--dl:' + (i * .08).toFixed(2) + 's;--tx:' + (Math.sin(ang) * 26).toFixed(1) + 'cqw;--ty:' + (-Math.cos(ang) * 22 - 8).toFixed(1) + 'cqw;width:10cqw;height:10cqw;display:grid;place-items:center">' + (it.t === 'coins' || it.t === 'ltm' ? coin(it.t, '10cqw') : img(itemArt(it.t, it.l)).replace('<img', '<img style="height:12cqw;width:auto"')) + '</span>'; });

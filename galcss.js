@@ -449,6 +449,7 @@ window.__mfGalCss = [
   '#mfg .s.ph0{background:#120e2c}',
   '#mfg .s.ph0 .pf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
   '#mfg .hint{position:absolute;left:50%;bottom:5cqw;z-index:6;transform:translateX(-50%);display:inline-flex;align-items:center;gap:1.8cqw;padding:2.2cqw 2.6cqw 2.2cqw 4.2cqw;border:1px solid rgba(255,255,255,.22);border-radius:9cqw;background:rgba(12,9,32,.72);color:#fff;font:600 3.5cqw/1 "Clash Display",system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;cursor:pointer;box-shadow:0 1.5cqw 5cqw rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}',
+  '#mfg .s.ph0:not(.eve) .hint{bottom:10cqw}' +
   '#mfg .hint .msc{display:none}',
   '@media (hover:hover) and (pointer:fine){#mfg .hint .tch{display:none}#mfg .hint .msc{display:inline}}',
   '#mfg .hint .cv{display:inline-flex;font-style:normal}',

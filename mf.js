@@ -810,10 +810,10 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
   /* basket-based add-ons: the bigger the basket, the bigger the offer */
   var IMG = 'https://d2j6dbq0eux0bg.cloudfront.net/images/71178600/products/';
   var TIERS = [
-    { min: 0,   offers: [ { id: 869044308, name: 'x50 Bot Trades', price: 10, img: '869044308/6528425765.jpg' }, { id: 869011220, name: '50K Coins', price: 7, img: '869011220/6301008540.jpg' }, { id: 869044315, name: '5K LTM Points', price: 5, img: '869044315/6528043203.jpg' } ] },
-    { min: 25,  offers: [ { id: 869044309, name: 'x100 Bot Trades', price: 15, img: '869044309/6528436257.jpg' }, { id: 869023422, name: '250K Coins', price: 14, img: '869023422/6301009219.jpg' }, { id: 869044316, name: '12.5K LTM Points', price: 10, img: '869044316/6528043221.jpg' } ] },
-    { min: 60,  offers: [ { id: 869029427, name: 'x250 Bot Trades', price: 20, img: '869029427/6528425783.jpg' }, { id: 869023424, name: '1M Coins', price: 22, img: '869023424/6301019041.jpg' }, { id: 869054759, name: '50K LTM Points', price: 17.5, img: '869054759/6528043239.jpg' } ] },
-    { min: 120, offers: [ { id: 869044312, name: 'x500 Bot Trades', price: 30, img: '869044312/6528425795.jpg' }, { id: 869023426, name: '5M Coins', price: 35, img: '869023426/6301013722.jpg' }, { id: 869054761, name: '150K LTM Points', price: 30, img: '869054761/6528031483.jpg' } ] }
+    { min: 0,   offers: [ { id: 869044308, name: 'x50 Bot Trades', price: 10, img: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@9bb1071f603b6df809c156c1af3a850860ad324e/og-bot-50.jpg' }, { id: 869011220, name: '50K Coins', price: 7, img: '869011220/6301008540.jpg' }, { id: 869044315, name: '5K LTM Points', price: 5, img: '869044315/6528043203.jpg' } ] },
+    { min: 25,  offers: [ { id: 869044309, name: 'x100 Bot Trades', price: 15, img: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@9bb1071f603b6df809c156c1af3a850860ad324e/og-bot-100.jpg' }, { id: 869023422, name: '250K Coins', price: 14, img: '869023422/6301009219.jpg' }, { id: 869044316, name: '12.5K LTM Points', price: 10, img: '869044316/6528043221.jpg' } ] },
+    { min: 60,  offers: [ { id: 869029427, name: 'x250 Bot Trades', price: 20, img: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@9bb1071f603b6df809c156c1af3a850860ad324e/og-bot-250.jpg' }, { id: 869023424, name: '1M Coins', price: 22, img: '869023424/6301019041.jpg' }, { id: 869054759, name: '50K LTM Points', price: 17.5, img: '869054759/6528043239.jpg' } ] },
+    { min: 120, offers: [ { id: 869044312, name: 'x500 Bot Trades', price: 30, img: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@9bb1071f603b6df809c156c1af3a850860ad324e/og-bot-500.jpg' }, { id: 869023426, name: '5M Coins', price: 35, img: '869023426/6301013722.jpg' }, { id: 869054761, name: '150K LTM Points', price: 30, img: '869054761/6528031483.jpg' } ] }
   ];
   var addonBusy = false, cartInfo = null;
   function refreshCartIds() {
@@ -839,7 +839,7 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
     if (!box) { box = document.createElement('div'); box.className = 'mfc-upsell'; prods.parentNode.insertBefore(box, prods.nextSibling); }
     box.setAttribute('data-k', key + f.sym);
     box.innerHTML = '<div class="mfc-uh">Add to your order</div>' + offers.map(function (o) {
-      return '<div class="mfc-uo" data-id="' + o.id + '"><img alt="" loading="lazy" src="' + IMG + o.img + '"><div class="mfc-ut"><b></b><small>' + f.sym + (o.price * f.rate).toFixed(2) + ' • same-day delivery</small></div><button type="button">+ Add</button></div>';
+      return '<div class="mfc-uo" data-id="' + o.id + '"><img alt="" loading="lazy" src="' + (/^https/.test(o.img) ? '' : IMG) + o.img + '"><div class="mfc-ut"><b></b><small>' + f.sym + (o.price * f.rate).toFixed(2) + ' • same-day delivery</small></div><button type="button">+ Add</button></div>';
     }).join('');
     $$('.mfc-uo', box).forEach(function (row, i) {
       row.querySelector('b').textContent = offers[i].name;
@@ -2947,7 +2947,7 @@ try {
     }
     var REC = { deals: [882694381, 882694382, 882694384, 882725310, 882694385, 882694386, 882682445, 882694387, 882725313], bundles: [882830267, 882830266, 882830265, 882831511], unl: [882725346, 882725342] };
     function recMeta(id, cb) {
-      var k = 'mfrec2_' + id, c = null; try { c = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) {}
+      var k = 'mfrec3_' + id, c = null; try { c = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) {}
       if (c && c.t > Date.now() - 864e5) return cb(c);
       fetch('/products/p-p' + id).then(function (r) { return r.text(); }).then(function (h) {
         var t = (h.match(/<meta[^>]+property="og:title"[^>]+content="([^"]+)"/i) || [])[1] || '', im = (h.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i) || [])[1] || '';
