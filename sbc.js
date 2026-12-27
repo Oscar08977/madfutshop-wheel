@@ -387,7 +387,7 @@
     if (!anchor) return false;
     homeCss();
     if (HOME_SEC) { attach(anchor); return true; }
-    var L = EXTRA.concat(HOME_EXTRA).map(norm);
+    var L = EXTRA.concat(HOME_EXTRA).slice(0, 10).map(norm);   // newest 10 only, the rest is behind See all
     var sec = HOME_SEC = el('section'); sec.id = 'mfsh';
     var h = '<div class="w"><div class="hd"><div><h2>🔥 Latest SBC Solutions</h2><p class="sb">Every group solved. Grab all the cards in one go.</p></div><a class="all" href="/sbcsolutions">See all →</a></div><div class="rwp"><button class="ar l" aria-label="Scroll left" disabled>‹</button><div class="rw">';
     L.forEach(function (x) {

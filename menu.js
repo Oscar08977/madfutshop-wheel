@@ -56,7 +56,7 @@
 html.mfm-open, html.mfm-open body { overflow: hidden !important; }
 html.mfm-open #mfs-btn, html.mfm-open #mfq, html.mfm-open .mfc-sticky { opacity: 0 !important; pointer-events: none !important; }
 #mfm-bg { position: fixed; inset: 0; z-index: 2147483600; background: rgba(8,5,22,.55); -webkit-backdrop-filter: blur(6px) saturate(120%); backdrop-filter: blur(6px) saturate(120%); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
-#mfm { position: fixed; top: 0; left: 0; bottom: 0; z-index: 2147483601; width: min(420px, 90vw); display: flex; flex-direction: column; color: var(--mfm-txt); background: radial-gradient(120% 50% at 0% 0%, rgba(139,92,246,.28), transparent 60%), radial-gradient(90% 40% at 100% 100%, rgba(255,159,26,.12), transparent 60%), linear-gradient(180deg, #160f36 0%, var(--mfm-ink) 100%); box-shadow: 30px 0 80px -20px rgba(0,0,0,.6); transform: translateX(-104%); transition: transform .42s cubic-bezier(.22,1,.36,1); font-family: inherit; -webkit-font-smoothing: antialiased; border-right: 1px solid var(--mfm-line); }
+#mfm { position: fixed; top: 0; left: 0; bottom: 0; z-index: 2147483601; width: min(420px, 90vw); display: flex; flex-direction: column; color: var(--mfm-txt); background: radial-gradient(120% 50% at 0% 0%, rgba(139,92,246,.28), transparent 60%), radial-gradient(90% 40% at 100% 100%, rgba(255,159,26,.12), transparent 60%), linear-gradient(180deg, #160f36 0%, var(--mfm-ink) 100%); box-shadow: 30px 0 80px -20px rgba(0,0,0,.6); transform: translateX(-104%); transition: transform .42s cubic-bezier(.22,1,.36,1); font-family: "Clash Display", system-ui, sans-serif; -webkit-font-smoothing: antialiased; border-right: 1px solid var(--mfm-line); }
 html.mfm-open #mfm { transform: none; }
 html.mfm-open #mfm-bg { opacity: 1; pointer-events: auto; }
 #mfm * { box-sizing: border-box; }
@@ -95,6 +95,7 @@ html.mfm-open #mfm-bg { opacity: 1; pointer-events: auto; }
 #mfm .mfm-t b { display: block; font-size: 15px; font-weight: 600; }
 #mfm .mfm-t small { display: block; font-size: 12px; color: var(--mfm-mut); margin-top: 1px; }
 #mfm .mfm-row > svg:last-child { color: var(--mfm-mut); flex-shrink: 0; }
+#mfm .mfpk-new { display: none !important; }
 #mfm .mfm-tag { font-size: 10px; font-weight: 800; letter-spacing: .06em; padding: 3px 7px; border-radius: 999px; color: #2a1a00; background: linear-gradient(135deg, var(--mfm-g1), var(--mfm-g2)); flex-shrink: 0; }
 #mfm .mfm-tag.live { color: #062b14; background: #4ade80; }
 #mfm .mfm-help { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 48px; margin-top: 10px; border-radius: 14px; border: 1px solid rgba(139,92,246,.45); background: rgba(139,92,246,.14); font-weight: 600; font-size: 15px; cursor: pointer; transition: background .2s; }
@@ -241,11 +242,10 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
         '<div><a class="mfm-cta" href="/products">' + I.bag + 'Shop now</a><div class="mfm-trust"><span>' + I.check + '43,500+ orders</span><span>' + I.check + 'Automatic delivery</span></div></div>' +
         '<div class="mfm-h">Shop<a href="/products">View all</a></div>' +
         '<div class="mfm-cats">' + CATS.map(function (c) { return '<a class="mfm-cat" href="' + c[1] + '"><img alt="" loading="lazy" src="' + IMG + c[2] + '"><span>' + c[0] + '</span></a>'; }).join('') + '</div>' +
-        '<div class="mfm-list" style="margin-top:12px">' + prow('/untradeables', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@3fa891e/card-potm.webp', 'rgba(255,190,70,.75)', 'Any Untradeable, £7', 'Any 3 for £17', '<span class="mfm-tag">New</span>') + '</div>' +
         '<div class="mfm-h">Free stuff</div>' +
         '<div class="mfm-list">' +
           prow('/MadFutCodes', 'codes-gift.png', 'rgba(34,211,238,.7)', 'Daily Codes', '') +
-          prow('#', 'wheel.png', 'rgba(255,184,0,.7)', 'Spin the Wheel', '', '<span class="mfm-tag">£25+ orders</span>', ' data-act="wheel"') +
+          prow('#', 'wheel.png', 'rgba(255,184,0,.7)', 'Spin the Wheel', 'With orders over £25', '', ' data-act="wheel"') +
           prow('/sbcsolutions', 'sbc.png', 'rgba(232,38,214,.7)', 'SBC Solutions', '') +
           prow('/evolutions', 'evo.png', 'rgba(34,197,94,.7)', 'MadFut Evolutions', '') +
           prow('/fatal', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@193a15ce342ffb359af74be8a81a3c97ad4144cb/fatal/fatal-icon-cut.png', 'rgba(255,106,40,.75)', 'Fatal Teams', '') +
