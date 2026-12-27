@@ -38,7 +38,7 @@
       var A = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@3fa891e/';
       b = document.createElement('a'); b.id = 'mfgv-h'; b.href = UTP;
       var ry = ''; for (var q = 0; q < 24; q++) { var an = q / 24 * 6.283, rr = q % 2 ? 78 : 104; ry += '<path d="M' + (110 + Math.cos(an) * 24).toFixed(0) + ' ' + (110 + Math.sin(an) * 24).toFixed(0) + 'L' + (110 + Math.cos(an) * rr).toFixed(0) + ' ' + (110 + Math.sin(an) * rr).toFixed(0) + '"/>'; }
-      b.innerHTML = '<svg viewBox="0 0 220 220" fill="none" stroke="#ffd76a" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">' + ry + '</svg><span class="a" aria-hidden="true"><img class="l" alt="" src="' + A + 'card-totw.webp"><img class="r" alt="" src="' + A + 'card-ww.webp"><img class="m" alt="" src="' + A + 'card-potm.webp"></span><span class="t"><b>Any Untradeable, £7</b><small>All 133 untradeable cards in MadFut 27</small><span class="c"><em>Pick your cards</em></span></span>';
+      b.innerHTML = '<svg viewBox="0 0 220 220" fill="none" stroke="#ffd76a" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">' + ry + '</svg><span class="a" aria-hidden="true"><img class="l" alt="" src="' + A + 'card-totw.webp"><img class="r" alt="" src="' + A + 'card-ww.webp"><img class="m" alt="" src="' + A + 'card-potm.webp"></span><span class="t"><b>Any Untradeable, £7</b><small>Pick any 3 for £17. All 133 cards in MadFut 27</small><span class="c"><em>Pick your cards</em></span></span>';
     }
     if (pk.nextElementSibling !== b) pk.insertAdjacentElement('afterend', b);
   }

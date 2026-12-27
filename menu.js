@@ -241,7 +241,7 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
         '<div><a class="mfm-cta" href="/products">' + I.bag + 'Shop now</a><div class="mfm-trust"><span>' + I.check + '43,500+ orders</span><span>' + I.check + 'Automatic delivery</span></div></div>' +
         '<div class="mfm-h">Shop<a href="/products">View all</a></div>' +
         '<div class="mfm-cats">' + CATS.map(function (c) { return '<a class="mfm-cat" href="' + c[1] + '"><img alt="" loading="lazy" src="' + IMG + c[2] + '"><span>' + c[0] + '</span></a>'; }).join('') + '</div>' +
-        '<div class="mfm-list" style="margin-top:12px">' + prow('/untradeables', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@3fa891e/card-potm.webp', 'rgba(255,190,70,.75)', 'Any Untradeable, £7', '', '<span class="mfm-tag">New</span>') + '</div>' +
+        '<div class="mfm-list" style="margin-top:12px">' + prow('/untradeables', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@3fa891e/card-potm.webp', 'rgba(255,190,70,.75)', 'Any Untradeable, £7', 'Any 3 for £17', '<span class="mfm-tag">New</span>') + '</div>' +
         '<div class="mfm-h">Free stuff</div>' +
         '<div class="mfm-list">' +
           prow('/MadFutCodes', 'codes-gift.png', 'rgba(34,211,238,.7)', 'Daily Codes', '') +

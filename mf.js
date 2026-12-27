@@ -72,7 +72,7 @@ try {
       var A = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@3fa891e/';
       b = document.createElement('a'); b.id = 'mfgv-h'; b.href = UTP;
       var ry = ''; for (var q = 0; q < 24; q++) { var an = q / 24 * 6.283, rr = q % 2 ? 78 : 104; ry += '<path d="M' + (110 + Math.cos(an) * 24).toFixed(0) + ' ' + (110 + Math.sin(an) * 24).toFixed(0) + 'L' + (110 + Math.cos(an) * rr).toFixed(0) + ' ' + (110 + Math.sin(an) * rr).toFixed(0) + '"/>'; }
-      b.innerHTML = '<svg viewBox="0 0 220 220" fill="none" stroke="#ffd76a" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">' + ry + '</svg><span class="a" aria-hidden="true"><img class="l" alt="" src="' + A + 'card-totw.webp"><img class="r" alt="" src="' + A + 'card-ww.webp"><img class="m" alt="" src="' + A + 'card-potm.webp"></span><span class="t"><b>Any Untradeable, £7</b><small>All 133 untradeable cards in MadFut 27</small><span class="c"><em>Pick your cards</em></span></span>';
+      b.innerHTML = '<svg viewBox="0 0 220 220" fill="none" stroke="#ffd76a" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">' + ry + '</svg><span class="a" aria-hidden="true"><img class="l" alt="" src="' + A + 'card-totw.webp"><img class="r" alt="" src="' + A + 'card-ww.webp"><img class="m" alt="" src="' + A + 'card-potm.webp"></span><span class="t"><b>Any Untradeable, £7</b><small>Pick any 3 for £17. All 133 cards in MadFut 27</small><span class="c"><em>Pick your cards</em></span></span>';
     }
     if (pk.nextElementSibling !== b) pk.insertAdjacentElement('afterend', b);
   }
@@ -1303,7 +1303,7 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
         '<div><a class="mfm-cta" href="/products">' + I.bag + 'Shop now</a><div class="mfm-trust"><span>' + I.check + '43,500+ orders</span><span>' + I.check + 'Automatic delivery</span></div></div>' +
         '<div class="mfm-h">Shop<a href="/products">View all</a></div>' +
         '<div class="mfm-cats">' + CATS.map(function (c) { return '<a class="mfm-cat" href="' + c[1] + '"><img alt="" loading="lazy" src="' + IMG + c[2] + '"><span>' + c[0] + '</span></a>'; }).join('') + '</div>' +
-        '<div class="mfm-list" style="margin-top:12px">' + prow('/untradeables', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@3fa891e/card-potm.webp', 'rgba(255,190,70,.75)', 'Any Untradeable, £7', '', '<span class="mfm-tag">New</span>') + '</div>' +
+        '<div class="mfm-list" style="margin-top:12px">' + prow('/untradeables', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@3fa891e/card-potm.webp', 'rgba(255,190,70,.75)', 'Any Untradeable, £7', 'Any 3 for £17', '<span class="mfm-tag">New</span>') + '</div>' +
         '<div class="mfm-h">Free stuff</div>' +
         '<div class="mfm-list">' +
           prow('/MadFutCodes', 'codes-gift.png', 'rgba(34,211,238,.7)', 'Daily Codes', '') +
@@ -3388,7 +3388,7 @@ try {
       return {
         '884792267': E('300', '300K', '3'), '884792268': E('450', '450K', '5'), '884738650': E('600', '600K', '6'),
         '884738651': E('1,000', '1M', '10'), '884792270': E('1,500', '1.5M', '15'), '884738652': E(U, '3.5M', '25'),
-        '884994591': X('400', '400', '400K', '4M'), '884994592': [['untrade', '1×', 'Untradeable card of your choice']],
+        '884994591': X('400', '400', '400K', '4M'), '884994592': [['untrade', '1×', 'Untradeable card of your choice']], '884994417': [['untrade', '3×', 'Untradeable cards of your choice']],
         '882831511': [['untrade', 'x100']], '882830266': [['coins', '20M']], '882830267': [['packs', 'x2,000']], '882830265': [['coc', 'x2,000']],
         '882725313': X(U, U, U, U, U), '882694387': X(U, U, U, '50M', '200'), '882682445': X(U, '4,000', '6M', '25M', '150'),
         '882694386': X('3,000', '3,000', '5M', '20M', '100'), '882694385': X('1,500', '1,500', '1.5M', '15M', '50'),
