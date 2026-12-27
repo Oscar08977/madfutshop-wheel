@@ -23,13 +23,13 @@
   var CARDS = ['card-totw.webp', 'card-icon2.webp', 'card-goldr.webp', 'card-fs.webp', 'card-bmh.webp', 'card-tsi.webp', 'card-us.webp', 'card-heritage.webp', 'card-ecl.webp', 'card-futicon.webp', 'card-nominee.webp'];
   var TH = {
     coins: ['#ffd76a', '#f39a3d'], ltm: ['#ff9a3c', '#ff3d71'], bot: ['#3ef0c3', '#2a9dff'], packs: ['#c46bff', '#ff4fd1'],
-    coc: ['#7fd3ff', '#5b6bff'], season: ['#63ff9e', '#19c9d6'], sbc: ['#ff6fae', '#8a5cff'], xmas: ['#ff4d5e', '#2fd27a'],
+    coc: ['#7fd3ff', '#5b6bff'], season: ['#63ff9e', '#19c9d6'], sbc: ['#ff6fae', '#8a5cff'], xmas: ['#ffd76a', '#5a78ff'],
     potm: ['#5a8dff', '#ffd76a'], starter: ['#ffb84d', '#ff6a3d'], unl: ['#a07bff', '#3ee8ff'], tool: ['#b6ff5c', '#2fe0b5'], hl: ['#2ce68c', '#ff4fa0'],
     eve: ['#ffd05c', '#ff3b52'], misc: ['#ffd76a', '#8a5cff'], evo: ['#3df5a0', '#ffd76a']
   };
   var UNIT = { coins: 'Coins', ltm: 'LTM Points', bot: 'Bot Trades', coc: 'Cards of your choice', packs: 'Special Packs', season: 'Season Pass' };
   var TIERS = {
-    xmas: ['£10', '£25', '£40', '£55', '£70', '£90', '£125', '£170', '£220'],
+    xmas: ['£10', '£20.27', '£25', '£40', '£55', '£70', '£90', '£125', '£170', '£220'],
     eve: ['£30', '£45', '£60', '£80', '£100', '£170'],
     potm: ['£20', '£40', '£55', '£70', '£100', '£125', '£170', '£250'],
     starter: ['£20', '£40', '£55', '£70', '£100', '£125', '£170', '£250'],
@@ -41,10 +41,10 @@
     if (/FREE Spin|Pack Pull/i.test(name)) { P.kind = 'skip'; return P; }
     if (/SBC/i.test(n)) { P.kind = 'sbc'; P.player = n.replace(/\s*SBC.*$/i, '').trim(); return P; }
     var m;
-    if ((m = n.match(/^£(\d+)\s+(?:MadFut\s+)?(Christmas|World POTM|Starter) Deal/i))) { P.kind = 'deal'; P.fam = /christ/i.test(m[2]) ? 'xmas' : /potm/i.test(m[2]) ? 'potm' : 'starter'; P.tier = '£' + m[1]; return P; }
+    if ((m = n.match(/^£([\d.]+)\s+(?:MadFut\s+)?(Christmas|New Year|World POTM|Starter) Deal/i))) { P.kind = 'deal'; P.fam = /christ|new year/i.test(m[2]) ? 'xmas' : /potm/i.test(m[2]) ? 'potm' : 'starter'; P.tier = '£' + m[1]; return P; }
     if ((m = n.match(/^£(\d+)\s+Christmas (?:Eve Pack|Day Deal)/i))) { P.kind = 'deal'; P.fam = 'eve'; P.tier = '£' + m[1]; return P; }
     if ((m = n.match(/^(\w+) Starter Bundle/i))) { P.kind = 'deal'; P.fam = 'sbund'; P.tier = m[1]; return P; }
-    if (/^Christmas .*Bundle/i.test(n)) { P.kind = 'deal'; P.fam = 'xmasb'; P.tier = n.replace(/^Christmas\s+|\s+Bundle$/gi, ''); return P; }
+    if (/^(Christmas|New Year) .*Bundle/i.test(n)) { P.kind = 'deal'; P.fam = 'xmasb'; P.tier = n.replace(/^(Christmas|New Year)\s+|\s+Bundle$/gi, ''); return P; }
     if (/^Unlimited .*Bundle/i.test(n)) { P.kind = 'unl'; return P; }
     if ((m = n.match(/^(.+?)\s+(\d{2})\s+World POTM Card/i))) { P.kind = 'potmc'; P.player = m[1]; P.rating = +m[2]; return P; }
     if ((m = n.match(/^(\d+)%\s+World POTM Packs/i))) { P.kind = 'packs'; P.pct = +m[1]; P.potm = true; return P; }
@@ -172,7 +172,7 @@
     /* the big line under the art */
     if (K === 'sbc') x = '<b class="num" ' + bigText(P.player) + '>' + esc(P.player) + '</b><span class="u">SBC card bundle</span>';
     else if (K === 'potmc') x = counter(P.rating, '', '', 'num') + '<span class="u">' + esc(P.player) + ' · World POTM</span>';
-    else if (K === 'deal') x = '<b class="num" ' + bigText(P.tier) + '>' + esc(P.tier) + '</b><span class="u">' + esc({ xmas: 'Christmas deal', potm: 'World POTM deal', starter: 'Starter deal', sbund: 'Starter bundle', xmasb: 'Christmas bundle', eve: 'Christmas Day deal' }[P.fam]) + '</span>';
+    else if (K === 'deal') x = '<b class="num" ' + bigText(P.tier) + '>' + esc(P.tier) + '</b><span class="u">' + esc({ xmas: 'New Year deal', potm: 'World POTM deal', starter: 'Starter deal', sbund: 'Starter bundle', xmasb: 'New Year bundle', eve: 'Christmas Day deal' }[P.fam]) + '</span>';
     else if (K === 'unl') x = '<b class="num" style="--fs:24cqw">∞</b><span class="u">Unlimited bundle</span>';
     else if (K === 'hl') x = (P.pass && !/Unlimited/i.test(P.pass) ? '<b class="num" ' + bigText(P.pass + ' pass') + '>' + esc(P.pass) + ' pass</b>' : '<b class="num" style="--fs:24cqw">∞</b>') + '<span class="u">Unlimited LTM Points · app for ' + esc(P.os) + '</span>';
     else if (K === 'tool') x = '<b class="num" ' + bigText(P.short) + '>' + esc(P.short.replace(/^(iOS|Android)\s+/, '')) + '</b><span class="u">' + esc(/^iOS/.test(P.short) ? 'For iPhone & iPad' : 'For Android') + '</span>';

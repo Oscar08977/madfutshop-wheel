@@ -241,12 +241,11 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
         '<div><a class="mfm-cta" href="/products">' + I.bag + 'Shop now</a><div class="mfm-trust"><span>' + I.check + '43,500+ orders</span><span>' + I.check + 'Automatic delivery</span></div></div>' +
         '<div class="mfm-h">Shop<a href="/products">View all</a></div>' +
         '<div class="mfm-cats">' + CATS.map(function (c) { return '<a class="mfm-cat" href="' + c[1] + '"><img alt="" loading="lazy" src="' + IMG + c[2] + '"><span>' + c[0] + '</span></a>'; }).join('') + '</div>' +
+        '<div class="mfm-list" style="margin-top:12px">' + prow('/untradeables', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@3fa891e/card-potm.webp', 'rgba(255,190,70,.75)', 'Any Untradeable, £7', '', '<span class="mfm-tag">New</span>') + '</div>' +
         '<div class="mfm-h">Free stuff</div>' +
         '<div class="mfm-list">' +
-          (window.__mfGV && __mfGV.on ? prow('/giveaways', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@0ed5ae1adddca4587456202cf4a7aeea62ba7e4e/give/gift.png', 'rgba(255,170,60,.8)', '5 Free Bot Trades', '', '<span class="mfm-tag">CLAIM NOW</span>') : '') +
           prow('/MadFutCodes', 'codes-gift.png', 'rgba(34,211,238,.7)', 'Daily Codes', '') +
           prow('#', 'wheel.png', 'rgba(255,184,0,.7)', 'Spin the Wheel', '', '<span class="mfm-tag">£25+ orders</span>', ' data-act="wheel"') +
-          (window.__mfGV && __mfGV.on ? '' : prow('/mfminigames', 'games.png', 'rgba(109,93,252,.75)', 'Daily Mini-Games', '')) +
           prow('/sbcsolutions', 'sbc.png', 'rgba(232,38,214,.7)', 'SBC Solutions', '') +
           prow('/evolutions', 'evo.png', 'rgba(34,197,94,.7)', 'MadFut Evolutions', '') +
           prow('/fatal', 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@193a15ce342ffb359af74be8a81a3c97ad4144cb/fatal/fatal-icon-cut.png', 'rgba(255,106,40,.75)', 'Fatal Teams', '') +

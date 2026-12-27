@@ -1,7 +1,7 @@
 /* MadFutShop homepage hero v4 (LIVE) + quick links
    Preview on: madfutshop.com/?heropreview=1   off: ?heropreview=0
-   Replaces the flat Christmas cover picture with an animated version:
-   cards slide out from behind the MF card, snow falls, background blends into the header. */
+   Replaces the flat cover picture with an animated version (New Year 2027 look since 27 Dec 2026):
+   cards slide out from behind the MF card, fireworks and gold dust, a real countdown to midnight on New Year's Eve (visitor's own clock). */
 (function () {
   if (window.__mfhLoaded) return; window.__mfhLoaded = 1;
   var PREVIEW_ONLY = false;
@@ -21,9 +21,9 @@
 .ins-tile--cover.mfh-on > *:not(#mfh) { visibility: hidden !important; }
 #mfh { position: absolute; inset: 0; z-index: 2; overflow: hidden; display: flex; align-items: center; justify-content: center; font-family: inherit; -webkit-font-smoothing: antialiased;
   background:
-    radial-gradient(38% 55% at 10% 70%, rgba(210,32,58,.30), transparent 70%),
-    radial-gradient(38% 55% at 90% 35%, rgba(46,98,230,.30), transparent 70%),
-    radial-gradient(26% 40% at 52% 95%, rgba(210,32,58,.16), transparent 70%),
+    radial-gradient(38% 55% at 10% 70%, rgba(62,84,255,.36), transparent 70%),
+    radial-gradient(38% 55% at 90% 35%, rgba(255,184,70,.17), transparent 70%),
+    radial-gradient(26% 40% at 52% 95%, rgba(110,80,255,.24), transparent 70%),
     radial-gradient(60% 30% at 50% 0%, rgba(139,92,246,.22), transparent 70%),
     linear-gradient(180deg, #0f0b24 0%, #0d0a1f 30%, #08071a 70%, #07060f 100%); }
 #mfh * { box-sizing: border-box; }
@@ -35,7 +35,7 @@
 #mfh.go .ord { opacity: 1; transform: none; }
 #mfh .ord b { font-size: clamp(14px, 1.25vw, 18px); font-weight: 800; letter-spacing: .01em; }
 #mfh .ord .mfh-stars { display: inline; font-size: clamp(13px, 1.15vw, 17px); letter-spacing: 3px; color: #fff; }
-#mfh .bx { position: relative; width: 100%; padding: 5px; border-radius: 28px; background: linear-gradient(135deg, #f2b23a 0%, #e0573a 45%, #d21f3c 100%); box-shadow: 0 18px 50px -18px rgba(0,0,0,.8), 0 0 46px -10px rgba(210,32,58,.6); }
+#mfh .bx { position: relative; width: 100%; padding: 5px; border-radius: 28px; background: linear-gradient(135deg, #fff0b4 0%, #e2a12c 34%, #ffe9a8 58%, #b8791a 100%); box-shadow: 0 18px 50px -18px rgba(0,0,0,.8), 0 0 60px -8px rgba(255,200,90,.55); }
 #mfh .in { background: radial-gradient(120% 100% at 50% 0%, #ffffff 40%, #f1f1f4 100%); border-radius: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 22px 14px 16px; text-align: center; }
 #mfh .mid { z-index: 3; transform: scale(.94); opacity: 0; transition: opacity .6s ease, transform .7s cubic-bezier(.34,1.4,.64,1); }
 #mfh.go .mid { opacity: 1; transform: none; }
@@ -49,6 +49,10 @@
 #mfh.go3 .stage .gd { animation: mfhSwayR 6s ease-in-out .6s infinite; }
 #mfh .cap { margin-top: 12px; font-size: clamp(14px, 1.35vw, 20px); font-weight: 800; color: #111; display: flex; align-items: center; gap: 12px; }
 #mfh .cap i { font-style: normal; font-size: .7em; }
+#mfh .cap.ny { flex-direction: column; gap: 7px; margin-top: 10px; }
+#mfh .cap .cdw { display: flex; gap: 6px; font-variant-numeric: tabular-nums; }
+#mfh .cap .cdw span { min-width: 50px; padding: 6px 7px 5px; border-radius: 11px; background: #0d1550; color: #ffd76a; font-size: 21px; line-height: 1; font-weight: 800; }
+#mfh .cap .cdw em { display: block; margin-top: 3px; font: 600 11px/1 inherit; font-size: 11px; font-weight: 600; font-style: normal; color: #dfe5ff; }
 /* falling MF items behind the box */
 #mfh-top { position: absolute; left: 0; width: 100%; z-index: 9; pointer-events: none; overflow: hidden; background: radial-gradient(60% 140% at 50% 0%, rgba(139,92,246,.22), transparent 70%), #0f0b24; }
 html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .ins-tile--header .ins-header { background: transparent !important; background-color: transparent !important; }
@@ -106,27 +110,45 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
     return wrap.querySelector('.in');
   }
   function topH(host) { var hd = document.querySelector('.ins-tile--header'); if (!hd) return 0; var d = host.getBoundingClientRect().top - hd.getBoundingClientRect().top; return d > 20 && d < 400 ? d : 0; }
-  function snow(cv, host) {
-    var ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0, T = 0, flakes = [], run = true, last = 0, tl = null, tc = null, tctx = null;
-    function size() { W = host.clientWidth; H = host.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  /* gold dust drifting down + fireworks going off either side of the card (nothing runs off screen or in a hidden tab) */
+  function sky(cv, host) {
+    var ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0, T = 0, dust = [], sp = [], rk = [], run = true, last = 0, next = 500, tl = null, tc = null, tctx = null;
+    var COL = [['255,215,106', '255,246,210'], ['143,166,255', '226,232,255'], ['255,179,71', '255,236,190'], ['186,130,255', '240,225,255'], ['90,230,200', '225,255,247']];
+    function size() { W = host.clientWidth; H = host.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
       tl = topLayer(host); T = tl ? topH(host) : 0; tc = tl && tl.querySelector('canvas'); tctx = null;
-      if (tc && T) { tc.width = W * dpr; tc.height = T * dpr; tctx = tc.getContext('2d'); tctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-      var n = Math.round(Math.min(170, W * (H + T) / 9000)); flakes = []; for (var i = 0; i < n; i++) flakes.push(mk(true)); }
-    function mk(any) { var r = Math.random(); return { x: Math.random() * W, y: any ? Math.random() * (H + T) : -6, r: 0.8 + r * 2, s: 0.55 + r * 0.3, w: Math.random() * 6.28, a: 0.4 + r * 0.45 }; }
+      if (tc && T) { tc.width = W * dpr; tc.height = T * dpr; tctx = tc.getContext('2d'); }
+      var n = Math.round(Math.min(60, W * (H + T) / 20000)); dust = []; for (var i = 0; i < n; i++) dust.push(mk(true)); }
+    function mk(any) { var r = Math.random(); return { x: Math.random() * W, y: any ? Math.random() * (H + T) : -6, r: .7 + r * 1.5, s: .22 + r * .35, w: Math.random() * 6.28, a: .3 + r * .5 }; }
+    function rocket() { var ph = W < 700, left = Math.random() < .5, x = ph ? W * (left ? .02 + Math.random() * .2 : .78 + Math.random() * .2) : W * (left ? .06 + Math.random() * .22 : .72 + Math.random() * .22);
+      rk.push({ x: x, y: H + T, ty: T + H * (.12 + Math.random() * .42), v: 0, c: COL[Math.random() * COL.length | 0], R: (ph ? 2.1 : 3.1) + Math.random() * 1.1 }); }
+    function boom(r) { var n = W < 700 ? 44 : 70; for (var i = 0; i < n; i++) { var a = i / n * 6.283 + Math.random() * .1, v = r.R * (i % 3 ? 1 : .6) * (.86 + Math.random() * .2); sp.push({ x: r.x, y: r.y, px: r.x, py: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, d: .0095 + Math.random() * .006, c: i % 4 ? r.c[0] : r.c[1] }); } }
+    function put(f) { ctx.setTransform(dpr, 0, 0, dpr, 0, -T * dpr); f(ctx); if (tctx) { tctx.setTransform(dpr, 0, 0, dpr, 0, 0); f(tctx); } }
     function tick(t) {
       if (!run) return; var dt = Math.min(50, t - (last || t)) / 16.7; last = t;
       if (tl && !tl.isConnected) size();
-      ctx.clearRect(0, 0, W, H); if (tctx) tctx.clearRect(0, 0, W, T);
-      for (var i = 0; i < flakes.length; i++) { var f = flakes[i]; f.y += f.s * dt; f.w += 0.012 * dt; f.x += Math.sin(f.w) * 0.25 * dt;
-        if (f.y > H + T + 6) { flakes[i] = mk(false); continue; }
-        if (tctx && f.y < T + 6) { tctx.beginPath(); tctx.arc(f.x, f.y, f.r, 0, 6.283); tctx.fillStyle = 'rgba(255,255,255,' + f.a + ')'; tctx.fill(); }
-        if (f.y > T - 6) { ctx.beginPath(); ctx.arc(f.x, f.y - T, f.r, 0, 6.283); ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')'; ctx.fill(); } }
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); if (tctx) { tctx.setTransform(1, 0, 0, 1, 0, 0); tctx.clearRect(0, 0, tc.width, tc.height); }
+      next -= dt * 16.7; if (next <= 0 && !document.hidden) { rocket(); next = 1100 + Math.random() * 1500; }
+      for (var i = 0; i < dust.length; i++) { var f = dust[i]; f.y += f.s * dt; f.w += .014 * dt; f.x += Math.sin(f.w) * .22 * dt; if (f.y > H + T + 6) dust[i] = mk(false); }
+      for (i = rk.length - 1; i >= 0; i--) { var r = rk[i]; r.y += (r.ty - r.y) * .045 * dt - .5 * dt; if (r.y <= r.ty + 6) { boom(r); rk.splice(i, 1); } }
+      for (i = sp.length - 1; i >= 0; i--) { var p = sp[i]; p.px = p.x; p.py = p.y; var k = Math.pow(.972, dt); p.vx *= k; p.vy = p.vy * k + .022 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.l -= p.d * dt; if (p.l <= 0) sp.splice(i, 1); }
+      put(function (c) {
+        for (var i = 0; i < dust.length; i++) { var f = dust[i]; c.beginPath(); c.arc(f.x, f.y, f.r, 0, 6.283); c.fillStyle = 'rgba(255,222,140,' + (f.a * (.6 + .4 * Math.sin(f.w * 5))).toFixed(2) + ')'; c.fill(); }
+        c.lineCap = 'round';
+        for (i = 0; i < rk.length; i++) { var r = rk[i], g = c.createLinearGradient(0, r.y, 0, r.y + 46); g.addColorStop(0, 'rgba(' + r.c[1] + ',.9)'); g.addColorStop(1, 'rgba(' + r.c[0] + ',0)'); c.strokeStyle = g; c.lineWidth = 2.2; c.beginPath(); c.moveTo(r.x, r.y); c.lineTo(r.x, r.y + 46); c.stroke(); }
+        for (i = 0; i < sp.length; i++) { var p = sp[i]; c.strokeStyle = 'rgba(' + p.c + ',' + Math.min(1, p.l * 1.3).toFixed(2) + ')'; c.lineWidth = 1 + p.l * 1.3; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x - p.vx * 7 * p.l, p.y - p.vy * 7 * p.l); c.stroke(); }
+      });
       requestAnimationFrame(tick);
     }
     size(); window.addEventListener('resize', size);
-    var lt = setInterval(function () { if (!host.isConnected) { clearInterval(lt); var w = document.getElementById('mfh-top'); if (w) w.remove(); document.documentElement.classList.remove('mfh-top-on'); return; } topLayer(host); }, 1000);
+    var lt = setInterval(function () { if (!host.isConnected) { clearInterval(lt); run = false; var w = document.getElementById('mfh-top'); if (w) w.remove(); document.documentElement.classList.remove('mfh-top-on'); return; } topLayer(host); }, 1000);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !run) { run = true; last = 0; requestAnimationFrame(tick); } else if (!v) run = false; }).observe(host);
-    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) requestAnimationFrame(tick); else { run = false; tick(0); }
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) requestAnimationFrame(tick); else { next = 1e12; tick(0); run = false; }
+  }
+  /* countdown to midnight on New Year's Eve, then "Happy New Year" */
+  function capHTML() {
+    var ms = new Date(2027, 0, 1).getTime() - Date.now(); if (ms <= 0) return 'Happy New Year!';
+    var s = Math.floor(ms / 1000), a = [[Math.floor(s / 86400), 'days'], [Math.floor(s / 3600) % 24, 'hrs'], [Math.floor(s / 60) % 60, 'mins'], [s % 60, 'secs']];
+    return '2027 starts in<div class="cdw">' + a.map(function (x) { return '<span>' + (x[0] < 10 ? '0' : '') + x[0] + '<em>' + x[1] + '</em></span>'; }).join('') + '</div>';
   }
 
 
@@ -256,16 +278,16 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
     if (!document.getElementById('mfh-css')) { var st = document.createElement('style'); st.id = 'mfh-css'; st.textContent = css; document.head.appendChild(st); }
     var el = document.createElement('div'); el.id = 'mfh';
     el.innerHTML =
-      '<span class="bk" style="width:240px;height:240px;left:4%;top:40%;background:#d21f3c"></span>' +
-      '<span class="bk" style="width:200px;height:200px;right:6%;top:12%;background:#2e62e6;animation-delay:-5s"></span>' +
-      '<span class="bk" style="width:140px;height:140px;left:44%;bottom:6%;background:#d21f3c;opacity:.25;animation-delay:-9s"></span>' +
-      '<span class="bk" style="width:120px;height:120px;left:28%;top:8%;background:#1f9d55;opacity:.18;animation-delay:-3s"></span>' +
+      '<span class="bk" style="width:240px;height:240px;left:4%;top:40%;background:#3b52ff"></span>' +
+      '<span class="bk" style="width:200px;height:200px;right:6%;top:12%;background:#e0962a;animation-delay:-5s"></span>' +
+      '<span class="bk" style="width:140px;height:140px;left:44%;bottom:6%;background:#7a4dff;opacity:.28;animation-delay:-9s"></span>' +
+      '<span class="bk" style="width:120px;height:120px;left:28%;top:8%;background:#ffc04d;opacity:.14;animation-delay:-3s"></span>' +
       '<canvas aria-hidden="true"></canvas>' +
       '<div class="row"><div class="midw">' +
         '<div class="ord"><b>Over 43,500 Orders</b>' + STARS + '</div>' +
         '<div class="bx mid"><div class="in">' +
           '<div class="stage"><img class="pk" alt="" src="' + IMG + 'pack.webp"><img class="gd" alt="" src="' + IMG + 'gold.webp"><img class="mf" alt="MadFutShop card" src="' + IMG + 'mf.webp"></div>' +
-          '<div class="cap"><i>▼</i>Christmas Is Here!<i>▼</i></div></div></div>' +
+          '<div class="cap ny" role="timer" aria-live="off">' + capHTML() + '</div></div></div>' +
       '</div></div>';
     tile.classList.add('mfh-on'); tile.appendChild(el);
     var mf = el.querySelector('.mf');
@@ -279,7 +301,8 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
     [].forEach.call(imgs, function (im) { if (im.complete) { if (--left === 0) fire(); } else im.addEventListener('load', function () { if (--left === 0) fire(); }, { once: true }); });
     setTimeout(fire, 2500);
     window.addEventListener('resize', setH);
-    snow(el.querySelector('canvas'), el);
+    var cap = el.querySelector('.cap'), ct = setInterval(function () { if (!el.isConnected) return clearInterval(ct); var h = capHTML(); if (cap._h !== h) { cap.innerHTML = h; cap._h = h; } }, 1000);
+    sky(el.querySelector('canvas'), el);
     faller(el);
     marquee(tile);
   }

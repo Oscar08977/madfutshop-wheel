@@ -1,9 +1,9 @@
 /* MadFutShop codes page deal card v1 (/MadFutCodes)
-   A store discount code shown like one of the pack codes, second in the codes grid: copy XMAS10 and paste it at checkout
+   A store discount code shown like one of the pack codes, second in the codes grid: copy NEWYEAR10 and paste it at checkout
    (10% off orders over £30, created in Ecwid > Discount coupons). Change DEAL to swap the offer. */
 (function () {
   if (window.__mfDeal) return; window.__mfDeal = 1;
-  var DEAL = { code: 'XMAS10', big: '10% OFF', tag: 'Christmas deal', line: 'Your whole order over £30', note: 'Paste it at checkout' };
+  var DEAL = { code: 'NEWYEAR10', big: '10% OFF', tag: 'New Year deal', line: 'Your whole order over £30', note: 'Paste it at checkout' };
   var CSS = [
     '#mfc .mfc-card.mfdeal{background:linear-gradient(160deg,#ffd76a,#ff8a3c 45%,#8b5cf6)!important}',
     '#mfc .mfdeal .mfdeal-art{position:relative;height:297px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;border-radius:20px 20px 0 0;',
@@ -30,7 +30,7 @@
   }
   function card() {
     var c = document.createElement('div'); c.className = 'mfc-card mfdeal';
-    c.innerHTML = '<div class="mfc-ci"><div class="mfdeal-art"><span class="mfdeal-tag">🎄 ' + DEAL.tag + '</span><div class="mfdeal-big">' + DEAL.big + '</div><div class="mfdeal-line">' + DEAL.line + '</div></div>' +
+    c.innerHTML = '<div class="mfc-ci"><div class="mfdeal-art"><span class="mfdeal-tag">🎆 ' + DEAL.tag + '</span><div class="mfdeal-big">' + DEAL.big + '</div><div class="mfdeal-line">' + DEAL.line + '</div></div>' +
       '<div class="mfc-body"><div class="mfc-pn">Store discount code</div>' +
       '<button type="button" class="mfdeal-code" aria-label="Copy discount code ' + DEAL.code + '">' + DEAL.code + '<i>Copy</i></button>' +
       '<p class="mfdeal-note">' + DEAL.note + '</p><a class="mfdeal-shop" href="/products">Shop the store →</a></div></div>';

@@ -1229,7 +1229,7 @@
       if (box && em.contains(box)) return;
       if (box) box.remove();
       box = document.createElement('div'); box.id = 'mf-cerec';
-      box.innerHTML = '<p class="h">Popular right now</p><div class="ls"></div><a class="all" href="/#tile-category-products-bXWrrN">See all Christmas deals →</a>';
+      box.innerHTML = '<p class="h">Popular right now</p><div class="ls"></div><a class="all" href="/#tile-category-products-bXWrrN">See all New Year deals →</a>';
       var ls = box.querySelector('.ls');
       [REC.deals[5], REC.deals[3], REC.bundles[0]].forEach(function (pid) {
         var a = document.createElement('a'); a.href = '/products/p-p' + pid;
@@ -1293,7 +1293,7 @@
       var d = SOON[location.pathname.replace(/\/+$/, '').toLowerCase()];
       var de = document.documentElement;
       de.classList.toggle('mfsoon-pg', !!d);
-      var gv = window.__mfGV && __mfGV.on && /^\/(mfminigames|giveaways)$/i.test(location.pathname.replace(/\/+$/, ''));
+      var gv = window.__mfGV && __mfGV.on && /^\/(mfminigames|giveaways|untradeables)$/i.test(location.pathname.replace(/\/+$/, ''));
       if (gv) de.classList.add('mfsoon-pg');
       var ex = document.getElementById('mfsoon');
       if (!d && !gv) { if (ex) ex.remove(); return; }
@@ -1301,7 +1301,7 @@
       if (!tiles.length) return;
       var host = tiles[0];
       tiles.forEach(function (t, i) { t.classList.toggle('mfsoon-host', i === 0); t.classList.toggle('mfsoon-hide', i > 0); });
-      if (gv) { if (ex && (window.__mfGive || !ex.classList.contains('mfgv-ld'))) ex.remove(); if (window.__mfGive) window.__mfGive(host); else if (!host.querySelector('.mfgv-ld')) { ex = document.createElement('div'); ex.id = 'mfsoon'; ex.className = 'mfgv-ld'; ex.setAttribute('role', 'status'); ex.setAttribute('aria-label', 'Loading giveaways'); ex.style.cssText = 'min-height:70vh;display:flex;align-items:center;justify-content:center'; ex.innerHTML = '<style>@keyframes gvld{to{transform:rotate(360deg)}}</style><i style="display:block;width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#ffc24d;animation:gvld .8s linear infinite"></i>'; host.appendChild(ex); } return; }
+      if (gv) { if (ex && (window.__mfGive || !ex.classList.contains('mfgv-ld'))) ex.remove(); if (window.__mfGive) window.__mfGive(host); else if (!host.querySelector('.mfgv-ld')) { ex = document.createElement('div'); ex.id = 'mfsoon'; ex.className = 'mfgv-ld'; ex.setAttribute('role', 'status'); ex.setAttribute('aria-label', 'Loading untradeable cards'); ex.style.cssText = 'min-height:70vh;display:flex;align-items:center;justify-content:center'; ex.innerHTML = '<style>@keyframes gvld{to{transform:rotate(360deg)}}</style><i style="display:block;width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#ffc24d;animation:gvld .8s linear infinite"></i>'; host.appendChild(ex); } return; }
       if (ex && host.contains(ex) && ex.getAttribute('data-p') === location.pathname) return;
       if (ex) ex.remove();
       var C = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@7ff3632/menu/';
@@ -1494,6 +1494,7 @@
       return {
         '884792267': E('300', '300K', '3'), '884792268': E('450', '450K', '5'), '884738650': E('600', '600K', '6'),
         '884738651': E('1,000', '1M', '10'), '884792270': E('1,500', '1.5M', '15'), '884738652': E(U, '3.5M', '25'),
+        '884994591': X('400', '400', '400K', '4M'), '884994592': [['untrade', '1×', 'Untradeable card of your choice']],
         '882831511': [['untrade', 'x100']], '882830266': [['coins', '20M']], '882830267': [['packs', 'x2,000']], '882830265': [['coc', 'x2,000']],
         '882725313': X(U, U, U, U, U), '882694387': X(U, U, U, '50M', '200'), '882682445': X(U, '4,000', '6M', '25M', '150'),
         '882694386': X('3,000', '3,000', '5M', '20M', '100'), '882694385': X('1,500', '1,500', '1.5M', '15M', '50'),
