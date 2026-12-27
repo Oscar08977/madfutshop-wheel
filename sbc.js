@@ -1141,6 +1141,8 @@
       return w.charAt(0) + w.slice(1).toLowerCase();
     }
     function names() {
+      /* H&L passes on the home page: drop the bracket so the names take two lines like the deals */
+      [].forEach.call(document.querySelectorAll('#tile-category-products-fCeEei .ins-tile__product-name'), function (e) { var w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT, null), n; while ((n = w.nextNode())) if (/\s*\(Unlimited LTM Points\)/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/\s*\(Unlimited LTM Points\)/, ''); });
       var els = document.querySelectorAll(NAMESEL);
       for (var i = 0; i < els.length; i++) {
         var el = els[i], tile = el.closest('.ins-tile'), up = tile && /^tile-(category-products|category-collection|call-to-action|image-text)/.test(tile.id) && el.classList.contains('ins-tile__title');
@@ -1494,7 +1496,7 @@
       return {
         '884792267': E('300', '300K', '3'), '884792268': E('450', '450K', '5'), '884738650': E('600', '600K', '6'),
         '884738651': E('1,000', '1M', '10'), '884792270': E('1,500', '1.5M', '15'), '884738652': E(U, '3.5M', '25'),
-        '884994591': X('400', '400', '400K', '4M'), '884994592': [['untrade', '1×', 'Untradeable card of your choice']], '884994417': [['untrade', '3×', 'Untradeable cards of your choice']],
+        '884994591': X('400', '400', '400K', '4M'), '884994592': [['untrade', '1×', 'Untradeable card of your choice']], '884994417': [['untrade', '3×', 'Untradeable cards of your choice']], '884994634': [['untrade', '4×', 'Untradeable cards of one player']], '884994423': [['untrade', '3×', 'Untradeable cards of one player']], '885007815': [['untrade', '1×', 'Random untradeable card']],
         '882831511': [['untrade', 'x100']], '882830266': [['coins', '20M']], '882830267': [['packs', 'x2,000']], '882830265': [['coc', 'x2,000']],
         '882725313': X(U, U, U, U, U), '882694387': X(U, U, U, '50M', '200'), '882682445': X(U, '4,000', '6M', '25M', '150'),
         '882694386': X('3,000', '3,000', '5M', '20M', '100'), '882694385': X('1,500', '1,500', '1.5M', '15M', '50'),
