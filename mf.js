@@ -1562,7 +1562,7 @@ try {
   } catch (e) { if (PREVIEW_ONLY) return; }
 
   var IMG = window.MFH_IMG || 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@2ead21a/hero/';
-  var NUM = window.MFH_NUM || 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@f094f21c054847e597f5fa9c7a4e05a9cfec6f39ny-';   // light-bulb numbers: ny-20/27 + a/b (every other bulb lit)
+  var NUM = window.MFH_NUM || 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@f094f21c054847e597f5fa9c7a4e05a9cfec6f39/ny-';   // light-bulb numbers: ny-20/27 + a/b (every other bulb lit)
   var SHOP = '/products';
 
   var STARS = '<span class="mfh-stars" aria-label="5 stars">★★★★★</span>';
@@ -1570,7 +1570,7 @@ try {
   var css = `
 .ins-tile--cover.mfh-on { position: relative; }
 .ins-tile--cover.mfh-on > *:not(#mfh) { visibility: hidden !important; }
-#mfh { position: absolute; inset: 0; z-index: 2; overflow: hidden; display: flex; align-items: center; justify-content: center; font-family: inherit; -webkit-font-smoothing: antialiased;
+#mfh { position: absolute; inset: 0; z-index: 2; overflow: hidden; display: flex; align-items: center; justify-content: center; font-family: "Clash Display", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
   background:
     radial-gradient(46% 42% at 50% 46%, rgba(255,186,64,.36), transparent 72%),
     radial-gradient(60% 46% at 12% 100%, rgba(74,70,255,.42), transparent 72%),
@@ -1642,7 +1642,7 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
 /* phone */
 @media (min-width: 701px) { .ins-tile--cover.mfh-on { min-height: 620px !important; height: 620px !important; } }
 @media (max-width: 700px) {
-  .ins-tile--cover.mfh-on { min-height: var(--mfh-h, 480px) !important; height: var(--mfh-h, 480px) !important; }
+  .ins-tile--cover.mfh-on { min-height: var(--mfh-h, 512px) !important; height: var(--mfh-h, 512px) !important; }
   #mfh { --n: 38.5vw; }
   #mfh .row { width: 100%; padding: 22px 0 26px; }
   #mfh-mq .it { font-size: 12.5px; padding: 0 18px; letter-spacing: .12em; }
