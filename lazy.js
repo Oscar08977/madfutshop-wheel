@@ -13,6 +13,7 @@
   try { if (/[?&]preview=mfg-oscar-7h2k(&|$)/.test(location.search)) sessionStorage.setItem('mfg_pv', '1'); GV.pv = sessionStorage.getItem('mfg_pv') === '1'; } catch (e) {}
   GV.on = GV.live || GV.pv; GV.base = base;
   var UTP = '/untradeables';
+  if (GV.live && /^\/(mfminigames|giveaways)\/?$/i.test(location.pathname)) location.replace(UTP);   // the page's old addresses
   /* hidden order field: links an order to the player on this phone, so its cards and packs link up */
   function tagOrder() {
     var p = ''; try { p = localStorage.getItem('mfp_pid') || ''; } catch (e) {}
