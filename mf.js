@@ -1919,8 +1919,8 @@ try {
   ];
   var EXTRA = [
     { id: 'ligue-1-giresse', name: "Ligue 1 (Giresse)", rating: 94, tag: 'New', cat: 'leagues', added: '2026-12-28',
-      card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b80ed14/sbc/badges/giresseGroup.png',
-      images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b80ed14/sbc/badges/giresseGroup.png'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@db13c01/sbc/giresse/g' + n + '.jpg'; })),
+      card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@1a391f8d/sbc/badges/giresseBadge.png',
+      images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@1a391f8d/sbc/badges/giresseBadge.png'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@db13c01/sbc/giresse/g' + n + '.jpg'; })),
       groupNames: ["Squad 1", "Squad 2", "Squad 3", "Squad 4", "Squad 5", "Squad 6", "Squad 7", "Squad 8", "Squad 9", "Squad 10", "Squad 11", "Squad 12", "Squad 13", "Squad 14", "Squad 15", "Squad 16", "Squad 17", "Squad 18"],
       credit: 'u/5t3inat0r on r/MADFUT' },
     { id: 'florian-wirtz', name: "Florian Wirtz", tag: 'New', cat: 'standard', added: '2026-12-26',
