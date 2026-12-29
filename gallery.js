@@ -256,7 +256,7 @@
     return slide('inc', 'What you get', head('What you <em>get</em>', it.length > 1 ? it.length + ' things in this bundle' : 'Added to your MadFut 27 account') + '<div class="inc n' + Math.min(6, it.length) + '">' + g + '</div>');
   }
 
-  var HLP = [['1 Day', '£7.50'], ['1 Week', '£20'], ['1 Month', '£35'], ['Unlimited', '£50']];
+  var HLP = [['1 Day', '£7.50'], ['1 Week', '£20'], ['1 Month', '£35'], ['Unlimited', '£25']];
   function value(P) {
     if (P.kind === 'hl') {
       var at = -1; HLP.forEach(function (x, i) { if (P.pass && x[0].toLowerCase() === P.pass.toLowerCase()) at = i; }); if (at < 0) at = 2;
