@@ -1928,6 +1928,11 @@ try {
     { id: 'otw-upgrade', name: "Ones To Watch Upgrade", cat: 'live', card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b9f40da/sbc/badges/otwUpgrade.png', images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@b9f40da/sbc/badges/otwUpgrade.png'], soon: true },
   ];
   var EXTRA = [
+    { id: 'gouiri-potm', name: "Amine Gouiri POTM (Ligue 1)", tag: 'New', cat: 'standard', added: '2026-12-29',
+      card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/ligue1Group.png',
+      images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@30d344d/sbc/badges/ligue1Group.png'].concat([1,2,3,4,5,6].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@3128709/sbc/gouiri/g' + n + '.jpg'; })),
+      groupNames: ["Squad 1", "Squad 2", "Squad 3", "Squad 4", "Squad 5", "Squad 6"],
+      credit: 'u/5t3inat0r on r/MADFUT' },
     { id: 'ligue-1-giresse', name: "Ligue 1 (Giresse)", rating: 94, tag: 'New', cat: 'leagues', added: '2026-12-28',
       card: 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@1a391f8d/sbc/badges/giresseBadge.png',
       images: ['https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@1a391f8d/sbc/badges/giresseBadge.png'].concat([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18].map(function (n) { return 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@db13c01/sbc/giresse/g' + n + '.jpg'; })),
