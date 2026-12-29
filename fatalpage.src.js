@@ -13,6 +13,8 @@
     DATA: 'https://raw.githubusercontent.com/Oscar08977/madfutshop-wheel/main/fatal/teams.json',
     BASE: ME ? ME.replace(/fatalpage(\.min)?\.js.*$/, '') : 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@main/',
     FACES: 'https://trivela.b-cdn.net/27/normalFacesBig/',
+    ACT: 'https://trivela.b-cdn.net/27/faces/',                 // action photos, drawn over the whole card (player id starts with p)
+    G1: 'https://mf-data.b-cdn.net/27/Colors/', G2: 'https://trivela.b-cdn.net/27/cards/',   // the game's own card designs: '@name' and '~name'
     BUY: '/products/Madfut-27-Bot-Trades-c162414845',
     BT: { id: 869044308, name: 'x50 Bot Trades', url: '/products/x50-Bot-Trades-p869044308' },   // smallest Bot Trades pack
     COUNT: 'https://countapi.mileshilliard.com/api/v1/'
@@ -37,7 +39,7 @@
   POS['3-1-4-2'] = [[34, 2.5], [66, 2.5], [12.5, 21], [37.5, 23], [62.5, 23], [87.5, 21], [50, 42], [22, 61], [50, 63], [78, 61], [50, 81.5]];
   POS['4-1-2-1-2'] = [[34, 2.5], [66, 2.5], [50, 21], [15, 31], [85, 31], [50, 41.5], [12.5, 60], [37.5, 62], [62.5, 62], [87.5, 60], [50, 81.5]];
   POS['4-1-4-1'] = [[50, 2.5], [12.5, 23], [37.5, 21], [62.5, 21], [87.5, 23], [50, 41.5], [12.5, 60], [37.5, 62], [62.5, 62], [87.5, 60], [50, 81.5]];
-  var DARK = { goldr: 1, silver: 1, bronze: 1, icon2: 1, futicon: 1, bmi: 1, wwi: 1, tsi: 1 };   // frames that need dark text
+  var DARK = { goldr: 1, silver: 1, bronze: 1, icon2: 1, futicon: 1, bmi: 1, wwi: 1, tsi: 1, 'g-winter_wildcard_icon': 1, 'g-thunderstruck_icon': 1, 'g-icon': 1 };   // frames that need dark text
   var AR = 0.78;   // every card is drawn in the same box so the pitch stays tidy
 
   var CSS = [
@@ -73,6 +75,7 @@
     '#mffx .cd.dk{color:#2b1d00;text-shadow:none}#mffx .cd.s-silver{color:#1f2530}',
     '#mffx .cd.tn{border-radius:11% 11% 14% 14%/8% 8% 12% 12%;background:linear-gradient(160deg,var(--tc),#0d0a1e 135%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.5)}',
     '#mffx .cd .fc{position:absolute;left:25%;width:62%;top:calc(63% - 62% * ' + AR + ');height:auto;pointer-events:none;-webkit-mask-image:linear-gradient(#000 90%,transparent 100%);mask-image:linear-gradient(#000 90%,transparent 100%)}',
+    '#mffx .cd .ph{position:absolute;left:-.4%;top:-8.5%;width:100%;max-width:none;height:113.1%;pointer-events:none}',
     '#mffx .cd .sil{position:absolute;left:31%;width:50%;top:24%;opacity:.35;pointer-events:none}',
     '#mffx .cd .r{position:absolute;left:9%;top:13%;width:24%;text-align:center;font:800 clamp(13px,4.6vw,23px)/.85 "Clash Display",sans-serif;letter-spacing:-.03em}',
     '#mffx .cd .p{position:absolute;left:9%;top:30.5%;width:24%;text-align:center;font:700 clamp(6.5px,2vw,10px)/1 "Clash Display",sans-serif;letter-spacing:.02em}',
@@ -123,11 +126,13 @@
   function squad() { var s = data.series[cur]; return (mode === 'budget' && s.budget) ? s.budget : s; }
   function mkey() { return data.season + ':' + data.series[cur].id + ':' + mode; }
   function miss() { return missing[mkey()] || (missing[mkey()] = {}); }
-  function frameOf(p) { var f = String(p[3] || 'goldr'); return f.indexOf('tint:') === 0 ? { tint: f.slice(5) } : { key: f, url: CFG.BASE + 'card-' + f + '.webp' }; }
+  function frameOf(p) { var f = String(p[3] || 'goldr'), c = f.charAt(0); if (c === '@') return { key: 'g-' + f.slice(1), url: CFG.G1 + f.slice(1) + '_big_27.png' }; if (c === '~') return { key: 'g-' + f.slice(1), url: CFG.G2 + f.slice(1) + '_big.png' }; return f.indexOf('tint:') === 0 ? { tint: f.slice(5) } : { key: f, url: CFG.BASE + 'card-' + f + '.webp' }; }
 
+  function act(p) { return /^p/.test(p[4]); }
+  function faceURL(p) { return (act(p) ? CFG.ACT : CFG.FACES) + p[4] + '.png'; }
   function cardHTML(p) {
     var f = frameOf(p), long = p[1].length > 10;
-    var face = p[4] ? '<img class="fc" src="' + CFG.FACES + p[4] + '.png" alt="" crossorigin="anonymous" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.outerHTML=this.getAttribute(\'data-f\')" data-f="' + esc(SIL) + '">' : SIL;
+    var face = p[4] ? '<img class="' + (act(p) ? 'ph' : 'fc') + '" src="' + faceURL(p) + '" alt="" crossorigin="anonymous" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.outerHTML=this.getAttribute(\'data-f\')" data-f="' + esc(SIL) + '">' : /^@ltm/.test(p[3]) ? '' : SIL;
     return '<span class="cd' + (f.tint ? ' tn' : ' s-' + esc(f.key) + (DARK[f.key] ? ' dk' : '')) + '" style="' + (f.tint ? '--tc:' + esc(f.tint) : 'background-image:url(' + esc(f.url) + ')') + '">' + face +
       '<span class="r">' + p[2] + '</span><span class="p">' + esc(p[0]) + '</span><span class="n' + (long ? ' lo' : '') + '">' + esc(p[1]) + '</span><span class="wm">madfutshop.com</span></span>';
   }
@@ -210,7 +215,7 @@
   function makeImage() {
     var s = data.series[cur], sq = squad(), pos = POS[sq.formation] || POS['3-5-2'];
     var W = 1080, H = 1830, cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d');
-    var jobs = sq.players.map(function (p) { var f = frameOf(p); return Promise.all([f.url ? loadImg(f.url) : null, p[4] ? loadImg(CFG.FACES + p[4] + '.png') : null]); });
+    var jobs = sq.players.map(function (p) { var f = frameOf(p); return Promise.all([f.url ? loadImg(f.url) : null, p[4] ? loadImg(faceURL(p)) : null]); });
     var fonts = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('800 40px "Clash Display"'), document.fonts.load('600 20px "Clash Display"')]).catch(function () {}) : Promise.resolve();
     return Promise.all([Promise.all(jobs), fonts]).then(function (res) {
       var imgs = res[0], F = '"Clash Display",system-ui,sans-serif';
@@ -233,7 +238,8 @@
         if (im[0]) x.drawImage(im[0], X, Y, cw, ch);
         else { rr(x, X, Y, cw, ch, 20); var cg = x.createLinearGradient(X, Y, X + cw, Y + ch * 1.3); cg.addColorStop(0, f.tint || '#3a2a8c'); cg.addColorStop(1, '#0d0a1e'); x.fillStyle = cg; x.fill(); }
         x.restore();
-        if (im[1]) { var fw = cw * .62; x.drawImage(im[1], X + cw * .25, Y + ch * .63 - fw, fw, fw); }
+        if (im[1] && act(p)) x.drawImage(im[1], X - cw * .004, Y - ch * .085, cw, ch * 1.131);
+        else if (im[1]) { var fw = cw * .62; x.drawImage(im[1], X + cw * .25, Y + ch * .63 - fw, fw, fw); }
         x.fillStyle = dark ? (f.key === 'silver' ? '#1f2530' : '#2b1d00') : '#fff';
         if (!dark) { x.shadowColor = 'rgba(0,0,0,.75)'; x.shadowBlur = 6; }
         x.textAlign = 'center';
