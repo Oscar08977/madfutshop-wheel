@@ -733,12 +733,15 @@
       '#mfatb-toast button{flex:none;border:0;cursor:pointer;padding:10px 14px;border-radius:12px;background:linear-gradient(135deg,#ffd76a,#ff8a3c);color:#1a1300;font:800 13px/1 "Clash Display",sans-serif;box-shadow:0 8px 20px -10px rgba(255,138,60,.95)}' +
       '#mfatb-toast .bar{position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}#mfatb-toast .bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffd76a,#ff8a3c);transform-origin:left;animation:mfatbBar 3.4s linear forwards}@keyframes mfatbBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}' +
       '@media (max-width:768px){#mfatb-toast{left:12px;right:12px;top:auto;bottom:calc(18px + env(safe-area-inset-bottom));min-width:0;transform:translateY(20px) scale(.97)}html:has(.InApp_sticky-add-to-cart.is-visible) #mfatb-toast{bottom:calc(96px + env(safe-area-inset-bottom))}}';
-    var lastSrc = null, lastRect = null, lastName = '', base = null;
+    var lastSrc = null, lastRect = null, lastName = '', base = null, tapAt = 0, addAt = 0, seen = 0;
+    try { seen = +sessionStorage.getItem('mfatb_q') || 0; } catch (e) {}
+    addEventListener('pointerdown', function () { tapAt = Date.now(); }, { capture: true, passive: true });
     function rm() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
     document.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('button, a, [role=button]'); if (!b) return;
       var tx = (b.textContent || '').trim();
       if (!/add to (bag|cart)|buy now|^buy$|get all|claim/i.test(tx) && !b.closest('.details-product-purchase__add-to-bag, .InApp_satc-btn, .grid-product__button, .ins-tile__product-card')) return;
+      addAt = Date.now();
       var host = b.closest('.ins-tile__product-card, .grid-product, .mfsb, #mfsv, .ec-store__product-page') || document;
       var im = host.querySelector('.details-gallery__image img, .details-gallery__picture, .ins-tile__product-image img, .grid-product__image img') || host.querySelector('img:not(#mfg img)');
       if (host === document) im = null;
@@ -782,7 +785,10 @@
     (function hook(n) {
       if (window.Ecwid && Ecwid.OnCartChanged && Ecwid.OnCartChanged.add) {
         Ecwid.OnCartChanged.add(function (cart) { var q = cart && (cart.productsQuantity != null ? cart.productsQuantity : (cart.items || []).reduce(function (a, i) { return a + (i.quantity || 0); }, 0)); if (q == null) return;
-          if (base !== null && q > base) celebrate(q); base = q; });
+          /* while a page loads the bag reads 0 for a moment and then its real count again: that is not something being added */
+          var t = Date.now(), back = q === seen && t - addAt > 10000;
+          if (base !== null && q > base && t - tapAt < 15000 && !back) celebrate(q);
+          base = q; if (q) { seen = q; try { sessionStorage.setItem('mfatb_q', q); } catch (e) {} } });
         return; }
       if (n < 80) setTimeout(function () { hook(n + 1); }, 400);
     })(0);
