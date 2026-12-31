@@ -4400,8 +4400,9 @@ try {
     if (c.length && !document.getElementById('mfny-css')) css();
     [].forEach.call(c, function (el) { set(el, kind(slug(el.closest('a') || el.querySelector('a')))); });
     if (/-p\d+\/?$/.test(location.pathname)) {
-      var h = document.querySelector('.product-details__product-title,h1'), im = document.querySelector('.mfg img.pf');
-      if (h && im) { css(); set(im.parentElement, kind(h.textContent.trim())); }
+      var h = document.querySelector('.product-details__product-title') || document.querySelector('.product-details h1') || document.querySelector('.mfg ~ h1'), im = document.querySelector('.mfg img.pf');
+      var n = h ? h.textContent.trim() : (im && im.alt) || slug({ getAttribute: function () { return location.pathname; } });
+      if (n && im) { css(); set(im.parentElement, kind(n)); }
     }
   }
   function css() { if (document.getElementById('mfny-css')) return; var s = document.createElement('style'); s.id = 'mfny-css'; s.textContent = CSS; document.head.appendChild(s); }
