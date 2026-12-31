@@ -1127,3 +1127,7 @@ html.mf-home .ins-tile:not(#_a):not(#_b) .ins-tile__body-inner:not(#_c),html.mf-
 html.mf-home :is(#tile-call-to-action-AufYQz,#tile-call-to-action-CVnYZx) .ins-tile__description{display:flex!important;justify-content:center!important}
 html.mf-home :is(#tile-call-to-action-AufYQz,#tile-call-to-action-CVnYZx) .ins-control--button{flex:none!important}
 #mfpk-h .mfpk-new{display:none!important}
+/* codes page: the old snowy pack photos stay hidden while the real pack covers (packart.js) load; shown again after 6s if that ever fails */
+#mfc .mfc-art:not(.mfpk)>img{visibility:hidden;animation:mfpkShow 0s 6s forwards}
+#mfc .mfc-art{background:linear-gradient(170deg,#4a1fa8,#0d0524)!important}
+@keyframes mfpkShow{to{visibility:visible}}

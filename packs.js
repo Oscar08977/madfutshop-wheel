@@ -52,7 +52,7 @@ if(!LIVE&&!PREVIEW){(function(){
   var loc=new Date(T).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),uk=new Date(T).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
   r.innerHTML='<div id="mfw"><span class="k"><i></i>Free packs · Opening soon</span><h1>MadFut 27 <span>Packs</span></h1>'+
   '<p class="s">Open free packs as many times as you like and keep only the cards you want, every one 20% under the shop price.</p>'+
-  '<div class="fan" aria-hidden="true"><img src="'+B+'pack-silver.jpg" alt=""><img src="'+B+'pack-gold.jpg" alt=""><img src="'+B+'pack-85.jpg" alt=""></div>'+
+  '<div class="fan" aria-hidden="true"><img src="'+B+'pk/silver.webp" alt=""><img src="'+B+'pk/gold.webp" alt=""><img src="'+B+'pk/85.webp" alt=""></div>'+
   '<div class="cd" role="timer" aria-live="off"><div class="u"><b data-u="h">--</b><small>Hours</small></div><div class="u"><b data-u="m">--</b><small>Mins</small></div><div class="u"><b data-u="s">--</b><small>Secs</small></div></div>'+
   '<p class="wh">Opens <b>Sunday 20 December at '+uk+' UK</b>'+(loc!==uk?' ('+loc+' your time)':'')+'</p>'+
   '<div class="ft"><div class="f"><b>Free, unlimited packs</b><span>Open as many as you like.</span></div><div class="f"><b>20% under shop price</b><span>Only pay for the cards you keep.</span></div><div class="f"><b>Store Exclusives</b><span>'+(S2?'MadFut tokens, or the whole shop free for a year.':'Free bot trades, discounts and more.')+'</span></div><div class="f"><b>Weekly shout-out</b><span>Top the leaderboard, get shouted out to 150K+.</span></div></div>'+
@@ -116,24 +116,24 @@ var CURTK=null;
 function curEx(){var t=CURTK;if(!t||!t.id)return null;return SHOP.filter(function(x){return x.id===t.id})[0]||null}
 function fmtN(n){return Math.round(n).toLocaleString('en-GB')}
 var PACKS=[
- {k:'gold',name:'Gold Pack',min:75,art:'GOLD',cls:'',img:'pack-gold.jpg',a:'#ffcc4d',b:'#8b5cf6',sub:'9 players · 75+ rated'},
- {k:'gold80',name:'80+ Gold Pack',min:80,art:'80+',cls:'g80',img:'pack-80.jpg',a:'#fff1b3',b:'#ff9f1a',sub:'9 players · all 80+'},
- {k:'super',name:'Super Gold Pack',min:83,art:'SUPER',cls:'prem',img:'pack-super.jpg',a:'#ff9f1a',b:'#ff2d87',tag:'Popular',sub:'9 players · all 83+'},
- {k:'p85',name:'85+ Pack',min:85,max:90,art:'85+',cls:'prem',img:'pack-85.jpg',a:'#22e4ff',b:'#2bff88',tag:'Special guaranteed',sub:'9 players · 85–90 + 1 special card'},
- {k:'rb',name:'Rainbow Pack',min:75,mix:1,art:'RAINBOW',cls:'prem',img:'pack-rainbow.jpg',a:'#ff4fd8',b:'#7c3aed',tag:'New',sub:'9 players · gold, silver, bronze + special · 1 in 5 untradeable'},
- {k:'x3',name:'x3 Random Pack',min:75,n:3,art:'X3',cls:'prem',img:'pack-x3.jpg',a:'#ffe14d',b:'#ff9f1a',tag:'3 specials',sub:'9 players · 3 special cards'},
- {k:'silver',name:'Silver Pack',min:65,low:'s',art:'SILVER',cls:'silv',img:'pack-silver.jpg',a:'#eef2f8',b:'#8b97aa',sub:'9 players · 65–74 rated'},
- {k:'bronze',name:'Bronze Pack',min:0,low:'b',art:'BRONZE',cls:'bron',img:'pack-bronze.jpg',a:'#f0b27a',b:'#8a4f22',sub:'9 players · under 65'}];
+ {k:'gold',name:'Gold Pack',min:75,art:'GOLD',cls:'',img:'pk/gold.webp',a:'#ffcc4d',b:'#8b5cf6',sub:'9 players · 75+ rated'},
+ {k:'gold80',name:'80+ Gold Pack',min:80,art:'80+',cls:'g80',img:'pk/80.webp',a:'#fff1b3',b:'#ff9f1a',sub:'9 players · all 80+'},
+ {k:'super',name:'Super Gold Pack',min:83,art:'SUPER',cls:'prem',img:'pk/super.webp',a:'#ff9f1a',b:'#ff2d87',tag:'Popular',sub:'9 players · all 83+'},
+ {k:'p85',name:'85+ Pack',min:85,max:90,art:'85+',cls:'prem',img:'pk/85.webp',a:'#22e4ff',b:'#2bff88',tag:'Special guaranteed',sub:'9 players · 85–90 + 1 special card'},
+ {k:'rb',name:'Rainbow Pack',min:75,mix:1,art:'RAINBOW',cls:'prem',img:'pk/rainbow.webp',a:'#ff4fd8',b:'#7c3aed',tag:'New',sub:'9 players · gold, silver, bronze + special · 1 in 5 untradeable'},
+ {k:'x3',name:'x3 Random Pack',min:75,n:3,art:'X3',cls:'prem',img:'pk/x3.webp',a:'#ffe14d',b:'#ff9f1a',tag:'3 specials',sub:'9 players · 3 special cards'},
+ {k:'silver',name:'Silver Pack',min:65,low:'s',art:'SILVER',cls:'silv',img:'pk/silver.webp',a:'#eef2f8',b:'#8b97aa',sub:'9 players · 65–74 rated'},
+ {k:'bronze',name:'Bronze Pack',min:0,low:'b',art:'BRONZE',cls:'bron',img:'pk/bronze.webp',a:'#f0b27a',b:'#8a4f22',sub:'9 players · under 65'}];
 // Season 2 packs. g: guaranteed cards [how many, card types]; g90: one guaranteed card rated 90+
 var PACKS2=[
- {k:'s90',s2:1,name:'90+ Pack',min:83,g90:1,img:'pack-s2-p90.jpg',a:'#6fe7ff',b:'#1450c8',tag:'1 x 90+',sub:'9 players \u00b7 1 guaranteed 90+'},
- {k:'sicon',s2:1,name:'Icon Pack',min:83,g:[1,['icons','futicon','tsi','bmi','wwi']],img:'pack-s2-icon.jpg',a:'#ffe7a0',b:'#b98a3a',tag:'1 Icon',sub:'9 players \u00b7 1 guaranteed Icon'},
- {k:'sx5',s2:1,name:'x5 Random Pack',min:80,g:[5,null],img:'pack-s2-x5.jpg',a:'#ffc42e',b:'#d14a00',tag:'5 specials',sub:'9 players \u00b7 5 special cards'},
- {k:'sww',s2:1,name:'Winter Wildcards Pack',min:82,g:[2,['ww','wwi']],img:'pack-s2-ww.jpg',a:'#8ff5e2',b:'#10a08c',tag:'2 Wildcards',sub:'9 players \u00b7 2 Winter Wildcards'},
- {k:'shero',s2:1,name:'Heroes Pack',min:82,g:[2,['hero','ush','bmh']],img:'pack-s2-hero.jpg',a:'#ff8a7a',b:'#c4142f',tag:'2 Heroes',sub:'9 players \u00b7 2 guaranteed Heroes'},
- {k:'spromo',s2:1,name:'Promo Pack',min:80,g:[3,['ts','dfg','fs','us','sp']],img:'pack-s2-thunder.jpg',a:'#c98bff',b:'#6a2be0',tag:'3 promos',sub:'9 players \u00b7 3 promo cards'},
- {k:'stotw',s2:1,name:'TOTW Pack',min:80,g:[2,['totw']],img:'pack-s2-totw.jpg',a:'#ffe58a',b:'#c2921c',tag:'2 TOTW',sub:'9 players \u00b7 2 Team of the Week'},
- {k:'sun',s2:1,name:'Untradeable Pack',min:82,img:'pack-s2-un.jpg',a:'#dcff7a',b:'#567a12',tag:'1 untradeable',sub:'9 players \u00b7 1 guaranteed untradeable'}];
+ {k:'s90',s2:1,name:'90+ Pack',min:83,g90:1,img:'pk/90.webp',a:'#ff4f9a',b:'#1c5cff',tag:'1 x 90+',sub:'9 players \u00b7 1 guaranteed 90+'},
+ {k:'sicon',s2:1,name:'Icon Pack',min:83,g:[1,['icons','futicon','tsi','bmi','wwi']],img:'pk/g-icon2.webp',a:'#c9a2ff',b:'#6a2be0',tag:'1 Icon',sub:'9 players \u00b7 1 guaranteed Icon'},
+ {k:'sx5',s2:1,name:'x5 Random Pack',min:80,g:[5,null],img:'pk/x5.webp',a:'#ffe14d',b:'#b98a00',tag:'5 specials',sub:'9 players \u00b7 5 special cards'},
+ {k:'sww',s2:1,name:'Winter Wildcards Pack',min:82,g:[2,['ww','wwi']],img:'pk/g-ww.webp',a:'#c9a2ff',b:'#10a08c',tag:'2 Wildcards',sub:'9 players \u00b7 2 Winter Wildcards'},
+ {k:'shero',s2:1,name:'Heroes Pack',min:82,g:[2,['hero','ush','bmh']],img:'pk/g-hero.webp',a:'#c9a2ff',b:'#7c3aed',tag:'2 Heroes',sub:'9 players \u00b7 2 guaranteed Heroes'},
+ {k:'spromo',s2:1,name:'Promo Pack',min:80,g:[3,['ts','dfg','fs','us','sp']],img:'pk/triple.webp',a:'#5dffb0',b:'#6a2be0',tag:'3 promos',sub:'9 players \u00b7 3 promo cards'},
+ {k:'stotw',s2:1,name:'TOTW Pack',min:80,g:[2,['totw']],img:'pk/totw.webp',a:'#ffe58a',b:'#c2921c',tag:'2 TOTW',sub:'9 players \u00b7 2 Team of the Week'},
+ {k:'sun',s2:1,name:'Untradeable Pack',min:82,img:'pk/c-potm.webp',a:'#ffd86a',b:'#6a2be0',tag:'1 untradeable',sub:'9 players \u00b7 1 guaranteed untradeable'}];
 if(S2){PACKS=PACKS2;PACKS.forEach(function(p){WK[p.k]=.02;PRO[p.k]=0;SPO[p.k]=p.k==='sun'?1:.03})}
 // Silver and bronze: own packs, loaded from sb.json when first opened. Shop price 7.5p silver, 5p bronze (6p / 4p pulled).
 var LOWT={s:[{min:72,max:74,odds:.15},{min:70,max:71,odds:.25},{min:67,max:69,odds:.30},{min:65,max:66,odds:.30}],b:[{min:60,max:64,odds:.50},{min:55,max:59,odds:.35},{min:0,max:54,odds:.15}]};
@@ -192,7 +192,7 @@ var CSS='\
 .mfp .hpk{position:absolute;inset:0;overflow:hidden;pointer-events:none}\
 .mfp .hpk::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,rgba(13,8,34,.86),rgba(13,8,34,.35) 70%,rgba(13,8,34,.15)),linear-gradient(transparent 70%,#0b0720)}\
 .mfp .hp{position:absolute;width:calc(150px*var(--s));aspect-ratio:2/3.1;animation:mfpFloat var(--t) var(--dl) ease-in-out infinite;will-change:transform}\
-.mfp .hp img{width:100%;height:100%;object-fit:cover;border-radius:10px;box-shadow:0 20px 40px -12px rgba(0,0,0,.7),0 0 30px -6px rgba(255,204,77,.35);transform:rotate(var(--r))}\
+.mfp .hp img{width:100%;height:100%;object-fit:fill;border-radius:3px;box-shadow:0 20px 40px -12px rgba(0,0,0,.7),0 0 30px -6px rgba(255,204,77,.35);transform:rotate(var(--r))}\
 .mfp .hp::after{content:"";position:absolute;inset:0;border-radius:10px;transform:rotate(var(--r));background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;mix-blend-mode:overlay;animation:mfpSheen 4.5s var(--dl) ease-in-out infinite}\
 .mfp .hp:nth-child(n+5){filter:blur(1.5px);opacity:.7}\
 @keyframes mfpFloat{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-22px,0) rotate(3deg)}}\
@@ -228,7 +228,7 @@ var CSS='\
 .mfp .pk>div{border-radius:21px;background:linear-gradient(180deg,#1c1240,#0d0a24);padding:22px 18px 20px;display:grid;justify-items:center;gap:10px;text-align:center;height:100%}\
 .mfp .pk h3{font:700 22px/1.15 var(--fd);margin-top:6px}\
 .mfp .pk small{color:var(--mute);font-size:14px}\
-.mfp .pk .tag{position:absolute;top:14px;right:14px;z-index:1;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:linear-gradient(135deg,#ffcc4d,#ff9f1a);color:#1a1033}\
+.mfp .pk .tag{display:none;position:absolute;top:14px;right:14px;z-index:1;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:linear-gradient(135deg,#ffcc4d,#ff9f1a);color:#1a1033}\
 .mfp .open{background:linear-gradient(135deg,#ffcc4d,#ff9f1a);color:#1a1033;font-weight:700;letter-spacing:.04em;border-radius:14px;padding:15px 28px;min-height:48px;font-size:16px;box-shadow:0 10px 30px -10px rgba(255,159,26,.6)}\
 .mfp .open:hover{filter:brightness(1.07)}\
 .mfp .pk .open{width:100%;margin-top:4px}\
@@ -426,12 +426,12 @@ var CSS='\
 .mfp .lab b{font:800 calc(var(--w)*.24)/.9 "Barlow Condensed",sans-serif}\
 .mfp .lab i{font:700 calc(var(--w)*.075)/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.18em}\
 .mfp .lab em{font:800 calc(var(--w)*.08)/1 "Barlow Condensed",sans-serif;font-style:normal;background:#3a2600;color:#f7d877;padding:4px 10px;border-radius:4px}\
-.mfp .pack.img{--w:min(44vw,170px);aspect-ratio:7/10;background:#0f0b24 center/cover no-repeat;border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.85)}\
+.mfp .pack.img{--w:min(44vw,170px);aspect-ratio:540/772;background:#0f0b24 center/100% 100% no-repeat;border-radius:3px;box-shadow:0 30px 60px -20px rgba(0,0,0,.85)}\
 #mfp.mfp .pk,#mfp.mfp .pk>div{background:none!important;border:0!important;box-shadow:none!important;padding-left:0;padding-right:0}\
 #mfp.mfp .pk{padding:0}\
 #mfp.mfp .pk>div{position:relative;isolation:isolate}\
 #mfp.mfp .pk>div::before{content:"";position:absolute;left:50%;top:6%;width:120%;max-width:300px;aspect-ratio:1;transform:translateX(-50%);z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--a) 55%,transparent),color-mix(in srgb,var(--b) 22%,transparent) 55%,transparent);filter:blur(14px);animation:mfpPkGlow 3.2s ease-in-out infinite;pointer-events:none}\
-#mfp.mfp .pk .pack.img{box-shadow:none;border-radius:10px;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--a) 70%,transparent)) drop-shadow(0 18px 26px rgba(0,0,0,.6));animation:mfpPkFloat 4s ease-in-out infinite}\
+#mfp.mfp .pk .pack.img{box-shadow:none;border-radius:3px;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--a) 70%,transparent)) drop-shadow(0 18px 26px rgba(0,0,0,.6));animation:mfpPkFloat 4s ease-in-out infinite}\
 #mfp.mfp .pk:nth-child(2n) .pack.img,#mfp.mfp .pk:nth-child(2n)>div::before{animation-delay:-1.6s}\
 #mfp.mfp .pk:nth-child(3n) .pack.img,#mfp.mfp .pk:nth-child(3n)>div::before{animation-delay:-2.7s}\
 #mfp.mfp .pk:hover .pack.img{filter:drop-shadow(0 0 18px var(--a)) drop-shadow(0 18px 26px rgba(0,0,0,.6))}\
