@@ -28,6 +28,24 @@
   var UTR = [['nani', 'Nani 95', 'Nani 95 LW (MadFut Icon)'], ['kane', 'Kane 97', 'Kane 97 ST (World POTM)'], ['any3', 'Any 3 Untradeables', '', 17], ['ethan', 'Ethan Mbappe 97', 'Ethan Mbappe 97 RM (LTM Card)'],
     ['espart', 'Xavi Espart 96', 'Xavi Espart 96 RB (LTM Card)'], ['schuster', 'Schuster 95', 'Schuster 95 CM (MadFut Icon)'], ['comuzzo', 'Comuzzo 96', 'Comuzzo 96 CB (LTM Card)'], ['giroud', 'Giroud 94', 'Giroud 94 ST (Elite Evolution)'],
     ['scirea', 'Scirea 95', 'Scirea 95 CB (Draft League Past)'], ['malen', 'Malen 94', 'Malen 94 ST (World POTM)'], ['all', 'All 133 Cards', '', 7, 1]];
+  /* New Year Sale row: every Unlimited product £35, above the untradeables row. Takes itself off at midnight (Irish/UK time) on 31 Dec 2026. */
+  var US_END = Date.parse('2027-01-01T00:00:00Z'), USR = [['packs', 'Unlimited Packs', 'Unlimited-MadFut-27-Packs-p869044300'], ['cards', 'Unlimited Cards', 'Unlimited-MadFut-27-Cards-p869029409'], ['bots', 'Unlimited Bot Trades', 'Unlimited-MadFut-27-Bot-Trades-p869029426'],
+    ['coins', 'Unlimited Coins', 'Unlimited-MadFut-27-Coins-p869044297'], ['untrade', 'Unlimited Untradeables', 'Unlimited-MadFut-27-Untradeable-Cards-p869029425'], ['c100', '100% Collection', 'MadFut-27-100-Collection-p869029424'], ['tokens', 'Unlimited Tokens', 'MadFut-27-Ultimate-Tokens-p869044307']];
+  function saleHome(pk) {
+    var b = document.getElementById('mfus-h');
+    if (!pk || Date.now() >= US_END) { if (b) b.remove(); return null; }
+    if (!b) {
+      var c = document.getElementById('mfut-hc'); if (!c) return null;
+      if (!document.getElementById('mfus-hc')) { var d = document.createElement('style'); d.id = 'mfus-hc'; d.textContent = c.textContent.replace(/mfut-h/g, 'mfus-h') + '#mfus-h#mfus-h h2{margin-bottom:8px!important}#mfus-h#mfus-h p{margin:0 0 28px!important;text-align:center!important;font:600 17px/1.4 "Clash Display",system-ui,sans-serif!important;color:#ffd76a!important;-webkit-text-fill-color:#ffd76a}#mfus-h#mfus-h s u{text-decoration:line-through;color:#a9a3c9;-webkit-text-fill-color:#a9a3c9;font-weight:500;margin-left:7px}'; document.head.appendChild(d); }
+      b = document.createElement('section'); b.id = 'mfus-h'; b.setAttribute('aria-label', 'New Year Sale');
+      b.innerHTML = '<h2>All Unlimiteds, £35!</h2><p>New Year Sale, ends midnight tonight</p><div class="rl">' + USR.map(function (r) { return '<a href="/products/' + r[2] + '"><img alt="' + r[1] + ', £35" width="600" height="600" loading="lazy" decoding="async" src="' + base + 'us/' + r[0] + '.webp"><span class="bx"><b>' + r[1] + '</b><s>£35.00<u>£180.00</u></s><em>Buy Now</em></span></a>'; }).join('') + '</div><div class="pb"><i></i></div>';
+      var rl = b.querySelector('.rl'), bar = b.querySelector('.pb i');
+      var mv = function () { bar.style.width = Math.min(100, (rl.scrollLeft + rl.clientWidth) / rl.scrollWidth * 100) + '%'; };
+      rl.addEventListener('scroll', mv, { passive: true }); setTimeout(mv, 60);
+    }
+    if (pk.nextElementSibling !== b) pk.insertAdjacentElement('afterend', b);
+    return b;
+  }
   function gvHome() {
     var b = document.getElementById('mfut-h'), pk = document.getElementById('mfpk-h');
     if (!GV.on || !pk) { if (b) b.remove(); return; }
@@ -50,7 +68,8 @@
         try { var p = JSON.parse(sessionStorage.getItem('mfut_pick')) || []; if (p.indexOf(l) < 0) p.push(l); sessionStorage.setItem('mfut_pick', JSON.stringify(p)); } catch (x) {}
       });
     }
-    if (pk.nextElementSibling !== b) pk.insertAdjacentElement('afterend', b);
+    var at = saleHome(pk) || pk;
+    if (at.nextElementSibling !== b) at.insertAdjacentElement('afterend', b);
   }
   var CH = [
     { f: 'mfgive', t: /^\/(mfminigames|giveaways|untradeables)\/?$/i, off: !GV.on },
