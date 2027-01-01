@@ -1311,7 +1311,7 @@
       var d = SOON[location.pathname.replace(/\/+$/, '').toLowerCase()];
       var de = document.documentElement;
       de.classList.toggle('mfsoon-pg', !!d);
-      var gv = window.__mfGV && __mfGV.on && /^\/(mfminigames|giveaways|untradeables)$/i.test(location.pathname.replace(/\/+$/, ''));
+      var gv = window.__mfGV && __mfGV.on && /^\/(mfminigames|giveaways|untradeables|freepacks)$/i.test(location.pathname.replace(/\/+$/, '')), FN = /freepacks/i.test(location.pathname) ? window.__mfFree : window.__mfGive;
       if (gv) de.classList.add('mfsoon-pg');
       var ex = document.getElementById('mfsoon');
       if (!d && !gv) { if (ex) ex.remove(); return; }
@@ -1319,7 +1319,7 @@
       if (!tiles.length) return;
       var host = tiles[0];
       tiles.forEach(function (t, i) { t.classList.toggle('mfsoon-host', i === 0); t.classList.toggle('mfsoon-hide', i > 0); });
-      if (gv) { if (ex && (window.__mfGive || !ex.classList.contains('mfgv-ld'))) ex.remove(); if (window.__mfGive) window.__mfGive(host); else if (!host.querySelector('.mfgv-ld')) { ex = document.createElement('div'); ex.id = 'mfsoon'; ex.className = 'mfgv-ld'; ex.setAttribute('role', 'status'); ex.setAttribute('aria-label', 'Loading untradeable cards'); ex.style.cssText = 'min-height:70vh;display:flex;align-items:center;justify-content:center'; ex.innerHTML = '<style>@keyframes gvld{to{transform:rotate(360deg)}}</style><i style="display:block;width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#ffc24d;animation:gvld .8s linear infinite"></i>'; host.appendChild(ex); } return; }
+      if (gv) { if (ex && (FN || !ex.classList.contains('mfgv-ld'))) ex.remove(); if (FN) FN(host); else if (!host.querySelector('.mfgv-ld')) { ex = document.createElement('div'); ex.id = 'mfsoon'; ex.className = 'mfgv-ld'; ex.setAttribute('role', 'status'); ex.setAttribute('aria-label', 'Loading'); ex.style.cssText = 'min-height:70vh;display:flex;align-items:center;justify-content:center'; ex.innerHTML = '<style>@keyframes gvld{to{transform:rotate(360deg)}}</style><i style="display:block;width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#ffc24d;animation:gvld .8s linear infinite"></i>'; host.appendChild(ex); } return; }
       if (ex && host.contains(ex) && ex.getAttribute('data-p') === location.pathname) return;
       if (ex) ex.remove();
       var C = 'https://cdn.jsdelivr.net/gh/Oscar08977/madfutshop-wheel@7ff3632/menu/';
@@ -1384,7 +1384,7 @@
       satcPos();
     }
 
-    var MFI = { '/howthisworks': 'Step by step', '/deliveryreturns': 'Automatic delivery', '/loyaltysystem': 'MadFut Rewards' };
+    var MFI = { '/howthisworks': 'Step by step', '/deliveryreturns': 'Automatic delivery' };
     var MFI_IDS = [882694386, 882725310, 882694385, 882725313, 882830267, 882830266, 882694384, 882831511, 882725346, 882694382];
     function infoBg() {
       if (document.getElementById('mfi-bg')) return;
@@ -1600,7 +1600,6 @@
       if (has('untrade')) h += dQ('untrade', 'Untradeables', 'Added straight to your club.');
       if (has('coc')) h += dQ('coc', 'Cards of choice', 'You pick the players you want.');
       else if (has('packs') || has('xr') || has('cards')) h += dQ('cards', 'Cards', 'Tradeable cards, traded to you by our team.');
-      h += dQ('ltm', 'Loyalty', '£1 spent = 1 loyalty point.');
       return '<div class="mfdz-qs"><small>Good to know</small>' + h + '</div>';
     }
     function dIncl(id, title, pimg, sec) {
@@ -1654,7 +1653,7 @@
           html = dIncl(id, title, pimg, sec);
         } else if (!im) return;
         else if (/Details/i.test(s)) {
-          html = '<span class="mfdz-pill">Every £1 spent = 1 loyalty point</span><h3 class="mfdz-h">Why buy this?</h3>' +
+          html = '<h3 class="mfdz-h">Why buy this?</h3>' +
             dRow('1', 'Complete your collections', 'There are over 20,000 cards to collect in MadFut 27, and these will help you massively.') +
             dRow('2', 'Build the squad of your dreams', 'Our products help you build the best team possible.') +
             dRow('3', 'Finish tough SBCs', 'Complete challenging SBCs that need a lot of cards. We are here to help you.');
@@ -1669,10 +1668,7 @@
             dRow('🔒', '100% safe & secure', 'Digital, in-game delivery with checkout you can trust.') +
             dRow('💬', 'Real reviews', 'Scroll down to read what other players say about this product.');
         } else if (/Reward/i.test(s)) {
-          html = '<span class="mfdz-pill">Every £1 spent = 1 loyalty point</span><h3 class="mfdz-h">Our loyalty system</h3>' +
-            dRow('1', 'Collect points', 'Every order earns loyalty points automatically.') +
-            dRow('2', 'Claim rewards', 'Once you have enough points, claim packs, discounts, cards and more.') +
-            '<a class="mfdz-btn" href="/LoyaltySystem">See the loyalty system →</a>';
+          dt.dataset.mfdz = '1'; dt.style.display = 'none'; return;   // old loyalty panel
         } else return;
         dt.dataset.mfdz = '1';
         var c = document.createElement('div');

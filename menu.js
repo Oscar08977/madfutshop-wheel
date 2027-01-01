@@ -244,6 +244,7 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
         '<div class="mfm-cats">' + CATS.map(function (c) { return '<a class="mfm-cat" href="' + c[1] + '"><img alt="" loading="lazy" src="' + IMG + c[2] + '"><span>' + c[0] + '</span></a>'; }).join('') + '</div>' +
         '<div class="mfm-h">Free stuff</div>' +
         '<div class="mfm-list">' +
+          prow('/FreePacks', 'codes-gift.png', 'rgba(255,207,92,.7)', '5 Free Packs', 'One claim per person') +
           prow('/MadFutCodes', 'codes-gift.png', 'rgba(34,211,238,.7)', 'Daily Codes', '') +
           prow('#', 'wheel.png', 'rgba(255,184,0,.7)', 'Spin the Wheel', 'With orders over £25', '', ' data-act="wheel"') +
           prow('/sbcsolutions', 'sbc.png', 'rgba(232,38,214,.7)', 'SBC Solutions', '') +
@@ -254,7 +255,6 @@ html.mfm-on .InApp_currency_converter_modal_close { color: #fff !important; back
         '<div class="mfm-list">' +
           row('/HowThisWorks', I.info, 'linear-gradient(135deg,#60a5fa,#2563eb)', 'How it works', '') +
           row('/DeliveryReturns', I.truck, 'linear-gradient(135deg,#2dd4bf,#0d9488)', 'Delivery & returns', '') +
-          row('/LoyaltySystem', I.star, 'linear-gradient(135deg,#ffcc4d,#ff9f1a)', 'Loyalty system', '') +
         '</div>' +
         '<div class="mfm-h">Account</div>' +
         '<div class="mfm-list">' + row('/products/account', I.user, 'linear-gradient(135deg,#a78bfa,#7c3aed)', 'My account', '') + '</div>' +

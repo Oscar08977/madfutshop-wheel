@@ -34,6 +34,7 @@ function gvSpent_(tf) {
 /** ?gv=feed -> live count + newest entrants (cheap, polled by the page). ?gv=1 -> status, ?gv=join&name=, ?gv=order&o=&em=. Always with &pid=. &gt=1 is the preview (test tabs). */
 function gvGet_(q) {
   var tf = q.gt ? 't_' : '', pid = cleanPid_(q.pid), out = { ok: true, end: GV.end, closed: gvClosed_() };
+  if (q.gv === 'fpk' || q.gv === 'fpclaim') return fpGet_(q);
   if (q.gv === 'free' || q.gv === 'fclaim') return fbGet_(q);
   if (q.gv === 'feed') return gvFeed_(tf);
   if (q.gv === 'join') { var j = gvJoin_(tf, pid, q.name); if (!j.ok) return j; }
