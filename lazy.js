@@ -15,6 +15,11 @@
   var UTP = '/untradeables';
   if (GV.live && /^\/(mfminigames|giveaways)\/?$/i.test(location.pathname)) location.replace(UTP);   // the page's old addresses
   if (/^\/loyaltysystem\/?$/i.test(location.pathname)) location.replace('/FreePacks');   // the loyalty page is gone
+  /* the £19.99 Unlimited Packs offer is only sold on the 5 Free Packs page: hide it in lists and search, and send its product page there */
+  (function () {
+    var c = document.createElement('style'); c.textContent = '.grid-product:has(a[href*="-p885542805"]),.ec-related-products .grid-product:has(a[href*="885542805"]){display:none!important}'; (document.head || document.documentElement).appendChild(c);
+    setInterval(function go() { if (/-p885542805\b/.test(location.pathname)) location.replace('/FreePacks'); return go; }(), 700);
+  })();
   /* hidden order field: links an order to the player on this phone, so its cards and packs link up */
   function tagOrder() {
     var p = ''; try { p = localStorage.getItem('mfp_pid') || ''; } catch (e) {}

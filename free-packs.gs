@@ -7,6 +7,7 @@ var FP = { on: true, n: 5, hour: 500 };
 function fpTab_(tf) { return tab_('Free packs' + (tf ? ' (test)' : ''), FBH); }
 function fpGet_(q) {
   var tf = q.gt ? 't_' : '', pid = cleanPid_(q.pid);
+  if (q.lite) { var k = 'fp_n' + tf, v = C.get(k); if (v === null) { v = String(rows_(fpTab_(tf), 6).length); C.put(k, v, 15); } return { ok: true, on: FP.on, n: FP.n, claimed: +v }; }
   if (q.gv === 'fpclaim') { var c = fpClaim_(tf, pid, q.name, q.pk); if (!c.ok) return c; }
   var a = rows_(fpTab_(tf), 6), r = pid && a.filter(function (x) { return x[3] === pid; })[0];
   return { ok: true, on: FP.on, n: FP.n, claimed: a.length, me: r ? { code: r[0], name: r[1], packs: r[4], given: /^y/i.test(String(r[5])) } : null };
