@@ -510,7 +510,7 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
     if (!box) { box = document.createElement('div'); box.className = 'mfc-upsell'; prods.parentNode.insertBefore(box, prods.nextSibling); }
     box.setAttribute('data-k', key + f.sym);
     box.innerHTML = '<div class="mfc-uh">Add to your order</div>' + offers.map(function (o) {
-      return '<div class="mfc-uo" data-id="' + o.id + '"><img alt="" loading="lazy" src="' + (/^https/.test(o.img) ? '' : IMG) + o.img + '"><div class="mfc-ut"><b></b><small>' + f.sym + (o.price * f.rate).toFixed(2) + ' • same-day delivery</small></div><button type="button">+ Add</button></div>';
+      return '<div class="mfc-uo" data-id="' + o.id + '"><img alt="" loading="lazy" src="' + (/^https/.test(o.img) ? '' : IMG) + o.img + '"><div class="mfc-ut"><b></b><small>' + f.sym + (o.price * f.rate).toFixed(2) + ' • automatic delivery</small></div><button type="button">+ Add</button></div>';
     }).join('');
     $$('.mfc-uo', box).forEach(function (row, i) {
       row.querySelector('b').textContent = offers[i].name;

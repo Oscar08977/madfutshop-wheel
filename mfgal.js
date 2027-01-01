@@ -812,7 +812,7 @@ try {
   function speed() {
     return slide('spd', 'Delivery', head('Automatic <em>delivery</em>', 'Every order is delivered automatically.') +
       '<div class="sp"><div class="clk"><svg viewBox="0 0 100 100"><defs><linearGradient id="mfgGr2"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f3a648"/></linearGradient></defs><circle class="bg2" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45"/></svg><span class="bolt"><i></i></span></div>' +
-      '<div class="pills"><span style="--dl:.2s">🤖 Automatic</span><span style="--dl:.32s">⚡ Instant</span><span style="--dl:.44s">🔒 Secure checkout</span></div></div>');
+      '<div class="pills"><span style="--dl:.2s">🤖 Automatic</span><span style="--dl:.44s">🔒 Secure checkout</span></div></div>');
   }
   function trust() {
     return slide('tr', 'Trusted', '<div class="tr2"><span class="lbl" style="margin-bottom:-1cqw">Trusted by the community</span>' + counter(43500, '', '+', 'big2') + '<span class="lbl">orders delivered</span><div class="stars">' +

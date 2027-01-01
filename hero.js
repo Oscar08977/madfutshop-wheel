@@ -200,9 +200,9 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
   function marquee(cover) {
     var t = cover.nextElementSibling;
     if (!t || !/ins-tile/.test(t.className) || t.offsetHeight > 220 || t.querySelector('#mfh-mq')) return;
-    var one = '<span class="it">' + Q_SHIELD + '100% Safe &amp; Secure</span><span class="sep">✦</span><span class="it">' + Q_BOLT + 'Same-Day Delivery</span><span class="sep">✦</span>';
+    var one = '<span class="it">' + Q_SHIELD + '100% Safe &amp; Secure</span><span class="sep">✦</span><span class="it">' + Q_BOLT + 'Automatic Delivery</span><span class="sep">✦</span>';
     var half = ''; for (var i = 0; i < 6; i++) half += one;
-    var mq = document.createElement('div'); mq.id = 'mfh-mq'; mq.setAttribute('aria-label', '100% Safe and Secure. Same-Day Delivery.');
+    var mq = document.createElement('div'); mq.id = 'mfh-mq'; mq.setAttribute('aria-label', '100% Safe and Secure. Automatic Delivery.');
     mq.innerHTML = '<div class="tr">' + half + half + '</div>';
     t.classList.add('mfh-mq-on'); t.appendChild(mq);
     quick(t);

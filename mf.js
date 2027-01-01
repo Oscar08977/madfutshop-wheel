@@ -868,7 +868,7 @@ html.mfc-on .ec-cart .mfc-dc li, html.mfc-on .ec-cart .mfc-dc li span { line-hei
     if (!box) { box = document.createElement('div'); box.className = 'mfc-upsell'; prods.parentNode.insertBefore(box, prods.nextSibling); }
     box.setAttribute('data-k', key + f.sym);
     box.innerHTML = '<div class="mfc-uh">Add to your order</div>' + offers.map(function (o) {
-      return '<div class="mfc-uo" data-id="' + o.id + '"><img alt="" loading="lazy" src="' + (/^https/.test(o.img) ? '' : IMG) + o.img + '"><div class="mfc-ut"><b></b><small>' + f.sym + (o.price * f.rate).toFixed(2) + ' • same-day delivery</small></div><button type="button">+ Add</button></div>';
+      return '<div class="mfc-uo" data-id="' + o.id + '"><img alt="" loading="lazy" src="' + (/^https/.test(o.img) ? '' : IMG) + o.img + '"><div class="mfc-ut"><b></b><small>' + f.sym + (o.price * f.rate).toFixed(2) + ' • automatic delivery</small></div><button type="button">+ Add</button></div>';
     }).join('');
     $$('.mfc-uo', box).forEach(function (row, i) {
       row.querySelector('b').textContent = offers[i].name;
@@ -1779,9 +1779,9 @@ html.mfh-top-on.mfh-top-on body .ins-header, html.mfh-top-on.mfh-top-on body .in
   function marquee(cover) {
     var t = cover.nextElementSibling;
     if (!t || !/ins-tile/.test(t.className) || t.offsetHeight > 220 || t.querySelector('#mfh-mq')) return;
-    var one = '<span class="it">' + Q_SHIELD + '100% Safe &amp; Secure</span><span class="sep">✦</span><span class="it">' + Q_BOLT + 'Same-Day Delivery</span><span class="sep">✦</span>';
+    var one = '<span class="it">' + Q_SHIELD + '100% Safe &amp; Secure</span><span class="sep">✦</span><span class="it">' + Q_BOLT + 'Automatic Delivery</span><span class="sep">✦</span>';
     var half = ''; for (var i = 0; i < 6; i++) half += one;
-    var mq = document.createElement('div'); mq.id = 'mfh-mq'; mq.setAttribute('aria-label', '100% Safe and Secure. Same-Day Delivery.');
+    var mq = document.createElement('div'); mq.id = 'mfh-mq'; mq.setAttribute('aria-label', '100% Safe and Secure. Automatic Delivery.');
     mq.innerHTML = '<div class="tr">' + half + half + '</div>';
     t.classList.add('mfh-mq-on'); t.appendChild(mq);
     quick(t);
@@ -3405,7 +3405,7 @@ try {
       h = document.createElement('div'); h.id = 'mfcat-hero'; h.setAttribute('data-s', sig);
       h.innerHTML = '<div class="au"><i></i><i></i><i></i></div><div class="gr"></div>' +
         '<div class="tx"><span class="k"><i></i>' + (soonC ? 'Coming soon' : 'MadFut 27 Store') + '</span><h2>' + html + '</h2>' +
-        (soonC ? '<p class="mfsn-sub">New FUT games are on the way to the store. Follow us on TikTok and Instagram so you catch the drop first.</p><div class="st"><span>🚀 Dropping soon</span><span>⚡ Same-day delivery</span></div>'
+        (soonC ? '<p class="mfsn-sub">New FUT games are on the way to the store. Follow us on TikTok and Instagram so you catch the drop first.</p><div class="st"><span>🚀 Dropping soon</span><span>⚡ Automatic delivery</span></div>'
           : '<div class="st">' + stat + '<span>⚡ Automatic delivery</span><span>🔒 Secure checkout</span></div>') + '</div>' +
         '<div class="fan">' + pics.map(function (p) { return '<span class="c"><img alt="" src="' + p.replace(/"/g, '&quot;') + '">' + (soonC ? '<em class="mfsn-st"><i></i>Coming soon</em>' : '') + '</span>'; }).join('') + '</div>';
       if (soonC) h.classList.add('mfsn');
@@ -3551,7 +3551,7 @@ try {
         first.dataset.mfdz = '1';
         var h = document.createElement('div');
         h.className = 'mfdz-hero';
-        h.innerHTML = '<i class="mfdz-au"></i><div class="mfdz-ht"><span class="mfdz-k">MadFut 27 · Digital item</span><h3>' + dEsc(title) + '</h3><p>Delivered in-game, fast and safe. Everything you need to know is below.</p><div class="mfdz-ch"><span>⚡ Same-day delivery</span><span>🔒 100% safe</span><span>★ 43,500+ orders</span></div></div>' + dGlow(pimg, 'mfg-lg');
+        h.innerHTML = '<i class="mfdz-au"></i><div class="mfdz-ht"><span class="mfdz-k">MadFut 27 · Digital item</span><h3>' + dEsc(title) + '</h3><p>Delivered in-game, fast and safe. Everything you need to know is below.</p><div class="mfdz-ch"><span>⚡ Automatic delivery</span><span>🔒 100% safe</span><span>★ 43,500+ orders</span></div></div>' + dGlow(pimg, 'mfg-lg');
         first.style.display = 'none';
         first.parentNode.insertBefore(h, first);
         dKill(first);

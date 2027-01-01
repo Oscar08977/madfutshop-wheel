@@ -1491,7 +1491,7 @@
       h = document.createElement('div'); h.id = 'mfcat-hero'; h.setAttribute('data-s', sig);
       h.innerHTML = '<div class="au"><i></i><i></i><i></i></div><div class="gr"></div>' +
         '<div class="tx"><span class="k"><i></i>' + (soonC ? 'Coming soon' : 'MadFut 27 Store') + '</span><h2>' + html + '</h2>' +
-        (soonC ? '<p class="mfsn-sub">New FUT games are on the way to the store. Follow us on TikTok and Instagram so you catch the drop first.</p><div class="st"><span>🚀 Dropping soon</span><span>⚡ Same-day delivery</span></div>'
+        (soonC ? '<p class="mfsn-sub">New FUT games are on the way to the store. Follow us on TikTok and Instagram so you catch the drop first.</p><div class="st"><span>🚀 Dropping soon</span><span>⚡ Automatic delivery</span></div>'
           : '<div class="st">' + stat + '<span>⚡ Automatic delivery</span><span>🔒 Secure checkout</span></div>') + '</div>' +
         '<div class="fan">' + pics.map(function (p) { return '<span class="c"><img alt="" src="' + p.replace(/"/g, '&quot;') + '">' + (soonC ? '<em class="mfsn-st"><i></i>Coming soon</em>' : '') + '</span>'; }).join('') + '</div>';
       if (soonC) h.classList.add('mfsn');
@@ -1637,7 +1637,7 @@
         first.dataset.mfdz = '1';
         var h = document.createElement('div');
         h.className = 'mfdz-hero';
-        h.innerHTML = '<i class="mfdz-au"></i><div class="mfdz-ht"><span class="mfdz-k">MadFut 27 · Digital item</span><h3>' + dEsc(title) + '</h3><p>Delivered in-game, fast and safe. Everything you need to know is below.</p><div class="mfdz-ch"><span>⚡ Same-day delivery</span><span>🔒 100% safe</span><span>★ 43,500+ orders</span></div></div>' + dGlow(pimg, 'mfg-lg');
+        h.innerHTML = '<i class="mfdz-au"></i><div class="mfdz-ht"><span class="mfdz-k">MadFut 27 · Digital item</span><h3>' + dEsc(title) + '</h3><p>Delivered in-game, fast and safe. Everything you need to know is below.</p><div class="mfdz-ch"><span>⚡ Automatic delivery</span><span>🔒 100% safe</span><span>★ 43,500+ orders</span></div></div>' + dGlow(pimg, 'mfg-lg');
         first.style.display = 'none';
         first.parentNode.insertBefore(h, first);
         dKill(first);
